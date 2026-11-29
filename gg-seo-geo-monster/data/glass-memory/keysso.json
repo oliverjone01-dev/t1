@@ -1,29 +1,29 @@
 {
  "domain": "glass-memory.ru",
- "measured": "2026-11-27",
+ "measured": "2026-11-29",
  "visibility": 2,
- "ai_answers": 10,
- "keywords_total": 599,
+ "ai_answers": 12,
+ "keywords_total": 606,
  "top1": 7,
  "top3": 15,
  "top10": 60,
- "top50": 599,
+ "top50": 606,
  "top_pages": [
   {
    "url": "/products/loft-mebel/mebel-loft-iz-profilnoj-trubyi-i-dereva",
-   "keywords_top50": 59
+   "keywords_top50": 60
   },
   {
    "url": "/products/ritual-products/foto-iz-stekla",
-   "keywords_top50": 33
+   "keywords_top50": 35
   },
   {
    "url": "/",
-   "keywords_top50": 29
+   "keywords_top50": 31
   },
   {
    "url": "/products/art/polki-iz-stekla",
-   "keywords_top50": 25
+   "keywords_top50": 24
   },
   {
    "url": "/products/ritual-products/pamyatniki-iz-stekla",
@@ -35,7 +35,7 @@
   },
   {
    "url": "/products/loft-mebel/peregorodki-iz-metalla",
-   "keywords_top50": 18
+   "keywords_top50": 19
   },
   {
    "url": "/konstruktor-pamyatnikov",
@@ -47,7 +47,7 @@
   },
   {
    "url": "/products/loft-mebel/opora-dlya-stola-loft",
-   "keywords_top50": 14
+   "keywords_top50": 15
   }
  ],
  "ad_keywords": [
@@ -74,15 +74,15 @@
   {
    "domain": "promsteklo.com",
    "common_ad_keywords": 4,
-   "ads_count": 62,
-   "ad_keywords_count": 143,
+   "ads_count": 63,
+   "ad_keywords_count": 149,
    "visibility": 20
   },
   {
    "domain": "pamiatniky.ru",
    "common_ad_keywords": 3,
-   "ads_count": 376,
-   "ad_keywords_count": 1767,
+   "ads_count": 374,
+   "ad_keywords_count": 1792,
    "visibility": 13
   }
  ],
@@ -376,6 +376,11 @@
    "date": "2026-11-27",
    "visibility": 2,
    "top10": 60
+  },
+  {
+   "date": "2026-11-29",
+   "visibility": 2,
+   "top10": 60
   }
  ],
  "keywords": [
@@ -425,12 +430,6 @@
    "phrase": "смоленское кладбище часы работы",
    "pos": null,
    "freq": 472,
-   "url": ""
-  },
-  {
-   "phrase": "богословское кладбище санкт петербург",
-   "pos": null,
-   "freq": 2559,
    "url": ""
   },
   {
@@ -512,12 +511,6 @@
    "url": ""
   },
   {
-   "phrase": "что такое брусчатка",
-   "pos": null,
-   "freq": 967,
-   "url": ""
-  },
-  {
    "phrase": "установка надгробий",
    "pos": null,
    "freq": 822,
@@ -551,6 +544,12 @@
    "phrase": "укладка тротуарной плитки на могиле",
    "pos": null,
    "freq": 278,
+   "url": ""
+  },
+  {
+   "phrase": "ножки для стула",
+   "pos": null,
+   "freq": 16866,
    "url": ""
   },
   {
@@ -692,6 +691,12 @@
    "url": ""
   },
   {
+   "phrase": "карельский габбро диабаз",
+   "pos": null,
+   "freq": 405,
+   "url": ""
+  },
+  {
    "phrase": "стеклянные полки под заказ",
    "pos": null,
    "freq": 94,
@@ -821,6 +826,12 @@
    "phrase": "лазерная гравировка на памятниках",
    "pos": null,
    "freq": 316,
+   "url": ""
+  },
+  {
+   "phrase": "стол из профильной трубы",
+   "pos": null,
+   "freq": 9568,
    "url": ""
   },
   {
@@ -972,102 +983,96 @@
    "pos": null,
    "freq": 1242,
    "url": ""
-  },
-  {
-   "phrase": "крепление гранитных плит к стене",
-   "pos": null,
-   "freq": 24,
-   "url": ""
   }
  ],
  "competitors": [
   {
-   "domain": "m.avito.ru",
-   "visibility": 2331620,
-   "common_keywords": 440,
-   "delta_visibility": 0.1
-  },
-  {
-   "domain": "livemaster.ru",
-   "visibility": 79642,
-   "common_keywords": 313,
-   "delta_visibility": 0.3
-  },
-  {
    "domain": "wildberries.ru",
-   "visibility": 1887940,
-   "common_keywords": 310,
-   "delta_visibility": 3.5
-  },
-  {
-   "domain": "ozon.ru",
-   "visibility": 3177946,
-   "common_keywords": 301,
-   "delta_visibility": -0.3
-  },
-  {
-   "domain": "market.yandex.ru",
-   "visibility": 1075697,
-   "common_keywords": 296,
-   "delta_visibility": 0.5
+   "visibility": 2023150,
+   "common_keywords": 315,
+   "delta_visibility": 7.2
   },
   {
    "domain": "lemanapro.ru",
-   "visibility": 407653,
-   "common_keywords": 229,
-   "delta_visibility": 3.9
-  },
-  {
-   "domain": "ru.pinterest.com",
-   "visibility": 857766,
-   "common_keywords": 173,
-   "delta_visibility": -1.6
+   "visibility": 449791,
+   "common_keywords": 233,
+   "delta_visibility": 10.3
   },
   {
    "domain": "uslugi.yandex.ru",
-   "visibility": 497171,
-   "common_keywords": 171,
-   "delta_visibility": 0.9
+   "visibility": 502881,
+   "common_keywords": 172,
+   "delta_visibility": 1.1
+  },
+  {
+   "domain": "ru.pinterest.com",
+   "visibility": 827584,
+   "common_keywords": 172,
+   "delta_visibility": -3.5
+  },
+  {
+   "domain": "m.avito.ru",
+   "visibility": 2349642,
+   "common_keywords": 19,
+   "delta_visibility": 0.8
   },
   {
    "domain": "yandex.ru",
-   "visibility": 9890341,
+   "visibility": 10075343,
    "common_keywords": 16,
-   "delta_visibility": 2.8
+   "delta_visibility": 1.9
   },
   {
    "domain": "postament.ru",
-   "visibility": 1975,
+   "visibility": 1961,
    "common_keywords": 15,
-   "delta_visibility": 4.1
+   "delta_visibility": -0.7
   },
   {
    "domain": "nisp.ru",
-   "visibility": 346,
+   "visibility": 430,
    "common_keywords": 13,
-   "delta_visibility": 13.1
+   "delta_visibility": 24.3
+  },
+  {
+   "domain": "glassphoto.ru",
+   "visibility": 8,
+   "common_keywords": 13,
+   "delta_visibility": 0
   },
   {
    "domain": "dzen.ru",
-   "visibility": 4184459,
+   "visibility": 4274389,
    "common_keywords": 11,
-   "delta_visibility": -11.1
+   "delta_visibility": 2.1
   },
   {
-   "domain": "pqd.ru",
-   "visibility": 1087,
+   "domain": "vk.ru",
+   "visibility": 5782150,
+   "common_keywords": 10,
+   "delta_visibility": 0
+  },
+  {
+   "domain": "grad-ex.ru",
+   "visibility": 59,
    "common_keywords": 9,
-   "delta_visibility": -1
+   "delta_visibility": 0
   },
   {
-   "domain": "talkingstone.ru",
-   "visibility": 550,
+   "domain": "livemaster.ru",
+   "visibility": 81138,
    "common_keywords": 8,
-   "delta_visibility": 10.2
+   "delta_visibility": 1.9
   },
   {
    "domain": "organizator24-granit.ru",
    "visibility": 0,
+   "common_keywords": 7,
+   "delta_visibility": 0
+  },
+  {
+   "domain": "kp.ru",
+   "visibility": 398166,
    "common_keywords": 7,
    "delta_visibility": 0
   }
@@ -1077,12 +1082,16 @@
   "entered_top10": [],
   "competitor_up": [
    {
-    "domain": "nisp.ru",
-    "delta": 13.1
+    "domain": "wildberries.ru",
+    "delta": 7.2
    },
    {
-    "domain": "talkingstone.ru",
-    "delta": 10.2
+    "domain": "lemanapro.ru",
+    "delta": 10.3
+   },
+   {
+    "domain": "nisp.ru",
+    "delta": 24.3
    }
   ]
  }

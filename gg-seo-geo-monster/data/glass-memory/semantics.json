@@ -1,5 +1,5 @@
 {
- "measured": "2026-11-27",
+ "measured": "2026-11-29",
  "phrases": [
   {
    "phrase": "илики",
@@ -63,14 +63,6 @@
    "freq": 472,
    "url": "",
    "cluster": "смоленское",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "богословское кладбище санкт петербург",
-   "pos": null,
-   "freq": 2559,
-   "url": "",
-   "cluster": "богословское",
    "intent": "commercial"
   },
   {
@@ -178,14 +170,6 @@
    "intent": "commercial"
   },
   {
-   "phrase": "что такое брусчатка",
-   "pos": null,
-   "freq": 967,
-   "url": "",
-   "cluster": "такое",
-   "intent": "informational"
-  },
-  {
    "phrase": "установка надгробий",
    "pos": null,
    "freq": 822,
@@ -231,6 +215,14 @@
    "freq": 278,
    "url": "",
    "cluster": "укладка",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "ножки для стула",
+   "pos": null,
+   "freq": 16866,
+   "url": "",
+   "cluster": "ножки",
    "intent": "commercial"
   },
   {
@@ -418,6 +410,14 @@
    "intent": "commercial"
   },
   {
+   "phrase": "карельский габбро диабаз",
+   "pos": null,
+   "freq": 405,
+   "url": "",
+   "cluster": "карельский",
+   "intent": "commercial"
+  },
+  {
    "phrase": "стеклянные полки под заказ",
    "pos": null,
    "freq": 94,
@@ -591,6 +591,14 @@
    "freq": 316,
    "url": "",
    "cluster": "лазерная",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "стол из профильной трубы",
+   "pos": null,
+   "freq": 9568,
+   "url": "",
+   "cluster": "стол",
    "intent": "commercial"
   },
   {
@@ -791,14 +799,6 @@
    "freq": 1242,
    "url": "",
    "cluster": "шрифт",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "крепление гранитных плит к стене",
-   "pos": null,
-   "freq": 24,
-   "url": "",
-   "cluster": "крепление",
    "intent": "commercial"
   }
  ]

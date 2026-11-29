@@ -1,28 +1,28 @@
 {
-  "at": "2026-11-29T08:22:52.745Z",
+  "at": "2026-11-29T15:51:32.065Z",
   "note": "агрегат за прогон: типы платежей, субсидии и группы сборов (суммы разнесены по позициям)",
   "payments": {
     "PAYMENT": {
-      "n": 704,
-      "sum": 16227651
+      "n": 699,
+      "sum": 16114036
     },
     "REFUND": {
       "n": 124,
-      "sum": -2866458
+      "sum": -2862411
     }
   },
   "subsidies": {
     "ACCRUAL|SUBSIDY": {
-      "n": 701,
-      "sum": 20107926
-    },
-    "DEDUCTION|SUBSIDY": {
-      "n": 121,
-      "sum": 3531669
+      "n": 696,
+      "sum": 19990128
     },
     "ACCRUAL|YANDEX_CASHBACK": {
       "n": 83,
       "sum": 69377
+    },
+    "DEDUCTION|SUBSIDY": {
+      "n": 121,
+      "sum": 3538039
     },
     "DEDUCTION|YANDEX_CASHBACK": {
       "n": 13,

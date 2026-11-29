@@ -3,15 +3,15 @@
   "type_id": 69,
   "name": "SaleCommission",
   "bucket": "commission",
-  "sum": -95403757,
-  "n": 3784
+  "sum": -95620208,
+  "n": 3791
  },
  {
   "type_id": 32,
   "name": "Logistic",
   "bucket": "delivery",
-  "sum": -3043793,
-  "n": 1842
+  "sum": -3047797,
+  "n": 1848
  },
  {
   "type_id": 3,
@@ -38,8 +38,8 @@
   "type_id": 95,
   "name": "CustomerReviews",
   "bucket": "other",
-  "sum": -504644,
-  "n": 2126
+  "sum": -507611,
+  "n": 2133
  },
  {
   "type_id": 74,
@@ -52,8 +52,8 @@
   "type_id": 59,
   "name": "ReturnFlowLogistic",
   "bucket": "delivery",
-  "sum": -331654,
-  "n": 227
+  "sum": -333057,
+  "n": 228
  },
  {
   "type_id": 22,
@@ -66,8 +66,8 @@
   "type_id": 94,
   "name": "DefectFineShipmentDelayRate",
   "bucket": "delivery",
-  "sum": -193543,
-  "n": 335
+  "sum": -194156,
+  "n": 336
  },
  {
   "type_id": 116,
@@ -87,8 +87,8 @@
   "type_id": 101,
   "name": "OversizedExtraHandling",
   "bucket": "other",
-  "sum": -69160,
-  "n": 249
+  "sum": -69440,
+  "n": 250
  },
  {
   "type_id": 10,
@@ -101,22 +101,22 @@
   "type_id": 68,
   "name": "RfbsServiceFee",
   "bucket": "other",
-  "sum": -37320,
-  "n": 1866
+  "sum": -37360,
+  "n": 1868
  },
  {
   "type_id": 16,
   "name": "Drop-Off",
   "bucket": "delivery",
-  "sum": -22390,
-  "n": 1486
+  "sum": -22450,
+  "n": 1492
  },
  {
   "type_id": 29,
   "name": "LastMileCourier",
   "bucket": "delivery",
-  "sum": -8437,
-  "n": 937
+  "sum": -8487,
+  "n": 941
  },
  {
   "type_id": 14,
@@ -130,6 +130,13 @@
   "name": "DefectFineComplaint",
   "bucket": "other",
   "sum": -6122,
+  "n": 3
+ },
+ {
+  "type_id": 139,
+  "name": "PenaltyFeeShipmentTimeExceeded",
+  "bucket": "delivery",
+  "sum": -3892,
   "n": 3
  },
  {
@@ -147,18 +154,11 @@
   "n": 140
  },
  {
-  "type_id": 139,
-  "name": "PenaltyFeeShipmentTimeExceeded",
-  "bucket": "delivery",
-  "sum": -2965,
-  "n": 2
- },
- {
   "type_id": 45,
   "name": "PickUpPointReturnAcceptance",
   "bucket": "delivery",
-  "sum": -1425,
-  "n": 95
+  "sum": -1440,
+  "n": 96
  },
  {
   "type_id": 6,

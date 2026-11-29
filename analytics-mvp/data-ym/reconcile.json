@@ -1,6 +1,6 @@
 {
   "platform": "ym",
-  "generated_at": "2026-11-29T08:32:39.519Z",
+  "generated_at": "2026-11-29T16:02:07.840Z",
   "today": "2026-11-29",
   "periods": [
     {
@@ -32,11 +32,11 @@
         "orders_matched": 139,
         "diff": 5000,
         "key_check": {
-          "checked": 18273,
-          "agree": 18273,
+          "checked": 18275,
+          "agree": 18275,
           "pct": 100,
           "trusted": true,
-          "status": "ключ заказа подтверждён: SHOP_ORDER_ID совпал с partnerOrderId у 18273/18273 строк (100%)"
+          "status": "ключ заказа подтверждён: SHOP_ORDER_ID совпал с partnerOrderId у 18275/18275 строк (100%)"
         },
         "legs": {
           "accruals_orders": 9694625,
@@ -166,11 +166,11 @@
         "orders_matched": 74,
         "diff": 0,
         "key_check": {
-          "checked": 18273,
-          "agree": 18273,
+          "checked": 18275,
+          "agree": 18275,
           "pct": 100,
           "trusted": true,
-          "status": "ключ заказа подтверждён: SHOP_ORDER_ID совпал с partnerOrderId у 18273/18273 строк (100%)"
+          "status": "ключ заказа подтверждён: SHOP_ORDER_ID совпал с partnerOrderId у 18275/18275 строк (100%)"
         },
         "legs": {
           "accruals_orders": 5151137,
@@ -283,11 +283,11 @@
         "orders_matched": 139,
         "diff": 0,
         "key_check": {
-          "checked": 18273,
-          "agree": 18273,
+          "checked": 18275,
+          "agree": 18275,
           "pct": 100,
           "trusted": true,
-          "status": "ключ заказа подтверждён: SHOP_ORDER_ID совпал с partnerOrderId у 18273/18273 строк (100%)"
+          "status": "ключ заказа подтверждён: SHOP_ORDER_ID совпал с partnerOrderId у 18275/18275 строк (100%)"
         },
         "legs": {
           "accruals_orders": 11060346,
@@ -365,11 +365,11 @@
     "orders_matched": 1459,
     "diff": 171209,
     "key_check": {
-      "checked": 18273,
-      "agree": 18273,
+      "checked": 18275,
+      "agree": 18275,
       "pct": 100,
       "trusted": true,
-      "status": "ключ заказа подтверждён: SHOP_ORDER_ID совпал с partnerOrderId у 18273/18273 строк (100%)"
+      "status": "ключ заказа подтверждён: SHOP_ORDER_ID совпал с partnerOrderId у 18275/18275 строк (100%)"
     },
     "legs": {
       "accruals_orders": 77982016,
@@ -553,14 +553,14 @@
       }
     },
     "netting_key": {
-      "checked": 18273,
-      "agree": 18273,
+      "checked": 18275,
+      "agree": 18275,
       "pct": 100,
       "trusted": true,
-      "status": "ключ заказа подтверждён: SHOP_ORDER_ID совпал с partnerOrderId у 18273/18273 строк (100%)"
+      "status": "ключ заказа подтверждён: SHOP_ORDER_ID совпал с partnerOrderId у 18275/18275 строк (100%)"
     },
     "netting": {
-      "rows": 22293,
+      "rows": 22295,
       "months": [
         "2025-12",
         "2026-01",
@@ -588,7 +588,7 @@
       "orders_from_commissions": 367,
       "accruals_from_netting": 77982016,
       "accruals_from_commissions": 0,
-      "fees_from_netting": 42954754.6,
+      "fees_from_netting": 42965395.12,
       "fees_from_commissions": 0,
       "rate_netting": 55.1,
       "rate_order": null,
@@ -698,9 +698,9 @@
           "orders_order": 34,
           "accruals_netting": 8971860,
           "accruals_order": 0,
-          "fees_netting": 5436213.71,
+          "fees_netting": 5446854.23,
           "fees_order": 0,
-          "rate_netting": 60.6,
+          "rate_netting": 60.7,
           "rate_order": null
         }
       },
@@ -736,7 +736,7 @@
         "rows": 2731,
         "revenue": 103400160,
         "delivered": 1169,
-        "payout": 30298267,
+        "payout": 30287626,
         "skus": 346
       }
     },

@@ -2,7 +2,7 @@
   "platform": "ym",
   "dateFrom": "2026-10-30",
   "dateTo": "2026-11-28",
-  "generated_at": "2026-11-29T08:32:32.591Z",
+  "generated_at": "2026-11-29T16:02:02.511Z",
   "totals": {
     "rev": 17807983,
     "units": 227,
@@ -796,7 +796,7 @@
       "retp": 0,
       "aov": 46421,
       "offer": "GGL-01-L-2",
-      "stock": 30,
+      "stock": 29,
       "pidx": null,
       "pcol": "",
       "price": 38240,

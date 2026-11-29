@@ -1,6 +1,6 @@
 {
   "platform": "ym",
-  "generated_at": "2026-11-29T08:32:33.168Z",
+  "generated_at": "2026-11-29T16:02:02.926Z",
   "basis": "период по дате оформления заказа; только статус DELIVERED; штуки - доставленные минус возвращённые",
   "ledger_to": "2026-11-28",
   "split_check": {
@@ -8498,7 +8498,7 @@
       "overhead_points_report": 48960.29,
       "points_src": "report",
       "points_report": 5255294,
-      "points_spent_report": 5186896.28,
+      "points_spent_report": 5197536.8,
       "overhead_daily": {
         "2026-11-01": {
           "m": 546.68,
@@ -9008,9 +9008,9 @@
       ],
       "orders_without_ledger": 0,
       "svc_settled": false,
-      "ledger_outside": 9425.58,
+      "ledger_outside": 20066.1,
       "ledger_outside_orders": 54,
-      "ledger_status": 9425.58,
+      "ledger_status": 20066.1,
       "ledger_missing": 0,
       "ledger_missing_orders": 0,
       "missing_accrued": 0,

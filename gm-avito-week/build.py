@@ -99,11 +99,13 @@ def agg(rs, days):
     nm = [r for r in rs if r['name_ok'] is not None]; pq = [r for r in rs if r['pq']]
     def cnt(f, base): return [sum(1 for r in base if f(r)), len(base)]
     m = dict(
-        n=n, per_day=round(n / days, 1) if days else None,
+        # в день: диалоги вне окна без выгрузки / дни вне окна (иначе неполные дни окна завышают)
+        n=n, per_day=round(sum(1 for r in rs if not (GAP[0].isoformat() <= r['date'] <= GAP[1].isoformat())) / days, 1) if days else None,
         b2b=cnt(lambda r: r['b2b'], rs), w15=cnt(lambda r: r['lag'] is not None and r['lag'] <= 900, rs),
         w60=cnt(lambda r: r['lag'] is not None and r['lag'] <= 3600, rs),
         w15_work=cnt(lambda r: r['lag'] is not None and r['lag'] <= 900, W), w60_work=cnt(lambda r: r['lag'] is not None and r['lag'] <= 3600, W),
         med_work=med(LW), med_off=med([r['lag'] for r in rs if r['lag'] is not None and not r['work']]), med_all=med(L),
+        med_work_n=len(LW), med_off_n=sum(1 for r in rs if r['lag'] is not None and not r['work']),
         engaged=cnt(lambda r: r['engaged'], rs), asked=cnt(lambda r: r['asked'], ans), own=cnt(lambda r: r['own'], ans),
         contact=cnt(lambda r: r['contact'], rs), q=cnt(lambda r: r['q'], ans), name=cnt(lambda r: r['name_ok'], nm),
         nofollow=cnt(lambda r: r['nofollow'], rs), price_num=cnt(lambda r: r['price_num'], pq),

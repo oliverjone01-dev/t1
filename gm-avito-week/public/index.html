@@ -66,22 +66,24 @@ const rate = c => c && c[1] ? 100 * c[0] / c[1] : null;
 const value = (m, k) => { const v = m[k]; return Array.isArray(v) ? rate(v) : v; };
 const fmtMin = v => v == null ? '-' : v < 60 ? Math.round(v) + ' мин' : Math.floor(v / 60) + ' ч ' + String(Math.round(v % 60)).padStart(2, '0');
 const fmt = (k, v) => v == null ? '-' : MET[k].kind === 'rate' ? nf(Math.round(v * 10) / 10) + '%' : MET[k].kind === 'min' ? fmtMin(v) : nf(v);
-/* значимость разницы долей: z-тест двух пропорций, 90% */
-function noise(k, a, b){
+/* значимость: доли z-тест двух пропорций (плитки 90%, вердикт с поправкой Бонферрони на 7 метрик: |z| >= 2,45),
+   медианы: своя выборка (диалоги с ответом) не меньше 30 и разница не меньше 20% */
+const Z_TILE = 1.645, Z_VERDICT = 2.45;
+function noise(k, a, b, zc = Z_TILE){
   if(!a || !b) return true;
   if(MET[k].kind === 'rate'){
     const A = a[k], B = b[k]; if(!A || !B || A[1] < 30 || B[1] < 30) return true;
     const p1 = A[0] / A[1], p2 = B[0] / B[1], p = (A[0] + B[0]) / (A[1] + B[1]);
     const se = Math.sqrt(p * (1 - p) * (1 / A[1] + 1 / B[1])); if(!se) return true;
-    return Math.abs((p1 - p2) / se) < 1.645;
+    return Math.abs((p1 - p2) / se) < zc;
   }
-  if(MET[k].kind === 'min'){ const x = a[k], y = b[k]; if(x == null || y == null || a.n < 30 || b.n < 30) return true; return Math.abs(x - y) / Math.max(x, y) < 0.2; }
+  if(MET[k].kind === 'min'){ const x = a[k], y = b[k]; const nk = k + '_n'; if(x == null || y == null || !(a[nk] >= 30) || !(b[nk] >= 30)) return true; return Math.abs(x - y) / Math.max(x, y) < 0.2; }
   return a.n < 30 || b.n < 30 || Math.abs(a.per_day - b.per_day) / Math.max(a.per_day, b.per_day) < 0.15;
 }
-function delta(k, cur, cmp){
+function delta(k, cur, cmp, zc){
   const a = value(cur, k), b = cmp ? value(cmp, k) : null;
   if(a == null || b == null) return '<div class="ks-delta is-na">сравнить не с чем</div>';
-  const d = a - b; const nz = noise(k, cur, cmp);
+  const d = a - b; const nz = noise(k, cur, cmp, zc);
   const unit = MET[k].kind === 'rate' ? ' п.п.' : MET[k].kind === 'min' ? '' : '';
   const shown = MET[k].kind === 'min' ? (d > 0 ? '+' : '-') + fmtMin(Math.abs(d)) : (d > 0 ? '+' : '') + nf(Math.round(d * 10) / 10) + unit;
   if(nz) return '<div class="ks-delta is-flat" data-tip="Разница в пределах случайного разброса: вывода нет">' + esc(shown) + ' · шум</div>';
@@ -121,6 +123,8 @@ function controls(){
 }
 function verdict(cur, cmp){
   const keys = ['w60','w15_work','med_work','asked','contact','q','nofollow'];
+  /* медиана в сравнении не участвует: правило 20% без оценки разброса в A/A ложно срабатывает в 32-52% пар на месяце */
+  const cmpKeys = keys.filter(k => k !== 'med_work');
   if(S.cmp === 'goal'){
     const rows = keys.filter(k => MET[k].goal != null).map(k => { const v = value(cur, k), g = MET[k].goal; const ok = v != null && (MET[k].up ? v >= g : v <= g);
       return '<div class="ks-verdict-row"><span class="ks-verdict-name">' + esc(MET[k].t) + '</span><span class="ks-verdict-path"><b>' + fmt(k, v) + '</b><span class="ks-muted">цель ' + fmt(k, g) + '</span></span><span class="ks-delta-cell">' + KS.status(ok ? 'достигнута' : 'не достигнута', ok ? 'ok' : 'crit') + '</span><span class="ks-verdict-prev"></span></div>'; }).join('');
@@ -129,14 +133,14 @@ function verdict(cur, cmp){
   }
   if(!cmp) return KS.note('Сравнить не с чем', 'Для этого периода нет выбранного периода сравнения. Выбери другой режим.', 'warn');
   let good = 0, bad = 0;
-  const rows = keys.map(k => { const a = value(cur, k), b = value(cmp, k); const nz = noise(k, cur, cmp);
+  const rows = cmpKeys.map(k => { const a = value(cur, k), b = value(cmp, k); const nz = noise(k, cur, cmp, Z_VERDICT);
     if(a != null && b != null && !nz && MET[k].up != null){ ((a - b > 0) === MET[k].up) ? good++ : bad++; }
-    return '<div class="ks-verdict-row"><span class="ks-verdict-name">' + esc(MET[k].t) + '</span><span class="ks-verdict-path"><span>' + fmt(k, b) + '</span><span class="ks-muted" aria-hidden="true">→</span><b style="font-weight:var(--fw-semi)">' + fmt(k, a) + '</b></span><span class="ks-delta-cell">' + delta(k, cur, cmp) + '</span><span class="ks-verdict-prev"></span></div>'; }).join('');
+    return '<div class="ks-verdict-row"><span class="ks-verdict-name">' + esc(MET[k].t) + '</span><span class="ks-verdict-path"><span>' + fmt(k, b) + '</span><span class="ks-muted" aria-hidden="true">→</span><b style="font-weight:var(--fw-semi)">' + fmt(k, a) + '</b></span><span class="ks-delta-cell">' + delta(k, cur, cmp, Z_VERDICT) + '</span><span class="ks-verdict-prev"></span></div>'; }).join('');
   const head = !good && !bad ? 'Без значимых изменений' : !bad ? 'Стало лучше' : !good ? 'Стало хуже' : 'Разнонаправленно';
   const tone = !good && !bad ? 'warn' : !bad ? 'ok' : !good ? 'crit' : 'warn';
   return '<section class="ks-verdict ks-verdict--' + tone + '" aria-label="Вердикт"><div class="ks-verdict-head">' + ic(tone === 'ok' ? 'up' : tone === 'crit' ? 'loss' : 'cmp', 18)
     + '<span class="ks-verdict-title">' + head + '</span><span class="ks-verdict-per">' + esc(plabel(S.pid)) + ' против: ' + esc(plabel(cmpKey())) + ' · значимо лучше ' + good + ', хуже ' + bad + '</span></div>'
-    + '<div class="ks-verdict-rows">' + rows + '</div><div class="ks-verdict-note">«шум» - разница в пределах случайного разброса (доли: z-тест 90%, медианы: меньше 20%, или меньше 30 диалогов). Такие строки в вердикт не входят.</div></section>';
+    + '<div class="ks-verdict-rows">' + rows + '</div><div class="ks-verdict-note">«шум» - разница в пределах случайного разброса. Вердикт строже плиток: z-тест 90% с поправкой на множественные сравнения (|z| не меньше 2,45). Медиана ответа в вердикт не входит (её разброс не оценён), смотри её на плитке. Строки с шумом в итог не входят.</div></section>';
 }
 function weeklyTo(k, n){ const ws = PT('week').filter(p => p.b <= (P(S.pid) ? P(S.pid).b : last)).slice(-n); return { cats: ws.map(p => p.id.slice(-3)), data: ws.map(p => { const m = A()[p.id]; return m && m.n >= 30 ? (value(m, k) == null ? null : Math.round(value(m, k) * 10) / 10) : null; }) }; }
 function tile(k, cur, cmp, slot){

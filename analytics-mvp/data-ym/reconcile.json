@@ -1,6 +1,6 @@
 {
   "platform": "ym",
-  "generated_at": "2026-11-30T08:32:33.318Z",
+  "generated_at": "2026-11-30T19:50:24.029Z",
   "today": "2026-11-30",
   "periods": [
     {
@@ -586,11 +586,11 @@
     "fee_source": {
       "orders_from_netting": 1816,
       "orders_from_commissions": 368,
-      "accruals_from_netting": 78342735,
+      "accruals_from_netting": 78428820,
       "accruals_from_commissions": 0,
       "fees_from_netting": 42974043.88,
       "fees_from_commissions": 0,
-      "rate_netting": 54.9,
+      "rate_netting": 54.8,
       "rate_order": null,
       "by_month": {
         "2026-01": {
@@ -696,16 +696,16 @@
         "2026-11": {
           "orders_netting": 180,
           "orders_order": 35,
-          "accruals_netting": 9332579,
+          "accruals_netting": 9418664,
           "accruals_order": 0,
           "fees_netting": 5455502.99,
           "fees_order": 0,
-          "rate_netting": 58.5,
+          "rate_netting": 57.9,
           "rate_order": null
         }
       },
       "gaps": [],
-      "accruals_total": 78342735,
+      "accruals_total": 78428820,
       "pct_accruals_from_commissions": 0,
       "months_mostly_commissions": [],
       "gaps_named": [],
@@ -735,8 +735,8 @@
         "orders": 1696,
         "rows": 2736,
         "revenue": 103574840,
-        "delivered": 1173,
-        "payout": 30642583,
+        "delivered": 1174,
+        "payout": 30728668,
         "skus": 346
       }
     },

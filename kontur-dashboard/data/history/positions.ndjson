@@ -125,3 +125,7 @@
 {"ai_answers": 90, "date": "2026-11-24", "project": "gg", "source": "keys.so", "top1": 32, "top10": 541, "top3": 115, "top50": 2558, "visibility": 51}
 {"ai_answers": 97, "date": "2026-11-27", "project": "gg", "source": "keys.so", "top1": 34, "top10": 542, "top3": 117, "top50": 2580, "visibility": 56}
 {"ai_answers": 10, "date": "2026-11-27", "project": "gm", "source": "keys.so", "top1": 7, "top10": 60, "top3": 15, "top50": 599, "visibility": 2}
+{"ai_answers": 101, "date": "2026-11-29", "project": "gg", "source": "keys.so git", "top1": 35, "top10": 542, "top3": 117, "top50": 2600, "visibility": 37}
+{"ai_answers": 12, "date": "2026-11-29", "project": "gm", "source": "keys.so git", "top1": 7, "top10": 60, "top3": 15, "top50": 606, "visibility": 2}
+{"ai_answers": 99, "date": "2026-11-30", "project": "gg", "source": "keys.so", "top1": 35, "top10": 542, "top3": 117, "top50": 2600, "visibility": 37}
+{"ai_answers": 12, "date": "2026-11-30", "project": "gm", "source": "keys.so", "top1": 7, "top10": 60, "top3": 15, "top50": 606, "visibility": 2}

@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1216" media="(prefers-color-scheme: dark)">
+<title>Неделя собственника · Авито GLASS MEMORY</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="kontur-ds/tokens/tokens.css">
+<link rel="stylesheet" href="kontur-ds/kit/kit.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.54.1/apexcharts.min.js"></script>
+<script src="kontur-ds/kit/icons.js"></script>
+<script src="kontur-ds/kit/kit.js"></script>
+<script src="kontur-ds/kit/charts.js"></script>
+<script src="data.js"></script>
+<style>
+  .gm-controls{display:flex;flex-wrap:wrap;gap:var(--sp-3);align-items:flex-end}
+  .gm-ctl{display:flex;flex-direction:column;gap:4px}
+  .gm-ctl > span{font-size:var(--fs-caption);color:var(--text-muted)}
+  .gm-noise{color:var(--text-faint)}
+  .gm-flag{font-size:var(--fs-caption);color:var(--warn)}
+  .gm-hl td:first-child{font-weight:var(--fw-semi)}
+  .gm-target{font-size:var(--fs-caption);color:var(--text-muted)}
+  .gm-cmpline{font-size:var(--fs-caption);color:var(--text-muted);margin-top:2px}
+</style>
+</head>
+<body>
+<div class="ks-app">
+  <div class="ks-main" style="margin-left:0">
+    <header class="ks-topbar">
+      <div class="ks-brand" style="padding:0;border:0">
+        <div class="ks-brand-mark" style="background:#00804D"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 15l4-5 3 3 4-6 3 4"/></svg></div>
+        <div><div class="ks-brand-name">Glass Memory · Авито</div><div class="ks-brand-sub">Неделя собственника</div></div>
+      </div>
+      <div class="ks-topbar-spacer"></div>
+      <div class="ks-stamp ks-hide-md" id="stamp"></div>
+      <button type="button" class="ks-btn ks-btn--ghost ks-btn--icon" id="theme" aria-label="Сменить тему"></button>
+    </header>
+    <main class="ks-view" id="view"></main>
+  </div>
+</div>
+<script>
+const D = window.GMW, { nf, esc, ruDate } = KS.fmt, ic = (...a) => KS.ic(...a);
+const el = id => document.getElementById(id);
+/* ---------- метрики: подпись, направление «лучше», цель ---------- */
+const MET = {
+  per_day:  { t:'Диалогов в день', kind:'num', up:null },
+  w60:      { t:'Ответ за час', kind:'rate', up:true, goal:80, note:'все диалоги, круглосуточно' },
+  w15_work: { t:'Ответ за 15 минут в рабочее время', kind:'rate', up:true, goal:50, note:'будни 9:00-18:00' },
+  med_work: { t:'Медиана ответа в рабочее время', kind:'min', up:false, goal:15 },
+  med_off:  { t:'Медиана ответа вне офиса', kind:'min', up:false },
+  asked:    { t:'Просили номер клиента', kind:'rate', up:true, goal:50, note:'от диалогов с ответом' },
+  contact:  { t:'Контакт получен', kind:'rate', up:true, goal:25, note:'телефон клиента или звонок в Авито' },
+  q:        { t:'Вопрос клиенту в ответе', kind:'rate', up:true, goal:90, note:'от диалогов с ответом, без рассылки' },
+  name:     { t:'Обращение по имени', kind:'rate', up:true, goal:90, note:'если имя видно в профиле' },
+  nofollow: { t:'Нет дожима', kind:'rate', up:false, goal:15, note:'последнее слово наше, повтора нет, без рассылки' },
+  engaged:  { t:'Продолжили разговор', kind:'rate', up:true, note:'клиент написал 3 сообщения и больше' },
+  b2b:      { t:'Доля B2B', kind:'rate', up:null, note:'дилеры, агентства, мастерские' },
+  price_num:{ t:'Цена названа цифрой', kind:'rate', up:true, goal:95, note:'от диалогов с вопросом о цене' },
+  own:      { t:'Дали свой номер', kind:'rate', up:null, note:'звонок по нему Авито не видит' }
+};
+const rate = c => c && c[1] ? 100 * c[0] / c[1] : null;
+const value = (m, k) => { const v = m[k]; return Array.isArray(v) ? rate(v) : v; };
+const fmtMin = v => v == null ? '-' : v < 60 ? Math.round(v) + ' мин' : Math.floor(v / 60) + ' ч ' + String(Math.round(v % 60)).padStart(2, '0');
+const fmt = (k, v) => v == null ? '-' : MET[k].kind === 'rate' ? nf(Math.round(v * 10) / 10) + '%' : MET[k].kind === 'min' ? fmtMin(v) : nf(v);
+/* значимость разницы долей: z-тест двух пропорций, 90% */
+function noise(k, a, b){
+  if(!a || !b) return true;
+  if(MET[k].kind === 'rate'){
+    const A = a[k], B = b[k]; if(!A || !B || A[1] < 30 || B[1] < 30) return true;
+    const p1 = A[0] / A[1], p2 = B[0] / B[1], p = (A[0] + B[0]) / (A[1] + B[1]);
+    const se = Math.sqrt(p * (1 - p) * (1 / A[1] + 1 / B[1])); if(!se) return true;
+    return Math.abs((p1 - p2) / se) < 1.645;
+  }
+  if(MET[k].kind === 'min'){ const x = a[k], y = b[k]; if(x == null || y == null || a.n < 30 || b.n < 30) return true; return Math.abs(x - y) / Math.max(x, y) < 0.2; }
+  return a.n < 30 || b.n < 30 || Math.abs(a.per_day - b.per_day) / Math.max(a.per_day, b.per_day) < 0.15;
+}
+function delta(k, cur, cmp){
+  const a = value(cur, k), b = cmp ? value(cmp, k) : null;
+  if(a == null || b == null) return '<div class="ks-delta is-na">сравнить не с чем</div>';
+  const d = a - b; const nz = noise(k, cur, cmp);
+  const unit = MET[k].kind === 'rate' ? ' п.п.' : MET[k].kind === 'min' ? '' : '';
+  const shown = MET[k].kind === 'min' ? (d > 0 ? '+' : '-') + fmtMin(Math.abs(d)) : (d > 0 ? '+' : '') + nf(Math.round(d * 10) / 10) + unit;
+  if(nz) return '<div class="ks-delta is-flat" data-tip="Разница в пределах случайного разброса: вывода нет">' + esc(shown) + ' · шум</div>';
+  const up = MET[k].up; const tone = up == null ? 'flat' : ((d > 0) === up ? 'good' : 'bad');
+  return '<div class="ks-delta is-' + tone + '">' + ic(d > 0 ? 'arrow-up' : 'arrow-down', 12) + '<span class="ks-num">' + esc(shown) + '</span></div>';
+}
+/* ---------- состояние ---------- */
+const S = { type:'week', pid:null, cmp:'prev', slice:'all' };
+const PT = t => D.periods.filter(p => p.type === t);
+const last = D.last;
+function defaultPid(t){ const ps = PT(t); const full = ps.filter(p => p.b <= last); return (full.length ? full : ps).at(-1).id; }
+function cmpKey(){
+  const ps = PT(S.type), i = ps.findIndex(p => p.id === S.pid);
+  if(S.cmp === 'prev') return i > 0 ? ps[i - 1].id : null;
+  if(S.cmp === 'ago') return S.type === 'week' && i >= 4 ? ps[i - 4].id : null;
+  if(S.cmp === 'avg') return D.agg.all['avg:' + S.pid] ? 'avg:' + S.pid : null;
+  if(S.cmp === 'base') return 'base';
+  return null;
+}
+const CMPL = { prev:'предыдущим периодом', ago:'тем же периодом 4 недели назад', avg:'средним за 8 недель (для месяца: за 3 месяца)', base:'базой апрель-май', goal:'целью' };
+const SLL = { all:'оба кабинета, все клиенты', 'OLD-G':'кабинет OLD-G', 'NEW-B':'кабинет NEW-B', b2c:'частные клиенты (B2C)', b2b:'партнёры (B2B)' };
+const A = () => D.agg[S.slice];
+const P = id => D.periods.find(p => p.id === id);
+const plabel = id => id === 'base' ? 'база апрель-май' : id && id.startsWith('avg:') ? (S.type === 'week' ? 'среднее за 8 недель до' : 'среднее за 3 месяца до') : (P(id) ? P(id).label : '');
+/* ---------- блоки ---------- */
+function controls(){
+  const seg = (name, opts, cur) => '<div class="ks-seg" role="group" aria-label="' + name + '" data-k="' + name + '">' + opts.map(([v, t]) => '<button type="button" data-v="' + v + '" aria-pressed="' + (v === cur) + '">' + t + '</button>').join('') + '</div>';
+  const ps = PT(S.type).slice().reverse();
+  const cmpOpts = [['prev','предыдущим периодом'],['ago','тем же периодом 4 недели назад'],['avg', S.type === 'month' ? 'средним за 3 месяца' : 'средним за 8 недель'],['base','базой апрель-май'],['goal','целью']]
+    .filter(([v]) => !(v === 'ago' && S.type !== 'week') && !(v === 'avg' && !['week','month'].includes(S.type)) && !(v === 'prev' && S.type === 'all'));
+  return '<section class="ks-card"><div class="gm-controls">'
+    + '<label class="gm-ctl"><span>Шаг</span>' + seg('type', [['week','Неделя'],['month','Месяц'],['quarter','Квартал'],['all','Всё время']], S.type) + '</label>'
+    + (S.type === 'all' ? '' : '<label class="gm-ctl"><span>Период</span><select class="ks-select" id="pid">' + ps.map(p => '<option value="' + p.id + '"' + (p.id === S.pid ? ' selected' : '') + '>' + esc(p.label) + (p.b > last ? ' · неполный' : '') + '</option>').join('') + '</select></label>')
+    + '<label class="gm-ctl"><span>Сравнить с</span><select class="ks-select" id="cmp">' + cmpOpts.map(([v, t]) => '<option value="' + v + '"' + (v === S.cmp ? ' selected' : '') + '>' + t + '</option>').join('') + '</select></label>'
+    + '<label class="gm-ctl"><span>Срез</span>' + seg('slice', [['all','Все'],['OLD-G','OLD-G'],['NEW-B','NEW-B'],['b2c','B2C'],['b2b','B2B']], S.slice) + '</label>'
+    + '</div></section>';
+}
+function verdict(cur, cmp){
+  const keys = ['w60','w15_work','med_work','asked','contact','q','nofollow'];
+  if(S.cmp === 'goal'){
+    const rows = keys.filter(k => MET[k].goal != null).map(k => { const v = value(cur, k), g = MET[k].goal; const ok = v != null && (MET[k].up ? v >= g : v <= g);
+      return '<div class="ks-verdict-row"><span class="ks-verdict-name">' + esc(MET[k].t) + '</span><span class="ks-verdict-path"><b>' + fmt(k, v) + '</b><span class="ks-muted">цель ' + fmt(k, g) + '</span></span><span class="ks-delta-cell">' + KS.status(ok ? 'достигнута' : 'не достигнута', ok ? 'ok' : 'crit') + '</span><span class="ks-verdict-prev"></span></div>'; }).join('');
+    const okN = keys.filter(k => MET[k].goal != null && value(cur, k) != null && (MET[k].up ? value(cur, k) >= MET[k].goal : value(cur, k) <= MET[k].goal)).length;
+    return '<section class="ks-verdict ks-verdict--' + (okN ? 'warn' : 'crit') + '"><div class="ks-verdict-head">' + ic('target', 18) + '<span class="ks-verdict-title">Целей достигнуто: ' + okN + ' из 7</span><span class="ks-verdict-per">цели предложены, их нужно утвердить</span></div><div class="ks-verdict-rows">' + rows + '</div></section>';
+  }
+  if(!cmp) return KS.note('Сравнить не с чем', 'Для этого периода нет выбранного периода сравнения. Выбери другой режим.', 'warn');
+  let good = 0, bad = 0;
+  const rows = keys.map(k => { const a = value(cur, k), b = value(cmp, k); const nz = noise(k, cur, cmp);
+    if(a != null && b != null && !nz && MET[k].up != null){ ((a - b > 0) === MET[k].up) ? good++ : bad++; }
+    return '<div class="ks-verdict-row"><span class="ks-verdict-name">' + esc(MET[k].t) + '</span><span class="ks-verdict-path"><span>' + fmt(k, b) + '</span><span class="ks-muted" aria-hidden="true">→</span><b style="font-weight:var(--fw-semi)">' + fmt(k, a) + '</b></span><span class="ks-delta-cell">' + delta(k, cur, cmp) + '</span><span class="ks-verdict-prev"></span></div>'; }).join('');
+  const head = !good && !bad ? 'Без значимых изменений' : !bad ? 'Стало лучше' : !good ? 'Стало хуже' : 'Разнонаправленно';
+  const tone = !good && !bad ? 'warn' : !bad ? 'ok' : !good ? 'crit' : 'warn';
+  return '<section class="ks-verdict ks-verdict--' + tone + '" aria-label="Вердикт"><div class="ks-verdict-head">' + ic(tone === 'ok' ? 'up' : tone === 'crit' ? 'loss' : 'cmp', 18)
+    + '<span class="ks-verdict-title">' + head + '</span><span class="ks-verdict-per">' + esc(plabel(S.pid)) + ' против: ' + esc(plabel(cmpKey())) + ' · значимо лучше ' + good + ', хуже ' + bad + '</span></div>'
+    + '<div class="ks-verdict-rows">' + rows + '</div><div class="ks-verdict-note">«шум» - разница в пределах случайного разброса (доли: z-тест 90%, медианы: меньше 20%, или меньше 30 диалогов). Такие строки в вердикт не входят.</div></section>';
+}
+function weeklyTo(k, n){ const ws = PT('week').filter(p => p.b <= (P(S.pid) ? P(S.pid).b : last)).slice(-n); return { cats: ws.map(p => p.id.slice(-3)), data: ws.map(p => { const m = A()[p.id]; return m && m.n >= 30 ? (value(m, k) == null ? null : Math.round(value(m, k) * 10) / 10) : null; }) }; }
+function tile(k, cur, cmp, slot){
+  const v = value(cur, k), sp = weeklyTo(k, 13).data;
+  const f = KS.F(fmt(k, v), 'ДАННЫЕ', 'переписка Авито' + (MET[k].note ? ' · ' + MET[k].note : ''), D.last);
+  const d = S.cmp === 'goal' ? (MET[k].goal != null ? '<div class="ks-delta is-' + ((MET[k].up ? v >= MET[k].goal : v <= MET[k].goal) ? 'good' : 'bad') + '">цель ' + fmt(k, MET[k].goal) + '</div>' : '<div class="ks-delta is-na">цели нет</div>') : delta(k, cur, cmp);
+  return KS.tile({ label: MET[k].t, f, slot, delta: d, spark: sp });
+}
+function habits(cur, cmp){
+  const ks = ['w15_work','name','price_num','q','asked','nofollow','engaged'];
+  return KS.card({ title:'Качество общения', sub:'Привычки хорошего диалога: сейчас, было, цель. Рассылка 3-6 ноября из оценки ответов исключена',
+    body: KS.table([['Привычка'],['Сейчас',true],['Было',true],['Изменение'],['Цель',true]], ks.map(k => [esc(MET[k].t) + '<div class="gm-cmpline">' + esc(MET[k].note || '') + '</div>', fmt(k, value(cur, k)), cmp ? fmt(k, value(cmp, k)) : '-', S.cmp === 'goal' ? '' : delta(k, cur, cmp), MET[k].goal != null ? fmt(k, MET[k].goal) : '-'])) });
+}
+function segments(cur, cmp){
+  if(S.slice === 'b2c' || S.slice === 'b2b') return '';
+  const r = s => { const x = cur.seg[s], y = cmp ? cmp.seg[s] : null; return [s === 'b2c' ? 'Частные (B2C)' : 'Партнёры (B2B)', nf(x.n), fmtR(x.engaged), fmtR(x.asked), fmtR(x.contact) + (y ? ' <span class="ks-muted">было ' + fmtR(y.contact) + '</span>' : '')]; };
+  return KS.card({ title:'B2B и B2C', sub:'Партнёры пишут редко, но контакт с ними получают в разы чаще', body: KS.table([['Сегмент'],['Диалогов',true],['Продолжили',true],['Просили номер',true],['Контакт',true]], [r('b2c'), r('b2b')]) });
+}
+const fmtR = c => c && c[1] ? nf(Math.round(1000 * c[0] / c[1]) / 10) + '%' : '-';
+function cabinets(cur){
+  if(S.slice !== 'all') return '';
+  const r = c => { const x = cur.cab[c]; return [c, nf(x.n), fmtMin(x.med_work), fmtR(x.w60), fmtR(x.asked), fmtR(x.contact)]; };
+  return KS.card({ title:'Кабинеты', sub:'Один период, два кабинета', body: KS.table([['Кабинет'],['Диалогов',true],['Медиана в рабочее',true],['Ответ за час',true],['Просили номер',true],['Контакт',true]], [r('OLD-G'), r('NEW-B')]) });
+}
+function topics(cur, cmp){
+  const items = D.topics.map(([k, t]) => { const v = rate(cur.topics[k]); const w = cmp ? rate(cmp.topics[k]) : null; return [t, Math.round(v || 0), w == null ? '' : 'было ' + Math.round(w) + '%']; }).sort((a, b) => b[1] - a[1]);
+  return KS.card({ title:'О чём спрашивают', sub:'Доля диалогов с темой, % · один диалог может иметь несколько тем', body: KS.bars(items, 3),
+    table: KS.table([['Тема'],['Сейчас, %',true],['Было']], items.map(i => [esc(i[0]), nf(i[1]), esc(i[2])])) });
+}
+function waits(cur, cmp){
+  const L = ['до 15 мин','15-60 мин','1-3 ч','3-12 ч','12-24 ч','больше суток','нет ответа'];
+  const p = (m, i) => m && m.n ? Math.round(100 * m.dist[i] / m.n) + '%' : '-';
+  return KS.card({ title:'Сколько ждут первого ответа', sub:'Доля диалогов по времени ожидания', body: KS.table([['Ожидание'],['Сейчас',true],['Было',true]], L.map((l, i) => [l, p(cur, i), cmp ? p(cmp, i) : '-'])) });
+}
+function hints(cur){
+  const H = [];
+  if(value(cur, 'asked') != null && value(cur, 'asked') < 20) H.push(['Вернуть просьбу о номере в ответ с ценой', 'Просили номер в ' + fmt('asked', value(cur, 'asked')) + ' диалогов. Когда просят, контакт получают в 48% случаев, когда нет - в 6% (апрель-ноябрь).']);
+  if(value(cur, 'w15_work') != null && value(cur, 'w15_work') < 50) H.push(['Норматив первого ответа в рабочее время - 15 минут', 'Сейчас за 15 минут в рабочее время отвечают ' + fmt('w15_work', value(cur, 'w15_work')) + ' клиентов.']);
+  if(cur.med_off != null && cur.med_off > 240) H.push(['Дежурство вечером и в выходные', 'Вне офиса клиент ждёт ' + fmtMin(cur.med_off) + ' (медиана).']);
+  if(value(cur, 'name') != null && value(cur, 'name') < 80) H.push(['Обращаться по имени', 'Сейчас ' + fmt('name', value(cur, 'name')) + ' диалогов, где имя видно.']);
+  if(!H.length) return '';
+  return KS.card({ title:'Что предлагаю сделать', sub:'Подсказки по правилам, без ответственного и срока. Решения недели назначает руководитель', body: KS.steps(H) });
+}
+function flagsNote(cur, cmp){
+  const t = [];
+  const f = (cur.flags || []).concat(cmp && cmp.flags ? cmp.flags.map(x => x + ':cmp') : []);
+  if(f.some(x => x.startsWith('gap'))) t.push('В выбранные периоды попадает окно 22.09-04.10 без выгрузки: часть диалогов не видна.');
+  if(f.some(x => x.startsWith('partial'))) t.push('Период ещё не закончился: данные по ' + ruDate(D.last) + '.');
+  if(f.some(x => x.startsWith('small'))) t.push('Меньше 30 диалогов: сравнения отмечены как шум.');
+  return t.length ? KS.note('Ограничения данных', t.join(' '), 'warn') : '';
+}
+/* ---------- экран ---------- */
+function screen(){
+  const cur = A()[S.type === 'all' ? 'all' : S.pid], ck = S.cmp === 'goal' ? null : cmpKey(), cmp = ck ? A()[ck] : null;
+  const titles = { week:'Неделя собственника', month:'Месяц собственника', quarter:'Квартал собственника', all:'Всё время' };
+  return KS.head({ title: titles[S.type] + ' · ' + (S.type === 'all' ? 'с 01.04' : P(S.pid).label.replace(/^Неделя \d+ · /, '')),
+      sub: 'Канал Авито, ' + SLL[S.slice] + '. Сравнение с ' + CMPL[S.cmp] + (ck ? ': ' + plabel(ck) + (P(ck) ? '' : '') : '') + '.',
+      src: 'Переписка Авито по кабинетам OLD-G и NEW-B · данные по ' + ruDate(D.last) + ' · собрано ' + D.built + ' · диалогов в периоде ' + nf(cur.n),
+      lead: 'Рубли по Авито не считаем: в CRM источник «Авито» ставят не всегда, связь с оплатами занижена. Итог канала здесь - полученный контакт клиента.' })
+    + '<div class="ks-stack">' + controls() + flagsNote(cur, cmp) + verdict(cur, cmp)
+    + '<div class="ks-grid-kpi">' + [['per_day',3],['w60',3],['w15_work',3],['med_work',4],['asked',1],['contact',2],['q',5],['nofollow',4]].map(([k, s]) => tile(k, cur, cmp, s)).join('') + '</div>'
+    + '<div class="ks-grid-2">'
+    +   KS.card({ title:'Скорость по неделям', sub:'Ответ за час (все) и за 15 минут в рабочее время, % · недели с 30+ диалогами, остальные пропущены', body: KS.chart('c-speed', 260),
+          table: KS.table([['Неделя'],['За час, %',true],['За 15 мин в рабочее, %',true]], weeklyTo('w60', 16).cats.map((c, i) => [c, nf(weeklyTo('w60', 16).data[i]), nf(weeklyTo('w15_work', 16).data[i])])) })
+    +   KS.card({ title:'Контакт и просьба о номере', sub:'Просили номер (от диалогов с ответом) и контакт получен, % · по неделям', body: KS.chart('c-contact', 260),
+          table: KS.table([['Неделя'],['Просили номер, %',true],['Контакт, %',true]], weeklyTo('asked', 16).cats.map((c, i) => [c, nf(weeklyTo('asked', 16).data[i]), nf(weeklyTo('contact', 16).data[i])])) })
+    + '</div>'
+    + habits(cur, cmp)
+    + '<div class="ks-grid-2">' + topics(cur, cmp) + waits(cur, cmp) + '</div>'
+    + '<div class="ks-grid-2">' + segments(cur, cmp) + cabinets(cur) + '</div>'
+    + hints(cur)
+    + '</div>';
+}
+function draw(){
+  const s1 = weeklyTo('w60', 16), s2 = weeklyTo('w15_work', 16), s3 = weeklyTo('asked', 16), s4 = weeklyTo('contact', 16);
+  if(el('c-speed')) KS.charts.multi('c-speed', { cats:s1.cats, h:260, series:[{ name:'Ответ за час', data:s1.data, slot:3 }, { name:'За 15 мин в рабочее', data:s2.data, slot:4 }] });
+  if(el('c-contact')) KS.charts.multi('c-contact', { cats:s3.cats, h:260, series:[{ name:'Просили номер', data:s3.data, slot:1 }, { name:'Контакт получен', data:s4.data, slot:2 }] });
+}
+function render(){
+  el('view').innerHTML = '<div class="ks-fade">' + screen() + '</div>';
+  KS.charts.prune();
+  el('stamp').textContent = 'данные по ' + ruDate(D.last);
+  el('theme').innerHTML = KS.theme.icon();
+  KS.route.set({ t:S.type, p:S.pid, c:S.cmp, s:S.slice });
+  document.querySelectorAll('.ks-seg').forEach(x => KS.seg.wire(x));
+  requestAnimationFrame(draw);
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('.ks-seg [data-v]'); if(!b) return;
+  const k = b.closest('.ks-seg').dataset.k;
+  if(k === 'type'){ S.type = b.dataset.v; S.pid = S.type === 'all' ? 'all' : defaultPid(S.type); if(S.type === 'all') S.cmp = 'base'; else if(!['prev','avg','base','goal','ago'].includes(S.cmp) || (S.cmp === 'ago' && S.type !== 'week') || (S.cmp === 'avg' && S.type === 'quarter')) S.cmp = 'prev'; }
+  if(k === 'slice') S.slice = b.dataset.v;
+  render();
+});
+document.addEventListener('change', e => {
+  if(e.target.id === 'pid'){ S.pid = e.target.value; render(); }
+  if(e.target.id === 'cmp'){ S.cmp = e.target.value; render(); }
+});
+el('theme').addEventListener('click', () => KS.theme.toggle());
+const r = KS.route.parse();
+S.type = ['week','month','quarter','all'].includes(r.t) ? r.t : 'week';
+S.pid = S.type === 'all' ? 'all' : (r.p && PT(S.type).some(p => p.id === r.p) ? r.p : defaultPid(S.type));
+S.cmp = ['prev','ago','avg','base','goal'].includes(r.c) ? r.c : (S.type === 'all' ? 'base' : 'prev');
+S.slice = D.agg[r.s] ? r.s : 'all';
+KS.theme.init();
+KS.charts.onTheme = () => render();
+render();
+</script>
+</body>
+</html>

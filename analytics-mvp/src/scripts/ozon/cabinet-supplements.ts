@@ -11,6 +11,10 @@ const msk=(s:string)=>new Date(Date.parse(s)+3*3600000).toISOString().slice(0,10
 const keys=(x:any,allowed:readonly string[])=>{if(!x||typeof x!=='object'||Array.isArray(x)||Object.keys(x).some(k=>!allowed.includes(k)))throw Error('Supplement unexpected fields');};
 const safe=(v:any)=>typeof v==='string'&&v.length<=3000&&!/\/(?:Users|home)\/|\b(?:Bearer |ghp_|sk-proj-)/.test(v);
 export const competitorHeaders=["SKU", "Название товара", "Ссылка на товар", "Продавец", "Бренд", "Категория 1 уровня", "Категория 3 уровня", "Признак товара", "Заказано на сумму, ₽", "Динамика оборота, %", "Заказано, штуки", "Средняя цена, ₽", "Минимальная цена, ₽", "Доля выкупа, %", "Упущенные продажи", "Дней без остатка", "Среднесуточные продажи, ₽", "Среднесуточные продажи, штуки", "Остаток на конец периода, штуки", "Схема работы", "Объем товара, л", "Показы всего", "Просмотры в поиске и каталоге", "Просмотры карточки", "Конверсия из показа в заказ, %", "В корзину из поиска и каталога, %", "В корзину из карточки, %", "Скидка от медианной цены, %", "Доля суммы заказов по акциям, %", "Дней в акциях", "Дней с продвижением", "Доля рекламных расходов, %", "Дата создания карточки товара"];
+// November exports append three metrics. Keep the historical prefix unchanged:
+// comparison readers use those indexes, and archived 32-column XLSX stay valid.
+export const competitorHeadersNovember=[...competitorHeaders,
+ 'Конверсия из показа в карточку, %','Отзывы','Рейтинг'];
 export function validateSupplements(raw:any){
  if(raw.catalogs!==undefined){
   if(!Array.isArray(raw.catalogs)||raw.catalogs.length>1500)throw Error('Catalog list');
@@ -38,17 +42,27 @@ export function validateSupplements(raw:any){
   const c=raw.competitors;keys(c,['captured_at','source_updated_at','exports','watch']);
   if(!stamp(c.captured_at)||!stamp(c.source_updated_at)||Date.parse(c.source_updated_at)>Date.parse(c.captured_at)||!Array.isArray(c.exports)||c.exports.length!==6)throw Error('Competitor provenance');
   const seen=new Set();
-  const canonical=competitorHeaders;
+  const schemas=[competitorHeaders,competitorHeadersNovember].map(h=>JSON.stringify(h));
+  let batchHeaders:string|undefined;
   for(const e of c.exports){
    keys(e,['kind','days','headers','rows','sha256']);
    if(!['genglass-all','tables','mirrors'].includes(e.kind)||![7,28].includes(e.days)||seen.has(e.kind+e.days)||!/^[0-9a-f]{64}$/.test(e.sha256))throw Error('Competitor window/key');
    seen.add(e.kind+e.days);
-   if(!Array.isArray(e.headers)||new Set(e.headers).size!==e.headers.length||JSON.stringify(e.headers)!==JSON.stringify(canonical)||e.headers[0]!=='SKU'||e.headers.some((v:any)=>!safe(v))||!Array.isArray(e.rows)||!e.rows.length||e.rows.length>20000)throw Error('Competitor columns');
+   const headerKey=JSON.stringify(e.headers);
+   if(!Array.isArray(e.headers)||new Set(e.headers).size!==e.headers.length||!schemas.includes(headerKey)||e.headers[0]!=='SKU'||e.headers.some((v:any)=>!safe(v))||!Array.isArray(e.rows)||!e.rows.length||e.rows.length>20000)throw Error('Competitor columns');
+   if(batchHeaders!==undefined&&headerKey!==batchHeaders)throw Error('Competitor mixed columns');
+   batchHeaders=headerKey;
    const skus=new Set();
    for(const row of e.rows){
     if(!Array.isArray(row)||row.length!==e.headers.length||!/^\d+$/.test(row[0])||skus.has(row[0]))throw Error('Competitor duplicate/schema');
     skus.add(row[0]);
     for(const v of row)if(v!==null&&!(typeof v==='number'?Number.isFinite(v):safe(v)))throw Error('Competitor value');
+    if(e.headers.length===competitorHeadersNovember.length){
+     const [ctr,reviews,rating]=row.slice(competitorHeaders.length);
+     for(const v of [ctr,reviews,rating])if(v!==null&&(typeof v!=='number'||!Number.isFinite(v)||v<0))throw Error('Competitor new metric');
+     if(reviews!==null&&!Number.isSafeInteger(reviews))throw Error('Competitor review count');
+     if(rating!==null&&rating>5)throw Error('Competitor rating');
+    }
    }
   }
   if(!Array.isArray(c.watch)||!c.watch.length||c.watch.length>5000)throw Error('Competitor watchlist');

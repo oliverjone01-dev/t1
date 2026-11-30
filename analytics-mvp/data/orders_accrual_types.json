@@ -3,8 +3,8 @@
   "type_id": 69,
   "name": "SaleCommission",
   "bucket": "commission",
-  "sum": -95620208,
-  "n": 3791
+  "sum": -95669627,
+  "n": 3792
  },
  {
   "type_id": 32,
@@ -38,8 +38,8 @@
   "type_id": 95,
   "name": "CustomerReviews",
   "bucket": "other",
-  "sum": -507611,
-  "n": 2133
+  "sum": -508241,
+  "n": 2134
  },
  {
   "type_id": 74,
@@ -101,8 +101,8 @@
   "type_id": 68,
   "name": "RfbsServiceFee",
   "bucket": "other",
-  "sum": -37360,
-  "n": 1868
+  "sum": -37380,
+  "n": 1869
  },
  {
   "type_id": 16,
@@ -178,7 +178,7 @@
   "type_id": 62,
   "name": "RfbsClientDeliveryCharge",
   "bucket": "buyerDelivery",
-  "sum": 2760933,
-  "n": 692
+  "sum": 2787731,
+  "n": 698
  }
 ]

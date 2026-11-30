@@ -1,7 +1,7 @@
 {
   "dateFrom": "2026-10-31",
   "dateTo": "2026-11-29",
-  "generated_at": "2026-11-30T10:15:23.582Z",
+  "generated_at": "2026-11-30T16:21:02.978Z",
   "totals": {
     "rev": 36559896,
     "units": 521,
@@ -227,10 +227,10 @@
       "retp": 0,
       "aov": 117412,
       "offer": "GGT-35-2-1-100-180",
-      "stock": 26,
+      "stock": 25,
       "pidx": 0,
       "pcol": "WITHOUT_INDEX",
-      "price": 115876,
+      "price": 117900,
       "oos": 0
     },
     {
@@ -315,7 +315,7 @@
       "retp": 0,
       "aov": 80283,
       "offer": "GGT-03-5-1-E-12080",
-      "stock": 21,
+      "stock": 20,
       "pidx": 0.42,
       "pcol": "SUPER",
       "price": 82362,
@@ -404,7 +404,7 @@
       "aov": 56829,
       "offer": "GGL-09-2",
       "stock": 21,
-      "pidx": 0.8,
+      "pidx": 0.79,
       "pcol": "SUPER",
       "price": 59900,
       "oos": 0
@@ -712,7 +712,7 @@
       "aov": 74687,
       "offer": "GGT-48-2-2-100-180",
       "stock": 24,
-      "pidx": 0.5,
+      "pidx": 0.51,
       "pcol": "SUPER",
       "price": 70900,
       "oos": 0
@@ -909,7 +909,7 @@
       "retp": 0,
       "aov": 61591,
       "offer": "GGM-16-2-3",
-      "stock": 92,
+      "stock": 91,
       "pidx": 0.83,
       "pcol": "SUPER",
       "price": 61281,
@@ -1218,8 +1218,8 @@
       "aov": 96900,
       "offer": "GGT-03-2-5-E-16080",
       "stock": 344,
-      "pidx": 1.05,
-      "pcol": "GREEN",
+      "pidx": 1.06,
+      "pcol": "YELLOW",
       "price": 96900,
       "oos": 0
     },
@@ -1328,7 +1328,7 @@
       "aov": 92900,
       "offer": "GGT-03-2-5-E-14080",
       "stock": 246,
-      "pidx": 0.96,
+      "pidx": 0.97,
       "pcol": "GREEN",
       "price": 92900,
       "oos": 0
@@ -1988,7 +1988,7 @@
       "aov": 53400,
       "offer": "GGM-23-3-1",
       "stock": 30,
-      "pidx": 1.13,
+      "pidx": 1.12,
       "pcol": "RED",
       "price": 95900,
       "oos": 0
@@ -2055,7 +2055,7 @@
       "offer": "GGT-12-2",
       "stock": 56,
       "pidx": 0.83,
-      "pcol": "SUPER",
+      "pcol": "RED",
       "price": 33900,
       "oos": 0
     },
@@ -2933,7 +2933,7 @@
       "retp": 0,
       "aov": 60900,
       "offer": "GGK-02-5-1-100",
-      "stock": 30,
+      "stock": 29,
       "pidx": 0,
       "pcol": "WITHOUT_INDEX",
       "price": 61900,
@@ -3154,7 +3154,7 @@
       "aov": 42900,
       "offer": "GGK-02-3-5-120",
       "stock": 99,
-      "pidx": 0.66,
+      "pidx": 0.67,
       "pcol": "SUPER",
       "price": 42900,
       "oos": 0

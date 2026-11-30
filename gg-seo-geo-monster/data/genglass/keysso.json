@@ -1,8 +1,8 @@
 {
  "domain": "genglass.ru",
- "measured": "2026-11-29",
+ "measured": "2026-11-30",
  "visibility": 37,
- "ai_answers": 101,
+ "ai_answers": 99,
  "keywords_total": 2600,
  "top1": 35,
  "top3": 117,
@@ -185,11 +185,6 @@
   }
  ],
  "history": [
-  {
-   "date": "2026-07-31",
-   "visibility": 15,
-   "top10": 275
-  },
   {
    "date": "2026-08-02",
    "visibility": 15,
@@ -484,6 +479,11 @@
    "date": "2026-11-29",
    "visibility": 37,
    "top10": 542
+  },
+  {
+   "date": "2026-11-30",
+   "visibility": 37,
+   "top10": 542
   }
  ],
  "keywords": [
@@ -553,13 +553,13 @@
    "domain": "rosestar.ru",
    "visibility": 276,
    "common_keywords": 57,
-   "delta_visibility": 7
+   "delta_visibility": 0
   },
   {
    "domain": "зеркаласподсветкой.рф",
    "visibility": 164,
    "common_keywords": 56,
-   "delta_visibility": 4.5
+   "delta_visibility": 0
   },
   {
    "domain": "msk-zerkala.ru",
@@ -571,61 +571,61 @@
    "domain": "m.avito.ru",
    "visibility": 2349642,
    "common_keywords": 1761,
-   "delta_visibility": 0.8
+   "delta_visibility": 0
   },
   {
    "domain": "market.yandex.ru",
    "visibility": 1146679,
    "common_keywords": 1618,
-   "delta_visibility": 6.6
+   "delta_visibility": 0
   },
   {
    "domain": "ozon.ru",
    "visibility": 3140166,
    "common_keywords": 1615,
-   "delta_visibility": -1.2
+   "delta_visibility": 0
   },
   {
    "domain": "lemanapro.ru",
    "visibility": 449791,
    "common_keywords": 1584,
-   "delta_visibility": 10.3
+   "delta_visibility": 0
   },
   {
    "domain": "livemaster.ru",
    "visibility": 81138,
    "common_keywords": 1163,
-   "delta_visibility": 1.9
+   "delta_visibility": 0
   },
   {
    "domain": "hoff.ru",
    "visibility": 109174,
    "common_keywords": 1145,
-   "delta_visibility": 2.7
+   "delta_visibility": 0
   },
   {
    "domain": "inmyroom.ru",
    "visibility": 8351,
    "common_keywords": 1056,
-   "delta_visibility": 1.7
+   "delta_visibility": 0
   },
   {
    "domain": "vseinstrumenti.ru",
    "visibility": 485414,
    "common_keywords": 929,
-   "delta_visibility": -8.1
+   "delta_visibility": 0
   },
   {
    "domain": "wildberries.ru",
    "visibility": 2023150,
    "common_keywords": 134,
-   "delta_visibility": 7.2
+   "delta_visibility": 0
   },
   {
    "domain": "uslugi.yandex.ru",
    "visibility": 502881,
    "common_keywords": 63,
-   "delta_visibility": 1.1
+   "delta_visibility": 0
   },
   {
    "domain": "doors4u.ru",
@@ -643,23 +643,6 @@
  "deltas": {
   "dropped_top10": [],
   "entered_top10": [],
-  "competitor_up": [
-   {
-    "domain": "rosestar.ru",
-    "delta": 7
-   },
-   {
-    "domain": "market.yandex.ru",
-    "delta": 6.6
-   },
-   {
-    "domain": "lemanapro.ru",
-    "delta": 10.3
-   },
-   {
-    "domain": "wildberries.ru",
-    "delta": 7.2
-   }
-  ]
+  "competitor_up": []
  }
 }

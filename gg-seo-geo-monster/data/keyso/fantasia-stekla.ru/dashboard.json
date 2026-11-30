@@ -2,7 +2,7 @@
   "domain": "fantasia-stekla.ru",
   "report": "dashboard",
   "db": "msk",
-  "measured": "2026-11-23T11:13:05.058Z",
+  "measured": "2026-11-30T12:14:34.343Z",
   "url": "https://api.keys.so/report/simple/domain_dashboard?base=msk&domain=fantasia-stekla.ru",
   "data": {
     "id": 80428092,
@@ -12,91 +12,139 @@
       {
         "did": 30654137,
         "name": "m.avito.ru",
-        "cnt": 2660,
-        "it50": 20732086,
-        "vis": 2330934,
-        "perc": 0.012830353877559644
+        "cnt": 2645,
+        "it50": 20760786,
+        "vis": 2349642,
+        "perc": 0.012740365417764049
       },
       {
         "did": 29917497,
         "name": "market.yandex.ru",
-        "cnt": 2017,
-        "it50": 17542018,
-        "vis": 1071552,
-        "perc": 0.011498107002284458
+        "cnt": 2033,
+        "it50": 17535811,
+        "vis": 1146679,
+        "perc": 0.011593418747499046
       },
       {
         "did": 374680290,
         "name": "lemanapro.ru",
-        "cnt": 1715,
-        "it50": 3091455,
-        "vis": 392134,
-        "perc": 0.055475496166044795
+        "cnt": 1710,
+        "it50": 3080673,
+        "vis": 449791,
+        "perc": 0.055507351802674285
       },
       {
         "did": 29918353,
         "name": "ozon.ru",
-        "cnt": 1623,
-        "it50": 18914982,
-        "vis": 3190946,
-        "perc": 0.00858049983869929
+        "cnt": 1620,
+        "it50": 18908634,
+        "vis": 3140166,
+        "perc": 0.008567514713119943
       },
       {
         "did": 29918348,
         "name": "wildberries.ru",
-        "cnt": 1562,
-        "it50": 15025700,
-        "vis": 1826971,
-        "perc": 0.010395522338393552
+        "cnt": 1578,
+        "it50": 15057095,
+        "vis": 2023150,
+        "perc": 0.010480109210973297
       },
       {
         "did": 30172018,
         "name": "steklo-kom.ru",
-        "cnt": 1086,
-        "it50": 6848,
-        "vis": 321,
-        "perc": 15.858644859813083
+        "cnt": 1062,
+        "it50": 6757,
+        "vis": 289,
+        "perc": 15.717034186769277
       },
       {
         "did": 30202337,
         "name": "glasstroy.ru",
-        "cnt": 1008,
-        "it50": 9569,
+        "cnt": 994,
+        "it50": 9544,
         "vis": 133,
-        "perc": 10.5340160936357
+        "perc": 10.414920368818105
       },
       {
         "did": 121577103,
         "name": "uslugi.yandex.ru",
-        "cnt": 954,
-        "it50": 3037872,
-        "vis": 492462,
-        "perc": 0.03140356144037668
-      },
-      {
-        "did": 31005713,
-        "name": "steklostilmsk.ru",
-        "cnt": 929,
-        "it50": 3014,
-        "vis": 24,
-        "perc": 30.822826808228267
+        "cnt": 947,
+        "it50": 3031174,
+        "vis": 502881,
+        "perc": 0.031242020418491317
       },
       {
         "did": 255793192,
         "name": "msk-zerkala.ru",
-        "cnt": 929,
-        "it50": 5064,
-        "vis": 74,
-        "perc": 18.34518167456556
+        "cnt": 923,
+        "it50": 5033,
+        "vis": 73,
+        "perc": 18.338962845221538
+      },
+      {
+        "did": 31005713,
+        "name": "steklostilmsk.ru",
+        "cnt": 915,
+        "it50": 2999,
+        "vis": 34,
+        "perc": 30.510170056685563
       }
     ],
-    "it1": 108,
-    "it3": 315,
-    "it5": 526,
-    "it10": 1103,
-    "it50": 3681,
+    "it1": 123,
+    "it3": 335,
+    "it5": 550,
+    "it10": 1125,
+    "it50": 3673,
     "childsCount": 0,
     "keys": [
+      {
+        "pos": 1,
+        "word": "душевая перегородка из стекла",
+        "ws": 11290,
+        "wsk": 847
+      },
+      {
+        "pos": 1,
+        "word": "стекло для душевой кабины",
+        "ws": 12541,
+        "wsk": 746
+      },
+      {
+        "pos": 1,
+        "word": "стекло для душевой",
+        "ws": 25995,
+        "wsk": 575
+      },
+      {
+        "pos": 1,
+        "word": "состаренное зеркало",
+        "ws": 3037,
+        "wsk": 506
+      },
+      {
+        "pos": 1,
+        "word": "перегородка стеклянная межкомнатная",
+        "ws": 3261,
+        "wsk": 402
+      },
+      {
+        "pos": 1,
+        "word": "перегородка в бане",
+        "ws": 7249,
+        "wsk": 296
+      },
+      {
+        "pos": 1,
+        "word": "стеклянная перегородка для душа",
+        "ws": 2314,
+        "wsk": 274
+      },
+      {
+        "pos": 1,
+        "word": "перегородка для душа",
+        "ws": 8638,
+        "wsk": 263
+      },
       {
         "pos": 1,
         "word": "стекло для душа",
@@ -108,64 +156,16 @@
         "word": "состаренное зеркало купить",
         "ws": 386,
         "wsk": 166
-      },
-      {
-        "pos": 1,
-        "word": "стеклянные перегородки межкомнатные раздвижные цены москва",
-        "ws": 92,
-        "wsk": 89
-      },
-      {
-        "pos": 1,
-        "word": "фантазия стекла",
-        "ws": 204,
-        "wsk": 67
-      },
-      {
-        "pos": 1,
-        "word": "бескаркасные двери",
-        "ws": 360,
-        "wsk": 47
-      },
-      {
-        "pos": 1,
-        "word": "стекло для душевой кабинки",
-        "ws": 553,
-        "wsk": 47
-      },
-      {
-        "pos": 1,
-        "word": "состаренное зеркало на заказ",
-        "ws": 108,
-        "wsk": 46
-      },
-      {
-        "pos": 1,
-        "word": "зеркало на потолок",
-        "ws": 1383,
-        "wsk": 41
-      },
-      {
-        "pos": 1,
-        "word": "купить зеркало на дверь",
-        "ws": 2099,
-        "wsk": 40
-      },
-      {
-        "pos": 1,
-        "word": "изготовление стекла для душевой кабины",
-        "ws": 143,
-        "wsk": 39
       }
     ],
-    "topkeys": 95686,
+    "topkeys": 95811,
     "pages": [
       {
-        "it50": 233,
+        "it50": 236,
         "url": "/glass_showers"
       },
       {
-        "it50": 168,
+        "it50": 164,
         "url": "/glass_showers/steklyannye-shtorki-dlya-vannoy"
       },
       {
@@ -177,15 +177,15 @@
         "url": "/mirrors"
       },
       {
-        "it50": 114,
+        "it50": 115,
         "url": "/services/stekla-dlya-dushevykh-kabin-zakaz"
       },
       {
-        "it50": 114,
+        "it50": 112,
         "url": "/mirrors/zerkalnoe-panno"
       },
       {
-        "it50": 105,
+        "it50": 102,
         "url": "/steklyannyye-dveri/steklyannye-dveri-dlya-shkafa-kupe"
       },
       {
@@ -193,17 +193,17 @@
         "url": "/mirrors/bolshie-zerkala"
       },
       {
-        "it50": 78,
+        "it50": 79,
         "url": "/glass_showers/dushevye-dveri-iz-stekla"
       },
       {
-        "it50": 77,
-        "url": "/installation"
+        "it50": 78,
+        "url": "/steklyannyye-dveri/razdvizhnye-dveri-steklyannye-na-terrasu"
       }
     ],
-    "pagesinindex": 168,
-    "vis": 139,
-    "topvis": 51263,
+    "pagesinindex": 167,
+    "vis": 176,
+    "topvis": 43186,
     "adconcs": [],
     "adkeys": [
       {
@@ -240,7 +240,7 @@
       "bdg9": 11,
       "max": 1000
     },
-    "restop5": 14,
+    "restop5": 15,
     "history": {
       "2025.06": {
         "it1": 54,
@@ -447,16 +447,16 @@
         "aiCnt": 143
       },
       "2026.11": {
-        "it1": 108,
-        "it3": 315,
-        "it5": 526,
-        "it10": 1103,
-        "it50": 3681,
-        "pagesInIndex": 168,
+        "it1": 123,
+        "it3": 335,
+        "it5": 550,
+        "it10": 1125,
+        "it50": 3673,
+        "pagesInIndex": 167,
         "adsCount": 1,
         "adKeysCount": 1,
-        "visAvg": 139,
-        "aiCnt": 121
+        "visAvg": 176,
+        "aiCnt": 157
       }
     },
     "linksHistory": {
@@ -594,9 +594,9 @@
         204
       ]
     },
-    "aiAnswersCnt": 121,
+    "aiAnswersCnt": 157,
     "aiState": 0,
-    "dr": 21,
+    "dr": 22,
     "iconUrl": "https://keys-so-domain-icons.keys.so/domain-icons/8d90010d740484b756d24cc5dff2e1f6a431ce9e144c276e30b62ce964ad3aae.png",
     "name": "fantasia-stekla.ru"
   }

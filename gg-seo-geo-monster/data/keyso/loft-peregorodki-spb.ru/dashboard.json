@@ -2,7 +2,7 @@
   "domain": "loft-peregorodki-spb.ru",
   "report": "dashboard",
   "db": "msk",
-  "measured": "2026-11-23T11:08:08.358Z",
+  "measured": "2026-11-30T12:09:33.669Z",
   "url": "https://api.keys.so/report/simple/domain_dashboard?base=msk&domain=loft-peregorodki-spb.ru",
   "data": {
     "id": 118065628,
@@ -12,89 +12,89 @@
       {
         "did": 30654137,
         "name": "m.avito.ru",
-        "cnt": 11,
-        "it50": 20732086,
-        "vis": 2330934,
-        "perc": 0.000053057854380885746
+        "cnt": 10,
+        "it50": 20760786,
+        "vis": 2349642,
+        "perc": 0.00004816773314844631
       },
       {
         "did": 29918164,
         "name": "yandex.ru",
-        "cnt": 10,
-        "it50": 47089514,
-        "vis": 9618275,
-        "perc": 0.000021236150366724956
-      },
-      {
-        "did": 29918498,
-        "name": "livemaster.ru",
         "cnt": 9,
-        "it50": 2761787,
-        "vis": 79307,
-        "perc": 0.00032587596364238084
+        "it50": 47017435,
+        "vis": 10075343,
+        "perc": 0.00001914183536383897
       },
       {
         "did": 233719002,
         "name": "peregorodki.spb.ru",
         "cnt": 8,
-        "it50": 300,
-        "vis": 5,
-        "perc": 2.6666666666666665
-      },
-      {
-        "did": 31079457,
-        "name": "vk.ru",
-        "cnt": 7,
-        "it50": 49901580,
-        "vis": 5599907,
-        "perc": 0.000014027611951365068
-      },
-      {
-        "did": 244319620,
-        "name": "peregorodka78.ru",
-        "cnt": 7,
-        "it50": 104,
-        "vis": 0,
-        "perc": 6.730769230769231
-      },
-      {
-        "did": 31466309,
-        "name": "steklodel-spb.ru",
-        "cnt": 7,
-        "it50": 358,
-        "vis": 1,
-        "perc": 1.9553072625698324
-      },
-      {
-        "did": 30880413,
-        "name": "ginterio.ru",
-        "cnt": 7,
-        "it50": 592,
-        "vis": 2,
-        "perc": 1.1824324324324325
+        "it50": 304,
+        "vis": 4,
+        "perc": 2.6315789473684212
       },
       {
         "did": 29917497,
         "name": "market.yandex.ru",
         "cnt": 7,
-        "it50": 17542018,
-        "vis": 1071552,
-        "perc": 0.00003990418890232583
+        "it50": 17535811,
+        "vis": 1146679,
+        "perc": 0.000039918313444413836
       },
       {
-        "did": 30146789,
-        "name": "petralum.ru",
+        "did": 29918498,
+        "name": "livemaster.ru",
+        "cnt": 7,
+        "it50": 2759765,
+        "vis": 81138,
+        "perc": 0.0002536447849726335
+      },
+      {
+        "did": 244319620,
+        "name": "peregorodka78.ru",
+        "cnt": 7,
+        "it50": 103,
+        "vis": 0,
+        "perc": 6.796116504854369
+      },
+      {
+        "did": 32073658,
+        "name": "peregorodki-spb.ru",
         "cnt": 6,
-        "it50": 914,
-        "vis": 8,
-        "perc": 0.6564551422319475
+        "it50": 186,
+        "vis": 1,
+        "perc": 3.225806451612903
+      },
+      {
+        "did": 253913109,
+        "name": "onstek.ru",
+        "cnt": 6,
+        "it50": 485,
+        "vis": 5,
+        "perc": 1.2371134020618557
+      },
+      {
+        "did": 30777277,
+        "name": "glcon.ru",
+        "cnt": 6,
+        "it50": 245,
+        "vis": 3,
+        "perc": 2.4489795918367343
+      },
+      {
+        "did": 37940194,
+        "name": "peregorodkitut.ru",
+        "cnt": 6,
+        "it50": 91,
+        "vis": 0,
+        "perc": 6.593406593406593
       }
     ],
     "it1": 0,
     "it3": 1,
     "it5": 1,
-    "it10": 2,
-    "it50": 16,
+    "it10": 1,
+    "it50": 15,
     "childsCount": 0,
     "keys": [
       {
@@ -102,12 +102,6 @@
         "word": "лофт перегородки constanta",
         "ws": 4,
         "wsk": 2
-      },
-      {
-        "pos": 8,
-        "word": "лофт перегородки спб",
-        "ws": 69,
-        "wsk": 26
       },
       {
         "pos": 14,
@@ -120,6 +114,12 @@
         "word": "ооо перегородки спб",
         "ws": 21,
         "wsk": 4
+      },
+      {
+        "pos": 20,
+        "word": "лофт перегородки спб",
+        "ws": 69,
+        "wsk": 26
       },
       {
         "pos": 21,
@@ -161,7 +161,7 @@
     "topkeys": 1000000,
     "pages": [
       {
-        "it50": 16,
+        "it50": 15,
         "url": "/"
       }
     ],
@@ -188,7 +188,7 @@
         "adkeys": 0
       }
     },
-    "restop5": 6,
+    "restop5": 7,
     "history": {
       "2025.06": {
         "it1": 0,
@@ -398,8 +398,8 @@
         "it1": 0,
         "it3": 1,
         "it5": 1,
-        "it10": 2,
-        "it50": 16,
+        "it10": 1,
+        "it50": 15,
         "pagesInIndex": 1,
         "adsCount": 0,
         "adKeysCount": 0,
@@ -408,13 +408,6 @@
       }
     },
     "linksHistory": {
-      "2025.05": [
-        9,
-        292,
-        6,
-        25,
-        7
-      ],
       "2025.06": [
         15,
         302,
@@ -514,16 +507,16 @@
         11
       ],
       "2026.11": [
-        22,
-        176,
-        10,
+        23,
+        166,
+        11,
         26,
-        14
+        15
       ]
     },
     "aiAnswersCnt": 0,
     "aiState": 0,
-    "dr": 2,
+    "dr": 3,
     "iconUrl": "https://keys-so-domain-icons.keys.so/domain-icons/1ddb512f9ccfeedda84b5fdb7de559a651c016a4933240e29d3cba6741c9c0f6.png",
     "name": "loft-peregorodki-spb.ru"
   }

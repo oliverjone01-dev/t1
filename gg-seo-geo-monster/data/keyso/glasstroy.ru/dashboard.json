@@ -2,7 +2,7 @@
   "domain": "glasstroy.ru",
   "report": "dashboard",
   "db": "msk",
-  "measured": "2026-11-23T11:11:25.574Z",
+  "measured": "2026-11-30T12:12:54.510Z",
   "url": "https://api.keys.so/report/simple/domain_dashboard?base=msk&domain=glasstroy.ru",
   "data": {
     "id": 30202337,
@@ -12,91 +12,109 @@
       {
         "did": 262623812,
         "name": "dzen.ru",
-        "cnt": 5069,
-        "it50": 49766383,
-        "vis": 4709879,
-        "perc": 0.010185590542113538
+        "cnt": 5053,
+        "it50": 49736815,
+        "vis": 4274389,
+        "perc": 0.010159476436116787
       },
       {
         "did": 30654137,
         "name": "m.avito.ru",
-        "cnt": 4576,
-        "it50": 20732086,
-        "vis": 2330934,
-        "perc": 0.02207206742244847
+        "cnt": 4566,
+        "it50": 20760786,
+        "vis": 2349642,
+        "perc": 0.021993386955580584
       },
       {
         "did": 30695597,
         "name": "m.youtube.com",
-        "cnt": 3769,
-        "it50": 50345735,
-        "vis": 3222174,
-        "perc": 0.007486234931320399
+        "cnt": 3772,
+        "it50": 50293221,
+        "vis": 3330713,
+        "perc": 0.00750001675176064
       },
       {
         "did": 29917497,
         "name": "market.yandex.ru",
-        "cnt": 2971,
-        "it50": 17542018,
-        "vis": 1071552,
-        "perc": 0.016936477889830007
+        "cnt": 2996,
+        "it50": 17535811,
+        "vis": 1146679,
+        "perc": 0.01708503815420912
       },
       {
         "did": 37692261,
         "name": "m-strana.ru",
-        "cnt": 2963,
-        "it50": 1424544,
-        "vis": 18591,
-        "perc": 0.20799638340409282
+        "cnt": 2967,
+        "it50": 1432533,
+        "vis": 16201,
+        "perc": 0.20711564759764697
       },
       {
         "did": 29918164,
         "name": "yandex.ru",
-        "cnt": 2959,
-        "it50": 47089514,
-        "vis": 9618275,
-        "perc": 0.006283776893513914
+        "cnt": 2950,
+        "it50": 47017435,
+        "vis": 10075343,
+        "perc": 0.0062742682581472175
       },
       {
         "did": 374680290,
         "name": "lemanapro.ru",
-        "cnt": 2855,
-        "it50": 3091455,
-        "vis": 392134,
-        "perc": 0.09235133618312413
+        "cnt": 2859,
+        "it50": 3080673,
+        "vis": 449791,
+        "perc": 0.09280439696131332
       },
       {
         "did": 31079457,
         "name": "vk.ru",
-        "cnt": 2528,
-        "it50": 49901580,
-        "vis": 5599907,
-        "perc": 0.00506597185900727
+        "cnt": 2536,
+        "it50": 50000409,
+        "vis": 5782150,
+        "perc": 0.005071958511379377
       },
       {
         "did": 29918353,
         "name": "ozon.ru",
-        "cnt": 2164,
-        "it50": 18914982,
-        "vis": 3190946,
-        "perc": 0.011440666451599055
+        "cnt": 2156,
+        "it50": 18908634,
+        "vis": 3140166,
+        "perc": 0.011402198593510245
       },
       {
         "did": 30015208,
         "name": "ivd.ru",
-        "cnt": 2132,
-        "it50": 881638,
-        "vis": 12548,
-        "perc": 0.2418226074647418
+        "cnt": 2136,
+        "it50": 882081,
+        "vis": 12425,
+        "perc": 0.24215463205760016
       }
     ],
-    "it1": 225,
-    "it3": 619,
-    "it5": 1034,
-    "it10": 2218,
-    "it50": 9569,
+    "it1": 230,
+    "it3": 616,
+    "it5": 1033,
+    "it10": 2198,
+    "it50": 9544,
     "childsCount": 1,
     "keys": [
+      {
+        "pos": 1,
+        "word": "высота перил на террасе",
+        "ws": 1362,
+        "wsk": 509
+      },
+      {
+        "pos": 1,
+        "word": "высота перил",
+        "ws": 12775,
+        "wsk": 479
+      },
+      {
+        "pos": 1,
+        "word": "высота перил на лестнице",
+        "ws": 2787,
+        "wsk": 431
+      },
       {
         "pos": 1,
         "word": "стеклянная дверь в баню размеры",
@@ -135,57 +153,39 @@
       },
       {
         "pos": 1,
-        "word": "высота ограждения",
-        "ws": 33905,
-        "wsk": 72
-      },
-      {
-        "pos": 1,
         "word": "высота перил на веранде",
         "ws": 286,
         "wsk": 72
-      },
-      {
-        "pos": 1,
-        "word": "стеклянные двери и перегородки офисные",
-        "ws": 91,
-        "wsk": 64
-      },
-      {
-        "pos": 1,
-        "word": "стеклянный фасад в алюминиевом профиле",
-        "ws": 214,
-        "wsk": 62
       }
     ],
-    "topkeys": 43181,
+    "topkeys": 43316,
     "pages": [
       {
-        "it50": 312,
+        "it50": 310,
         "url": "/"
       },
       {
-        "it50": 258,
+        "it50": 257,
         "url": "/perila-i-poruchni/vysota-poruchney-i-peril-lestnicy-normy-gost-i-snip"
       },
       {
-        "it50": 242,
+        "it50": 245,
         "url": "/dushevye-ograzhdeniya-i-kabiny/dizayn-vannoy-komnaty-s-dushevoy-kabinoy"
       },
       {
-        "it50": 189,
-        "url": "/fasadnoe-osteklenie/zasteklennye-verandy-i-terrasy-v-chastnom-dome"
-      },
-      {
-        "it50": 189,
+        "it50": 188,
         "url": "/dushevye-ograzhdeniya-i-kabiny/razmery-dushevykh-kabin-kak-vybrat-gabarity-dlya-komfortnogo-dusha"
       },
       {
-        "it50": 183,
+        "it50": 186,
+        "url": "/fasadnoe-osteklenie/zasteklennye-verandy-i-terrasy-v-chastnom-dome"
+      },
+      {
+        "it50": 181,
         "url": "/ofisnye-peregorodki/montazh-karkasa-peregorodok-iz-profiley-dlya-gipsokartona"
       },
       {
-        "it50": 140,
+        "it50": 136,
         "url": "/steklyannye-dveri-dlya-doma/vkhodnaya-gruppa-dlya-chastnogo-doma"
       },
       {
@@ -193,26 +193,26 @@
         "url": "/glass-doors-for-houses/zerkalnye-dveri-po-fen-shuy-kak-pravilno-ispolzovat-v-zerkalnye-poverhnosti"
       },
       {
-        "it50": 103,
+        "it50": 102,
         "url": "/glass-partitions-for-home/mezhkomnatnye-peregorodki-dlya-kvartiry-gipsokarton-derevo-ili-steklo"
       },
       {
-        "it50": 99,
+        "it50": 95,
         "url": "/steklyannye-dveri-dlya-doma/dver-v-parnuyu-razmery"
       }
     ],
-    "pagesinindex": 1193,
+    "pagesinindex": 1188,
     "vis": 133,
-    "topvis": 52901,
+    "topvis": 52852,
     "adconcs": [
       {
         "did": 29969733,
         "name": "ofimall.ru",
         "cnt": 11,
-        "it50": 2305,
+        "it50": 2277,
         "vis": 12,
-        "adkeyscnt": 2848,
-        "adscnt": 394
+        "adkeyscnt": 3111,
+        "adscnt": 407
       }
     ],
     "adkeys": [
@@ -628,16 +628,16 @@
         "aiCnt": 1247
       },
       "2026.11": {
-        "it1": 225,
-        "it3": 619,
-        "it5": 1034,
-        "it10": 2218,
-        "it50": 9569,
-        "pagesInIndex": 1193,
+        "it1": 230,
+        "it3": 616,
+        "it5": 1033,
+        "it10": 2198,
+        "it50": 9544,
+        "pagesInIndex": 1188,
         "adsCount": 11,
         "adKeysCount": 12,
         "visAvg": 133,
-        "aiCnt": 1112
+        "aiCnt": 1233
       }
     },
     "linksHistory": {
@@ -768,14 +768,14 @@
         1344
       ],
       "2026.11": [
-        3664,
-        29945,
-        489,
+        3662,
+        30335,
+        488,
         25,
         1306
       ]
     },
-    "aiAnswersCnt": 1112,
+    "aiAnswersCnt": 1233,
     "aiState": 0,
     "dr": 26,
     "iconUrl": "https://keys-so-domain-icons.keys.so/domain-icons/4ff777aadedf2ca6a84ac6266ef9ca9fec6258c3137399ffb2e6028eca34ebaf.png",

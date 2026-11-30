@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-29T15:51:32.065Z",
+  "at": "2026-11-30T08:21:38.113Z",
   "dateFormatAccepted": "iso",
   "shape": {
     "items": [
@@ -18,8 +18,7 @@
         "warehouse": {
           "id": "number",
           "name": "string"
-        },
-        "bidFee": "number"
+        }
       }
     ],
     "payments": [

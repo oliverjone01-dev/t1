@@ -26,7 +26,7 @@ GMW_PW="$P1" node "$HERE/seal.cjs" "$WT/op-gm-automation/public/avito-week"
 unset P1 P2
 
 cd "$WT"
-git add op-gm-automation/public/avito-week
+git add --sparse op-gm-automation/public/avito-week
 if git diff --cached --quiet; then echo "Изменений нет"; exit 0; fi
 git commit -q -m "op-gm: Неделя собственника (Авито GM) под паролем, /op-gm/avito-week/"
 git push -q origin HEAD:op-gm-automation-v1

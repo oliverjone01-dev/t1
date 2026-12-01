@@ -39,7 +39,7 @@ import {
   fitCamera,
   importBoard,parseDelimited,
 } from "./model.mjs?rev=20261120-dnd-21";
-import { SyncEngine } from "./sync-engine.mjs?rev=20261120-dnd-21";
+import { SyncEngine } from "./sync-engine.mjs?rev=20261201-date-conflicts";
 import { TeamSyncEngine } from "./team-engine.mjs?rev=20261120-dnd-21";
 import { TeamDraftStore } from "./team-drafts.mjs?rev=20261120-dnd-21";
 import { BoardViewer } from "./board-viewer.mjs?rev=20261120-dnd-21";
@@ -49,7 +49,7 @@ import { TeamSourceBridge } from "./team-source.mjs?rev=20261120-dnd-21";
 import { GROUP_NAMES, groupValue } from "./team-model.mjs?rev=20261120-dnd-21";
 import { GoogleAuth } from "./google-auth.mjs?rev=20261120-dnd-21";
 import { SheetsApi, DirectSheetsApi } from "./sheets-api.mjs?rev=20261120-dnd-21";
-import { FIELD_NAMES, comparable, mergeBoards } from "./sync-model.mjs?rev=20261120-dnd-21";
+import { FIELD_NAMES, comparable, mergeBoards } from "./sync-model.mjs?rev=20261201-date-conflicts";
 import { dataSignature, writeBoard, recoverBoard } from "./storage.mjs?rev=20261201-recovery";
 import { ChangeInbox, CHANGE_FIELDS } from "./changes.mjs?rev=20261120-dnd-21";
 import {

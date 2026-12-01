@@ -20,8 +20,8 @@ import {installPlanningDrag} from './planning-drag.mjs?rev=20261120-dnd-21';
 import {Directory} from './directory.mjs?rev=20261120-dnd-21';
 import {installCalendar} from './calendar.mjs?rev=20261124-active-focus-25';
 import {installProductivity} from './productivity.mjs?rev=20261124-active-focus-25';
-import {PublicSheetsApi,SheetViewer} from './sheet-viewer.mjs?rev=20261120-dnd-21';
-import {MODES,MODE_OWNER,LEGACY_CONTROL,modePending} from './storage-mode.mjs?rev=20261120-dnd-21';
+import {PublicSheetsApi,SheetViewer} from './sheet-viewer.mjs?rev=20261201-recovery';
+import {MODES,MODE_OWNER,LEGACY_CONTROL,modePending,readModeControl} from './storage-mode.mjs?rev=20261120-dnd-21';
 import {renderBoard} from './board-ui.mjs?rev=20261120-dnd-21';
 import {ordered,reorderTasks,orderKey} from './order.mjs?rev=20261120-dnd-21';
 import {
@@ -50,7 +50,7 @@ import { GROUP_NAMES, groupValue } from "./team-model.mjs?rev=20261120-dnd-21";
 import { GoogleAuth } from "./google-auth.mjs?rev=20261120-dnd-21";
 import { SheetsApi, DirectSheetsApi } from "./sheets-api.mjs?rev=20261120-dnd-21";
 import { FIELD_NAMES, comparable, mergeBoards } from "./sync-model.mjs?rev=20261120-dnd-21";
-import { dataSignature, writeBoard } from "./storage.mjs?rev=20261120-dnd-21";
+import { dataSignature, writeBoard, recoverBoard } from "./storage.mjs?rev=20261201-recovery";
 import { ChangeInbox, CHANGE_FIELDS } from "./changes.mjs?rev=20261120-dnd-21";
 import {
   DraftStore,
@@ -253,9 +253,10 @@ let preferences = cleanPreferences(null),
   changesSignature = "",
   connectionAttempt = 0,
   connecting = false;
+let storedEditorRaw = null;
 try {
-  const raw =
-    storage.getItem(STORAGE) ||
+  storedEditorRaw = storage.getItem(STORAGE);
+  const raw = storedEditorRaw ||
     (!DEMO&&!SHEETS_ONLY ? storage.getItem("gengroup.task-canvas.v1") : null);
   if (raw) {
     const state = JSON.parse(raw);
@@ -342,14 +343,19 @@ function toast(message) {
   toastTimer = setTimeout(() => ($("#toast").hidden = true), 5000);
 }
 function renderAlert() {
-  const message = stateLoadError
-    ? "Сохранённая копия повреждена. Она не перезаписана."
+  const recovery = needsSheetRecovery();
+  const message = recovery
+    ? "Локальную копию или очередь правок не удалось прочитать. Скачайте исходную копию перед восстановлением из таблицы."
+    : stateLoadError
+      ? "Сохранённая копия повреждена. Она не перезаписана."
     : storageConflict
       ? "Доска изменена в другой вкладке. Скачайте текущую копию и обновите страницу."
       : storageFailed
         ? "Не удалось сохранить на устройстве. Скачайте копию перед закрытием."
         : "";
   text("#app-alert-text", message);
+  text("#alert-export", recovery ? "Скачать исходную копию" : "Скачать копию");
+  $("#alert-recover").hidden = !recovery;
   $("#app-alert").hidden = !message;
 }
 function persist() {
@@ -1717,35 +1723,41 @@ $("#import-submit").onclick = async () => {
     text("#import-error", error.message);
   }
 };
-function exportBoard() {
+function downloadBoard(data, filename) {
   const blob = new Blob(
-    [
-      JSON.stringify(
-        {
-          version: 1,
-          exportedAt: new Date().toISOString(),
-          tasks,
-          owners: extraOwners,
-          mode,
-          camera,
-          drafts: canEdit() ? draftRecords().drafts : [],
-        },
-        null,
-        2,
-      ),
-    ],
+    [JSON.stringify(data, null, 2)],
     { type: "application/json" },
   );
   const url = URL.createObjectURL(blob),
     link = document.createElement("a");
   link.href = url;
-  link.download = `gengroup-${DEMO ? "demo-" : ""}board-${today()}.json`;
+  link.download = filename;
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
   toast("Копия доски скачана");
 }
+function exportBoard() {
+  downloadBoard({
+    version: 1, exportedAt: new Date().toISOString(), tasks, owners: extraOwners,
+    mode, camera, drafts: canEdit() ? draftRecords().drafts : [],
+  }, `gengroup-${DEMO ? "demo-" : ""}board-${today()}.json`);
+}
+function exportRecovery() {
+  if (storedEditorRaw == null) {
+    toast("Исходное хранилище браузера недоступно.");
+    return;
+  }
+  downloadBoard({
+    version: 1, exportedAt: new Date().toISOString(), rawBoard: storedEditorRaw,
+    drafts: draftRecords().drafts,
+  }, `gengroup-local-recovery-${today()}.json`);
+}
 $("#export").onclick = exportBoard;
-$("#alert-export").onclick = exportBoard;
+$("#alert-export").onclick = () => needsSheetRecovery() ? exportRecovery() : exportBoard();
+$("#alert-recover").onclick = () => {
+  showSheetRecovery();
+  showDialog("cloud-dialog");
+};
 $("#alert-reload").onclick = () => location.reload();
 function clearFilters() {
   productivity?.reset();
@@ -2304,6 +2316,7 @@ function renderViewerState(state = viewerState) {
   $("#cloud-conflicts").hidden = true;
   $("#cloud-recovery").hidden = true;
   $("#google-authorize").disabled = connecting;
+  showSheetRecovery();
   for (const id of ["cloud-dot", "header-cloud-dot"])
     $("#" + id).className =
       "connection-dot " +
@@ -2370,6 +2383,9 @@ function applyPublic(board, meta) {
   persist();
   render();
 }
+function needsSheetRecovery() {
+  return SHEETS_ONLY && (stateLoadError || !!cloudEngine?.cacheInvalid);
+}
 function startViewer() {
   accessMode = "view";
   tasks = structuredClone(lastPublicBoard?.tasks || []);
@@ -2393,7 +2409,7 @@ const businessSignature = (board) =>
     owners: board.owners,
   });
 function writeGuard() {
-  if (DEMO || stateLoadError || (storageConflict && !cloudEngine?.managed))
+  if (DEMO || stateLoadError || (!cloudEngine?.managed && (storageConflict || storageFailed)))
     throw new Error(
       "Сохранение остановлено: сначала сохраните копию и восстановите локальное хранилище.",
     );
@@ -2474,8 +2490,36 @@ function pendingConnection(value) {
   connecting = value;
   $("#google-pending").hidden = !value;
   $("#google-cancel").hidden = !value;
-  $("#google-authorize").disabled = value || !!cloudEngine.cacheInvalid;
+  $("#google-authorize").disabled = value || (!!cloudEngine.cacheInvalid && !needsSheetRecovery());
   text("#google-authorize", value ? "Подключаем..." : "Войти и подключить");
+}
+function showSheetRecovery() {
+  $("#sheet-recovery").hidden = !needsSheetRecovery();
+}
+function restoreSheetCopy(snapshot) {
+  const control = readModeControl(snapshot.rows);
+  if (modePending(control) || control.ack.mode !== "sheets")
+    throw new Error("Режим хранения меняется. Обновите страницу.");
+  const { tasks, owners } = snapshot.board;
+  const state = {
+    version: 1, tasks, owners, mode, lastCanvasMode, camera,
+    cloud: { version: 1, enabled: false, base: snapshot.board, conflicts: [] },
+    changes: inbox.snapshot(),
+  };
+  storedSignature = recoverBoard(storage, STORAGE, storedEditorRaw, state);
+  storedEditorRaw = null;
+  editorLocalBoard = structuredClone(snapshot.board);
+  cloudEngine.resetBaseline();
+  cloudEngine.base = structuredClone(snapshot.board);
+  cloudEngine.loadedBaseline = true;
+  stateLoadError = storageConflict = storageFailed = false;
+  renderAlert();
+  showSheetRecovery();
+}
+function requirePersonalConnection() {
+  if (!cloudEngine.connected || !["synced", "conflict", "pending"].includes(cloudEngine.status) ||
+      stateLoadError || storageFailed || storageConflict)
+    throw new Error(cloudEngine.message || "Связь с таблицей не подтверждена. Доступен просмотр доски.");
 }
 function cancelConnection() {
   connectionAttempt++;
@@ -2485,10 +2529,18 @@ function cancelConnection() {
 $("#google-connect").onclick = () => {
   text("#google-error", "");
   if (cloudEngine.connected && cloudEngine.conflicts.length) openConflicts();
-  else showDialog("cloud-dialog");
+  else {
+    showSheetRecovery();
+    showDialog("cloud-dialog");
+  }
 };
 $("#google-authorize").onclick = async () => {
   if (DEMO) return;
+  const recovery = needsSheetRecovery();
+  if (recovery && !$("#sheet-recovery-confirm").checked) {
+    text("#google-error", "Подтвердите восстановление из таблицы. Исходная копия с локальными правками будет сохранена отдельно.");
+    return;
+  }
   if(connectionAction(syncState,cloudEngine.connected).retry){await cloudEngine.flush();return}
   const attempt = ++connectionAttempt;
   pendingConnection(true);
@@ -2514,14 +2566,22 @@ $("#google-authorize").onclick = async () => {
       access=await cloudEngine.repository.accessInfo();
       googleAuth.remember(cloudEngine.repository.actor().email);
     }
+    let snapshot;
     if(!access.background?.enabled && (SHEETS_ONLY||access.ownerEmail===cloudEngine.repository.actor().email.toLowerCase())){
-      try { await cloudEngine.api.read(); }
+      try { snapshot = await cloudEngine.api.read(); }
       catch(error){
-        if(error.status===403||error.status===404){$("#cloud-dialog").close();await googleAuth.pickFile();}
+        if(error.status===403||error.status===404){
+          $("#cloud-dialog").close();
+          await googleAuth.pickFile();
+          if (SHEETS_ONLY && attempt === connectionAttempt) snapshot = await cloudEngine.api.read();
+        }
         else throw error;
       }
     }
     if (attempt !== connectionAttempt) return;
+    if (SHEETS_ONLY && snapshot && accessMode === "view")
+      applyPublic(snapshot.board, {fromCache:false});
+    if (recovery) restoreSheetCopy(snapshot);
     $("#cloud-dialog").close();
     viewer?.stop();
     if(SHEETS_ONLY){tasks=structuredClone(editorLocalBoard.tasks);extraOwners=[...editorLocalBoard.owners];}
@@ -2532,6 +2592,7 @@ $("#google-authorize").onclick = async () => {
       startViewer();
       return;
     }
+    if (SHEETS_ONLY) requirePersonalConnection();
     accessMode = "edit";
     $("#access-dialog").open && openAccess();
     $("#view-access").hidden = true;
@@ -2552,6 +2613,8 @@ $("#google-authorize").onclick = async () => {
     if (reportEditor && $("#editor").open) openTask(linkedTask);
   } catch (error) {
     if (accessMode === "connecting") {
+      if (SHEETS_ONLY && !stateLoadError && !cloudEngine.cacheInvalid && cloudEngine.base)
+        editorLocalBoard = { tasks: structuredClone(tasks), owners: [...extraOwners] };
       await cloudEngine.disconnect();
       startViewer();
     }
@@ -2694,7 +2757,14 @@ $("#resolve-conflicts").onclick = async () => {
       $("#conflicts-dialog").close();
       persist();
       cloudEngine.bridge?.wake();
-      toast(SHEETS_ONLY?"Выбранные версии отправлены в Google Таблицу":"Выбранные версии сохранены для команды");
+      if (SHEETS_ONLY) {
+        await cloudEngine.flush();
+        if (cloudEngine.status === "synced") toast("Выбранные версии подтверждены в Google Таблице.");
+        else if (cloudEngine.status === "conflict") {
+          openConflicts();
+          text("#conflicts-error", "Таблица снова изменилась. Сравните обновлённые версии.");
+        } else toast("Выбор сохранён на устройстве. Таблица пока не подтвердила запись.");
+      } else toast("Выбранные версии сохранены для команды.");
     }
   } catch (error) {
     text("#conflicts-error", error.message);
@@ -2745,6 +2815,7 @@ if (!DEMO) {
 let renewingSession=null;
 async function restorePersonalSession(){
  if(!googleAuth||!SHEETS_ONLY||modePending(storageControl))return;
+ if(needsSheetRecovery())return;
  let valid=googleAuth.restore();const remembered=googleAuth.rememberedEmail===MODE_OWNER;
  if(!valid&&!remembered)return;
  let message='Вход сохранён. При следующем изменении обновим разрешение Google.';
@@ -2759,10 +2830,17 @@ async function restorePersonalSession(){
  if(!valid&&(!cloudEngine.base||stateLoadError))return;
  try{
   viewer?.stop();tasks=structuredClone(editorLocalBoard.tasks);extraOwners=[...editorLocalBoard.owners];accessMode='connecting';
-  if(valid)await cloudEngine.connect();else {cloudEngine.enabled=true;cloudEngine.state('signin',message);}
+  if(valid){
+   await cloudEngine.connect();
+   requirePersonalConnection();
+  }else {cloudEngine.enabled=true;cloudEngine.state('signin',message);}
   accessMode='edit';$('#view-access').hidden=true;$('#google-disconnect').hidden=false;persist();render();cloudState({...syncState,status:cloudEngine.status,conflicts:cloudEngine.conflicts,pending:cloudEngine.pending()});
   if (reportEditor && $("#editor").open) openTask(linkedTask);
- }catch(error){text('#google-error',error.message);startViewer()}
+ }catch(error){
+  await cloudEngine.disconnect();
+  text('#google-error',error.message);
+  startViewer();
+ }
 }
 function renewPersonalSession(){
  if(renewingSession||!SHEETS_ONLY||accessMode!=='edit'||!googleAuth?.needsRefresh())return;

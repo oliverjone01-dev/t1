@@ -3,15 +3,15 @@
   "type_id": 69,
   "name": "SaleCommission",
   "bucket": "commission",
-  "sum": -95815133,
-  "n": 3798
+  "sum": -95868069,
+  "n": 3800
  },
  {
   "type_id": 32,
   "name": "Logistic",
   "bucket": "delivery",
-  "sum": -3056670,
-  "n": 1856
+  "sum": -3057932,
+  "n": 1858
  },
  {
   "type_id": 3,
@@ -38,8 +38,8 @@
   "type_id": 95,
   "name": "CustomerReviews",
   "bucket": "other",
-  "sum": -510550,
-  "n": 2140
+  "sum": -511873,
+  "n": 2142
  },
  {
   "type_id": 74,
@@ -87,8 +87,8 @@
   "type_id": 101,
   "name": "OversizedExtraHandling",
   "bucket": "other",
-  "sum": -69720,
-  "n": 251
+  "sum": -70000,
+  "n": 252
  },
  {
   "type_id": 10,
@@ -108,8 +108,8 @@
   "type_id": 16,
   "name": "Drop-Off",
   "bucket": "delivery",
-  "sum": -22530,
-  "n": 1500
+  "sum": -22550,
+  "n": 1502
  },
  {
   "type_id": 29,
@@ -136,8 +136,8 @@
   "type_id": 139,
   "name": "PenaltyFeeShipmentTimeExceeded",
   "bucket": "delivery",
-  "sum": -3892,
-  "n": 3
+  "sum": -6019,
+  "n": 4
  },
  {
   "type_id": 63,
@@ -178,7 +178,7 @@
   "type_id": 62,
   "name": "RfbsClientDeliveryCharge",
   "bucket": "buyerDelivery",
-  "sum": 2787731,
-  "n": 698
+  "sum": 2805130,
+  "n": 702
  }
 ]

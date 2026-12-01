@@ -12,6 +12,7 @@ import json, re, sys, os, datetime, statistics, collections, math
 
 TZ = datetime.timezone(datetime.timedelta(hours=3))
 AUTO = re.compile(r'(?i)(первый освободившийся|в данный момент мы не можем вам ответить|спасибо за обращение в компанию)')
+EMAIL = re.compile(r'[\w.+-]+@[\w-]+\.[a-zA-Z]{2,}')   # почта клиента = контакт (решение заказчика 01.12.2026)
 PH = re.compile(r'(?:\+7|8|7)[\s\-\(]*9\d{2}[\s\-\)]*\d{3}[\s\-]*\d{2}[\s\-]*\d{2}')
 OWN_PH = re.compile(r'(?:\+7|8|7)[\s\-\(]*9\d{2}[\s\-\)]*\d{3}[\s\-]*\d{2}[\s\-]*\d{2}|8\s?\(?495\)?|8\s?\(?800\)?')
 ASK_PHONE = re.compile(r'(?i)(напишите|оставьте|пришлите|скиньте)\S*\s+(свой |ваш )?(номер|телефон|контакт)')
@@ -87,7 +88,7 @@ def rows_of(H, META):
             work=dt.weekday() < 5 and 9 <= dt.hour < 18,
             b2b=bool(B2B.search(ctext)), topics=[k for k, _, rx in TOPICS if rx.search(ctext)],
             nc=len(cl), answered=bool(after), lag=lag,
-            engaged=len(cl) >= 3, contact=bool(PH.search(ctext)) or bool(calls),
+            engaged=len(cl) >= 3, contact=bool(PH.search(ctext)) or bool(EMAIL.search(ctext)) or bool(calls),
             asked=bool(ASK_PHONE.search(mtext)), own=bool(OWN_PH.search(mtext)),
             q=('?' in mtext) or bool(ASK.search(mtext)), name_ok=name_ok,
             nofollow=last_ours and not follow, pq=pq, price_num=bool(PRICE_A.search(PH.sub(' ', mtext))) if pq else None))

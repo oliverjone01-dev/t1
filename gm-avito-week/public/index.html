@@ -53,7 +53,7 @@ const MET = {
   med_work: { t:'Медиана ответа в рабочее время', kind:'min', up:false, goal:15 },
   med_off:  { t:'Медиана ответа вне офиса', kind:'min', up:false },
   asked:    { t:'Просили номер клиента', kind:'rate', up:true, goal:50, note:'от диалогов с ответом' },
-  contact:  { t:'Контакт получен', kind:'rate', up:true, goal:25, note:'телефон клиента или звонок в Авито' },
+  contact:  { t:'Контакт получен', kind:'rate', up:true, goal:25, note:'телефон или почта клиента, звонок в Авито' },
   q:        { t:'Вопрос клиенту в ответе', kind:'rate', up:true, goal:90, note:'от диалогов с ответом, без рассылки' },
   name:     { t:'Обращение по имени', kind:'rate', up:true, goal:90, note:'если имя видно в профиле' },
   nofollow: { t:'Нет дожима', kind:'rate', up:false, goal:15, note:'последнее слово наше, повтора нет, без рассылки' },
@@ -177,7 +177,7 @@ function waits(cur, cmp){
 }
 function hints(cur){
   const H = [];
-  if(value(cur, 'asked') != null && value(cur, 'asked') < 20) H.push(['Вернуть просьбу о номере в ответ с ценой', 'Просили номер в ' + fmt('asked', value(cur, 'asked')) + ' диалогов. Когда просят, контакт получают в 48% случаев, когда нет - в 6% (апрель-ноябрь).']);
+  if(value(cur, 'asked') != null && value(cur, 'asked') < 20) H.push(['Вернуть просьбу о номере в ответ с ценой', 'Просили номер в ' + fmt('asked', value(cur, 'asked')) + ' диалогов. Когда просят, контакт получают в 53% случаев, когда нет - в 7% (апрель-ноябрь).']);
   if(value(cur, 'w15_work') != null && value(cur, 'w15_work') < 50) H.push(['Норматив первого ответа в рабочее время - 15 минут', 'Сейчас за 15 минут в рабочее время отвечают ' + fmt('w15_work', value(cur, 'w15_work')) + ' клиентов.']);
   if(cur.med_off != null && cur.med_off > 240) H.push(['Дежурство вечером и в выходные', 'Вне офиса клиент ждёт ' + fmtMin(cur.med_off) + ' (медиана).']);
   if(value(cur, 'name') != null && value(cur, 'name') < 80) H.push(['Обращаться по имени', 'Сейчас ' + fmt('name', value(cur, 'name')) + ' диалогов, где имя видно.']);

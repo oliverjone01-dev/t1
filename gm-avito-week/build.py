@@ -76,7 +76,8 @@ def rows_of(H, META):
         cli_ts = [m['created'] / 1e7 for m in cl]; mg_ts = [m['created'] / 1e7 for m in after]
         # дожим: наше повторное сообщение, когда клиент молчит больше суток после нашего прошлого ответа
         # (поздний первый ответ дожимом не считается)
-        follow = any(any(max([c for c in cli_ts if c < t] or [0]) < s and t - s > 86400 for s in mg_ts if s < t) for t in mg_ts)
+        lc = max(cli_ts)   # только финальный отрезок: после последнего сообщения клиента
+        follow = any(lc < s < t and t - s > 86400 for s in mg_ts for t in mg_ts)
         last_ours = bool(mg_ts) and max(mg_ts) > max(cli_ts)
         cn = (META.get(ch, ('', '', ''))[2].split() or [''])[0]
         name_ok = None

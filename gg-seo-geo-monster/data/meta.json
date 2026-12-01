@@ -1,8 +1,8 @@
 {
  "sources": {
   "keysso": {
-   "status": "genglass: ok (фразы: срез сводки, полный список группового отчёта доберём следующим прогоном) · glass-memory: ok",
-   "date": "2026-11-30",
+   "status": "genglass: empty-response (сводка пуста, снапшот не перезаписан - добрать следующим прогоном) · glass-memory: ok",
+   "date": "2026-12-01",
    "requests_used": 15,
    "limit": 3000,
    "pending_rid": {
@@ -10,13 +10,13 @@
    }
   },
   "metrika": {
-   "status": "genglass: ok · glass-memory: no-counter (заполни metrika_counter в config/projects.json)",
-   "date": "2026-11-30"
+   "status": "genglass: error: HTTP 400 {\"errors\":[{\"error_type\":\"query_error\",\"message\":\"Query is too complicated. Please reduce the date interval or sampling.\"}],\"code\": · glass-memory: no-counter (заполни metrika_counter в config/projects.json)",
+   "date": "2026-12-01"
   },
   "direct": {
    "status": "genglass: ok · glass-memory: ok",
-   "date": "2026-11-30"
+   "date": "2026-12-01"
   }
  },
- "updated": "2026-11-30"
+ "updated": "2026-12-01"
 }

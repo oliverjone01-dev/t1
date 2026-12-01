@@ -29,6 +29,7 @@ TOPICS = [('price', 'Цена', PRICE_Q), ('size', 'Размер', re.compile(r'
           ('delivery', 'Доставка', re.compile(r'(?i)(доставк|отправ\S* в|транспортн|сдэк|пэк|почтой)')),
           ('timing', 'Сроки', re.compile(r'(?i)(срок|как быстро|сколько делается|сколько по времени|успеете|когда будет готов)'))]
 GAP = (datetime.date(2026, 9, 22), datetime.date(2026, 10, 4))   # окно без выгрузки
+PAUSE = (datetime.date(2026, 10, 12), datetime.date(2026, 10, 19))  # реальная пауза притока (NEW-B 12-19.10, OLD-G 15-19.10), сверено с живым Авито 01.12.2026
 MAIL = (datetime.datetime(2026, 11, 3, tzinfo=TZ), datetime.datetime(2026, 11, 7, tzinfo=TZ))  # массовая рассылка
 START = datetime.date(2026, 4, 1)
 NOT_NAME = {'Пользователь', 'Покупатель', 'Клиент', 'Компания', 'Магазин', 'Ритуал'}   # имя профиля по умолчанию, не имя
@@ -189,6 +190,7 @@ def main(argv):
     def flags(a, b, n):
         f = []
         if a <= GAP[1] and b >= GAP[0]: f.append('gap')
+        if a <= PAUSE[1] and b >= PAUSE[0]: f.append('pause')
         if b > last: f.append('partial')
         if n < 30: f.append('small')
         return f

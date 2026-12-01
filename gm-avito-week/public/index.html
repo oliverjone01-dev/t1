@@ -188,6 +188,7 @@ function flagsNote(cur, cmp){
   const t = [];
   const f = (cur.flags || []).concat(cmp && cmp.flags ? cmp.flags.map(x => x + ':cmp') : []);
   if(f.some(x => x.startsWith('gap'))) t.push('В выбранные периоды попадает окно 22.09-04.10 без выгрузки: часть диалогов не видна.');
+  if(f.some(x => x.startsWith('pause'))) t.push('В периоде пауза притока: 12-19.10 новых клиентов не было в NEW-B, 15-19.10 в OLD-G. Это реальные данные, сверено с кабинетами Авито, а не пробел выгрузки.');
   if(f.some(x => x.startsWith('partial'))) t.push('Период ещё не закончился: данные по ' + ruDate(D.last) + '.');
   if(f.some(x => x.startsWith('small'))) t.push('Меньше 30 диалогов: сравнения отмечены как шум.');
   return t.length ? KS.note('Ограничения данных', t.join(' '), 'warn') : '';

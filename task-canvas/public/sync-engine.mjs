@@ -5,7 +5,7 @@ import {
   comparable,
   equal,
   SYNC_FIELDS,
-} from "./sync-model.mjs?rev=20261120-dnd-21";
+} from "./sync-model.mjs?rev=20261201-date-conflicts";
 import { validateBoard } from "./model.mjs?rev=20261120-dnd-21";
 import { remoteChanges } from "./changes.mjs?rev=20261120-dnd-21";
 const cleanBoard = (board) => {
@@ -354,6 +354,8 @@ export class SyncEngine {
         if (task) task[c.field] = c.remote;
       }
     }
+    // Leave the queue and both versions intact if the choices form an invalid task.
+    board.tasks = validateBoard(board.tasks);
     this.conflicts = [];
     this.apply(board, this.snapshot());
     this.state("pending");

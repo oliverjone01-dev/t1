@@ -281,8 +281,10 @@ export function mergeBoards(base, local, remote) {
       }
       continue;
     }
-    const merged = { ...r },
-      fields = [];
+    const merged = { ...r };
+    const scheduleFields = ["start", "due"];
+    let fields = [];
+    let taskConflicts = [];
     for (const field of SYNC_FIELDS) {
       const bv = comparable(b)?.[field],
         lv = comparable(l)[field],
@@ -293,7 +295,7 @@ export function mergeBoards(base, local, remote) {
         if (!equal(lv, rv)) fields.push(field);
       } else {
         merged[field] = lv;
-        conflicts.push({
+        taskConflicts.push({
           id,
           field,
           title: l.title,
@@ -303,8 +305,32 @@ export function mergeBoards(base, local, remote) {
         });
       }
     }
+    // A date chosen on one device can invalidate the other device's date.
+    // Keep both complete schedules available for comparison.
+    const scheduledWrite = {
+      start: fields.includes("start") ? merged.start : r.start,
+      due: fields.includes("due") ? merged.due : r.due,
+    };
+    const invalidSchedule = ({ start, due }) => start && due && start > due;
+    const scheduleConflict = taskConflicts.some(c => scheduleFields.includes(c.field)) ||
+      invalidSchedule(merged) || invalidSchedule(scheduledWrite);
+    if (scheduleConflict) {
+      fields = fields.filter(field => !scheduleFields.includes(field));
+      taskConflicts = taskConflicts.filter(c => !scheduleFields.includes(c.field));
+      for (const field of scheduleFields) {
+        merged[field] = l[field] || "";
+        if (!equal(l[field] || "", r[field] || "")) taskConflicts.push({
+          id, field, title: l.title, base: b?.[field] || "",
+          local: l[field] || "", remote: r[field] || "",
+        });
+      }
+    }
+    conflicts.push(...taskConflicts);
     tasks.push(merged);
-    if (fields.length) writes.push({ id, type: "patch", fields, task: merged });
+    if (fields.length) writes.push({
+      id, type: "patch", fields,
+      task: scheduleConflict ? { ...merged, start: r.start, due: r.due } : merged,
+    });
   }
   return {
     board: {

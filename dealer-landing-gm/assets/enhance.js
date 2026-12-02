@@ -41,21 +41,44 @@
   }
 
   /* ---------- Каталог: при наведении рисунок сменяется фотокопией изделия ---------- */
-  const PHOTO = { '3ad21.webp': '3ad21-photo.webp', '157d4.webp': '157d4-photo.webp', 'b096b.webp': 'b096b-photo.webp', '87b59.webp': '87b59-photo.webp', '791dc.webp': '791dc-photo.webp' };
-  const catalog = $('#products');
-  const addPhotos = () => {
-    for (const img of $$('.product-card [data-name="Large graphic"] img:not(.m-icon)')) {
-      const file = img.getAttribute('src').split('/').pop();
-      if (!PHOTO[file]) continue;
-      const photo = img.cloneNode(false);
-      photo.removeAttribute('srcset'); photo.removeAttribute('loading'); photo.alt = ''; photo.setAttribute('aria-hidden', 'true');
-      photo.src = img.getAttribute('src').replace(file, PHOTO[file]);
-      photo.classList.add('m-photo'); img.classList.add('m-icon');
-      img.after(photo);
-    }
-  };
-  /* Фотокопии грузятся только после первого наведения на каталог */
-  if (fine && catalog) catalog.addEventListener('pointerenter', addPhotos, { once: true });
+  /* ---------- Каталог: изделие разворачивается к зрителю при наведении ----------
+     Кадры разворота (спрайт) грузятся при первом наведении на каталог. */
+  const TURN_FRAMES = 16, TURN_MS = 750;
+  const catalog = $('.m-catalog');
+  if (fine && catalog && !reduced) {
+    const cards = $$('.m-cat', catalog);
+    const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    const arm = () => {
+      for (const card of cards) {
+        const media = $('.m-cat-media', card), layer = $('.m-cat-turn', card);
+        const url = 'assets/catalog/turn-' + media.dataset.turn + '.webp';
+        const img = new Image();
+        img.onload = () => {
+          layer.style.backgroundImage = `url("${url}")`;
+          let t = 0, target = 0, last = 0, raf = 0;
+          const draw = () => {
+            const f = Math.round(ease(t) * (TURN_FRAMES - 1));
+            layer.style.backgroundPosition = `${(f / (TURN_FRAMES - 1)) * 100}% 0`;
+            media.classList.toggle('is-turning', t > 0);
+          };
+          const step = now => {
+            const dt = last ? now - last : 16; last = now;
+            t = clamp(t + (target ? 1 : -1) * dt / TURN_MS, 0, 1); draw();
+            raf = t !== target ? requestAnimationFrame(step) : 0;
+            if (!raf) last = 0;
+          };
+          const go = v => { target = v; if (!raf) raf = requestAnimationFrame(step); };
+          card.addEventListener('pointerenter', () => go(1));
+          card.addEventListener('pointerleave', () => go(0));
+          card.addEventListener('focus', () => go(1));
+          card.addEventListener('blur', () => go(0));
+          if (card.matches(':hover')) go(1);
+        };
+        img.src = url;
+      }
+    };
+    catalog.addEventListener('pointerenter', arm, { once: true });
+  }
 
   /* ---------- Видео: грузим только рядом с экраном, играем только в кадре ---------- */
   const conn = navigator.connection || {};
@@ -205,7 +228,7 @@
   arm('main h2', 'm-split');
   arm('main .photo-open, [data-name="MEDIA / installers-corrected"]', 'm-reveal');
   arm([
-    'main > section > p', '[data-name="Product benefits"] > div', '.catalog-grid > .product-card', '.promo',
+    'main > section > p', '[data-name="Product benefits"] > div', '.m-catalog > .m-cat', '.promo',
     '[data-gallery-card]', '[data-name="Flowerbed / details"] > *', '[data-name="Fence / details"] > *',
     '[data-name="Consumer value"] > *', '[data-name="Mounting options"] > div', '[data-name^="Photo /"] > p',
     '[data-name="Exploded layers"]', '[data-name="Strength text"] > p', '.material-note',

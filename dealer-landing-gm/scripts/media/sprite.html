@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8"><title>sprite</title>
+<body style="margin:0;background:#222;color:#ddd;font:12px monospace">
+<canvas id="c" style="max-width:100%;display:block"></canvas>
+<script>
+/* Спрайт разворота: N кадров ролика в одну полосу WebP. Кадры берутся с ease по времени ролика не нужно:
+   ролик уже плавный, берём равномерно от t0 до t1. */
+async function sprite({ src, name, n = 16, size = 480, t0 = 0, t1 = null, q = .78 }) {
+  const v = document.createElement('video');
+  v.muted = true; v.src = src; v.preload = 'auto';
+  await new Promise((r, j) => { v.onloadeddata = r; v.onerror = j; });
+  const end = t1 ?? (v.duration - .05);
+  const c = document.getElementById('c'); c.width = size * n; c.height = size;
+  const g = c.getContext('2d'); g.imageSmoothingQuality = 'high';
+  for (let i = 0; i < n; i++) {
+    v.currentTime = t0 + (end - t0) * i / (n - 1);
+    await new Promise(r => v.onseeked = r);
+    await new Promise(r => setTimeout(r, 60)); /* панель может быть скрыта: rAF не идёт */
+    const s = Math.min(v.videoWidth, v.videoHeight);
+    g.drawImage(v, (v.videoWidth - s) / 2, (v.videoHeight - s) / 2, s, s, i * size, 0, size, size);
+  }
+  const blob = await new Promise(r => c.toBlob(r, 'image/webp', q));
+  const res = await fetch('/out/' + name, { method: 'PUT', body: blob });
+  return { name, kb: Math.round(blob.size / 1024), ok: res.ok, w: v.videoWidth, h: v.videoHeight, d: +v.duration.toFixed(2) };
+}
+window.sprite = sprite;
+</script>

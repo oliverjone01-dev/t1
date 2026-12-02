@@ -108,10 +108,10 @@ export function installSpeedKeys(host){
  function triage(){queue=host.ordered(inbox()).map(t=>t.id);at=0;note='';draw();if(!dlg.open)dlg.showModal()}
  dlg.addEventListener('click',async e=>{const b=e.target.closest('[data-td]');if(!b)return;const a=b.dataset.td;
   if(a==='close')dlg.close();else if(a==='skip'){at++;draw()}else if(a==='back'){at=Math.max(0,at-1);draw()}else if(a==='undo'){await host.undo();note='Последнее изменение отменено';draw()}else await act(a)});
- dlg.addEventListener('keydown',async e=>{if(e.target.matches('[data-td-owner]')){if(e.key==='Enter'){e.preventDefault();const id=queue[at],name=e.target.value.trim();if(id){await host.apply([id],{field:'owner',value:name,label:name});note=name?`Ответственный: ${name}`:'Ответственный снят';draw()}}return}
+ dlg.addEventListener('keydown',async e=>{if(e.target.matches('[data-td-owner]')){if(e.key==='Enter'&&!e.isComposing){e.preventDefault();const id=queue[at],name=e.target.value.trim();if(id){await host.apply([id],{field:'owner',value:name,label:name});note=name?`Ответственный: ${name}`:'Ответственный снят';draw()}}return}
   if(e.metaKey||e.ctrlKey||e.altKey)return;
   if(e.key==='ArrowRight'){e.preventDefault();at++;draw()}else if(e.key==='ArrowLeft'){e.preventDefault();at=Math.max(0,at-1);draw()}
-  else if(e.code==='KeyA'){e.preventDefault();dlg.querySelector('[data-td-owner]')?.focus()}
+  else if(e.code==='KeyA'){e.preventDefault();const f=dlg.querySelector('[data-td-owner]');f?.focus();f?.select()}
   else if(shortcutTargets(host.today())[e.code]&&e.code!=='KeyI'){e.preventDefault();await act(e.code)}});
  // A «Разобрать» button sits next to the Inbox chip whenever there is something to sort.
  const chips=document.querySelector('#triage-chips');

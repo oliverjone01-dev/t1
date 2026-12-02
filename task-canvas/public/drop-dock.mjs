@@ -27,16 +27,20 @@ export function installDropDock(host){
  function start(){if(active||!host.canEdit()||!pointerDown)return;active=true;released=null;basis=host.capture?.()??null;draw();el.hidden=false;document.documentElement.dataset.dragging='true'}
  function end(){if(!active)return;active=false;clearTimeout(timer);pending=null;setHover(null);el.hidden=true;delete document.documentElement.dataset.dragging}
  function take(){const r=released;released=null;return r&&performance.now()-r.at<1500?r:null}
- async function apply(ids,target){const list=[...new Set(ids)].filter(Boolean);if(!list.length)return false;
-  const current=host.tasks?.()||[],closed=list.filter(id=>{const t=current.find(x=>x.id===id);return t&&reopens(t,{...target,reopen:true})}).length,session=basis;basis=null;
+ // session is the board version captured when THIS drag started; keys, palette and triage pass none (Feniks F1):
+ // reusing a stale drag basis made team mode report a conflict against the user's own later edits.
+ async function apply(ids,target,session=null){const list=[...new Set(ids)].filter(Boolean);if(!list.length)return false;
+  const current=host.tasks?.()||[],closed=list.filter(id=>{const t=current.find(x=>x.id===id);return t&&reopens(t,{...target,reopen:true})}).length;
+  const one=list.length===1?current.find(t=>t.id===list[0])?.title||'':'',named=one?` «${one.length>40?one.slice(0,39)+'…':one}»`:'';
   // A drop that changes nothing records no step, so it must not promise Cmd+Z.
   try{const before=validateBoard(current),after=applyDock(current,list,target);if(list.every(id=>JSON.stringify(before.find(t=>t.id===id))===JSON.stringify(after.find(t=>t.id===id)))){host.toast('Без изменений: задача уже там.');return true}}catch(e){host.toast(e.message||String(e));return true}
   // Reveal closed tasks before the change renders, otherwise the row vanishes on a «Готово» drop.
   if(target.field==='status'&&['Готово','Отменено'].includes(target.value))host.revealClosed?.();
-  try{const ok=await host.commit(tasks=>applyDock(tasks,list,target),session);if(ok!==false){host.toast(`${dockSummary(target,list.length)}${closed?`. Снова в работе: ${closed}`:''}. Cmd+Z: отменить`)}return true}
+  try{const ok=await host.commit(tasks=>applyDock(tasks,list,target),session);if(ok!==false){host.toast(`${dockSummary(target,list.length)}${named}${closed?`. Снова в работе: ${closed}`:''}. Cmd+Z: отменить`)}return true}
   catch(e){host.toast(e.message||String(e));return true}}
  // Returns true when the drop belonged to the dock; the engine then skips its own drop.
- function release(ids){end();const target=take();if(!target)return false;apply(ids,target);return true}
- // apply is also the write path for keyboard shortcuts and the palette: same no-op guard, reopen note and undo.
- return {start,end,release,apply,isActive:()=>active};
+ function release(ids){const session=basis;basis=null;end();const target=take();if(!target)return false;apply(ids,target,session);return true}
+ // apply is also the write path for keyboard shortcuts and the palette: same no-op guard, reopen note and undo,
+ // always without a drag basis.
+ return {start,end,release,apply:(ids,target)=>apply(ids,target,null),isActive:()=>active};
 }

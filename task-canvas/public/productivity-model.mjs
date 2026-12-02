@@ -22,11 +22,14 @@ export function focusCounts(tasks, today, pins=[], unread=()=>false) {
 }
 // «Стало лучше или хуже»: how many tasks were overdue at the end of a past day, rebuilt from the data itself
 // (deadline, when the task was set, when it was closed), so the delta is honest from the first day without snapshots.
+// Days are Moscow days, as everywhere on the board (closedDay): a task closed at 01:30 MSK counts on that day.
+// The caller passes the scope WITHOUT «hide done»: closed tasks are needed to see that things got better (Feniks F2).
+const moscowDay=value=>{const v=String(value||'');return v.includes('T')?new Date(Date.parse(v)+10800000).toISOString().slice(0,10):v.slice(0,10)};
 export function overdueOn(tasks, day) {
   return tasks.filter(t=>{
     if(!t.due||t.due>=day)return false;
-    const created=String(t.createdAt||'').slice(0,10);if(created&&created>day)return false;
-    if(statusGroup(t)){const closed=String(t.closedAt||'').slice(0,10);return !!closed&&closed>day}
+    const created=moscowDay(t.createdAt);if(created&&created>day)return false;
+    if(statusGroup(t)){const closed=moscowDay(t.closedAt);return !!closed&&closed>day}
     return true;
   }).length;
 }

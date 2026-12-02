@@ -342,11 +342,17 @@ function toast(message) {
   span.textContent = undoable ? body + "." : String(message);
   box.append(span);
   if (undoable && history.length) {
+    // The button undoes the step this toast describes, and only while it is still the latest one (Feniks F5).
+    const step = history.at(-1);
     const undo = document.createElement("button");
     undo.type = "button";
     undo.className = "toast-undo";
     undo.textContent = "Отменить";
-    undo.onclick = () => { box.hidden = true; restore(history, future); };
+    undo.onclick = () => {
+      box.hidden = true;
+      if (history.at(-1) !== step) { toast("После этого шага были другие изменения. Отмените по порядку: Cmd+Z."); return; }
+      restore(history, future);
+    };
     box.append(undo);
   }
   box.hidden = false;
@@ -2759,7 +2765,8 @@ window.addEventListener('storage',e=>{if(e.key!==googleAuth?.sessionKey)return;i
 if(SHEETS_ONLY){text('#cloud-title','Сохранение в Google Таблице');text('#cloud-mode-note','Если связи нет, правки остаются на этом устройстве и отправятся после подключения.');text('#cloud-mode-description','Задачи сохраняются в вашей таблице. Вы редактируете доску, коллеги могут смотреть её по ссылке.');}
 productivity=installProductivity({storage,storageKey:STORAGE,esc,toast,today,canEdit,requireEditor,personName,
  isGrouped:usesGroupedBoard,viewState:()=>({department:$('#department-filter').value,...dateRange,archive:archiveScope,group:displayControls?.requestedGroup()||'auto'}),restoreView:v=>{const sel=$('#department-filter');if(v.department&&![...sel.options].some(o=>o.value===v.department))sel.add(new Option(v.department+' · нет на доске',v.department));sel.value=v.department;archiveScope=v.archive;dateRange={from:v.from,to:v.to};calendar?.setRange(dateRange);displayControls?.setGroup(v.group,v.mode,false)},
- tasks:()=>tasks,scope:()=>tasks.filter(t=>matchesFilters(t,false)&&presentationRegistry(effectiveTask(t),{...dateRange,archive:archiveScope,hideDone:$('#hide-done').checked})),mode:()=>mode,selection:()=>[...selectedIds],editing:()=>editing,
+ tasks:()=>tasks,scope:()=>tasks.filter(t=>matchesFilters(t,false)&&presentationRegistry(effectiveTask(t),{...dateRange,archive:archiveScope,hideDone:$('#hide-done').checked})),
+ scopeAll:()=>tasks.filter(t=>matchesFilters(t,false)&&presentationRegistry(effectiveTask(t),{...dateRange,archive:archiveScope,hideDone:false})),mode:()=>mode,selection:()=>[...selectedIds],editing:()=>editing,
  visible:()=>productivity?.sort(tasks.filter(isVisible))||tasks.filter(isVisible),unread:id=>inbox.get(id),
  render,setMode,clearFilters,openTask,saveDraft,submitTask,field,
  loaded:()=>DEMO||viewerState.status==='view-live'||syncState.status==='synced',

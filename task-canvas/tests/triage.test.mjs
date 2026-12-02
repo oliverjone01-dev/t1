@@ -36,3 +36,10 @@ test('overdue delta is rebuilt from deadlines, creation and closing dates (no sn
   assert.equal(overdueOn(tasks,'2026-12-01'),2);
   assert.equal(overdueDelta(tasks,today),1);
 });
+
+test('overdue delta uses Moscow days: a task closed at 01:30 MSK counts on that day (Feniks F2)',async()=>{
+  const {overdueOn}=await import('../public/productivity-model.mjs');
+  const t={id:'x',status:'Готово',due:'2026-11-25',closedAt:'2026-12-01T22:30:00Z'};
+  assert.equal(overdueOn([t],'2026-12-01'),1);
+  assert.equal(overdueOn([t],'2026-12-02'),0);
+});

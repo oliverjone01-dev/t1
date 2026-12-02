@@ -105,7 +105,7 @@ export function installProductivity(host) {
   const counts=focusCounts(host.scope?.()||host.tasks(),host.today(),personal.pins,id=>host.unread(id));
   for(const b of strip.querySelectorAll(':scope>[data-triage]')){const id=b.dataset.triage,n=counts[id]??0;tweenNumber(b.querySelector('b'),n);b.setAttribute('aria-pressed',String(focus===id));b.dataset.empty=String(!n&&id!=='all'&&focus!==id);b.classList.toggle('is-alert',id==='overdue'&&n>0)}
   // Overdue answers «лучше или хуже»: the change since yesterday, rebuilt from the data.
-  const over=strip.querySelector('[data-triage=overdue]');if(over){const d=overdueDelta(host.scope?.()||host.tasks(),host.today());let mark=over.querySelector('.triage-delta');if(!mark){mark=document.createElement('i');mark.className='triage-delta';over.append(mark)}mark.hidden=!d;mark.textContent=d>0?`+${d}`:String(d);mark.dataset.trend=d>0?'worse':'better';mark.title=`${d>0?'Больше':'Меньше'}, чем вчера: ${Math.abs(d)}`;over.setAttribute('aria-description',d?`со вчера ${d>0?'+':''}${d}`:'со вчера без изменений')}}
+  const over=strip.querySelector('[data-triage=overdue]');if(over){const d=overdueDelta(host.scopeAll?.()||host.scope?.()||host.tasks(),host.today());let mark=over.querySelector('.triage-delta');if(!mark){mark=document.createElement('i');mark.className='triage-delta';over.append(mark)}mark.hidden=!d;mark.textContent=d>0?`+${d}`:String(d);mark.dataset.trend=d>0?'worse':'better';mark.title=`${d>0?'Больше':'Меньше'}, чем вчера: ${Math.abs(d)}`;over.setAttribute('aria-description',d?`со вчера ${d>0?'+':''}${d}`:'со вчера без изменений')}}
  function render(){
   renderTriage();
   $('#focus-filter').value=focus;$('#list-sort').value=sort;

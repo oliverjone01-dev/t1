@@ -1,41 +1,41 @@
 {
  "domain": "glass-memory.ru",
- "measured": "2026-11-17",
+ "measured": "2026-12-01",
  "visibility": 2,
- "ai_answers": 8,
- "keywords_total": 597,
- "top1": 8,
+ "ai_answers": 14,
+ "keywords_total": 610,
+ "top1": 6,
  "top3": 15,
- "top10": 60,
- "top50": 597,
+ "top10": 57,
+ "top50": 610,
  "top_pages": [
   {
    "url": "/products/loft-mebel/mebel-loft-iz-profilnoj-trubyi-i-dereva",
-   "keywords_top50": 59
+   "keywords_top50": 60
   },
   {
    "url": "/products/ritual-products/foto-iz-stekla",
-   "keywords_top50": 34
-  },
-  {
-   "url": "/products/art/polki-iz-stekla",
-   "keywords_top50": 25
+   "keywords_top50": 35
   },
   {
    "url": "/",
-   "keywords_top50": 25
+   "keywords_top50": 32
   },
   {
    "url": "/products/ritual-products/pamyatniki-iz-stekla",
-   "keywords_top50": 22
-  },
-  {
-   "url": "/products/loft-mebel/polki-loft-iz-trub",
-   "keywords_top50": 19
+   "keywords_top50": 23
   },
   {
    "url": "/products/loft-mebel/peregorodki-iz-metalla",
-   "keywords_top50": 17
+   "keywords_top50": 20
+  },
+  {
+   "url": "/products/art/polki-iz-stekla",
+   "keywords_top50": 19
+  },
+  {
+   "url": "/products/loft-mebel/polki-loft-iz-trub",
+   "keywords_top50": 18
   },
   {
    "url": "/konstruktor-pamyatnikov",
@@ -43,11 +43,11 @@
   },
   {
    "url": "/products/loft-mebel/sadovaya-mebel-v-stile-loft",
-   "keywords_top50": 16
+   "keywords_top50": 17
   },
   {
    "url": "/products/loft-mebel/opora-dlya-stola-loft",
-   "keywords_top50": 14
+   "keywords_top50": 16
   }
  ],
  "ad_keywords": [
@@ -74,24 +74,19 @@
   {
    "domain": "promsteklo.com",
    "common_ad_keywords": 4,
-   "ads_count": 64,
-   "ad_keywords_count": 145,
-   "visibility": 20
+   "ads_count": 69,
+   "ad_keywords_count": 161,
+   "visibility": 19
   },
   {
    "domain": "pamiatniky.ru",
    "common_ad_keywords": 3,
-   "ads_count": 348,
-   "ad_keywords_count": 1779,
-   "visibility": 13
+   "ads_count": 421,
+   "ad_keywords_count": 2031,
+   "visibility": 12
   }
  ],
  "history": [
-  {
-   "date": "2026-07-10",
-   "visibility": 2,
-   "top10": 37
-  },
   {
    "date": "2026-07-11",
    "visibility": 2,
@@ -361,6 +356,36 @@
    "date": "2026-11-17",
    "visibility": 2,
    "top10": 60
+  },
+  {
+   "date": "2026-11-22",
+   "visibility": 2,
+   "top10": 60
+  },
+  {
+   "date": "2026-11-23",
+   "visibility": 2,
+   "top10": 60
+  },
+  {
+   "date": "2026-11-27",
+   "visibility": 2,
+   "top10": 60
+  },
+  {
+   "date": "2026-11-29",
+   "visibility": 2,
+   "top10": 60
+  },
+  {
+   "date": "2026-11-30",
+   "visibility": 2,
+   "top10": 60
+  },
+  {
+   "date": "2026-12-01",
+   "visibility": 2,
+   "top10": 57
   }
  ],
  "keywords": [
@@ -368,6 +393,12 @@
    "phrase": "кладбище московская славянка",
    "pos": null,
    "freq": 183,
+   "url": ""
+  },
+  {
+   "phrase": "всеволожское кладбище",
+   "pos": null,
+   "freq": 1168,
    "url": ""
   },
   {
@@ -539,6 +570,12 @@
    "url": ""
   },
   {
+   "phrase": "размер брусчатки",
+   "pos": null,
+   "freq": 5929,
+   "url": ""
+  },
+  {
    "phrase": "мебель из металла и стекла",
    "pos": null,
    "freq": 32,
@@ -569,6 +606,18 @@
    "url": ""
   },
   {
+   "phrase": "большеохтинское кладбище адрес",
+   "pos": null,
+   "freq": 97,
+   "url": ""
+  },
+  {
+   "phrase": "муринское кладбище официальный сайт",
+   "pos": null,
+   "freq": 37,
+   "url": ""
+  },
+  {
    "phrase": "изготовление стеклянных полок на заказ",
    "pos": null,
    "freq": 48,
@@ -593,12 +642,6 @@
    "url": ""
   },
   {
-   "phrase": "мебель из металла и дерева",
-   "pos": null,
-   "freq": 1047,
-   "url": ""
-  },
-  {
    "phrase": "серафимовское кладбище часы работы",
    "pos": null,
    "freq": 132,
@@ -614,6 +657,12 @@
    "phrase": "стеклянные полки фото",
    "pos": null,
    "freq": 189,
+   "url": ""
+  },
+  {
+   "phrase": "установка памятника",
+   "pos": null,
+   "freq": 40324,
    "url": ""
   },
   {
@@ -695,15 +744,27 @@
    "url": ""
   },
   {
-   "phrase": "серафимовское кладбище в санкт петербурге",
+   "phrase": "рамка для зеркала",
    "pos": null,
-   "freq": 1189,
+   "freq": 6092,
    "url": ""
   },
   {
-   "phrase": "волковское кладбище санкт петербург",
+   "phrase": "виды брусчатки",
    "pos": null,
-   "freq": 1319,
+   "freq": 2426,
+   "url": ""
+  },
+  {
+   "phrase": "памятник на могиле жанны фриске фото",
+   "pos": null,
+   "freq": 1,
+   "url": ""
+  },
+  {
+   "phrase": "серафимовское кладбище в санкт петербурге",
+   "pos": null,
+   "freq": 1189,
    "url": ""
   },
   {
@@ -728,6 +789,12 @@
    "phrase": "виды надгробий",
    "pos": null,
    "freq": 725,
+   "url": ""
+  },
+  {
+   "phrase": "габбро украина",
+   "pos": null,
+   "freq": 9,
    "url": ""
   },
   {
@@ -806,6 +873,12 @@
    "phrase": "установка надгробных памятников",
    "pos": null,
    "freq": 409,
+   "url": ""
+  },
+  {
+   "phrase": "колпинское городское кладбище",
+   "pos": null,
+   "freq": 190,
    "url": ""
   },
   {
@@ -915,133 +988,91 @@
    "pos": null,
    "freq": 51,
    "url": ""
-  },
-  {
-   "phrase": "рама для стекла",
-   "pos": null,
-   "freq": 3743,
-   "url": ""
-  },
-  {
-   "phrase": "франшиза производства мебели",
-   "pos": null,
-   "freq": 10,
-   "url": ""
-  },
-  {
-   "phrase": "статуи из стекла",
-   "pos": null,
-   "freq": 78,
-   "url": ""
-  },
-  {
-   "phrase": "какие бывают памятники на могилу",
-   "pos": null,
-   "freq": 536,
-   "url": ""
-  },
-  {
-   "phrase": "память памятники",
-   "pos": null,
-   "freq": 7669,
-   "url": ""
-  },
-  {
-   "phrase": "мрамор радиоактивен или нет",
-   "pos": null,
-   "freq": 26,
-   "url": ""
-  },
-  {
-   "phrase": "печать фото на памятник",
-   "pos": null,
-   "freq": 230,
-   "url": ""
-  },
-  {
-   "phrase": "для чего кладут камень на могилу",
-   "pos": null,
-   "freq": 35,
-   "url": ""
   }
  ],
  "competitors": [
   {
-   "domain": "m.avito.ru",
-   "visibility": 2333297,
-   "common_keywords": 438,
-   "delta_visibility": -13.7
+   "domain": "livemaster.ru",
+   "visibility": 79494,
+   "common_keywords": 316,
+   "delta_visibility": -2
   },
   {
    "domain": "wildberries.ru",
-   "visibility": 1868206,
-   "common_keywords": 309,
-   "delta_visibility": 1.8
+   "visibility": 2077755,
+   "common_keywords": 313,
+   "delta_visibility": 2.7
   },
   {
-   "domain": "ozon.ru",
-   "visibility": 3226457,
-   "common_keywords": 300,
-   "delta_visibility": -3.7
-  },
-  {
-   "domain": "market.yandex.ru",
-   "visibility": 1098589,
-   "common_keywords": 296,
-   "delta_visibility": -4.7
-  },
-  {
-   "domain": "dzen.ru",
-   "visibility": 4693413,
-   "common_keywords": 207,
-   "delta_visibility": 7.9
-  },
-  {
-   "domain": "vseinstrumenti.ru",
-   "visibility": 535212,
-   "common_keywords": 164,
-   "delta_visibility": -1.5
-  },
-  {
-   "domain": "glassphoto.ru",
-   "visibility": 9,
-   "common_keywords": 13,
-   "delta_visibility": 28.6
-  },
-  {
-   "domain": "pqd.ru",
-   "visibility": 1029,
-   "common_keywords": 10,
-   "delta_visibility": 3
-  },
-  {
-   "domain": "livemaster.ru",
-   "visibility": 79288,
-   "common_keywords": 9,
-   "delta_visibility": -3.9
-  },
-  {
-   "domain": "grad-ex.ru",
-   "visibility": 56,
-   "common_keywords": 8,
-   "delta_visibility": -13.8
-  },
-  {
-   "domain": "talkingstone.ru",
-   "visibility": 495,
-   "common_keywords": 8,
-   "delta_visibility": 0.8
+   "domain": "lemanapro.ru",
+   "visibility": 439957,
+   "common_keywords": 233,
+   "delta_visibility": -2.2
   },
   {
    "domain": "ru.pinterest.com",
-   "visibility": 858587,
-   "common_keywords": 8,
-   "delta_visibility": 1.5
+   "visibility": 834047,
+   "common_keywords": 174,
+   "delta_visibility": 0.8
   },
   {
    "domain": "uslugi.yandex.ru",
-   "visibility": 502384,
-   "common_keywords": 7,
+   "visibility": 501799,
+   "common_keywords": 169,
+   "delta_visibility": -0.2
+  },
+  {
+   "domain": "m.avito.ru",
+   "visibility": 2361671,
+   "common_keywords": 17,
+   "delta_visibility": 0.5
+  },
+  {
+   "domain": "postament.ru",
+   "visibility": 1950,
+   "common_keywords": 15,
+   "delta_visibility": -0.6
+  },
+  {
+   "domain": "yandex.ru",
+   "visibility": 10053305,
+   "common_keywords": 14,
+   "delta_visibility": -0.2
+  },
+  {
+   "domain": "nisp.ru",
+   "visibility": 449,
+   "common_keywords": 13,
+   "delta_visibility": 4.4
+  },
+  {
+   "domain": "dzen.ru",
+   "visibility": 4271469,
+   "common_keywords": 11,
+   "delta_visibility": -0.1
+  },
+  {
+   "domain": "vk.ru",
+   "visibility": 5776401,
+   "common_keywords": 9,
+   "delta_visibility": -0.1
+  },
+  {
+   "domain": "pqd.ru",
+   "visibility": 1021,
+   "common_keywords": 9,
+   "delta_visibility": 0
+  },
+  {
+   "domain": "kp.ru",
+   "visibility": 398036,
+   "common_keywords": 8,
+   "delta_visibility": 0
+  },
+  {
+   "domain": "gazetametro.ru",
+   "visibility": 4478,
+   "common_keywords": 8,
    "delta_visibility": 0
   },
   {
@@ -1049,26 +1080,11 @@
    "visibility": 0,
    "common_keywords": 7,
    "delta_visibility": 0
-  },
-  {
-   "domain": "centrgranita.ru",
-   "visibility": 39,
-   "common_keywords": 6,
-   "delta_visibility": 0
   }
  ],
  "deltas": {
   "dropped_top10": [],
   "entered_top10": [],
-  "competitor_up": [
-   {
-    "domain": "dzen.ru",
-    "delta": 7.9
-   },
-   {
-    "domain": "glassphoto.ru",
-    "delta": 28.6
-   }
-  ]
+  "competitor_up": []
  }
 }

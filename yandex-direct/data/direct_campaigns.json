@@ -1,15 +1,15 @@
 {
- "dateFrom": "2026-10-20",
- "dateTo": "2026-11-18",
- "generated_at": "2026-11-19T15:47:12.790Z",
+ "dateFrom": "2026-11-02",
+ "dateTo": "2026-12-01",
+ "generated_at": "2026-12-02T02:39:18.217Z",
  "totals": {
   "campaigns": 35,
   "active": 6,
   "moderation": 29,
-  "spend": 196388.68,
-  "clicks": 3105,
-  "impressions": 228083,
-  "conversions": 2205
+  "spend": 188583.53,
+  "clicks": 2960,
+  "impressions": 219339,
+  "conversions": 2008
  },
  "campaigns": [
   {
@@ -464,12 +464,12 @@
    "start": "2026-07-19",
    "dailyBudget": null,
    "strategy": "AVERAGE_CPC",
-   "imp": 2293,
-   "clicks": 171,
-   "ctr": 7.46,
-   "cpc": 157.02,
-   "spend": 26850.65,
-   "conv": 150
+   "imp": 2006,
+   "clicks": 168,
+   "ctr": 8.37,
+   "cpc": 160.71,
+   "spend": 26999.31,
+   "conv": 141
   },
   {
    "id": 712877517,
@@ -481,12 +481,12 @@
    "start": "2026-07-19",
    "dailyBudget": null,
    "strategy": "AVERAGE_CPC",
-   "imp": 2481,
-   "clicks": 178,
-   "ctr": 7.17,
-   "cpc": 151.1,
-   "spend": 26895.79,
-   "conv": 156
+   "imp": 2563,
+   "clicks": 183,
+   "ctr": 7.14,
+   "cpc": 158.26,
+   "spend": 28960.99,
+   "conv": 160
   },
   {
    "id": 712877525,
@@ -498,12 +498,12 @@
    "start": "2026-07-19",
    "dailyBudget": null,
    "strategy": "AVERAGE_CPC",
-   "imp": 3112,
-   "clicks": 335,
-   "ctr": 10.76,
-   "cpc": 111.63,
-   "spend": 37397.32,
-   "conv": 286
+   "imp": 2982,
+   "clicks": 309,
+   "ctr": 10.36,
+   "cpc": 112.98,
+   "spend": 34909.68,
+   "conv": 259
   },
   {
    "id": 712877530,
@@ -566,12 +566,12 @@
    "start": "2026-08-12",
    "dailyBudget": null,
    "strategy": "SERVING_OFF",
-   "imp": 48789,
-   "clicks": 268,
-   "ctr": 0.55,
-   "cpc": 76.54,
-   "spend": 20512.96,
-   "conv": 88
+   "imp": 49589,
+   "clicks": 352,
+   "ctr": 0.71,
+   "cpc": 65.79,
+   "spend": 23156.41,
+   "conv": 109
   },
   {
    "id": 713589837,
@@ -583,16 +583,16 @@
    "start": "2026-08-16",
    "dailyBudget": null,
    "strategy": "SERVING_OFF",
-   "imp": 56748,
-   "clicks": 531,
-   "ctr": 0.94,
-   "cpc": 69.39,
-   "spend": 36846.96,
-   "conv": 310
+   "imp": 56221,
+   "clicks": 522,
+   "ctr": 0.93,
+   "cpc": 69.57,
+   "spend": 36317.46,
+   "conv": 302
   },
   {
    "id": 714445486,
-   "name": "[На заказ] Перегородки | РСЯ - МОБ | НБ=8т.р. | CPA=250 |",
+   "name": "[На заказ] Перегородки | РСЯ - МОБ | НБ=8т.р. | CPA=120 |",
    "type": "TEXT_CAMPAIGN",
    "status": "ACCEPTED",
    "state": "ON",
@@ -600,12 +600,12 @@
    "start": "2026-09-15",
    "dailyBudget": null,
    "strategy": "SERVING_OFF",
-   "imp": 114660,
-   "clicks": 1622,
-   "ctr": 1.41,
-   "cpc": 29.52,
-   "spend": 47885,
-   "conv": 1215
+   "imp": 105978,
+   "clicks": 1426,
+   "ctr": 1.35,
+   "cpc": 26.82,
+   "spend": 38239.68,
+   "conv": 1037
   }
  ]
 }

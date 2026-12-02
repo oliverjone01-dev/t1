@@ -1,5 +1,5 @@
-import {SHEET_ID,TAB_ID,TELEGRAM_TAB_ID,decodeSheet,combineSheets} from './sync-model.mjs?rev=20261202-speed-22';
-import {readModeControl} from './storage-mode.mjs?rev=20261202-speed-22';
+import {SHEET_ID,TAB_ID,TELEGRAM_TAB_ID,decodeSheet,combineSheets} from './sync-model.mjs?rev=20261203-speed-23';
+import {readModeControl} from './storage-mode.mjs?rev=20261203-speed-23';
 // CSV export retains minority cell types, blank rows, multiline text and literal
 // JSON. Visualization queries infer column types and can silently drop values.
 export function parseCsv(text){
@@ -50,13 +50,18 @@ export class SheetViewer {
  async start(){this.stop();this.running=true;this.onState({status:'view-loading'});return this.poll()}
  stop(){this.generation++;this.running=false;this.cancel(this.timer)}
  async poll(){
-  if(!this.running||this.busy)return;this.busy=true;const gen=this.generation;
+  if(!this.running||this.busy===this.generation)return;
+  const gen=this.generation;
+  this.busy=gen;
   try{
    const value=this.initial||await this.api.read();this.initial=null;if(gen!==this.generation)return;
    this.onControl(value.control);
    this.onData(value.board,{fromCache:false,source:{status:'synced',checkedAt:value.checkedAt}});
    this.onState({status:'view-live',source:{status:'synced',checkedAt:value.checkedAt},background:{provider:'sheets-direct'}});
   }catch(error){if(gen===this.generation)this.onState({status:'view-error',message:error.message})}
-  finally{this.busy=false;if(this.running&&gen===this.generation)this.timer=this.schedule(()=>this.poll(),30000)}
+  finally{
+   if(this.busy===gen)this.busy=false;
+   if(this.running&&gen===this.generation)this.timer=this.schedule(()=>this.poll(),30000);
+  }
  }
 }

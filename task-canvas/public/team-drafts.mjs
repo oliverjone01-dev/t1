@@ -2,7 +2,7 @@ import {
   DraftStore,
   editorValues,
   EDIT_FIELDS,
-} from "./editor.mjs?rev=20261202-speed-22";
+} from "./editor.mjs?rev=20261203-speed-23";
 // Every page owns its draft slot. Reloaded and sibling-page variants remain recoverable.
 export class TeamDraftStore {
   constructor(storage, prefix, writer = crypto.randomUUID()) {

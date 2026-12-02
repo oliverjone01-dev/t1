@@ -369,6 +369,7 @@ describe("planBlock", () => {
     writeFileSync(f('cabinet_capture.json'),JSON.stringify(input));
     const partial=pd(planBlock('2026-10-17',f)!.js);
     expect(partial.ser[0].views[i]).toBe(100);expect(partial.ser[0].pos[i]).toBeNull();
+    expect(partial.partial).toBeNull();
   });
   it('shows current native day in plan charts while closed facts remain unchanged',()=>{
     const f=fixture(),before=pd(planBlock('2026-10-29',f)!.js);

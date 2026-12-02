@@ -2,7 +2,7 @@
   "domain": "glasstroy.ru",
   "report": "dashboard",
   "db": "msk",
-  "measured": "2026-11-16T10:10:43.347Z",
+  "measured": "2026-11-30T12:12:54.510Z",
   "url": "https://api.keys.so/report/simple/domain_dashboard?base=msk&domain=glasstroy.ru",
   "data": {
     "id": 30202337,
@@ -12,89 +12,89 @@
       {
         "did": 262623812,
         "name": "dzen.ru",
-        "cnt": 5099,
-        "it50": 49686252,
-        "vis": 5003373,
-        "perc": 0.01026239612518972
+        "cnt": 5053,
+        "it50": 49736815,
+        "vis": 4274389,
+        "perc": 0.010159476436116787
       },
       {
         "did": 30654137,
         "name": "m.avito.ru",
-        "cnt": 4592,
-        "it50": 20668494,
-        "vis": 2319777,
-        "perc": 0.02221739039138507
+        "cnt": 4566,
+        "it50": 20760786,
+        "vis": 2349642,
+        "perc": 0.021993386955580584
       },
       {
         "did": 30695597,
         "name": "m.youtube.com",
-        "cnt": 3796,
-        "it50": 50279585,
-        "vis": 3523352,
-        "perc": 0.007549783873514469
+        "cnt": 3772,
+        "it50": 50293221,
+        "vis": 3330713,
+        "perc": 0.00750001675176064
       },
       {
         "did": 29917497,
         "name": "market.yandex.ru",
-        "cnt": 3005,
-        "it50": 17551679,
-        "vis": 1188553,
-        "perc": 0.017120869177245094
-      },
-      {
-        "did": 29918164,
-        "name": "yandex.ru",
-        "cnt": 2988,
-        "it50": 47111823,
-        "vis": 10197334,
-        "perc": 0.006342356991789514
+        "cnt": 2996,
+        "it50": 17535811,
+        "vis": 1146679,
+        "perc": 0.01708503815420912
       },
       {
         "did": 37692261,
         "name": "m-strana.ru",
-        "cnt": 2959,
-        "it50": 1422290,
-        "vis": 18960,
-        "perc": 0.2080447728662931
+        "cnt": 2967,
+        "it50": 1432533,
+        "vis": 16201,
+        "perc": 0.20711564759764697
+      },
+      {
+        "did": 29918164,
+        "name": "yandex.ru",
+        "cnt": 2950,
+        "it50": 47017435,
+        "vis": 10075343,
+        "perc": 0.0062742682581472175
       },
       {
         "did": 374680290,
         "name": "lemanapro.ru",
-        "cnt": 2892,
-        "it50": 3099943,
-        "vis": 387452,
-        "perc": 0.09329203795037522
+        "cnt": 2859,
+        "it50": 3080673,
+        "vis": 449791,
+        "perc": 0.09280439696131332
       },
       {
         "did": 31079457,
         "name": "vk.ru",
-        "cnt": 2514,
-        "it50": 49579338,
-        "vis": 6159294,
-        "perc": 0.005070660685304027
+        "cnt": 2536,
+        "it50": 50000409,
+        "vis": 5782150,
+        "perc": 0.005071958511379377
       },
       {
         "did": 29918353,
         "name": "ozon.ru",
-        "cnt": 2186,
-        "it50": 18848864,
-        "vis": 3480390,
-        "perc": 0.011597515903345686
+        "cnt": 2156,
+        "it50": 18908634,
+        "vis": 3140166,
+        "perc": 0.011402198593510245
       },
       {
         "did": 30015208,
         "name": "ivd.ru",
         "cnt": 2136,
-        "it50": 883544,
-        "vis": 13623,
-        "perc": 0.24175366478636037
+        "it50": 882081,
+        "vis": 12425,
+        "perc": 0.24215463205760016
       }
     ],
-    "it1": 228,
-    "it3": 625,
-    "it5": 1040,
-    "it10": 2225,
-    "it50": 9637,
+    "it1": 230,
+    "it3": 616,
+    "it5": 1033,
+    "it10": 2198,
+    "it50": 9544,
     "childsCount": 1,
     "keys": [
       {
@@ -158,38 +158,38 @@
         "wsk": 72
       }
     ],
-    "topkeys": 42897,
+    "topkeys": 43316,
     "pages": [
       {
-        "it50": 315,
+        "it50": 310,
         "url": "/"
       },
       {
-        "it50": 256,
+        "it50": 257,
         "url": "/perila-i-poruchni/vysota-poruchney-i-peril-lestnicy-normy-gost-i-snip"
       },
       {
-        "it50": 253,
+        "it50": 245,
         "url": "/dushevye-ograzhdeniya-i-kabiny/dizayn-vannoy-komnaty-s-dushevoy-kabinoy"
       },
       {
-        "it50": 191,
+        "it50": 188,
         "url": "/dushevye-ograzhdeniya-i-kabiny/razmery-dushevykh-kabin-kak-vybrat-gabarity-dlya-komfortnogo-dusha"
       },
       {
-        "it50": 190,
+        "it50": 186,
         "url": "/fasadnoe-osteklenie/zasteklennye-verandy-i-terrasy-v-chastnom-dome"
       },
       {
-        "it50": 185,
+        "it50": 181,
         "url": "/ofisnye-peregorodki/montazh-karkasa-peregorodok-iz-profiley-dlya-gipsokartona"
       },
       {
-        "it50": 143,
+        "it50": 136,
         "url": "/steklyannye-dveri-dlya-doma/vkhodnaya-gruppa-dlya-chastnogo-doma"
       },
       {
-        "it50": 126,
+        "it50": 128,
         "url": "/glass-doors-for-houses/zerkalnye-dveri-po-fen-shuy-kak-pravilno-ispolzovat-v-zerkalnye-poverhnosti"
       },
       {
@@ -201,18 +201,18 @@
         "url": "/steklyannye-dveri-dlya-doma/dver-v-parnuyu-razmery"
       }
     ],
-    "pagesinindex": 1186,
-    "vis": 134,
-    "topvis": 52665,
+    "pagesinindex": 1188,
+    "vis": 133,
+    "topvis": 52852,
     "adconcs": [
       {
         "did": 29969733,
         "name": "ofimall.ru",
         "cnt": 11,
-        "it50": 2317,
-        "vis": 9,
-        "adkeyscnt": 2528,
-        "adscnt": 389
+        "it50": 2277,
+        "vis": 12,
+        "adkeyscnt": 3111,
+        "adscnt": 407
       }
     ],
     "adkeys": [
@@ -395,11 +395,11 @@
       },
       {
         "facts": "",
-        "header": "Стеклянные перегородки и стеклянные двери от производителя в Москве",
-        "id": 4043665282,
+        "header": "Стеклянные перегородки в Москве от производителя!",
+        "id": 268521267,
         "keyscnt": 1,
         "links": "Гарантия качества, Сроков, Скидки до 30%, Замеры бесплатно",
-        "txt": "Двойные звукоизоляционные стеклянные перегородки для офиса. Зонирование пространства с помощью каркасных стеклянных перегородок в офисе."
+        "txt": "Перегородки стеклянные в Москве под ключ. От 2200 р/м2. Скидка 30% от 100м2.Заходите!"
       },
       {
         "facts": "",
@@ -628,16 +628,16 @@
         "aiCnt": 1247
       },
       "2026.11": {
-        "it1": 228,
-        "it3": 625,
-        "it5": 1040,
-        "it10": 2225,
-        "it50": 9637,
-        "pagesInIndex": 1186,
+        "it1": 230,
+        "it3": 616,
+        "it5": 1033,
+        "it10": 2198,
+        "it50": 9544,
+        "pagesInIndex": 1188,
         "adsCount": 11,
         "adKeysCount": 12,
-        "visAvg": 134,
-        "aiCnt": 993
+        "visAvg": 133,
+        "aiCnt": 1233
       }
     },
     "linksHistory": {
@@ -768,14 +768,14 @@
         1344
       ],
       "2026.11": [
-        3692,
-        29230,
+        3662,
+        30335,
         488,
         25,
-        1314
+        1306
       ]
     },
-    "aiAnswersCnt": 993,
+    "aiAnswersCnt": 1233,
     "aiState": 0,
     "dr": 26,
     "iconUrl": "https://keys-so-domain-icons.keys.so/domain-icons/4ff777aadedf2ca6a84ac6266ef9ca9fec6258c3137399ffb2e6028eca34ebaf.png",

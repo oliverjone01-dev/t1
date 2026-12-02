@@ -1,32 +1,32 @@
-import {installGroupedBoard} from './grouped-board.mjs?rev=20261202-speed-22';
-import {installDisplayControls} from './display-controls.mjs?rev=20261202-speed-22';
-import {taskSections,effectiveGroup,canReorderPresentation,reconcileRegistry,terminalRegistry,presentationRegistry} from './display-model.mjs?rev=20261202-speed-22';
-import {googleStatusLabel,sheetFailureStatus,connectionAction} from './sync-indicator.mjs?rev=20261202-speed-22';
-import {installThemeToggle} from './appearance.mjs?rev=20261202-speed-22';
-import {workProgress,installExecutionControls} from './work-progress.mjs?rev=20261202-speed-22';
-import {installBoardZoom} from './board-zoom.mjs?rev=20261202-speed-22';
-import {installQuickMenu} from './quick-menu.mjs?rev=20261202-speed-22';
-import {installEditorLayout} from './editor-layout.mjs?rev=20261202-speed-22';
-import {installDropDock} from './drop-dock.mjs?rev=20261202-speed-22';
-import {revertRecord,invert} from './undo-model.mjs?rev=20261202-speed-22';
-import {installCardPeek} from './card-peek.mjs?rev=20261202-speed-22';
-import {withTransition,tweenNumber,installSlidingPill,installPointerGlow} from './motion.mjs?rev=20261202-speed-22';
-import {installSpeedKeys} from './speed-keys.mjs?rev=20261202-speed-22';
-import {installCmoShell} from './cmo-shell.mjs?rev=20261202-speed-22';
-import {installRangePicker} from './range-picker.mjs?rev=20261202-speed-22';
-import {createdDay,overlapsRange} from './task-dates.mjs?rev=20261202-speed-22';
-import {installPriorityEditor,editorBlocksSync} from './priority-editor.mjs?rev=20261202-speed-22';
-import {installGantt} from './gantt.mjs?rev=20261202-speed-22';
-import {statusBadge,installQuickControls} from './quick-controls.mjs?rev=20261202-speed-22';
-import {temperature,trackStatus,inWeek,weekStart,observedTask,registryMatch} from './task-signals.mjs?rev=20261202-speed-22';
-import {installPlanningDrag} from './planning-drag.mjs?rev=20261202-speed-22';
-import {Directory} from './directory.mjs?rev=20261202-speed-22';
-import {installCalendar} from './calendar.mjs?rev=20261202-speed-22';
-import {installProductivity} from './productivity.mjs?rev=20261202-speed-22';
-import {PublicSheetsApi,SheetViewer} from './sheet-viewer.mjs?rev=20261202-speed-22';
-import {MODES,MODE_OWNER,LEGACY_CONTROL,modePending} from './storage-mode.mjs?rev=20261202-speed-22';
-import {renderBoard} from './board-ui.mjs?rev=20261202-speed-22';
-import {ordered,reorderTasks,orderKey} from './order.mjs?rev=20261202-speed-22';
+import {installGroupedBoard} from './grouped-board.mjs?rev=20261203-speed-23';
+import {installDisplayControls} from './display-controls.mjs?rev=20261203-speed-23';
+import {taskSections,effectiveGroup,canReorderPresentation,reconcileRegistry,terminalRegistry,presentationRegistry} from './display-model.mjs?rev=20261203-speed-23';
+import {googleStatusLabel,sheetFailureStatus,connectionAction} from './sync-indicator.mjs?rev=20261203-speed-23';
+import {installThemeToggle} from './appearance.mjs?rev=20261203-speed-23';
+import {workProgress,installExecutionControls} from './work-progress.mjs?rev=20261203-speed-23';
+import {installBoardZoom} from './board-zoom.mjs?rev=20261203-speed-23';
+import {installQuickMenu} from './quick-menu.mjs?rev=20261203-speed-23';
+import {installEditorLayout} from './editor-layout.mjs?rev=20261203-speed-23';
+import {installDropDock} from './drop-dock.mjs?rev=20261203-speed-23';
+import {revertRecord,invert} from './undo-model.mjs?rev=20261203-speed-23';
+import {installCardPeek} from './card-peek.mjs?rev=20261203-speed-23';
+import {withTransition,tweenNumber,installSlidingPill,installPointerGlow} from './motion.mjs?rev=20261203-speed-23';
+import {installSpeedKeys} from './speed-keys.mjs?rev=20261203-speed-23';
+import {installCmoShell} from './cmo-shell.mjs?rev=20261203-speed-23';
+import {installRangePicker} from './range-picker.mjs?rev=20261203-speed-23';
+import {createdDay,overlapsRange} from './task-dates.mjs?rev=20261203-speed-23';
+import {installPriorityEditor,editorBlocksSync} from './priority-editor.mjs?rev=20261203-speed-23';
+import {installGantt} from './gantt.mjs?rev=20261203-speed-23';
+import {statusBadge,installQuickControls} from './quick-controls.mjs?rev=20261203-speed-23';
+import {temperature,trackStatus,inWeek,weekStart,observedTask,registryMatch} from './task-signals.mjs?rev=20261203-speed-23';
+import {installPlanningDrag} from './planning-drag.mjs?rev=20261203-speed-23';
+import {Directory} from './directory.mjs?rev=20261203-speed-23';
+import {installCalendar} from './calendar.mjs?rev=20261203-speed-23';
+import {installProductivity} from './productivity.mjs?rev=20261203-speed-23';
+import {PublicSheetsApi,SheetViewer} from './sheet-viewer.mjs?rev=20261203-speed-23';
+import {MODES,MODE_OWNER,LEGACY_CONTROL,modePending,readModeControl} from './storage-mode.mjs?rev=20261203-speed-23';
+import {renderBoard} from './board-ui.mjs?rev=20261203-speed-23';
+import {ordered,reorderTasks,orderKey} from './order.mjs?rev=20261203-speed-23';
 import {
   QUADRANTS,
   CARD,
@@ -41,20 +41,20 @@ import {
   dropTarget,
   fitCamera,
   importBoard,parseDelimited,
-} from "./model.mjs?rev=20261202-speed-22";
-import { SyncEngine } from "./sync-engine.mjs?rev=20261202-speed-22";
-import { TeamSyncEngine } from "./team-engine.mjs?rev=20261202-speed-22";
-import { TeamDraftStore } from "./team-drafts.mjs?rev=20261202-speed-22";
-import { BoardViewer } from "./board-viewer.mjs?rev=20261202-speed-22";
-import { remoteChanges } from "./changes.mjs?rev=20261202-speed-22";
-import { TeamApi } from "./team-api.mjs?rev=20261202-speed-22";
-import { TeamSourceBridge } from "./team-source.mjs?rev=20261202-speed-22";
-import { GROUP_NAMES, groupValue } from "./team-model.mjs?rev=20261202-speed-22";
-import { GoogleAuth } from "./google-auth.mjs?rev=20261202-speed-22";
-import { SheetsApi, DirectSheetsApi } from "./sheets-api.mjs?rev=20261202-speed-22";
-import { FIELD_NAMES, comparable, mergeBoards } from "./sync-model.mjs?rev=20261202-speed-22";
-import { dataSignature, writeBoard } from "./storage.mjs?rev=20261202-speed-22";
-import { ChangeInbox, CHANGE_FIELDS } from "./changes.mjs?rev=20261202-speed-22";
+} from "./model.mjs?rev=20261203-speed-23";
+import { SyncEngine } from "./sync-engine.mjs?rev=20261203-speed-23";
+import { TeamSyncEngine } from "./team-engine.mjs?rev=20261203-speed-23";
+import { TeamDraftStore } from "./team-drafts.mjs?rev=20261203-speed-23";
+import { BoardViewer } from "./board-viewer.mjs?rev=20261203-speed-23";
+import { remoteChanges } from "./changes.mjs?rev=20261203-speed-23";
+import { TeamApi } from "./team-api.mjs?rev=20261203-speed-23";
+import { TeamSourceBridge } from "./team-source.mjs?rev=20261203-speed-23";
+import { GROUP_NAMES, groupValue } from "./team-model.mjs?rev=20261203-speed-23";
+import { GoogleAuth } from "./google-auth.mjs?rev=20261203-speed-23";
+import { SheetsApi, DirectSheetsApi } from "./sheets-api.mjs?rev=20261203-speed-23";
+import { FIELD_NAMES, comparable, mergeBoards } from "./sync-model.mjs?rev=20261203-speed-23";
+import { dataSignature, writeBoard, recoverBoard } from "./storage.mjs?rev=20261203-speed-23";
+import { ChangeInbox, CHANGE_FIELDS } from "./changes.mjs?rev=20261203-speed-23";
 import {
   DraftStore,
   EDIT_FIELDS,
@@ -62,8 +62,8 @@ import {
   resumeDraft,
   editConflicts,
   planEdit,
-} from "./editor.mjs?rev=20261202-speed-22";
-import { parseAssignee } from "./people.mjs?rev=20261202-speed-22";
+} from "./editor.mjs?rev=20261203-speed-23";
+import { parseAssignee } from "./people.mjs?rev=20261203-speed-23";
 import {
   matchesTask,
   matchesWords,
@@ -72,11 +72,18 @@ import {
   importSummary,
   demoTasks,
   synchronizationHint,
-} from "./ui-model.mjs?rev=20261202-speed-22";
-import { icon } from "./icons.mjs?rev=20261202-speed-22";
+} from "./ui-model.mjs?rev=20261203-speed-23";
+import { icon } from "./icons.mjs?rev=20261203-speed-23";
 const $ = (selector) => document.querySelector(selector),
   $$ = (selector) => [...document.querySelectorAll(selector)];
-const DEMO = new URLSearchParams(location.search).get("demo") === "1";
+const linkedParams = new URLSearchParams(location.search);
+const DEMO = linkedParams.get("demo") === "1";
+const reportEditor = document.documentElement.dataset.reportEditor === "true";
+const linkedTask = linkedParams.get("task");
+let reportEditorResult = "closed", reportEditorFlushing = false;
+function notifyReportEditor(state) {
+  if (reportEditor) window.parent.postMessage({type:"gengroup:report-editor",taskId:linkedTask,state},location.origin);
+}
 const MODE_KEY='gengroup.task-canvas.storage-mode.v1';
 const publicSheets=new PublicSheetsApi();
 let modeBootstrap=null,storageControl=structuredClone(LEGACY_CONTROL),modeReadError='';
@@ -249,9 +256,10 @@ let preferences = cleanPreferences(null),
   changesSignature = "",
   connectionAttempt = 0,
   connecting = false;
+let storedEditorRaw = null;
 try {
-  const raw =
-    storage.getItem(STORAGE) ||
+  storedEditorRaw = storage.getItem(STORAGE);
+  const raw = storedEditorRaw ||
     (!DEMO&&!SHEETS_ONLY ? storage.getItem("gengroup.task-canvas.v1") : null);
   if (raw) {
     const state = JSON.parse(raw);
@@ -360,14 +368,19 @@ function toast(message) {
   toastTimer = setTimeout(() => (box.hidden = true), undoable ? 6000 : 5000);
 }
 function renderAlert() {
-  const message = stateLoadError
-    ? "Сохранённая копия повреждена. Она не перезаписана."
+  const recovery = needsSheetRecovery();
+  const message = recovery
+    ? "Локальную копию или очередь правок не удалось прочитать. Скачайте исходную копию перед восстановлением из таблицы."
+    : stateLoadError
+      ? "Сохранённая копия повреждена. Она не перезаписана."
     : storageConflict
       ? "Доска изменена в другой вкладке. Скачайте текущую копию и обновите страницу."
       : storageFailed
         ? "Не удалось сохранить на устройстве. Скачайте копию перед закрытием."
         : "";
   text("#app-alert-text", message);
+  text("#alert-export", recovery ? "Скачать исходную копию" : "Скачать копию");
+  $("#alert-recover").hidden = !recovery;
   $("#app-alert").hidden = !message;
 }
 function persist() {
@@ -640,11 +653,14 @@ for (const id of ["theme-choice", "density-choice"])
   };
 function showDialog(id) {
   const dialog = $("#" + id);
-  if(id === "editor" && priorityEditor) priorityEditor.open();
+  if(id === "editor" && priorityEditor && !reportEditor) priorityEditor.open();
   else if (!dialog.open) dialog.showModal();
 }
 function closeDialog(id) {
-  if (id === "editor") saveDraft();
+  if (id === "editor") {
+    if (reportEditor && submitTask.busy) return;
+    if (!saveDraft() && reportEditor) return;
+  }
   if (id === "cloud-dialog") cancelConnection();
   $("#" + id).close();
 }
@@ -652,8 +668,11 @@ $$("[data-close]").forEach(
   (b) => (b.onclick = () => closeDialog(b.dataset.close)),
 );
 $$("dialog").forEach((dialog) =>
-  dialog.addEventListener("cancel", () => {
-    if (dialog.id === "editor") saveDraft();
+  dialog.addEventListener("cancel", (event) => {
+    if (dialog.id === "editor") {
+      if (reportEditor && (submitTask.busy || !saveDraft())) event.preventDefault();
+      else if (!reportEditor) saveDraft();
+    }
     if (dialog.id === "cloud-dialog") cancelConnection();
   }),
 );
@@ -661,6 +680,7 @@ $("#editor").addEventListener("close", () => {
   if($("#editor").open)return;
   renderDraftBanner();
   if (cloudEngine?.connected) cloudEngine.later(250);
+  notifyReportEditor(reportEditorResult);
 });
 $("#settings-open").onclick=()=>showDialog("appearance-dialog");
 installThemeToggle({button:$("#appearance-open"),storage,onChange:theme=>{preferences=cleanPreferences({...preferences,theme});withTransition('theme',applyPreferences)},onError:()=>toast("Тема не сохранилась: хранилище браузера недоступно.")});
@@ -1489,9 +1509,20 @@ async function submitTask(forceNew = false) {
   const before = snapshot(),
     undoCount = history.length;
   submitTask.busy = true;
-  const ok = await change(() => (tasks = plan.tasks), editingVersionBasis);
-  submitTask.busy = false;
+  if (reportEditor) $("#task-form").inert = true;
+  let ok = false;
+  try {
+    ok = await change(() => (tasks = plan.tasks), editingVersionBasis);
+  } catch (error) {
+    submitTask.busy = false;
+    if (reportEditor) $("#task-form").inert = false;
+    saveDraft();
+    text("#editor-error", error.message);
+    return;
+  }
   if (!ok) {
+    submitTask.busy = false;
+    if (reportEditor) $("#task-form").inert = false;
     const prior = JSON.parse(before);
     tasks = prior.tasks;
     extraOwners = prior.owners;
@@ -1504,6 +1535,21 @@ async function submitTask(forceNew = false) {
     );
     return;
   }
+  if (reportEditor && !DEMO) {
+    text("#draft-state", "Отправляем изменения…");
+    reportEditorFlushing = true;
+    try {
+      if (renewingSession) await renewingSession;
+      await cloudEngine?.flush();
+    } catch {
+      // The board already persisted the local change. A failed flush is still pending.
+    } finally {
+      reportEditorFlushing = false;
+    }
+    reportEditorResult = cloudEngine?.status === "synced" && !cloudEngine.pending() ? "saved" : "queued";
+  } else if (reportEditor) reportEditorResult = "saved";
+  submitTask.busy = false;
+  if (reportEditor) $("#task-form").inert = false;
   try {
     drafts.remove(editing);
     memoryDrafts.delete(editing);
@@ -1702,35 +1748,41 @@ $("#import-submit").onclick = async () => {
     text("#import-error", error.message);
   }
 };
-function exportBoard() {
+function downloadBoard(data, filename) {
   const blob = new Blob(
-    [
-      JSON.stringify(
-        {
-          version: 1,
-          exportedAt: new Date().toISOString(),
-          tasks,
-          owners: extraOwners,
-          mode,
-          camera,
-          drafts: canEdit() ? draftRecords().drafts : [],
-        },
-        null,
-        2,
-      ),
-    ],
+    [JSON.stringify(data, null, 2)],
     { type: "application/json" },
   );
   const url = URL.createObjectURL(blob),
     link = document.createElement("a");
   link.href = url;
-  link.download = `gengroup-${DEMO ? "demo-" : ""}board-${today()}.json`;
+  link.download = filename;
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
   toast("Копия доски скачана");
 }
+function exportBoard() {
+  downloadBoard({
+    version: 1, exportedAt: new Date().toISOString(), tasks, owners: extraOwners,
+    mode, camera, drafts: canEdit() ? draftRecords().drafts : [],
+  }, `gengroup-${DEMO ? "demo-" : ""}board-${today()}.json`);
+}
+function exportRecovery() {
+  if (storedEditorRaw == null) {
+    toast("Исходное хранилище браузера недоступно.");
+    return;
+  }
+  downloadBoard({
+    version: 1, exportedAt: new Date().toISOString(), rawBoard: storedEditorRaw,
+    drafts: draftRecords().drafts,
+  }, `gengroup-local-recovery-${today()}.json`);
+}
 $("#export").onclick = exportBoard;
-$("#alert-export").onclick = exportBoard;
+$("#alert-export").onclick = () => needsSheetRecovery() ? exportRecovery() : exportBoard();
+$("#alert-recover").onclick = () => {
+  showSheetRecovery();
+  showDialog("cloud-dialog");
+};
 $("#alert-reload").onclick = () => location.reload();
 function clearFilters() {
   productivity?.reset();
@@ -2291,6 +2343,7 @@ function renderViewerState(state = viewerState) {
   $("#cloud-conflicts").hidden = true;
   $("#cloud-recovery").hidden = true;
   $("#google-authorize").disabled = connecting;
+  showSheetRecovery();
   for (const id of ["cloud-dot", "header-cloud-dot"])
     $("#" + id).className =
       "connection-dot " +
@@ -2357,6 +2410,9 @@ function applyPublic(board, meta) {
   persist();
   render();
 }
+function needsSheetRecovery() {
+  return SHEETS_ONLY && (stateLoadError || !!cloudEngine?.cacheInvalid);
+}
 function startViewer() {
   accessMode = "view";
   tasks = structuredClone(lastPublicBoard?.tasks || []);
@@ -2371,7 +2427,7 @@ $("#view-retry").onclick = () => viewer?.start();
 $("#source-info").onclick=()=>showDialog("source-dialog");
 $("#view-signin").onclick = () => {closeDialog("source-dialog");showDialog("cloud-dialog")};
 $("#editor-signin").onclick = () => {
-  $("#editor").close();
+  if (!reportEditor) $("#editor").close();
   showDialog("cloud-dialog");
 };
 const businessSignature = (board) =>
@@ -2380,7 +2436,7 @@ const businessSignature = (board) =>
     owners: board.owners,
   });
 function writeGuard() {
-  if (DEMO || stateLoadError || (storageConflict && !cloudEngine?.managed))
+  if (DEMO || stateLoadError || (!cloudEngine?.managed && (storageConflict || storageFailed)))
     throw new Error(
       "Сохранение остановлено: сначала сохраните копию и восстановите локальное хранилище.",
     );
@@ -2450,7 +2506,7 @@ cloudEngine.flush = async () => {
   }
   if (
     !cloudEngine.managed &&
-    (gesture || editorBlocksSync($("#editor")) || $("#import-dialog").open || document.querySelector("dialog.quick-menu")?.open)
+    (gesture || (!reportEditorFlushing && editorBlocksSync($("#editor"))) || $("#import-dialog").open || document.querySelector("dialog.quick-menu")?.open)
   ) {
     cloudEngine.later(1500);
     return;
@@ -2461,8 +2517,36 @@ function pendingConnection(value) {
   connecting = value;
   $("#google-pending").hidden = !value;
   $("#google-cancel").hidden = !value;
-  $("#google-authorize").disabled = value || !!cloudEngine.cacheInvalid;
+  $("#google-authorize").disabled = value || (!!cloudEngine.cacheInvalid && !needsSheetRecovery());
   text("#google-authorize", value ? "Подключаем..." : "Войти и подключить");
+}
+function showSheetRecovery() {
+  $("#sheet-recovery").hidden = !needsSheetRecovery();
+}
+function restoreSheetCopy(snapshot) {
+  const control = readModeControl(snapshot.rows);
+  if (modePending(control) || control.ack.mode !== "sheets")
+    throw new Error("Режим хранения меняется. Обновите страницу.");
+  const { tasks, owners } = snapshot.board;
+  const state = {
+    version: 1, tasks, owners, mode, lastCanvasMode, camera,
+    cloud: { version: 1, enabled: false, base: snapshot.board, conflicts: [] },
+    changes: inbox.snapshot(),
+  };
+  storedSignature = recoverBoard(storage, STORAGE, storedEditorRaw, state);
+  storedEditorRaw = null;
+  editorLocalBoard = structuredClone(snapshot.board);
+  cloudEngine.resetBaseline();
+  cloudEngine.base = structuredClone(snapshot.board);
+  cloudEngine.loadedBaseline = true;
+  stateLoadError = storageConflict = storageFailed = false;
+  renderAlert();
+  showSheetRecovery();
+}
+function requirePersonalConnection() {
+  if (!cloudEngine.connected || !["synced", "conflict", "pending"].includes(cloudEngine.status) ||
+      stateLoadError || storageFailed || storageConflict)
+    throw new Error(cloudEngine.message || "Связь с таблицей не подтверждена. Доступен просмотр доски.");
 }
 function cancelConnection() {
   connectionAttempt++;
@@ -2472,10 +2556,18 @@ function cancelConnection() {
 $("#google-connect").onclick = () => {
   text("#google-error", "");
   if (cloudEngine.connected && cloudEngine.conflicts.length) openConflicts();
-  else showDialog("cloud-dialog");
+  else {
+    showSheetRecovery();
+    showDialog("cloud-dialog");
+  }
 };
 $("#google-authorize").onclick = async () => {
   if (DEMO) return;
+  const recovery = needsSheetRecovery();
+  if (recovery && !$("#sheet-recovery-confirm").checked) {
+    text("#google-error", "Подтвердите восстановление из таблицы. Исходная копия с локальными правками будет сохранена отдельно.");
+    return;
+  }
   if(connectionAction(syncState,cloudEngine.connected).retry){await cloudEngine.flush();return}
   const attempt = ++connectionAttempt;
   pendingConnection(true);
@@ -2501,14 +2593,22 @@ $("#google-authorize").onclick = async () => {
       access=await cloudEngine.repository.accessInfo();
       googleAuth.remember(cloudEngine.repository.actor().email);
     }
+    let snapshot;
     if(!access.background?.enabled && (SHEETS_ONLY||access.ownerEmail===cloudEngine.repository.actor().email.toLowerCase())){
-      try { await cloudEngine.api.read(); }
+      try { snapshot = await cloudEngine.api.read(); }
       catch(error){
-        if(error.status===403||error.status===404){$("#cloud-dialog").close();await googleAuth.pickFile();}
+        if(error.status===403||error.status===404){
+          $("#cloud-dialog").close();
+          await googleAuth.pickFile();
+          if (SHEETS_ONLY && attempt === connectionAttempt) snapshot = await cloudEngine.api.read();
+        }
         else throw error;
       }
     }
     if (attempt !== connectionAttempt) return;
+    if (SHEETS_ONLY && snapshot && accessMode === "view")
+      applyPublic(snapshot.board, {fromCache:false});
+    if (recovery) restoreSheetCopy(snapshot);
     $("#cloud-dialog").close();
     viewer?.stop();
     if(SHEETS_ONLY){tasks=structuredClone(editorLocalBoard.tasks);extraOwners=[...editorLocalBoard.owners];}
@@ -2519,6 +2619,7 @@ $("#google-authorize").onclick = async () => {
       startViewer();
       return;
     }
+    if (SHEETS_ONLY) requirePersonalConnection();
     accessMode = "edit";
     $("#access-dialog").open && openAccess();
     $("#view-access").hidden = true;
@@ -2536,8 +2637,11 @@ $("#google-authorize").onclick = async () => {
         sourceState: cloudEngine.sourceState,
       },
     });
+    if (reportEditor && $("#editor").open) openTask(linkedTask);
   } catch (error) {
     if (accessMode === "connecting") {
+      if (SHEETS_ONLY && !stateLoadError && !cloudEngine.cacheInvalid && cloudEngine.base)
+        editorLocalBoard = { tasks: structuredClone(tasks), owners: [...extraOwners] };
       await cloudEngine.disconnect();
       startViewer();
     }
@@ -2680,7 +2784,14 @@ $("#resolve-conflicts").onclick = async () => {
       $("#conflicts-dialog").close();
       persist();
       cloudEngine.bridge?.wake();
-      toast(SHEETS_ONLY?"Выбранные версии отправлены в Google Таблицу":"Выбранные версии сохранены для команды");
+      if (SHEETS_ONLY) {
+        await cloudEngine.flush();
+        if (cloudEngine.status === "synced") toast("Выбранные версии подтверждены в Google Таблице.");
+        else if (cloudEngine.status === "conflict") {
+          openConflicts();
+          text("#conflicts-error", "Таблица снова изменилась. Сравните обновлённые версии.");
+        } else toast("Выбор сохранён на устройстве. Таблица пока не подтвердила запись.");
+      } else toast("Выбранные версии сохранены для команды.");
     }
   } catch (error) {
     text("#conflicts-error", error.message);
@@ -2731,6 +2842,7 @@ if (!DEMO) {
 let renewingSession=null;
 async function restorePersonalSession(){
  if(!googleAuth||!SHEETS_ONLY||modePending(storageControl))return;
+ if(needsSheetRecovery())return;
  let valid=googleAuth.restore();const remembered=googleAuth.rememberedEmail===MODE_OWNER;
  if(!valid&&!remembered)return;
  let message='Вход сохранён. При следующем изменении обновим разрешение Google.';
@@ -2745,9 +2857,17 @@ async function restorePersonalSession(){
  if(!valid&&(!cloudEngine.base||stateLoadError))return;
  try{
   viewer?.stop();tasks=structuredClone(editorLocalBoard.tasks);extraOwners=[...editorLocalBoard.owners];accessMode='connecting';
-  if(valid)await cloudEngine.connect();else {cloudEngine.enabled=true;cloudEngine.state('signin',message);}
+  if(valid){
+   await cloudEngine.connect();
+   requirePersonalConnection();
+  }else {cloudEngine.enabled=true;cloudEngine.state('signin',message);}
   accessMode='edit';$('#view-access').hidden=true;$('#google-disconnect').hidden=false;persist();render();cloudState({...syncState,status:cloudEngine.status,conflicts:cloudEngine.conflicts,pending:cloudEngine.pending()});
- }catch(error){text('#google-error',error.message);startViewer()}
+  if (reportEditor && $("#editor").open) openTask(linkedTask);
+ }catch(error){
+  await cloudEngine.disconnect();
+  text('#google-error',error.message);
+  startViewer();
+ }
 }
 function renewPersonalSession(){
  if(renewingSession||!SHEETS_ONLY||accessMode!=='edit'||!googleAuth?.needsRefresh())return;
@@ -2893,8 +3013,40 @@ $('#storage-cancel-change').onclick=()=>changeStorageMode(storageControl.ack.mod
 renderStorageMode();if(!DEMO)modeMonitor=setTimeout(monitorStorageMode,30000);
 
 // Open links from the weekly report after the source finishes loading.
-const linkedTask=new URLSearchParams(location.search).get("task");
-if(linkedTask){let attempts=0;const timer=setInterval(()=>{if(tasks.some(t=>t.id===linkedTask)){clearInterval(timer);openTask(linkedTask);const desiredStatus=new URLSearchParams(location.search).get("setStatus");if(canEdit()&&["Готово","Отменено"].includes(desiredStatus)){field("status").value=desiredStatus;saveDraft()}const desiredImportance=new URLSearchParams(location.search).get("setImportance");if(canEdit()&&desiredImportance!==null&&/^[0-5]$/.test(desiredImportance)){field("importance").value=desiredImportance==="0"?"":desiredImportance;saveDraft();field("importance").focus()}const desiredProgress=new URLSearchParams(location.search).get("setProgress");if(canEdit()&&desiredProgress!==null&&/^(100|[1-9]?\d)$/.test(desiredProgress)){field("progress").value=desiredProgress;saveDraft();field("progress").focus()}const desiredAction=new URLSearchParams(location.search).get("setWorkAction");if(canEdit()&&["play","pause"].includes(desiredAction)){field("status").value=desiredAction==="play"?"В работе":"Приостановлено";saveDraft();field("status").focus()}}else if(++attempts>=60)clearInterval(timer)},1000);}
+const reportWeek=linkedParams.get("reportWeek");
+const reportBack=$("#editor-report-back");
+if(!reportEditor&&linkedTask&&/^\d{4}-\d{2}-\d{2}$/.test(reportWeek||"")){
+  const reportURL=new URL("./weekly/",location.href);
+  reportURL.searchParams.set("week",reportWeek);
+  reportBack.href=reportURL.href;
+  reportBack.onclick=event=>{if(!saveDraft())event.preventDefault()};
+  const boardBack=$("#board-report-back");
+  boardBack.href=reportURL.href;
+  boardBack.hidden=false;
+}
+
+if(linkedTask){
+  let attempts=0;
+  const timer=setInterval(()=>{
+    if(!tasks.some(t=>t.id===linkedTask)){
+      if(++attempts>=60){clearInterval(timer);notifyReportEditor("unavailable")}
+      return;
+    }
+    clearInterval(timer);
+    openTask(linkedTask);
+    if(reportBack.href&&$("#editor").open)reportBack.hidden=false;
+    if(linkedParams.get("focus")==="status")field("status").focus();
+    if(canEdit()){
+      const status=linkedParams.get("setStatus"),importance=linkedParams.get("setImportance"),
+        progress=linkedParams.get("setProgress"),action=linkedParams.get("setWorkAction");
+      if(["Готово","Отменено"].includes(status)){field("status").value=status;saveDraft()}
+      if(importance!==null&&/^[0-5]$/.test(importance)){field("importance").value=importance==="0"?"":importance;saveDraft();field("importance").focus()}
+      if(progress!==null&&/^(100|[1-9]?\d)$/.test(progress)){field("progress").value=progress;saveDraft();field("progress").focus()}
+      if(["play","pause"].includes(action)){field("status").value=action==="play"?"В работе":"Приостановлено";saveDraft();field("status").focus()}
+    }
+    notifyReportEditor("ready");
+  },1000);
+}
 
 function setTaskStatus(id,status){if(!STATUSES.includes(status))return;return change(()=>{tasks=tasks.map(t=>t.id===id?{...t,status}:t)})}
 document.addEventListener('change',e=>{const el=e.target;if(el?.dataset?.importanceId){e.stopPropagation();change(()=>{tasks=tasks.map(t=>t.id===decodeURIComponent(el.dataset.importanceId)?{...t,importance:Number(el.value)}:t)})}},true);

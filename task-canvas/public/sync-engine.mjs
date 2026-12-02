@@ -1,13 +1,13 @@
-import {sheetFailureStatus} from './sync-indicator.mjs?rev=20261202-speed-22';
+import {sheetFailureStatus} from './sync-indicator.mjs?rev=20261203-speed-23';
 import {
   bootstrapBoard,
   mergeBoards,
   comparable,
   equal,
   SYNC_FIELDS,
-} from "./sync-model.mjs?rev=20261202-speed-22";
-import { validateBoard } from "./model.mjs?rev=20261202-speed-22";
-import { remoteChanges } from "./changes.mjs?rev=20261202-speed-22";
+} from "./sync-model.mjs?rev=20261203-speed-23";
+import { validateBoard } from "./model.mjs?rev=20261203-speed-23";
+import { remoteChanges } from "./changes.mjs?rev=20261203-speed-23";
 const cleanBoard = (board) => {
   if (
     board?.owners &&
@@ -354,6 +354,8 @@ export class SyncEngine {
         if (task) task[c.field] = c.remote;
       }
     }
+    // Leave the queue and both versions intact if the choices form an invalid task.
+    board.tasks = validateBoard(board.tasks);
     this.conflicts = [];
     this.apply(board, this.snapshot());
     this.state("pending");

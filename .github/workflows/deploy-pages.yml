@@ -24,6 +24,7 @@ name: Deploy to GitHub Pages
 #   /economics/        - Экономика сделок (из ветки economics-dashboard-v1, данные economics-cron.yml)
 #   /integra/          - ИНТЕГРА 2.0, план GENTERO (из ветки claude/gentero-plan-03609o, статика public/)
 #   /kp-gm/            - КП GLASS-MEMORY для физлица (из ветки kp-glass-memory, статика kp-glass-memory/)
+#   /gm-plan/          - GLASS-MEMORY: декомпозиция цели x3 на 2027 (из main, gm-plan-x3/, сборка build.py)
 #   /academy/          - GG Sales Academy: библиотека отдела (контур 1A) плюс запечатанные
 #                        кабинеты менеджеров и сводка штаба (контуры 2 и 3, из sealed/)
 #   /ozon-research/    - Карта ниш Ozon: исследование 180 ниш для цехов (из main,
@@ -48,7 +49,7 @@ on:
         default: "claude/token-verification-9re2i9"
   push:
     branches: [main]
-    paths: [dealer-landing-gm/**, task-canvas/**, analytics-mvp/**, smm/**, gg-seo-geo-monster/**, GG-markplan-2026/**, yandex-direct/**, gg-sales-academy/**, genglass-plan-calculator/**, stand-protocol/**, phoenix/dist/**, ozon-research/**, kp-glass-memory/**, kontur-dashboard/**, attestaciya/**, .github/workflows/deploy-pages.yml]
+    paths: [dealer-landing-gm/**, task-canvas/**, analytics-mvp/**, smm/**, gg-seo-geo-monster/**, GG-markplan-2026/**, yandex-direct/**, gg-sales-academy/**, genglass-plan-calculator/**, stand-protocol/**, phoenix/dist/**, ozon-research/**, kp-glass-memory/**, gm-plan-x3/**, kontur-dashboard/**, attestaciya/**, .github/workflows/deploy-pages.yml]
   # Авто-деплой после ежедневного синка данных. Пуш бота (GITHUB_TOKEN) сам по себе
   # не триггерит push-воркфлоу (защита GitHub от зацикливания), поэтому ловим завершение синка.
   # Источник один - прямой ночной синк OZON (ozon-snapshots); n8n удалён.
@@ -65,6 +66,7 @@ on:
     - cron: "47 9 * * *"
 
 permissions:
+  actions: read
   contents: read
   pages: write
   id-token: write
@@ -747,8 +749,35 @@ jobs:
           cp -R dealer-landing-gm/assets _site/dealer-landing-gm/assets
           if [ -f dealer-landing-gm/sitemap.xml ]; then cp dealer-landing-gm/sitemap.xml _site/dealer-landing-gm/; fi
 
+      # GLASS-MEMORY план x3 на 2027: статика, данные только агрегированные. Падение не валит сайт.
+      - name: Assemble GLASS-MEMORY plan x3 (/gm-plan/)
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          python3 gm-plan-x3/build.py
+          test -s gm-plan-x3/index.html
+          mkdir -p _site/gm-plan
+          cp gm-plan-x3/index.html _site/gm-plan/index.html
+
       - uses: actions/upload-pages-artifact@v3
+        id: pages-artifact
         with:
+          # GitHub retains artifacts from older attempts of the same run.
+          name: github-pages-${{ github.run_attempt }}
           path: _site
+      - name: Wait for Pages artifact metadata
+        env:
+          PAGES_ARTIFACT_ID: ${{ steps.pages-artifact.outputs.artifact_id }}
+          PAGES_METADATA_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test -n "$PAGES_ARTIFACT_ID"
+          curl --fail --silent --show-error --output /dev/null \
+            --retry 5 --retry-all-errors --retry-delay 5 --max-time 10 \
+            --header "Authorization: Bearer $PAGES_METADATA_TOKEN" \
+            --header 'Cache-Control: no-cache' \
+            "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$PAGES_ARTIFACT_ID"
       - id: deploy
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}

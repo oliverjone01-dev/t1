@@ -51,6 +51,15 @@ if(data.competitors){
   const covered=data.competitors.watch.filter((r:any)=>seen.has(r.sku)).length;
   assert(d.querySelector('#coverage')!.textContent!.includes(`Найдено ${covered} из ${data.competitors.watch.length}`));
   assert.equal(d.querySelectorAll('#rows tr').length,Math.min(100,data.competitors.watch.length));
+  for(const exported of source){
+   const population=d.querySelector<HTMLSelectElement>('#population')!;population.value=exported.kind;population.dispatchEvent(new dom.window.Event('change'));
+   assert.deepEqual([...d.querySelectorAll('#head th')].map(c=>c.textContent),exported.headers,'All native columns must remain visible');
+   const rows=[...d.querySelectorAll('#rows tr')];assert.equal(rows.length,Math.min(100,exported.rows.length));
+   // JSON embedded in HTML canonicalizes IEEE negative zero to ordinary zero.
+   const displayed=(v:any)=>v===null?'Нет данных':typeof v==='number'?(v===0?0:v).toLocaleString('ru-RU',{maximumFractionDigits:2}):String(v);
+   rows.forEach((row,i)=>assert.deepEqual([...row.querySelectorAll('td')].map(c=>c.textContent),exported.rows[i].map(displayed),`${exported.kind} ${window} source values`));
+  }
+  const population=d.querySelector<HTMLSelectElement>('#population')!;population.value='watch';population.dispatchEvent(new dom.window.Event('change'));
  }
  dom.window.close();
 }

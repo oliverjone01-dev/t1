@@ -3,15 +3,15 @@
   "type_id": 69,
   "name": "SaleCommission",
   "bucket": "commission",
-  "sum": -90209079,
-  "n": 3631
+  "sum": -96220068,
+  "n": 3812
  },
  {
   "type_id": 32,
   "name": "Logistic",
   "bucket": "delivery",
-  "sum": -2947541,
-  "n": 1769
+  "sum": -3068194,
+  "n": 1870
  },
  {
   "type_id": 3,
@@ -24,22 +24,22 @@
   "type_id": 51,
   "name": "PremiumMembership",
   "bucket": "other",
-  "sum": -1156873,
-  "n": 1816
+  "sum": -1157842,
+  "n": 1817
  },
  {
   "type_id": 64,
   "name": "RfbsDomesticDelivery",
   "bucket": "partner",
-  "sum": -915540,
-  "n": 177
+  "sum": -925258,
+  "n": 178
  },
  {
   "type_id": 95,
   "name": "CustomerReviews",
   "bucket": "other",
-  "sum": -433246,
-  "n": 1975
+  "sum": -518842,
+  "n": 2154
  },
  {
   "type_id": 74,
@@ -52,8 +52,8 @@
   "type_id": 59,
   "name": "ReturnFlowLogistic",
   "bucket": "delivery",
-  "sum": -324499,
-  "n": 218
+  "sum": -334913,
+  "n": 232
  },
  {
   "type_id": 22,
@@ -66,8 +66,8 @@
   "type_id": 94,
   "name": "DefectFineShipmentDelayRate",
   "bucket": "delivery",
-  "sum": -188657,
-  "n": 329
+  "sum": -194156,
+  "n": 336
  },
  {
   "type_id": 116,
@@ -87,36 +87,36 @@
   "type_id": 101,
   "name": "OversizedExtraHandling",
   "bucket": "other",
-  "sum": -64120,
-  "n": 231
- },
- {
-  "type_id": 68,
-  "name": "RfbsServiceFee",
-  "bucket": "other",
-  "sum": -35640,
-  "n": 1782
+  "sum": -71680,
+  "n": 258
  },
  {
   "type_id": 10,
   "name": "Compensation",
   "bucket": "other",
-  "sum": -31883,
-  "n": 9
+  "sum": -38170,
+  "n": 11
+ },
+ {
+  "type_id": 68,
+  "name": "RfbsServiceFee",
+  "bucket": "other",
+  "sum": -37420,
+  "n": 1871
  },
  {
   "type_id": 16,
   "name": "Drop-Off",
   "bucket": "delivery",
-  "sum": -21700,
-  "n": 1417
+  "sum": -22670,
+  "n": 1514
  },
  {
   "type_id": 29,
   "name": "LastMileCourier",
   "bucket": "delivery",
-  "sum": -8038,
-  "n": 896
+  "sum": -8543,
+  "n": 947
  },
  {
   "type_id": 14,
@@ -133,25 +133,39 @@
   "n": 3
  },
  {
+  "type_id": 139,
+  "name": "PenaltyFeeShipmentTimeExceeded",
+  "bucket": "delivery",
+  "sum": -6019,
+  "n": 4
+ },
+ {
   "type_id": 63,
   "name": "RfbsDomesticAgentFee",
   "bucket": "partner",
-  "sum": -3480,
-  "n": 174
+  "sum": -3500,
+  "n": 175
  },
  {
   "type_id": 98,
   "name": "DeliveryToHandoverPlaceByOzon",
   "bucket": "delivery",
-  "sum": -3300,
-  "n": 134
+  "sum": -3500,
+  "n": 142
  },
  {
   "type_id": 45,
   "name": "PickUpPointReturnAcceptance",
   "bucket": "delivery",
-  "sum": -1320,
-  "n": 88
+  "sum": -1440,
+  "n": 96
+ },
+ {
+  "type_id": 143,
+  "name": "CourierDeliveryReinvoiceReturn",
+  "bucket": "other",
+  "sum": -14,
+  "n": 1
  },
  {
   "type_id": 6,
@@ -171,7 +185,7 @@
   "type_id": 62,
   "name": "RfbsClientDeliveryCharge",
   "bucket": "buyerDelivery",
-  "sum": 2396966,
-  "n": 606
+  "sum": 2828429,
+  "n": 708
  }
 ]

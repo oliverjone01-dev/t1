@@ -1,5 +1,5 @@
 {
- "measured": "2026-11-17",
+ "measured": "2026-12-01",
  "phrases": [
   {
    "phrase": "кладбище московская славянка",
@@ -7,6 +7,14 @@
    "freq": 183,
    "url": "",
    "cluster": "кладбище",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "всеволожское кладбище",
+   "pos": null,
+   "freq": 1168,
+   "url": "",
+   "cluster": "всеволожское",
    "intent": "commercial"
   },
   {
@@ -234,6 +242,14 @@
    "intent": "commercial"
   },
   {
+   "phrase": "размер брусчатки",
+   "pos": null,
+   "freq": 5929,
+   "url": "",
+   "cluster": "размер",
+   "intent": "commercial"
+  },
+  {
    "phrase": "мебель из металла и стекла",
    "pos": null,
    "freq": 32,
@@ -274,6 +290,22 @@
    "intent": "informational"
   },
   {
+   "phrase": "большеохтинское кладбище адрес",
+   "pos": null,
+   "freq": 97,
+   "url": "",
+   "cluster": "большеохтинское",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "муринское кладбище официальный сайт",
+   "pos": null,
+   "freq": 37,
+   "url": "",
+   "cluster": "муринское",
+   "intent": "commercial"
+  },
+  {
    "phrase": "изготовление стеклянных полок на заказ",
    "pos": null,
    "freq": 48,
@@ -306,14 +338,6 @@
    "intent": "commercial"
   },
   {
-   "phrase": "мебель из металла и дерева",
-   "pos": null,
-   "freq": 1047,
-   "url": "",
-   "cluster": "мебель",
-   "intent": "commercial"
-  },
-  {
    "phrase": "серафимовское кладбище часы работы",
    "pos": null,
    "freq": 132,
@@ -335,6 +359,14 @@
    "freq": 189,
    "url": "",
    "cluster": "стеклянные",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "установка памятника",
+   "pos": null,
+   "freq": 40324,
+   "url": "",
+   "cluster": "установка",
    "intent": "commercial"
   },
   {
@@ -442,19 +474,35 @@
    "intent": "commercial"
   },
   {
+   "phrase": "рамка для зеркала",
+   "pos": null,
+   "freq": 6092,
+   "url": "",
+   "cluster": "рамка",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "виды брусчатки",
+   "pos": null,
+   "freq": 2426,
+   "url": "",
+   "cluster": "виды",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "памятник на могиле жанны фриске фото",
+   "pos": null,
+   "freq": 1,
+   "url": "",
+   "cluster": "памятник",
+   "intent": "commercial"
+  },
+  {
    "phrase": "серафимовское кладбище в санкт петербурге",
    "pos": null,
    "freq": 1189,
    "url": "",
    "cluster": "серафимовское",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "волковское кладбище санкт петербург",
-   "pos": null,
-   "freq": 1319,
-   "url": "",
-   "cluster": "волковское",
    "intent": "commercial"
   },
   {
@@ -487,6 +535,14 @@
    "freq": 725,
    "url": "",
    "cluster": "виды",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "габбро украина",
+   "pos": null,
+   "freq": 9,
+   "url": "",
+   "cluster": "габбро",
    "intent": "commercial"
   },
   {
@@ -591,6 +647,14 @@
    "freq": 409,
    "url": "",
    "cluster": "установка",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "колпинское городское кладбище",
+   "pos": null,
+   "freq": 190,
+   "url": "",
+   "cluster": "колпинское",
    "intent": "commercial"
   },
   {
@@ -736,70 +800,6 @@
    "url": "",
    "cluster": "установить",
    "intent": "informational"
-  },
-  {
-   "phrase": "рама для стекла",
-   "pos": null,
-   "freq": 3743,
-   "url": "",
-   "cluster": "рама",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "франшиза производства мебели",
-   "pos": null,
-   "freq": 10,
-   "url": "",
-   "cluster": "франшиза",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "статуи из стекла",
-   "pos": null,
-   "freq": 78,
-   "url": "",
-   "cluster": "статуи",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "какие бывают памятники на могилу",
-   "pos": null,
-   "freq": 536,
-   "url": "",
-   "cluster": "какие",
-   "intent": "informational"
-  },
-  {
-   "phrase": "память памятники",
-   "pos": null,
-   "freq": 7669,
-   "url": "",
-   "cluster": "память",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "мрамор радиоактивен или нет",
-   "pos": null,
-   "freq": 26,
-   "url": "",
-   "cluster": "мрамор",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "печать фото на памятник",
-   "pos": null,
-   "freq": 230,
-   "url": "",
-   "cluster": "печать",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "для чего кладут камень на могилу",
-   "pos": null,
-   "freq": 35,
-   "url": "",
-   "cluster": "чего",
-   "intent": "commercial"
   }
  ]
 }

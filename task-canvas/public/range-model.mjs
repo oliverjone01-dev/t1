@@ -1,6 +1,6 @@
-import {localDate,shiftDate} from './model.mjs?rev=20261202-speed-22';
-import {weekStart,monthStart,shiftMonth} from './calendar-model.mjs?rev=20261202-speed-22';
-import {validDay} from './task-dates.mjs?rev=20261202-speed-22';
+import {localDate,shiftDate} from './model.mjs?rev=20261203-speed-23';
+import {weekStart,monthStart,shiftMonth} from './calendar-model.mjs?rev=20261203-speed-23';
+import {validDay} from './task-dates.mjs?rev=20261203-speed-23';
 export function periodRange(kind,date=localDate()){
  if(kind==='all')return {from:'',to:''};
  if(kind==='today')return {from:date,to:date};

@@ -99,7 +99,7 @@ test("a public JSON export never reads or includes editor drafts", async () => {
     setTimeout: () => 0,
     toast: () => {},
   });
-  const start = source.indexOf("function exportBoard() {"),
+  const start = source.indexOf("function downloadBoard("),
     end = source.indexOf('$("#export").onclick', start);
   vm.runInContext(source.slice(start, end) + ";exportBoard()", context);
   assert.deepEqual(JSON.parse(captured).drafts, []);

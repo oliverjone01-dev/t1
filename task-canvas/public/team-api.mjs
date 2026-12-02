@@ -5,8 +5,8 @@ import {
   resolveConflict,
   GROUPS,
   GROUP_NAMES,
-} from "./team-model.mjs?rev=20261202-speed-22";
-import { equal } from "./sync-model.mjs?rev=20261202-speed-22";
+} from "./team-model.mjs?rev=20261203-speed-23";
+import { equal } from "./sync-model.mjs?rev=20261203-speed-23";
 export const digest = async (value) =>
   [
     ...new Uint8Array(

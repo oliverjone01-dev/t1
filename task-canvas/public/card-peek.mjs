@@ -1,4 +1,4 @@
-import {QUADRANTS,statusGroup} from './model.mjs?rev=20261202-speed-22';
+import {QUADRANTS,statusGroup} from './model.mjs?rev=20261203-speed-23';
 // «Подсказка у значения»: hovering a card (mouse) or focusing it from the keyboard shows, after a short pause,
 // what the card cannot fit: the deadline in words, the period, when it was closed and set. Never during a drag.
 const CARD='.matrix-card,.task-card,.map-task,.day-board-card,.calendar-task-wrap,tr[data-row],.gantt-row';

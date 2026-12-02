@@ -77,7 +77,12 @@ if(closed){
  const artRows=new Map(closed.items.filter(r=>skuToArt[r.sku]).map(r=>[skuToArt[r.sku],r]));
  pd.cards.forEach((card:any,n:number)=>{const r=artRows.get(card.art);if(r)assert.equal(pd.ser[n].pos[i],r.search_position&&r.search_position>0?r.search_position:null,'Plan position '+card.art);});
 }
-if(captureIsOpen(selected)){
+if(captureIsOpen(selected)&&selected.day<=pd.sv_last){
+ // The closed API series has overtaken this archived observation. The plan
+ // correctly omits its partial layer; it must not regain a misleading point.
+ assert.equal(pd.partial,null,'Archived partial must not become a current plan day');
+ assert.equal(td.querySelector('#pt-dynchart [data-partial-day]'),null,'No archived partial marker');
+}else if(captureIsOpen(selected)){
  assert.equal(pd.partial.day,selected.day,'Plan current day');
  for(const [k,raw] of [['views','views'],['vsearch','search_views'],['pdp','pdp_views'],['cart','cart'],['units','ordered_units']] as const){
   assert.equal(pd.partial.store[k],selected.totals[raw],'Current store '+k);

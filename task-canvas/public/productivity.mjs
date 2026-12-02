@@ -1,7 +1,7 @@
-import {tweenNumber} from './motion.mjs?rev=20261202-speed-22';
-import {FOCUS,TRIAGE,focusCounts,overdueDelta,SORTS,matchesFocus,sortTasks,cleanView,cleanPersonal,deadlinePreset,bulkPatch,applyBulk,parseTaskLines,duplicateValues,taskLink,linkedTask} from './productivity-model.mjs?rev=20261202-speed-22';
-import {QUADRANTS,STATUSES,validateBoard} from './model.mjs?rev=20261202-speed-22';
-import {icon} from './icons.mjs?rev=20261202-speed-22';
+import {tweenNumber} from './motion.mjs?rev=20261203-speed-23';
+import {FOCUS,TRIAGE,focusCounts,overdueDelta,SORTS,matchesFocus,sortTasks,cleanView,cleanPersonal,deadlinePreset,bulkPatch,applyBulk,parseTaskLines,duplicateValues,taskLink,linkedTask} from './productivity-model.mjs?rev=20261203-speed-23';
+import {QUADRANTS,STATUSES,validateBoard} from './model.mjs?rev=20261203-speed-23';
+import {icon} from './icons.mjs?rev=20261203-speed-23';
 
 // UI-only preferences live separately from the shared board and its outbox.
 export function installProductivity(host) {

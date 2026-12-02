@@ -1,4 +1,4 @@
-import { comparable, equal } from "./sync-model.mjs?rev=20261202-speed-22";
+import { comparable, equal } from "./sync-model.mjs?rev=20261203-speed-23";
 export const normalizeQuery = (value) =>
   String(value || "")
     .toLocaleLowerCase("ru")

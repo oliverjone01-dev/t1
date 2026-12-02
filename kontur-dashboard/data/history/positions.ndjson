@@ -118,3 +118,15 @@
 {"ai_answers": 69, "date": "2026-11-10", "project": "gg", "source": "keys.so", "top1": 27, "top10": 520, "top3": 110, "top50": 2454, "visibility": 93}
 {"ai_answers": 68, "date": "2026-11-11", "project": "gg", "source": "keys.so", "top1": 28, "top10": 525, "top3": 111, "top50": 2460, "visibility": 93}
 {"ai_answers": 8, "date": "2026-11-17", "project": "gm", "source": "keys.so", "top1": 8, "top10": 60, "top3": 15, "top50": 597, "visibility": 2}
+{"ai_answers": 91, "date": "2026-11-22", "project": "gg", "source": "keys.so git", "top1": 32, "top10": 542, "top3": 115, "top50": 2566, "visibility": 51}
+{"ai_answers": 10, "date": "2026-11-22", "project": "gm", "source": "keys.so git", "top1": 7, "top10": 60, "top3": 15, "top50": 598, "visibility": 2}
+{"ai_answers": 91, "date": "2026-11-23", "project": "gg", "source": "keys.so", "top1": 32, "top10": 542, "top3": 115, "top50": 2566, "visibility": 51}
+{"ai_answers": 11, "date": "2026-11-23", "project": "gm", "source": "keys.so", "top1": 7, "top10": 60, "top3": 15, "top50": 598, "visibility": 2}
+{"ai_answers": 90, "date": "2026-11-24", "project": "gg", "source": "keys.so", "top1": 32, "top10": 541, "top3": 115, "top50": 2558, "visibility": 51}
+{"ai_answers": 97, "date": "2026-11-27", "project": "gg", "source": "keys.so", "top1": 34, "top10": 542, "top3": 117, "top50": 2580, "visibility": 56}
+{"ai_answers": 10, "date": "2026-11-27", "project": "gm", "source": "keys.so", "top1": 7, "top10": 60, "top3": 15, "top50": 599, "visibility": 2}
+{"ai_answers": 101, "date": "2026-11-29", "project": "gg", "source": "keys.so git", "top1": 35, "top10": 542, "top3": 117, "top50": 2600, "visibility": 37}
+{"ai_answers": 12, "date": "2026-11-29", "project": "gm", "source": "keys.so git", "top1": 7, "top10": 60, "top3": 15, "top50": 606, "visibility": 2}
+{"ai_answers": 99, "date": "2026-11-30", "project": "gg", "source": "keys.so", "top1": 35, "top10": 542, "top3": 117, "top50": 2600, "visibility": 37}
+{"ai_answers": 12, "date": "2026-11-30", "project": "gm", "source": "keys.so", "top1": 7, "top10": 60, "top3": 15, "top50": 606, "visibility": 2}
+{"ai_answers": 14, "date": "2026-12-01", "project": "gm", "source": "keys.so", "top1": 6, "top10": 57, "top3": 15, "top50": 610, "visibility": 2}

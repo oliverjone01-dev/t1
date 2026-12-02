@@ -1,5 +1,5 @@
-import { firebaseSdk } from "./team-api.mjs?rev=20261203-conflict-24";
-import { validateBoard } from "./model.mjs?rev=20261203-conflict-24";
+import { firebaseSdk } from "./team-api.mjs?rev=20261203-conflict-25";
+import { validateBoard } from "./model.mjs?rev=20261203-conflict-25";
 export function readPublicEntry(value) {
   if (
     value?.schema !== 1 ||

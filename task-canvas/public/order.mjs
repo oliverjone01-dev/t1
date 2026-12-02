@@ -1,5 +1,5 @@
-import {generateNKeysBetween} from './vendor/fractional-indexing.mjs?rev=20261203-conflict-24';
-import {groupFor, moveTask} from './model.mjs?rev=20261203-conflict-24';
+import {generateNKeysBetween} from './vendor/fractional-indexing.mjs?rev=20261203-conflict-25';
+import {groupFor, moveTask} from './model.mjs?rev=20261203-conflict-25';
 
 // Legacy coordinates are stable implicit ranks. Reading a board never migrates
 // or rewrites somebody else's task merely to establish an initial order.

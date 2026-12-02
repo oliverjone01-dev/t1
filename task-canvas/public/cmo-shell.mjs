@@ -1,5 +1,5 @@
-import {icon} from './icons.mjs?rev=20261203-conflict-24';
-import {installSlidingPill} from './motion.mjs?rev=20261203-conflict-24';
+import {icon} from './icons.mjs?rev=20261203-conflict-25';
+import {installSlidingPill} from './motion.mjs?rev=20261203-conflict-25';
 // Layout only: existing controls move with their handlers into one toolbar row and two context blocks.
 // Nothing here owns task data; the triage chips are filled by productivity.mjs. The strip sits outside
 // the foldable panel, so a folded phone layout still shows the morning questions.

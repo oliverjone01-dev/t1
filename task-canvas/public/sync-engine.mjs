@@ -1,13 +1,13 @@
-import {sheetFailureStatus} from './sync-indicator.mjs?rev=20261203-conflict-24';
+import {sheetFailureStatus} from './sync-indicator.mjs?rev=20261203-conflict-25';
 import {
   bootstrapBoard,
   mergeBoards,
   comparable,
   equal,
   SYNC_FIELDS,
-} from "./sync-model.mjs?rev=20261203-conflict-24";
-import { validateBoard } from "./model.mjs?rev=20261203-conflict-24";
-import { remoteChanges } from "./changes.mjs?rev=20261203-conflict-24";
+} from "./sync-model.mjs?rev=20261203-conflict-25";
+import { validateBoard } from "./model.mjs?rev=20261203-conflict-25";
+import { remoteChanges } from "./changes.mjs?rev=20261203-conflict-25";
 const cleanBoard = (board) => {
   if (
     board?.owners &&
@@ -346,10 +346,11 @@ export class SyncEngine {
   // the conflict was found. An undo after the conflict changes it (Feniks F1, 2026-12-03).
   liveConflicts() {
     const tasks = new Map(cleanBoard(this.getLocal()).tasks.map((t) => [t.id, t]));
-    return this.conflicts.map((c) => ({
-      ...c,
-      local: c.field === "task" ? tasks.get(c.id) || null : comparable(tasks.get(c.id))?.[c.field] ?? "",
-    }));
+    // A task removed here after the conflict shows as removed (null), not as an empty field (Feniks F3).
+    return this.conflicts.map((c) => {
+      const task = tasks.get(c.id);
+      return { ...c, local: c.field === "task" ? task || null : task ? comparable(task)[c.field] : null };
+    });
   }
   resolve(choices, review = null) {
     if (review) {

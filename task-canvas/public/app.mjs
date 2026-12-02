@@ -1,32 +1,32 @@
-import {installGroupedBoard} from './grouped-board.mjs?rev=20261203-conflict-24';
-import {installDisplayControls} from './display-controls.mjs?rev=20261203-conflict-24';
-import {taskSections,effectiveGroup,canReorderPresentation,reconcileRegistry,terminalRegistry,presentationRegistry} from './display-model.mjs?rev=20261203-conflict-24';
-import {googleStatusLabel,sheetFailureStatus,connectionAction} from './sync-indicator.mjs?rev=20261203-conflict-24';
-import {installThemeToggle} from './appearance.mjs?rev=20261203-conflict-24';
-import {workProgress,installExecutionControls} from './work-progress.mjs?rev=20261203-conflict-24';
-import {installBoardZoom} from './board-zoom.mjs?rev=20261203-conflict-24';
-import {installQuickMenu} from './quick-menu.mjs?rev=20261203-conflict-24';
-import {installEditorLayout} from './editor-layout.mjs?rev=20261203-conflict-24';
-import {installDropDock} from './drop-dock.mjs?rev=20261203-conflict-24';
-import {revertRecord,invert} from './undo-model.mjs?rev=20261203-conflict-24';
-import {installCardPeek} from './card-peek.mjs?rev=20261203-conflict-24';
-import {withTransition,tweenNumber,installSlidingPill,installPointerGlow} from './motion.mjs?rev=20261203-conflict-24';
-import {installSpeedKeys} from './speed-keys.mjs?rev=20261203-conflict-24';
-import {installCmoShell} from './cmo-shell.mjs?rev=20261203-conflict-24';
-import {installRangePicker} from './range-picker.mjs?rev=20261203-conflict-24';
-import {createdDay,overlapsRange} from './task-dates.mjs?rev=20261203-conflict-24';
-import {installPriorityEditor,editorBlocksSync} from './priority-editor.mjs?rev=20261203-conflict-24';
-import {installGantt} from './gantt.mjs?rev=20261203-conflict-24';
-import {statusBadge,installQuickControls} from './quick-controls.mjs?rev=20261203-conflict-24';
-import {temperature,trackStatus,inWeek,weekStart,observedTask,registryMatch} from './task-signals.mjs?rev=20261203-conflict-24';
-import {installPlanningDrag} from './planning-drag.mjs?rev=20261203-conflict-24';
-import {Directory} from './directory.mjs?rev=20261203-conflict-24';
-import {installCalendar} from './calendar.mjs?rev=20261203-conflict-24';
-import {installProductivity} from './productivity.mjs?rev=20261203-conflict-24';
-import {PublicSheetsApi,SheetViewer} from './sheet-viewer.mjs?rev=20261203-conflict-24';
-import {MODES,MODE_OWNER,LEGACY_CONTROL,modePending,readModeControl} from './storage-mode.mjs?rev=20261203-conflict-24';
-import {renderBoard} from './board-ui.mjs?rev=20261203-conflict-24';
-import {ordered,reorderTasks,orderKey} from './order.mjs?rev=20261203-conflict-24';
+import {installGroupedBoard} from './grouped-board.mjs?rev=20261203-conflict-25';
+import {installDisplayControls} from './display-controls.mjs?rev=20261203-conflict-25';
+import {taskSections,effectiveGroup,canReorderPresentation,reconcileRegistry,terminalRegistry,presentationRegistry} from './display-model.mjs?rev=20261203-conflict-25';
+import {googleStatusLabel,sheetFailureStatus,connectionAction} from './sync-indicator.mjs?rev=20261203-conflict-25';
+import {installThemeToggle} from './appearance.mjs?rev=20261203-conflict-25';
+import {workProgress,installExecutionControls} from './work-progress.mjs?rev=20261203-conflict-25';
+import {installBoardZoom} from './board-zoom.mjs?rev=20261203-conflict-25';
+import {installQuickMenu} from './quick-menu.mjs?rev=20261203-conflict-25';
+import {installEditorLayout} from './editor-layout.mjs?rev=20261203-conflict-25';
+import {installDropDock} from './drop-dock.mjs?rev=20261203-conflict-25';
+import {revertRecord,invert} from './undo-model.mjs?rev=20261203-conflict-25';
+import {installCardPeek} from './card-peek.mjs?rev=20261203-conflict-25';
+import {withTransition,tweenNumber,installSlidingPill,installPointerGlow} from './motion.mjs?rev=20261203-conflict-25';
+import {installSpeedKeys} from './speed-keys.mjs?rev=20261203-conflict-25';
+import {installCmoShell} from './cmo-shell.mjs?rev=20261203-conflict-25';
+import {installRangePicker} from './range-picker.mjs?rev=20261203-conflict-25';
+import {createdDay,overlapsRange} from './task-dates.mjs?rev=20261203-conflict-25';
+import {installPriorityEditor,editorBlocksSync} from './priority-editor.mjs?rev=20261203-conflict-25';
+import {installGantt} from './gantt.mjs?rev=20261203-conflict-25';
+import {statusBadge,installQuickControls} from './quick-controls.mjs?rev=20261203-conflict-25';
+import {temperature,trackStatus,inWeek,weekStart,observedTask,registryMatch} from './task-signals.mjs?rev=20261203-conflict-25';
+import {installPlanningDrag} from './planning-drag.mjs?rev=20261203-conflict-25';
+import {Directory} from './directory.mjs?rev=20261203-conflict-25';
+import {installCalendar} from './calendar.mjs?rev=20261203-conflict-25';
+import {installProductivity} from './productivity.mjs?rev=20261203-conflict-25';
+import {PublicSheetsApi,SheetViewer} from './sheet-viewer.mjs?rev=20261203-conflict-25';
+import {MODES,MODE_OWNER,LEGACY_CONTROL,modePending,readModeControl} from './storage-mode.mjs?rev=20261203-conflict-25';
+import {renderBoard} from './board-ui.mjs?rev=20261203-conflict-25';
+import {ordered,reorderTasks,orderKey} from './order.mjs?rev=20261203-conflict-25';
 import {
   QUADRANTS,
   CARD,
@@ -41,20 +41,20 @@ import {
   dropTarget,
   fitCamera,
   importBoard,parseDelimited,
-} from "./model.mjs?rev=20261203-conflict-24";
-import { SyncEngine } from "./sync-engine.mjs?rev=20261203-conflict-24";
-import { TeamSyncEngine } from "./team-engine.mjs?rev=20261203-conflict-24";
-import { TeamDraftStore } from "./team-drafts.mjs?rev=20261203-conflict-24";
-import { BoardViewer } from "./board-viewer.mjs?rev=20261203-conflict-24";
-import { remoteChanges } from "./changes.mjs?rev=20261203-conflict-24";
-import { TeamApi } from "./team-api.mjs?rev=20261203-conflict-24";
-import { TeamSourceBridge } from "./team-source.mjs?rev=20261203-conflict-24";
-import { GROUP_NAMES, groupValue } from "./team-model.mjs?rev=20261203-conflict-24";
-import { GoogleAuth } from "./google-auth.mjs?rev=20261203-conflict-24";
-import { SheetsApi, DirectSheetsApi } from "./sheets-api.mjs?rev=20261203-conflict-24";
-import { FIELD_NAMES, comparable, mergeBoards } from "./sync-model.mjs?rev=20261203-conflict-24";
-import { dataSignature, writeBoard, recoverBoard } from "./storage.mjs?rev=20261203-conflict-24";
-import { ChangeInbox, CHANGE_FIELDS } from "./changes.mjs?rev=20261203-conflict-24";
+} from "./model.mjs?rev=20261203-conflict-25";
+import { SyncEngine } from "./sync-engine.mjs?rev=20261203-conflict-25";
+import { TeamSyncEngine } from "./team-engine.mjs?rev=20261203-conflict-25";
+import { TeamDraftStore } from "./team-drafts.mjs?rev=20261203-conflict-25";
+import { BoardViewer } from "./board-viewer.mjs?rev=20261203-conflict-25";
+import { remoteChanges } from "./changes.mjs?rev=20261203-conflict-25";
+import { TeamApi } from "./team-api.mjs?rev=20261203-conflict-25";
+import { TeamSourceBridge } from "./team-source.mjs?rev=20261203-conflict-25";
+import { GROUP_NAMES, groupValue } from "./team-model.mjs?rev=20261203-conflict-25";
+import { GoogleAuth } from "./google-auth.mjs?rev=20261203-conflict-25";
+import { SheetsApi, DirectSheetsApi } from "./sheets-api.mjs?rev=20261203-conflict-25";
+import { FIELD_NAMES, comparable, mergeBoards } from "./sync-model.mjs?rev=20261203-conflict-25";
+import { dataSignature, writeBoard, recoverBoard } from "./storage.mjs?rev=20261203-conflict-25";
+import { ChangeInbox, CHANGE_FIELDS } from "./changes.mjs?rev=20261203-conflict-25";
 import {
   DraftStore,
   EDIT_FIELDS,
@@ -62,8 +62,8 @@ import {
   resumeDraft,
   editConflicts,
   planEdit,
-} from "./editor.mjs?rev=20261203-conflict-24";
-import { parseAssignee } from "./people.mjs?rev=20261203-conflict-24";
+} from "./editor.mjs?rev=20261203-conflict-25";
+import { parseAssignee } from "./people.mjs?rev=20261203-conflict-25";
 import {
   matchesTask,
   matchesWords,
@@ -72,8 +72,8 @@ import {
   importSummary,
   demoTasks,
   synchronizationHint,
-} from "./ui-model.mjs?rev=20261203-conflict-24";
-import { icon } from "./icons.mjs?rev=20261203-conflict-24";
+} from "./ui-model.mjs?rev=20261203-conflict-25";
+import { icon } from "./icons.mjs?rev=20261203-conflict-25";
 const $ = (selector) => document.querySelector(selector),
   $$ = (selector) => [...document.querySelectorAll(selector)];
 const linkedParams = new URLSearchParams(location.search);

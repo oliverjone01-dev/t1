@@ -1,5 +1,5 @@
-import {QUADRANTS,STATUSES,shiftDate,weekEnd,validateBoard,statusGroup} from './model.mjs?rev=20261203-conflict-24';
-import {shiftSchedule,dayDistance} from './gantt-model.mjs?rev=20261203-conflict-24';
+import {QUADRANTS,STATUSES,shiftDate,weekEnd,validateBoard,statusGroup} from './model.mjs?rev=20261203-conflict-25';
+import {shiftSchedule,dayDistance} from './gantt-model.mjs?rev=20261203-conflict-25';
 // Pure rules of the «Куда перенести» dock: which targets exist today and what a drop on them writes.
 const monthEnd=today=>{const d=new Date(`${today.slice(0,7)}-01T12:00:00`);d.setMonth(d.getMonth()+1);d.setDate(0);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 export const DOCK_STATUSES=['В работе','В ожидании','Приостановлено','Готово','Отменено'];

@@ -5,9 +5,9 @@ import {
   combineSheets,
   decodeSheet,
   buildWriteRequests,
-} from "./sync-model.mjs?rev=20261203-conflict-24";
-import {readModeControl,modeWriteRequest,assertSheetWriter} from './storage-mode.mjs?rev=20261203-conflict-24';
-import {taskClaim,isClaimCollision} from './sheets-claims.mjs?rev=20261203-conflict-24';
+} from "./sync-model.mjs?rev=20261203-conflict-25";
+import {readModeControl,modeWriteRequest,assertSheetWriter} from './storage-mode.mjs?rev=20261203-conflict-25';
+import {taskClaim,isClaimCollision} from './sheets-claims.mjs?rev=20261203-conflict-25';
 export class SheetsApi {
   constructor(
     auth,

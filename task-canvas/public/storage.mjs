@@ -1,4 +1,4 @@
-import { validateBoard } from './model.mjs?rev=20261203-conflict-24';
+import { validateBoard } from './model.mjs?rev=20261203-conflict-25';
 export function dataSignature(state) {
   return JSON.stringify({tasks: validateBoard(state), owners: Array.isArray(state?.owners) ? state.owners : []});
 }

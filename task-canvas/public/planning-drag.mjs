@@ -1,6 +1,6 @@
-import {groupFor,QUADRANTS,validateBoard} from './model.mjs?rev=20261203-conflict-24';
-import {dateInMonth,insertion,moveInContext,assertDragUnchanged} from './planning-order.mjs?rev=20261203-conflict-24';
-import {applyFields,sectionTarget,assertFieldsUnchanged} from './dock-model.mjs?rev=20261203-conflict-24';
+import {groupFor,QUADRANTS,validateBoard} from './model.mjs?rev=20261203-conflict-25';
+import {dateInMonth,insertion,moveInContext,assertDragUnchanged} from './planning-order.mjs?rev=20261203-conflict-25';
+import {applyFields,sectionTarget,assertFieldsUnchanged} from './dock-model.mjs?rev=20261203-conflict-25';
 export function installPlanningDrag(host){
  let gesture=null,frame=0,blockedClick=false,committing=false;
  const root=document,live=document.createElement('div');live.className='visually-hidden';live.setAttribute('aria-live','polite');root.body.append(live);

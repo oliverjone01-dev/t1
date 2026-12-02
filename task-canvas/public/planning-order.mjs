@@ -1,7 +1,7 @@
-import {shiftSchedule} from './gantt-model.mjs?rev=20261203-conflict-24';
-import {generateNKeysBetween} from './vendor/fractional-indexing.mjs?rev=20261203-conflict-24';
-import {groupFor,validateBoard,localDate} from './model.mjs?rev=20261203-conflict-24';
-import {ordered,orderKey,reorderTasks} from './order.mjs?rev=20261203-conflict-24';
+import {shiftSchedule} from './gantt-model.mjs?rev=20261203-conflict-25';
+import {generateNKeysBetween} from './vendor/fractional-indexing.mjs?rev=20261203-conflict-25';
+import {groupFor,validateBoard,localDate} from './model.mjs?rev=20261203-conflict-25';
+import {ordered,orderKey,reorderTasks} from './order.mjs?rev=20261203-conflict-25';
 export function dateInMonth(due,month){
  const day=Number((due||'').slice(8))||1,last=new Date(Number(month.slice(0,4)),Number(month.slice(5,7)),0).getDate();
  return month+'-'+String(Math.min(day,last)).padStart(2,'0');

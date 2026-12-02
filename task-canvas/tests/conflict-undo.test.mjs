@@ -67,3 +67,17 @@ test('choosing the shared version after an undo keeps the colleague dates', asyn
   assert.deepEqual(dates(h.here.tasks[0]), {start: '2026-12-02', due: '2026-12-08'});
   assert.deepEqual(dates(h.there.tasks[0]), {start: '2026-12-02', due: '2026-12-08'});
 });
+
+test('a task removed here after a field conflict shows as removed, not as an empty field', async () => {
+  const h = await conflictAfterUndo();
+  h.here = {tasks: [], owners: []};
+  assert.ok(h.engine.liveConflicts().every(c => c.local === null));
+});
+
+test('the conflict dialog is fed by liveConflicts, otherwise every choice after an undo is refused as stale', async () => {
+  const {readFile} = await import('node:fs/promises');
+  const app = await readFile(new URL('../public/app.mjs', import.meta.url), 'utf8');
+  const open = app.slice(app.indexOf('function openConflicts('), app.indexOf('$("#cloud-conflicts").onclick'));
+  assert.match(open, /conflictReview = structuredClone\(cloudEngine\.liveConflicts\?\.\(\) \?\? cloudEngine\.conflicts\)/);
+  assert.match(app, /cloudEngine\.resolve\(choices, conflictReview\)/);
+});

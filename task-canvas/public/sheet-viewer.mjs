@@ -1,5 +1,5 @@
-import {SHEET_ID,TAB_ID,TELEGRAM_TAB_ID,decodeSheet,combineSheets} from './sync-model.mjs?rev=20261203-conflict-24';
-import {readModeControl} from './storage-mode.mjs?rev=20261203-conflict-24';
+import {SHEET_ID,TAB_ID,TELEGRAM_TAB_ID,decodeSheet,combineSheets} from './sync-model.mjs?rev=20261203-conflict-25';
+import {readModeControl} from './storage-mode.mjs?rev=20261203-conflict-25';
 // CSV export retains minority cell types, blank rows, multiline text and literal
 // JSON. Visualization queries infer column types and can silently drop values.
 export function parseCsv(text){

@@ -1,5 +1,5 @@
-import {groupFor} from './model.mjs?rev=20261203-conflict-24';
-import {ordered} from './order.mjs?rev=20261203-conflict-24';
+import {groupFor} from './model.mjs?rev=20261203-conflict-25';
+import {ordered} from './order.mjs?rev=20261203-conflict-25';
 
 // Drop slots use task identities, never screen coordinates as stored order.
 // The list lives in screen space, so the same midpoint applies at any camera zoom.

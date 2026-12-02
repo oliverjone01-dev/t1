@@ -1,5 +1,5 @@
-import {account, active, shift, weekEnd} from './weekly-model.mjs?rev=20261203-conflict-24';
-import {overlapsRange} from './task-dates.mjs?rev=20261203-conflict-24';
+import {account, active, shift, weekEnd} from './weekly-model.mjs?rev=20261203-conflict-25';
+import {overlapsRange} from './task-dates.mjs?rev=20261203-conflict-25';
 
 export const REPORT_KEY = 'gengroup.task-canvas.weekly-report.v1';
 export const REPORT_ZOOMS = [75, 85, 100, 115, 130, 150];

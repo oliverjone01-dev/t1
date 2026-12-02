@@ -1,6 +1,6 @@
-import { validateBoard } from "./model.mjs?rev=20261203-conflict-24";
-import { equal } from "./sync-model.mjs?rev=20261203-conflict-24";
-import { parseAssignee } from "./people.mjs?rev=20261203-conflict-24";
+import { validateBoard } from "./model.mjs?rev=20261203-conflict-25";
+import { equal } from "./sync-model.mjs?rev=20261203-conflict-25";
+import { parseAssignee } from "./people.mjs?rev=20261203-conflict-25";
 export const TEAM_SCHEMA = 1;
 export const GROUPS = {
   title: ["title"],

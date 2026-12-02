@@ -1,6 +1,6 @@
-import {dockTargets,dockSummary} from './dock-model.mjs?rev=20261203-conflict-24';
-import {QUADRANTS,statusGroup} from './model.mjs?rev=20261203-conflict-24';
-import {icon} from './icons.mjs?rev=20261203-conflict-24';
+import {dockTargets,dockSummary} from './dock-model.mjs?rev=20261203-conflict-25';
+import {QUADRANTS,statusGroup} from './model.mjs?rev=20261203-conflict-25';
+import {icon} from './icons.mjs?rev=20261203-conflict-25';
 // Speed for a manager (references: Linear keys and triage, Raycast palette, Superhuman one-at-a-time):
 // shortcuts on the focused or hovered card, palette actions with key hints, a lasso and the morning triage.
 // Every change goes through the dock's write path, so it is one undo step with the same no-op guard.

@@ -51,4 +51,39 @@ async function still({ src, name, sizes = [800, 400], q = .8 }) {
   return res;
 }
 window.still = still;
+/* Надёжный вариант: кадры снимаются во время воспроизведения (перемотка у части роликов
+   не обновляет картинку). Картинка карточки = кадр 0 спрайта. */
+async function spritePlay({ src, name, n = 16, size = 480, q = .78, still = null }) {
+  const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.src = src + '?p=' + Date.now();
+  v.style.cssText = 'position:fixed;left:0;top:0;width:64px;height:64px;opacity:.01'; document.body.append(v);
+  await new Promise(r => v.onloadeddata = r);
+  const end = v.duration - .05, times = [...Array(n)].map((_, i) => end * i / (n - 1));
+  const c = document.getElementById('c'); c.width = size * n; c.height = size;
+  const g = c.getContext('2d'); g.imageSmoothingQuality = 'high';
+  const s = Math.min(v.videoWidth, v.videoHeight);
+  const draw = i => g.drawImage(v, (v.videoWidth - s) / 2, (v.videoHeight - s) / 2, s, s, i * size, 0, size, size);
+  draw(0); let k = 1; v.playbackRate = .25;
+  await new Promise(resolve => {
+    const cb = (now, meta) => { while (k < n && meta.mediaTime >= times[k] - .02) { draw(k); k++; } if (k >= n) return resolve(); v.requestVideoFrameCallback(cb); };
+    v.requestVideoFrameCallback(cb); v.play(); v.onended = () => { while (k < n) { draw(k); k++; } resolve(); };
+  });
+  v.pause(); v.remove();
+  const A = g.getImageData(0, 0, size, size).data, B = g.getImageData((n - 1) * size, 0, size, size).data;
+  let diff = 0; for (let i = 0; i < A.length; i += 4) diff += Math.abs(A[i] - B[i]);
+  diff = +(diff / (A.length / 4)).toFixed(2);
+  if (diff < 2) return { name, error: 'кадры не меняются', diff };
+  const blob = await new Promise(r => c.toBlob(r, 'image/webp', q));
+  await fetch('/out/' + name, { method: 'PUT', body: blob });
+  const out = { name, diff, kb: Math.round(blob.size / 1024) };
+  if (still) for (const sz of [800, 400]) {
+    const sc = document.createElement('canvas'); sc.width = sc.height = sz;
+    const sg = sc.getContext('2d'); sg.imageSmoothingQuality = 'high';
+    /* кадр 0 берём из полного кадра ролика, а не из уменьшенного спрайта */
+    sg.drawImage(c, 0, 0, size, size, 0, 0, sz, sz);
+    const b = await new Promise(r => sc.toBlob(r, 'image/webp', .8));
+    await fetch('/out/' + (sz === 800 ? still + '.webp' : still + '-400.webp'), { method: 'PUT', body: b });
+  }
+  return out;
+}
+window.spritePlay = spritePlay;
 </script>

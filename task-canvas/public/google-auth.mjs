@@ -1,4 +1,4 @@
-import { SHEET_ID } from "./sync-model.mjs?rev=20261120-dnd-21";
+import { SHEET_ID } from "./sync-model.mjs?rev=20261202-speed-22";
 const cancelled = () =>
   Object.assign(new Error("Подключение отменено."), { cancelled: true });
 export class GoogleAuth {

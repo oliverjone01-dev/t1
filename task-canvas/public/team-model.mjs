@@ -1,6 +1,6 @@
-import { validateBoard } from "./model.mjs?rev=20261120-dnd-21";
-import { equal } from "./sync-model.mjs?rev=20261120-dnd-21";
-import { parseAssignee } from "./people.mjs?rev=20261120-dnd-21";
+import { validateBoard } from "./model.mjs?rev=20261202-speed-22";
+import { equal } from "./sync-model.mjs?rev=20261202-speed-22";
+import { parseAssignee } from "./people.mjs?rev=20261202-speed-22";
 export const TEAM_SCHEMA = 1;
 export const GROUPS = {
   title: ["title"],

@@ -1,5 +1,5 @@
-import {groupFor} from './model.mjs?rev=20261120-dnd-21';
-import {ordered} from './order.mjs?rev=20261120-dnd-21';
+import {groupFor} from './model.mjs?rev=20261202-speed-22';
+import {ordered} from './order.mjs?rev=20261202-speed-22';
 
 // Drop slots use task identities, never screen coordinates as stored order.
 // The list lives in screen space, so the same midpoint applies at any camera zoom.

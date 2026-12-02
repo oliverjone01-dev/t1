@@ -7,10 +7,10 @@ import {
   GROUPS,
   groupValue,
   GROUP_NAMES,
-} from "./team-model.mjs?rev=20261120-dnd-21";
-import { equal, bootstrapBoard } from "./sync-model.mjs?rev=20261120-dnd-21";
-import { remoteChanges } from "./changes.mjs?rev=20261120-dnd-21";
-import { TeamOutbox } from "./team-outbox.mjs?rev=20261120-dnd-21";
+} from "./team-model.mjs?rev=20261202-speed-22";
+import { equal, bootstrapBoard } from "./sync-model.mjs?rev=20261202-speed-22";
+import { remoteChanges } from "./changes.mjs?rev=20261202-speed-22";
+import { TeamOutbox } from "./team-outbox.mjs?rev=20261202-speed-22";
 const clone = (v) => structuredClone(v),
   id = () => crypto.randomUUID();
 export class TeamSyncEngine {

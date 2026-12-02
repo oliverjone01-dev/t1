@@ -1,6 +1,7 @@
-import {FOCUS,TRIAGE,focusCounts,SORTS,matchesFocus,sortTasks,cleanView,cleanPersonal,deadlinePreset,bulkPatch,applyBulk,parseTaskLines,duplicateValues,taskLink,linkedTask} from './productivity-model.mjs?rev=20261120-dnd-21';
-import {QUADRANTS,STATUSES,validateBoard} from './model.mjs?rev=20261120-dnd-21';
-import {icon} from './icons.mjs?rev=20261120-dnd-21';
+import {tweenNumber} from './motion.mjs?rev=20261202-speed-22';
+import {FOCUS,TRIAGE,focusCounts,SORTS,matchesFocus,sortTasks,cleanView,cleanPersonal,deadlinePreset,bulkPatch,applyBulk,parseTaskLines,duplicateValues,taskLink,linkedTask} from './productivity-model.mjs?rev=20261202-speed-22';
+import {QUADRANTS,STATUSES,validateBoard} from './model.mjs?rev=20261202-speed-22';
+import {icon} from './icons.mjs?rev=20261202-speed-22';
 
 // UI-only preferences live separately from the shared board and its outbox.
 export function installProductivity(host) {
@@ -99,9 +100,10 @@ export function installProductivity(host) {
  window.addEventListener('hashchange',()=>{if($('#editor').open&&!host.saveDraft())return;linkPending=linkedTask(location.hash);checkLink()});
  // Triage strip: one click per morning question. Counts follow every other filter, so the number equals what opens.
  function renderTriage(){const strip=document.querySelector('#triage-chips');if(!strip)return;
-  if(strip.childElementCount!==TRIAGE.length){strip.innerHTML=TRIAGE.map(([id,label])=>`<button type="button" class="triage-chip" data-triage="${id}"><span>${label}</span><b></b></button>`).join('');strip.onclick=e=>{const b=e.target.closest('[data-triage]');if(!b)return;focus=b.dataset.triage===focus&&focus!=='all'?'all':b.dataset.triage;host.render()}}
+  // Only chips are counted and rebuilt: the sliding pill and anything else in the strip stays.
+  if(strip.querySelectorAll(':scope>[data-triage]').length!==TRIAGE.length){strip.querySelectorAll(':scope>[data-triage]').forEach(n=>n.remove());strip.insertAdjacentHTML('beforeend',TRIAGE.map(([id,label])=>`<button type="button" class="triage-chip" data-triage="${id}"><span>${label}</span><b></b></button>`).join(''));strip.onclick=e=>{const b=e.target.closest('[data-triage]');if(!b)return;focus=b.dataset.triage===focus&&focus!=='all'?'all':b.dataset.triage;host.render()}}
   const counts=focusCounts(host.scope?.()||host.tasks(),host.today(),personal.pins,id=>host.unread(id));
-  for(const b of strip.children){const id=b.dataset.triage,n=counts[id]??0;b.querySelector('b').textContent=n;b.setAttribute('aria-pressed',String(focus===id));b.dataset.empty=String(!n&&id!=='all'&&focus!==id);b.classList.toggle('is-alert',id==='overdue'&&n>0)}}
+  for(const b of strip.querySelectorAll(':scope>[data-triage]')){const id=b.dataset.triage,n=counts[id]??0;tweenNumber(b.querySelector('b'),n);b.setAttribute('aria-pressed',String(focus===id));b.dataset.empty=String(!n&&id!=='all'&&focus!==id);b.classList.toggle('is-alert',id==='overdue'&&n>0)}}
  function render(){
   renderTriage();
   $('#focus-filter').value=focus;$('#list-sort').value=sort;

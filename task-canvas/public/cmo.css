@@ -379,3 +379,49 @@
  .drop-dock-group.is-open .drop-dock-label{background:var(--primary-soft);color:var(--primary)}
  .drop-dock-group.is-open .drop-dock-targets{grid-row:2;grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
 }
+
+/* Speed pass 1. Touch screens: inputs at 16 px, otherwise iPhone zooms the page on focus. */
+@media(pointer:coarse){:root :is(input,select,textarea):not([type=checkbox]):not([type=radio]):not([type=range]){font-size:16px}}
+/* Toast: a drawn check and an «Отменить» button for steps that can be undone. */
+#toast{display:flex;align-items:center;gap:8px;border-radius:12px;padding:10px 12px 10px 14px;font-size:14px;box-shadow:var(--lift)}
+#toast .toast-check{width:18px;height:18px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#toast .toast-check path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .36s .08s var(--ease-out) forwards}
+#toast .toast-undo{margin-left:8px;min-height:32px;padding:4px 10px;border:0;border-radius:var(--radius-control);background:color-mix(in srgb,var(--on-action) 16%,transparent);color:inherit;font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
+#toast .toast-undo:hover{background:color-mix(in srgb,var(--on-action) 26%,transparent)}
+#toast .toast-undo:focus-visible{outline:2px solid var(--on-action);outline-offset:2px}
+@media(pointer:coarse){#toast .toast-undo{min-height:44px;padding:4px 14px}}
+@keyframes draw{to{stroke-dashoffset:0}}
+/* Card peek: glass tooltip, it floats over the board. */
+.card-peek{position:fixed;z-index:1400;display:grid;gap:4px;min-width:200px;max-width:320px;padding:10px 12px;border-radius:12px;background:var(--raised);color:var(--text);box-shadow:var(--lift);font-size:13px;line-height:1.4;pointer-events:none;animation:soft-in .14s var(--ease-out)}
+@supports(backdrop-filter:blur(20px)){.card-peek{background:color-mix(in srgb,var(--raised) 86%,transparent);backdrop-filter:blur(20px) saturate(160%)}}
+.card-peek[hidden]{display:none}
+.card-peek>div{display:flex;justify-content:space-between;gap:16px}
+.card-peek span{color:var(--muted)}
+.card-peek b{font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:reduce){#toast .toast-check path{animation:none;stroke-dashoffset:0}.card-peek{animation:none}}
+@media(prefers-reduced-transparency:reduce){.card-peek{backdrop-filter:none;background:var(--raised)}}
+
+/* Speed pass 1b. View switch: only the board cross-fades (old 120 ms, new 200 ms after 60 ms); theme cross-fades 220 ms. */
+:root{view-transition-name:none}
+:root[data-vt=view] .board-area{view-transition-name:board}
+:root[data-vt=theme]{view-transition-name:root}
+::view-transition{pointer-events:none}
+::view-transition-old(board){animation:vt-out .12s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(board){animation:vt-in .2s .06s var(--ease-out) both}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.22s;animation-timing-function:cubic-bezier(.4,0,.2,1)}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0;transform:translateY(6px)}}
+/* Sliding pill: the selected backdrop slides via clip-path in 250 ms. */
+.has-sliding-pill{position:relative;isolation:isolate}
+.sliding-pill{position:absolute;left:0;top:0;z-index:0;pointer-events:none;transition:clip-path .25s cubic-bezier(.4,0,.2,1),opacity .15s}
+.has-sliding-pill>:not(.sliding-pill){position:relative;z-index:1}
+.sliding-pill.pill-action{background:var(--action);--pill-radius:8px}
+.sliding-pill.pill-subtle{background:var(--subtle);--pill-radius:8px}
+#triage-chips.has-sliding-pill .triage-chip[aria-pressed=true]{background:transparent}
+.sidebar .views.has-sliding-pill .view.active{background:transparent}
+/* Pointer glow replaces the hover shadow on cards. */
+@media(hover:hover) and (pointer:fine){
+ :is(.matrix-card,.task-card,.day-board-card,.map-task,.calendar-task-wrap):hover{box-shadow:none}
+ :is(.matrix-card,.task-card,.day-board-card,.map-task,.calendar-task-wrap).has-glow{background-image:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--primary) 7%,transparent),transparent 70%)}
+}
+@media(prefers-reduced-motion:reduce){.sliding-pill{transition:none}}

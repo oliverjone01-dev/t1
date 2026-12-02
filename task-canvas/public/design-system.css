@@ -1,7 +1,8 @@
 /* Shared foundations and role variants for the board and weekly report.
    Keep these last: view styles own layout, this file owns common UI roles. */
 :root{
- --font-ui:'Golos Text',system-ui,sans-serif;
+ /* Apple devices get the system SF; everyone else Golos Text (owner rule). */
+ --font-ui:-apple-system,BlinkMacSystemFont,'Golos Text',system-ui,sans-serif;
  --font-body:16px;--font-compact:14px;--font-caption:12px;
  --space-1:4px;--space-2:8px;--space-3:16px;--space-4:24px;--space-5:32px;
  --radius-control:8px;--radius-card:16px;--radius-popover:16px;

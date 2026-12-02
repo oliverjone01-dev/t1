@@ -1,15 +1,15 @@
-import {applyTileGrid} from './tile-layout.mjs?rev=20261120-dnd-21';
-import {presentationCard,sectionMarkup,installTileActions} from './presentation-cards.mjs?rev=20261120-dnd-21';
-import {taskSections} from './display-model.mjs?rev=20261120-dnd-21';
-import {workProgress} from './work-progress.mjs?rev=20261120-dnd-21';
-import {overlapsRange} from './task-dates.mjs?rev=20261120-dnd-21';
-import {periodRange,shiftRange} from './range-model.mjs?rev=20261120-dnd-21';
-import {statusBadge} from './quick-controls.mjs?rev=20261120-dnd-21';
-import {temperature,weekStart,closedDay,inWeek} from './task-signals.mjs?rev=20261120-dnd-21';
-import {sortTasks} from './productivity-model.mjs?rev=20261120-dnd-21';
-import {calendarDays,monthStart,shiftMonth,movePeriod,dayTasks,monthSummary,rangePage as pageForRange} from './calendar-model.mjs?rev=20261120-dnd-21';
-import {QUADRANTS,statusGroup,shiftDate} from './model.mjs?rev=20261120-dnd-21';
-import {icon} from './icons.mjs?rev=20261120-dnd-21';
+import {applyTileGrid} from './tile-layout.mjs?rev=20261202-speed-22';
+import {presentationCard,sectionMarkup,installTileActions} from './presentation-cards.mjs?rev=20261202-speed-22';
+import {taskSections} from './display-model.mjs?rev=20261202-speed-22';
+import {workProgress} from './work-progress.mjs?rev=20261202-speed-22';
+import {overlapsRange} from './task-dates.mjs?rev=20261202-speed-22';
+import {periodRange,shiftRange} from './range-model.mjs?rev=20261202-speed-22';
+import {statusBadge} from './quick-controls.mjs?rev=20261202-speed-22';
+import {temperature,weekStart,closedDay,inWeek} from './task-signals.mjs?rev=20261202-speed-22';
+import {sortTasks} from './productivity-model.mjs?rev=20261202-speed-22';
+import {calendarDays,monthStart,shiftMonth,movePeriod,dayTasks,monthSummary,rangePage as pageForRange} from './calendar-model.mjs?rev=20261202-speed-22';
+import {QUADRANTS,statusGroup,shiftDate} from './model.mjs?rev=20261202-speed-22';
+import {icon} from './icons.mjs?rev=20261202-speed-22';
 export function installCalendar(host){
  const $=s=>document.querySelector(s),esc=host.esc;
  let view=host.range?.().from?'range':'month',anchor=host.today(),undated=false,peek=null,rangePage=0;

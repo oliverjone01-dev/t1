@@ -1,29 +1,31 @@
-import {installGroupedBoard} from './grouped-board.mjs?rev=20261120-dnd-21';
-import {installDisplayControls} from './display-controls.mjs?rev=20261120-dnd-21';
-import {taskSections,effectiveGroup,canReorderPresentation,reconcileRegistry,terminalRegistry,presentationRegistry} from './display-model.mjs?rev=20261120-dnd-21';
-import {googleStatusLabel,sheetFailureStatus,connectionAction} from './sync-indicator.mjs?rev=20261120-dnd-21';
-import {installThemeToggle} from './appearance.mjs?rev=20261120-dnd-21';
-import {workProgress,installExecutionControls} from './work-progress.mjs?rev=20261120-dnd-21';
-import {installBoardZoom} from './board-zoom.mjs?rev=20261120-dnd-21';
-import {installQuickMenu} from './quick-menu.mjs?rev=20261120-dnd-21';
-import {installEditorLayout} from './editor-layout.mjs?rev=20261120-dnd-21';
-import {installDropDock} from './drop-dock.mjs?rev=20261120-dnd-21';
-import {revertRecord,invert} from './undo-model.mjs?rev=20261120-dnd-21';
-import {installCmoShell} from './cmo-shell.mjs?rev=20261120-dnd-21';
-import {installRangePicker} from './range-picker.mjs?rev=20261120-dnd-21';
-import {createdDay,overlapsRange} from './task-dates.mjs?rev=20261120-dnd-21';
-import {installPriorityEditor,editorBlocksSync} from './priority-editor.mjs?rev=20261120-dnd-21';
-import {installGantt} from './gantt.mjs?rev=20261120-dnd-21';
-import {statusBadge,installQuickControls} from './quick-controls.mjs?rev=20261120-dnd-21';
-import {temperature,trackStatus,inWeek,weekStart,observedTask,registryMatch} from './task-signals.mjs?rev=20261120-dnd-21';
-import {installPlanningDrag} from './planning-drag.mjs?rev=20261120-dnd-21';
-import {Directory} from './directory.mjs?rev=20261120-dnd-21';
-import {installCalendar} from './calendar.mjs?rev=20261120-dnd-21';
-import {installProductivity} from './productivity.mjs?rev=20261120-dnd-21';
-import {PublicSheetsApi,SheetViewer} from './sheet-viewer.mjs?rev=20261120-dnd-21';
-import {MODES,MODE_OWNER,LEGACY_CONTROL,modePending} from './storage-mode.mjs?rev=20261120-dnd-21';
-import {renderBoard} from './board-ui.mjs?rev=20261120-dnd-21';
-import {ordered,reorderTasks,orderKey} from './order.mjs?rev=20261120-dnd-21';
+import {installGroupedBoard} from './grouped-board.mjs?rev=20261202-speed-22';
+import {installDisplayControls} from './display-controls.mjs?rev=20261202-speed-22';
+import {taskSections,effectiveGroup,canReorderPresentation,reconcileRegistry,terminalRegistry,presentationRegistry} from './display-model.mjs?rev=20261202-speed-22';
+import {googleStatusLabel,sheetFailureStatus,connectionAction} from './sync-indicator.mjs?rev=20261202-speed-22';
+import {installThemeToggle} from './appearance.mjs?rev=20261202-speed-22';
+import {workProgress,installExecutionControls} from './work-progress.mjs?rev=20261202-speed-22';
+import {installBoardZoom} from './board-zoom.mjs?rev=20261202-speed-22';
+import {installQuickMenu} from './quick-menu.mjs?rev=20261202-speed-22';
+import {installEditorLayout} from './editor-layout.mjs?rev=20261202-speed-22';
+import {installDropDock} from './drop-dock.mjs?rev=20261202-speed-22';
+import {revertRecord,invert} from './undo-model.mjs?rev=20261202-speed-22';
+import {installCardPeek} from './card-peek.mjs?rev=20261202-speed-22';
+import {withTransition,tweenNumber,installSlidingPill,installPointerGlow} from './motion.mjs?rev=20261202-speed-22';
+import {installCmoShell} from './cmo-shell.mjs?rev=20261202-speed-22';
+import {installRangePicker} from './range-picker.mjs?rev=20261202-speed-22';
+import {createdDay,overlapsRange} from './task-dates.mjs?rev=20261202-speed-22';
+import {installPriorityEditor,editorBlocksSync} from './priority-editor.mjs?rev=20261202-speed-22';
+import {installGantt} from './gantt.mjs?rev=20261202-speed-22';
+import {statusBadge,installQuickControls} from './quick-controls.mjs?rev=20261202-speed-22';
+import {temperature,trackStatus,inWeek,weekStart,observedTask,registryMatch} from './task-signals.mjs?rev=20261202-speed-22';
+import {installPlanningDrag} from './planning-drag.mjs?rev=20261202-speed-22';
+import {Directory} from './directory.mjs?rev=20261202-speed-22';
+import {installCalendar} from './calendar.mjs?rev=20261202-speed-22';
+import {installProductivity} from './productivity.mjs?rev=20261202-speed-22';
+import {PublicSheetsApi,SheetViewer} from './sheet-viewer.mjs?rev=20261202-speed-22';
+import {MODES,MODE_OWNER,LEGACY_CONTROL,modePending} from './storage-mode.mjs?rev=20261202-speed-22';
+import {renderBoard} from './board-ui.mjs?rev=20261202-speed-22';
+import {ordered,reorderTasks,orderKey} from './order.mjs?rev=20261202-speed-22';
 import {
   QUADRANTS,
   CARD,
@@ -38,20 +40,20 @@ import {
   dropTarget,
   fitCamera,
   importBoard,parseDelimited,
-} from "./model.mjs?rev=20261120-dnd-21";
-import { SyncEngine } from "./sync-engine.mjs?rev=20261120-dnd-21";
-import { TeamSyncEngine } from "./team-engine.mjs?rev=20261120-dnd-21";
-import { TeamDraftStore } from "./team-drafts.mjs?rev=20261120-dnd-21";
-import { BoardViewer } from "./board-viewer.mjs?rev=20261120-dnd-21";
-import { remoteChanges } from "./changes.mjs?rev=20261120-dnd-21";
-import { TeamApi } from "./team-api.mjs?rev=20261120-dnd-21";
-import { TeamSourceBridge } from "./team-source.mjs?rev=20261120-dnd-21";
-import { GROUP_NAMES, groupValue } from "./team-model.mjs?rev=20261120-dnd-21";
-import { GoogleAuth } from "./google-auth.mjs?rev=20261120-dnd-21";
-import { SheetsApi, DirectSheetsApi } from "./sheets-api.mjs?rev=20261120-dnd-21";
-import { FIELD_NAMES, comparable, mergeBoards } from "./sync-model.mjs?rev=20261120-dnd-21";
-import { dataSignature, writeBoard } from "./storage.mjs?rev=20261120-dnd-21";
-import { ChangeInbox, CHANGE_FIELDS } from "./changes.mjs?rev=20261120-dnd-21";
+} from "./model.mjs?rev=20261202-speed-22";
+import { SyncEngine } from "./sync-engine.mjs?rev=20261202-speed-22";
+import { TeamSyncEngine } from "./team-engine.mjs?rev=20261202-speed-22";
+import { TeamDraftStore } from "./team-drafts.mjs?rev=20261202-speed-22";
+import { BoardViewer } from "./board-viewer.mjs?rev=20261202-speed-22";
+import { remoteChanges } from "./changes.mjs?rev=20261202-speed-22";
+import { TeamApi } from "./team-api.mjs?rev=20261202-speed-22";
+import { TeamSourceBridge } from "./team-source.mjs?rev=20261202-speed-22";
+import { GROUP_NAMES, groupValue } from "./team-model.mjs?rev=20261202-speed-22";
+import { GoogleAuth } from "./google-auth.mjs?rev=20261202-speed-22";
+import { SheetsApi, DirectSheetsApi } from "./sheets-api.mjs?rev=20261202-speed-22";
+import { FIELD_NAMES, comparable, mergeBoards } from "./sync-model.mjs?rev=20261202-speed-22";
+import { dataSignature, writeBoard } from "./storage.mjs?rev=20261202-speed-22";
+import { ChangeInbox, CHANGE_FIELDS } from "./changes.mjs?rev=20261202-speed-22";
 import {
   DraftStore,
   EDIT_FIELDS,
@@ -59,8 +61,8 @@ import {
   resumeDraft,
   editConflicts,
   planEdit,
-} from "./editor.mjs?rev=20261120-dnd-21";
-import { parseAssignee } from "./people.mjs?rev=20261120-dnd-21";
+} from "./editor.mjs?rev=20261202-speed-22";
+import { parseAssignee } from "./people.mjs?rev=20261202-speed-22";
 import {
   matchesTask,
   matchesWords,
@@ -69,8 +71,8 @@ import {
   importSummary,
   demoTasks,
   synchronizationHint,
-} from "./ui-model.mjs?rev=20261120-dnd-21";
-import { icon } from "./icons.mjs?rev=20261120-dnd-21";
+} from "./ui-model.mjs?rev=20261202-speed-22";
+import { icon } from "./icons.mjs?rev=20261202-speed-22";
 const $ = (selector) => document.querySelector(selector),
   $$ = (selector) => [...document.querySelectorAll(selector)];
 const DEMO = new URLSearchParams(location.search).get("demo") === "1";
@@ -328,11 +330,27 @@ $$("[data-icon]").forEach((el) => (el.innerHTML = icon(el.dataset.icon)));
 $("#demo-banner").hidden = !DEMO;
 $("#google-connect").hidden = DEMO;
 $("#changes-open").hidden = DEMO;
+// A step that can be undone gets an «Отменить» button right in the toast (a phone has no Cmd+Z) and a drawn check.
 function toast(message) {
-  text("#toast", message);
-  $("#toast").hidden = false;
+  const box = $("#toast"),
+    undoable = /(Cmd\+Z: отменить|Доступна отмена)\.?$/.test(String(message)),
+    body = String(message).replace(/[.\s]*(Cmd\+Z: отменить|Доступна отмена)\.?$/, "");
+  box.replaceChildren();
+  if (undoable) box.insertAdjacentHTML("beforeend", '<svg class="toast-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6" pathLength="1"/></svg>');
+  const span = document.createElement("span");
+  span.textContent = undoable ? body + "." : String(message);
+  box.append(span);
+  if (undoable && history.length) {
+    const undo = document.createElement("button");
+    undo.type = "button";
+    undo.className = "toast-undo";
+    undo.textContent = "Отменить";
+    undo.onclick = () => { box.hidden = true; restore(history, future); };
+    box.append(undo);
+  }
+  box.hidden = false;
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => ($("#toast").hidden = true), 5000);
+  toastTimer = setTimeout(() => (box.hidden = true), undoable ? 6000 : 5000);
 }
 function renderAlert() {
   const message = stateLoadError
@@ -638,7 +656,7 @@ $("#editor").addEventListener("close", () => {
   if (cloudEngine?.connected) cloudEngine.later(250);
 });
 $("#settings-open").onclick=()=>showDialog("appearance-dialog");
-installThemeToggle({button:$("#appearance-open"),storage,onChange:theme=>{preferences=cleanPreferences({...preferences,theme});applyPreferences()},onError:()=>toast("Тема не сохранилась: хранилище браузера недоступно.")});
+installThemeToggle({button:$("#appearance-open"),storage,onChange:theme=>{preferences=cleanPreferences({...preferences,theme});withTransition('theme',applyPreferences)},onError:()=>toast("Тема не сохранилась: хранилище браузера недоступно.")});
 $("#help-open").onclick = () => showDialog("help-dialog");
 function placeFilters() {
   const mobile = matchMedia("(max-width:767px)").matches;
@@ -872,7 +890,7 @@ function render() {
         .map((g) => `<option value="${esc(g.id)}">${esc(g.title)}</option>`)
         .join(""),
   );
-  text("#task-count", visible.length);
+  tweenNumber($("#task-count"), visible.length);
   text(
     "#task-scope",
     visible.length === tasks.length
@@ -1740,7 +1758,8 @@ function setMode(next) {
   }
   persist();
 }
-$$("[data-mode]").forEach((b) => (b.onclick = () => setMode(b.dataset.mode)));
+// A click on a view cross-fades the board; programmatic switches stay synchronous for their callers.
+$$("[data-mode]").forEach((b) => (b.onclick = () => b.dataset.mode === mode ? setMode(mode) : withTransition("view", () => setMode(b.dataset.mode))));
 function jumpToGroup(id, readable = false) {
   if(mode==='priority'){ $("#hide-done").checked=false;matrixFocus={id,stamp:Date.now()};render();return;}
   if (mode === "list") setMode(lastCanvasMode);
@@ -2751,6 +2770,8 @@ productivity=installProductivity({storage,storageKey:STORAGE,esc,toast,today,can
 installExecutionControls({canEdit,tasks:()=>tasks,capture:()=>cloudEngine?.managed?cloudEngine.capture():null,commit:(update,basis)=>change(()=>{tasks=update(tasks)},basis),toast});
 installQuickControls({canEdit,tasks:()=>tasks,capture:()=>cloudEngine?.managed?cloudEngine.capture():null,commit:(update,basis)=>change(()=>{tasks=update(tasks)},basis),toast});
 installQuickMenu({esc,canEdit,today,toast,tasks:()=>tasks,people:()=>{try{return (Array.isArray(directory.people)?directory.people:[]).map(p=>p.name).filter(Boolean)}catch{return []}},openTask:id=>openTask(id),capture:()=>cloudEngine?.managed?cloudEngine.capture():null,commit:(update,basis)=>change(()=>{tasks=update(tasks)},basis)});
+installCardPeek({esc,today,tasks:()=>tasks});
+installPointerGlow();installSlidingPill($('.sidebar .views'),'.view.active','pill-subtle');
 priorityEditor=installPriorityEditor({dialog:$('#editor'),area:$('.board-area'),mode:()=>mode,save:saveDraft,taskId:()=>editing,onToggle:renderMatrix});
 displayControls=installDisplayControls({storage,mode:()=>mode,context:()=>mode==='calendar'?(calendar?.context()||'calendar:month'):mode,range:()=>dateRange,today,setRange:setDateRange,sort:currentSort,render,toast});
 groupedBoard=installGroupedBoard({settings:()=>displayControls.settings(),context:()=>mode,report:info=>displayControls.report(info),applyFit:info=>displayControls.applyFit(info),active:usesGroupedBoard,group:currentGroup,sections:taskSections,tasks:()=>presentationOrder(tasks.filter(isVisible).map(presentationTask)),esc,canEdit,openTask,selection:()=>[...selectedIds],selectTask});

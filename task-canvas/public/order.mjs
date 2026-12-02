@@ -1,5 +1,5 @@
-import {generateNKeysBetween} from './vendor/fractional-indexing.mjs?rev=20261120-dnd-21';
-import {groupFor, moveTask} from './model.mjs?rev=20261120-dnd-21';
+import {generateNKeysBetween} from './vendor/fractional-indexing.mjs?rev=20261202-speed-22';
+import {groupFor, moveTask} from './model.mjs?rev=20261202-speed-22';
 
 // Legacy coordinates are stable implicit ranks. Reading a board never migrates
 // or rewrites somebody else's task merely to establish an initial order.

@@ -1,5 +1,5 @@
-import {dockTargets,applyDock,dockSummary,reopens} from './dock-model.mjs?rev=20261120-dnd-21';
-import {validateBoard} from './model.mjs?rev=20261120-dnd-21';
+import {dockTargets,applyDock,dockSummary,reopens} from './dock-model.mjs?rev=20261202-speed-22';
+import {validateBoard} from './model.mjs?rev=20261202-speed-22';
 // «Куда перенести»: a floating dock shown while any card is dragged. Each drag engine calls start() when a drag
 // begins and release(ids) when it ends; release applies the dock target under the pointer, if any, as one change.
 // The dock reads the pointer itself (capture phase), so engines never need to know its layout.

@@ -1,4 +1,5 @@
-import {icon} from './icons.mjs?rev=20261120-dnd-21';
+import {icon} from './icons.mjs?rev=20261202-speed-22';
+import {installSlidingPill} from './motion.mjs?rev=20261202-speed-22';
 // Layout only: existing controls move with their handlers into one toolbar row and two context blocks.
 // Nothing here owns task data; the triage chips are filled by productivity.mjs. The strip sits outside
 // the foldable panel, so a folded phone layout still shows the morning questions.
@@ -19,6 +20,7 @@ export function installCmoShell(){
  root.prepend(period,view,filters);search.after(root);
  const triage=document.createElement('div');triage.className='triage-strip';triage.innerHTML='<div id="triage-chips" class="triage-chips" role="group" aria-label="Быстрый фокус"></div>';
  const status=document.querySelector('.status-shortcuts');(document.querySelector('#workspace-controls')||toolbar).after(triage);const work=document.querySelector('#work-context');if(work)triage.append(work);if(status)triage.append(status);
+ installSlidingPill(triage.querySelector('#triage-chips'),'[aria-pressed="true"]','pill-action');
  const blocks=[period,view,filters],trigger=b=>b.firstElementChild,panel=b=>b.lastElementChild;
  function close(b,returnFocus=false){if(panel(b).hidden)return;panel(b).hidden=true;trigger(b).setAttribute('aria-expanded','false');if(returnFocus)trigger(b).focus()}
  function open(b){for(const other of blocks)if(other!==b)close(other);panel(b).hidden=false;trigger(b).setAttribute('aria-expanded','true')}

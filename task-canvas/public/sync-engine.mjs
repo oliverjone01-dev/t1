@@ -1,13 +1,13 @@
-import {sheetFailureStatus} from './sync-indicator.mjs?rev=20261203-speed-23';
+import {sheetFailureStatus} from './sync-indicator.mjs?rev=20261203-conflict-24';
 import {
   bootstrapBoard,
   mergeBoards,
   comparable,
   equal,
   SYNC_FIELDS,
-} from "./sync-model.mjs?rev=20261203-speed-23";
-import { validateBoard } from "./model.mjs?rev=20261203-speed-23";
-import { remoteChanges } from "./changes.mjs?rev=20261203-speed-23";
+} from "./sync-model.mjs?rev=20261203-conflict-24";
+import { validateBoard } from "./model.mjs?rev=20261203-conflict-24";
+import { remoteChanges } from "./changes.mjs?rev=20261203-conflict-24";
 const cleanBoard = (board) => {
   if (
     board?.owners &&
@@ -342,7 +342,21 @@ export class SyncEngine {
       if (this.connected && generation !== this.generation) this.later(0);
     }
   }
-  resolve(choices) {
+  // What «Предложенная версия» will actually write: the board as it is now, not as it was when
+  // the conflict was found. An undo after the conflict changes it (Feniks F1, 2026-12-03).
+  liveConflicts() {
+    const tasks = new Map(cleanBoard(this.getLocal()).tasks.map((t) => [t.id, t]));
+    return this.conflicts.map((c) => ({
+      ...c,
+      local: c.field === "task" ? tasks.get(c.id) || null : comparable(tasks.get(c.id))?.[c.field] ?? "",
+    }));
+  }
+  resolve(choices, review = null) {
+    if (review) {
+      const live = this.liveConflicts();
+      const same = (a, b) => a.id === b.id && a.field === b.field && equal(a.local, b.local) && equal(a.remote, b.remote);
+      if (review.length !== live.length || review.some((c, i) => !same(c, live[i]))) return { stale: true };
+    }
     const board = cleanBoard(this.getLocal());
     for (const [index, c] of this.conflicts.entries()) {
       if (choices[index] !== "remote") continue;

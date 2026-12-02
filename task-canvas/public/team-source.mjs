@@ -4,13 +4,13 @@ import {
   GROUPS,
   groupValue,
   toBoard,
-} from "./team-model.mjs?rev=20261203-speed-23";
+} from "./team-model.mjs?rev=20261203-conflict-24";
 import {
   equal,
   mergeBoards,
   comparable,
-} from "./sync-model.mjs?rev=20261203-speed-23";
-import { digest } from "./team-api.mjs?rev=20261203-speed-23";
+} from "./sync-model.mjs?rev=20261203-conflict-24";
+import { digest } from "./team-api.mjs?rev=20261203-conflict-24";
 const clone = (value) => structuredClone(value);
 function copyGroup(target, source, group) {
   for (const path of GROUPS[group]) {

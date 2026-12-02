@@ -1,15 +1,15 @@
-import {applyTileGrid} from './tile-layout.mjs?rev=20261203-speed-23';
-import {presentationCard,sectionMarkup,installTileActions} from './presentation-cards.mjs?rev=20261203-speed-23';
-import {taskSections} from './display-model.mjs?rev=20261203-speed-23';
-import {workProgress} from './work-progress.mjs?rev=20261203-speed-23';
-import {overlapsRange} from './task-dates.mjs?rev=20261203-speed-23';
-import {periodRange,shiftRange} from './range-model.mjs?rev=20261203-speed-23';
-import {statusBadge} from './quick-controls.mjs?rev=20261203-speed-23';
-import {temperature,weekStart,closedDay,inWeek} from './task-signals.mjs?rev=20261203-speed-23';
-import {sortTasks} from './productivity-model.mjs?rev=20261203-speed-23';
-import {calendarDays,monthStart,shiftMonth,movePeriod,dayTasks,monthSummary,rangePage as pageForRange} from './calendar-model.mjs?rev=20261203-speed-23';
-import {QUADRANTS,statusGroup,shiftDate} from './model.mjs?rev=20261203-speed-23';
-import {icon} from './icons.mjs?rev=20261203-speed-23';
+import {applyTileGrid} from './tile-layout.mjs?rev=20261203-conflict-24';
+import {presentationCard,sectionMarkup,installTileActions} from './presentation-cards.mjs?rev=20261203-conflict-24';
+import {taskSections} from './display-model.mjs?rev=20261203-conflict-24';
+import {workProgress} from './work-progress.mjs?rev=20261203-conflict-24';
+import {overlapsRange} from './task-dates.mjs?rev=20261203-conflict-24';
+import {periodRange,shiftRange} from './range-model.mjs?rev=20261203-conflict-24';
+import {statusBadge} from './quick-controls.mjs?rev=20261203-conflict-24';
+import {temperature,weekStart,closedDay,inWeek} from './task-signals.mjs?rev=20261203-conflict-24';
+import {sortTasks} from './productivity-model.mjs?rev=20261203-conflict-24';
+import {calendarDays,monthStart,shiftMonth,movePeriod,dayTasks,monthSummary,rangePage as pageForRange} from './calendar-model.mjs?rev=20261203-conflict-24';
+import {QUADRANTS,statusGroup,shiftDate} from './model.mjs?rev=20261203-conflict-24';
+import {icon} from './icons.mjs?rev=20261203-conflict-24';
 export function installCalendar(host){
  const $=s=>document.querySelector(s),esc=host.esc;
  let view=host.range?.().from?'range':'month',anchor=host.today(),undated=false,peek=null,rangePage=0;

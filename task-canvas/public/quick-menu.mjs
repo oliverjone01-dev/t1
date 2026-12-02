@@ -1,7 +1,7 @@
-import {icon} from './icons.mjs?rev=20261203-speed-23';
-import {QUADRANTS,STATUSES} from './model.mjs?rev=20261203-speed-23';
-import {statusStyle} from './status-model.mjs?rev=20261203-speed-23';
-import {dueShortcuts,quickPatch,applyQuickEdit,QUICK_FIELDS} from './quick-menu-model.mjs?rev=20261203-speed-23';
+import {icon} from './icons.mjs?rev=20261203-conflict-24';
+import {QUADRANTS,STATUSES} from './model.mjs?rev=20261203-conflict-24';
+import {statusStyle} from './status-model.mjs?rev=20261203-conflict-24';
+import {dueShortcuts,quickPatch,applyQuickEdit,QUICK_FIELDS} from './quick-menu-model.mjs?rev=20261203-conflict-24';
 // Quick edit without the full card: right click, the context-menu key or a long press on any task.
 // Every view renders a [data-quick-id] control inside its card, so the card is found by walking up to it.
 const CARD='.matrix-card,.task-card,.map-task,.day-board-card,.calendar-task-wrap,tr[data-row],.gantt-row';

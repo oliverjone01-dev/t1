@@ -1,6 +1,6 @@
-import { validateBoard, STATUSES } from "./model.mjs?rev=20261203-speed-23";
-import { parseAssignee } from "./people.mjs?rev=20261203-speed-23";
-import {progressPatch} from './work-progress.mjs?rev=20261203-speed-23';
+import { validateBoard, STATUSES } from "./model.mjs?rev=20261203-conflict-24";
+import { parseAssignee } from "./people.mjs?rev=20261203-conflict-24";
+import {progressPatch} from './work-progress.mjs?rev=20261203-conflict-24';
 export const EDIT_FIELDS = [
   "title",
   "unit",

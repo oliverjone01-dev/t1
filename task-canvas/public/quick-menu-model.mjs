@@ -1,5 +1,5 @@
-import {shiftSchedule} from './gantt-model.mjs?rev=20261203-speed-23';
-import {shiftDate} from './model.mjs?rev=20261203-speed-23';
+import {shiftSchedule} from './gantt-model.mjs?rev=20261203-conflict-24';
+import {shiftDate} from './model.mjs?rev=20261203-conflict-24';
 // Pure rules for the quick edit menu: deadline shortcuts and a minimal, validated patch.
 export function dueShortcuts(today){
  const day=new Date(`${today}T12:00:00`).getDay(),toFriday=(5-day+7)%7||7;

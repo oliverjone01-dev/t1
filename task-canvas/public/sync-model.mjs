@@ -1,11 +1,11 @@
-import {parseCreatedAt} from './task-dates.mjs?rev=20261203-speed-23';
-import {packedPositions} from './task-signals.mjs?rev=20261203-speed-23';
+import {parseCreatedAt} from './task-dates.mjs?rev=20261203-conflict-24';
+import {packedPositions} from './task-signals.mjs?rev=20261203-conflict-24';
 import {
   validateBoard,
   fromSheet,
   parseDeadline,
-} from "./model.mjs?rev=20261203-speed-23";
-import { parseAssignee } from "./people.mjs?rev=20261203-speed-23";
+} from "./model.mjs?rev=20261203-conflict-24";
+import { parseAssignee } from "./people.mjs?rev=20261203-conflict-24";
 export const SHEET_ID = "1qh-pi5I76k8ssUc6DxjeytFDrAta1N4ZdmVjaUFCUYY";
 export const TAB_ID = 1102202601;
 export const TELEGRAM_TAB_ID = 1478506234;

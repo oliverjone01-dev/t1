@@ -1,5 +1,5 @@
-import {parseCreatedAt} from './task-dates.mjs?rev=20261203-speed-23';
-import {parseAssignee} from './people.mjs?rev=20261203-speed-23';
+import {parseCreatedAt} from './task-dates.mjs?rev=20261203-conflict-24';
+import {parseAssignee} from './people.mjs?rev=20261203-conflict-24';
 export const GRID = 24;
 export const CARD = { width: 288, height: 192 };
 export const QUADRANTS = [

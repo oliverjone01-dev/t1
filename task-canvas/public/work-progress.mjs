@@ -1,4 +1,4 @@
-import {icon} from './icons.mjs?rev=20261203-speed-23';
+import {icon} from './icons.mjs?rev=20261203-conflict-24';
 const terminal=t=>['Готово','Отменено'].includes(t?.status);
 export const progressValue=t=>Number.isInteger(t?.progress)?t.progress:t?.status==='Готово'?100:0;
 export const workRunning=t=>t?.status==='В работе';

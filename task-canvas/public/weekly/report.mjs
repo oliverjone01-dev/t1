@@ -1,8 +1,8 @@
-import {REPORT_KEY, REPORT_ZOOMS, FACT_OUTCOMES, reportPreferences, composeReport} from '../weekly-report-model.mjs?rev=20261203-speed-23';
-import {statusBadge} from '../quick-controls.mjs?rev=20261203-speed-23';
-import {STATUS_STYLE} from '../status-model.mjs?rev=20261203-speed-23';
-import {workProgress} from '../work-progress.mjs?rev=20261203-speed-23';
-import {icon} from '../icons.mjs?rev=20261203-speed-23';
+import {REPORT_KEY, REPORT_ZOOMS, FACT_OUTCOMES, reportPreferences, composeReport} from '../weekly-report-model.mjs?rev=20261203-conflict-24';
+import {statusBadge} from '../quick-controls.mjs?rev=20261203-conflict-24';
+import {STATUS_STYLE} from '../status-model.mjs?rev=20261203-conflict-24';
+import {workProgress} from '../work-progress.mjs?rev=20261203-conflict-24';
+import {icon} from '../icons.mjs?rev=20261203-conflict-24';
 
 export function installReport({$, esc, ownerName, range, stamp, fmt, redraw}) {
   let prefs;

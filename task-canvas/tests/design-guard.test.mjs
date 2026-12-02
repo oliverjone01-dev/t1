@@ -48,7 +48,7 @@ test('every animation in the shell layer honours reduced motion',async()=>{
 });
 
 test('no long or medium dashes in modules written for this board layer (owner rule: hyphen only)',async()=>{
-  const files=['cmo-shell.mjs','board-zoom.mjs','quick-menu.mjs','quick-menu-model.mjs','editor-layout.mjs','drop-dock.mjs','dock-model.mjs','undo-model.mjs','card-peek.mjs','motion.mjs','cmo.css'];
+  const files=['cmo-shell.mjs','board-zoom.mjs','quick-menu.mjs','quick-menu-model.mjs','editor-layout.mjs','drop-dock.mjs','dock-model.mjs','undo-model.mjs','card-peek.mjs','motion.mjs','speed-keys.mjs','cmo.css'];
   const bad=[];
   for(const f of files){const s=await readFile(new URL(f,root),'utf8');if(/[–—]/.test(s))bad.push(f)}
   assert.deepEqual(bad,[]);

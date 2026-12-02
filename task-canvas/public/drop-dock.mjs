@@ -37,5 +37,6 @@ export function installDropDock(host){
   catch(e){host.toast(e.message||String(e));return true}}
  // Returns true when the drop belonged to the dock; the engine then skips its own drop.
  function release(ids){end();const target=take();if(!target)return false;apply(ids,target);return true}
- return {start,end,release,isActive:()=>active};
+ // apply is also the write path for keyboard shortcuts and the palette: same no-op guard, reopen note and undo.
+ return {start,end,release,apply,isActive:()=>active};
 }

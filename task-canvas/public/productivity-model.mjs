@@ -20,6 +20,17 @@ export const TRIAGE = [['all','Все'],['today','Сегодня'],['overdue','�
 export function focusCounts(tasks, today, pins=[], unread=()=>false) {
   return Object.fromEntries(TRIAGE.map(([id])=>[id,tasks.filter(t=>matchesFocus(t,id,today,pins,!!unread(t.id))).length]));
 }
+// «Стало лучше или хуже»: how many tasks were overdue at the end of a past day, rebuilt from the data itself
+// (deadline, when the task was set, when it was closed), so the delta is honest from the first day without snapshots.
+export function overdueOn(tasks, day) {
+  return tasks.filter(t=>{
+    if(!t.due||t.due>=day)return false;
+    const created=String(t.createdAt||'').slice(0,10);if(created&&created>day)return false;
+    if(statusGroup(t)){const closed=String(t.closedAt||'').slice(0,10);return !!closed&&closed>day}
+    return true;
+  }).length;
+}
+export const overdueDelta=(tasks,today)=>overdueOn(tasks,today)-overdueOn(tasks,shiftDate(today,-1));
 export function sortTasks(tasks,sort,ownerName=value=>value,today=localDate()) {
   const priority=t=>statusGroup(t)?(t.status==='Готово'?5:6):({do:0,plan:1,delegate:2,later:3}[t.priority]??4);
   const compare=(a,b)=>String(a).localeCompare(String(b),'ru',{numeric:true});

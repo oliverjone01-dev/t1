@@ -58,6 +58,6 @@ export function assertFieldsUnchanged(current,base,ids,patches){
   for(const {field} of patches){const keys=field==='due'?['due','start']:[field];if(keys.some(k=>JSON.stringify(a[k]??'')!==JSON.stringify(b[k]??'')))throw new Error('Это поле уже изменили на другом устройстве. Проверьте новые данные и повторите перенос.')}}
 }
 export function dockSummary(target,count){
- const what=target.field==='due'?(target.value?`Срок: ${target.label.toLowerCase()}`:'Срок снят'):target.field==='priority'?`Приоритет: ${target.label}`:`Статус: ${target.label}`;
+ const what=target.field==='due'?(target.value?`Срок: ${target.label.toLowerCase()}`:'Срок снят'):target.field==='priority'?`Приоритет: ${target.label}`:target.field==='owner'?(target.value?`Ответственный: ${target.label||target.value}`:'Ответственный снят'):`Статус: ${target.label}`;
  return count>1?`${what} · задач: ${count}`:what;
 }

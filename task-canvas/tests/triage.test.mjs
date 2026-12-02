@@ -21,3 +21,18 @@ test('triage counts match what the focus opens and skip finished tasks',()=>{
   for(const [id] of TRIAGE)assert.equal(counts[id],tasks.filter(t=>matchesFocus(t,id,today,['c'],t.id==='b')).length,id);
   assert.equal(matchesFocus(tasks[3],'inbox',today),false);
 });
+
+test('overdue delta is rebuilt from deadlines, creation and closing dates (no snapshots)',async()=>{
+  const {overdueOn,overdueDelta}=await import('../public/productivity-model.mjs');
+  const today='2026-12-02';
+  const tasks=[
+    {id:'a',status:'В работе',due:'2026-12-01'},
+    {id:'b',status:'В работе',due:'2026-11-20'},
+    {id:'c',status:'Готово',due:'2026-11-25',closedAt:'2026-12-02T09:00:00Z'},
+    {id:'d',status:'Готово',due:'2026-11-25',closedAt:'2026-11-30T09:00:00Z'},
+    {id:'e',status:'В работе',due:'2026-11-28',createdAt:'2026-12-02T08:00:00Z'},
+  ];
+  assert.equal(overdueOn(tasks,today),3);
+  assert.equal(overdueOn(tasks,'2026-12-01'),2);
+  assert.equal(overdueDelta(tasks,today),1);
+});

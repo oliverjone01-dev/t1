@@ -11,6 +11,7 @@ import {installDropDock} from './drop-dock.mjs?rev=20261202-speed-22';
 import {revertRecord,invert} from './undo-model.mjs?rev=20261202-speed-22';
 import {installCardPeek} from './card-peek.mjs?rev=20261202-speed-22';
 import {withTransition,tweenNumber,installSlidingPill,installPointerGlow} from './motion.mjs?rev=20261202-speed-22';
+import {installSpeedKeys} from './speed-keys.mjs?rev=20261202-speed-22';
 import {installCmoShell} from './cmo-shell.mjs?rev=20261202-speed-22';
 import {installRangePicker} from './range-picker.mjs?rev=20261202-speed-22';
 import {createdDay,overlapsRange} from './task-dates.mjs?rev=20261202-speed-22';
@@ -102,7 +103,7 @@ const canEdit = () =>
   DEMO || (accessMode === "edit" && (!!cloudEngine?.connected || SHEETS_ONLY&&googleAuth?.rememberedEmail===MODE_OWNER&&cloudEngine?.enabled) && !modePending(storageControl) && storageControl.ack.mode===STORAGE_MODE);
 const directory=new Directory();
 const personName=value=>directory.name(value),personAvatar=value=>directory.avatar(value);
-let productivity=null,calendar=null,gantt=null,groupedBoard=null,priorityEditor=null,dropDock=null;
+let productivity=null,calendar=null,gantt=null,groupedBoard=null,priorityEditor=null,dropDock=null,speedKeys=null,quickMenu=null;
 let archiveScope="",dateRange={from:"",to:""},rangePicker=null,displayControls=null,signalState=new Map();
 function setDateRange(range,syncCalendar=true){dateRange={...range};if(syncCalendar)calendar?.setRange(range);rangePicker?.render();render()}
 const effectiveTask=t=>observedTask(t,signalState.get(t.id));
@@ -1906,6 +1907,7 @@ let commandItems = [],
   commandIndex = 0;
 function availableCommands() {
   return [
+    ...(speedKeys?.commands()||[]),
     ...(productivity?.commands()||[]),
     {
       title: "Новая задача",
@@ -1979,7 +1981,7 @@ function renderCommands() {
     ? commandItems
         .map(
           (item, i) =>
-            `<div id="command-${i}" role="option" aria-selected="${i === commandIndex}" class="command-option" data-command="${i}"><span>${icon(i < availableCommands().length ? "command" : "grid")}</span><span><strong>${esc(item.title)}</strong><small>${esc(item.detail)}</small></span></div>`,
+            `<div id="command-${i}" role="option" aria-selected="${i === commandIndex}" class="command-option" data-command="${i}"><span>${icon(i < availableCommands().length ? "command" : "grid")}</span><span><strong>${esc(item.title)}</strong><small>${esc(item.detail)}</small></span>${item.keys?`<kbd class="command-key">${esc(item.keys)}</kbd>`:''}</div>`,
         )
         .join("")
     : "<p>Ничего не найдено. Попробуйте другие слова.</p>";
@@ -2769,7 +2771,7 @@ productivity=installProductivity({storage,storageKey:STORAGE,esc,toast,today,can
 });
 installExecutionControls({canEdit,tasks:()=>tasks,capture:()=>cloudEngine?.managed?cloudEngine.capture():null,commit:(update,basis)=>change(()=>{tasks=update(tasks)},basis),toast});
 installQuickControls({canEdit,tasks:()=>tasks,capture:()=>cloudEngine?.managed?cloudEngine.capture():null,commit:(update,basis)=>change(()=>{tasks=update(tasks)},basis),toast});
-installQuickMenu({esc,canEdit,today,toast,tasks:()=>tasks,people:()=>{try{return (Array.isArray(directory.people)?directory.people:[]).map(p=>p.name).filter(Boolean)}catch{return []}},openTask:id=>openTask(id),capture:()=>cloudEngine?.managed?cloudEngine.capture():null,commit:(update,basis)=>change(()=>{tasks=update(tasks)},basis)});
+quickMenu=installQuickMenu({esc,canEdit,today,toast,tasks:()=>tasks,people:()=>{try{return (Array.isArray(directory.people)?directory.people:[]).map(p=>p.name).filter(Boolean)}catch{return []}},openTask:id=>openTask(id),capture:()=>cloudEngine?.managed?cloudEngine.capture():null,commit:(update,basis)=>change(()=>{tasks=update(tasks)},basis)});
 installCardPeek({esc,today,tasks:()=>tasks});
 installPointerGlow();installSlidingPill($('.sidebar .views'),'.view.active','pill-subtle');
 priorityEditor=installPriorityEditor({dialog:$('#editor'),area:$('.board-area'),mode:()=>mode,save:saveDraft,taskId:()=>editing,onToggle:renderMatrix});
@@ -2785,6 +2787,10 @@ installPlanningDrag({context:()=>[mode,currentSort(),currentGroup()].join('|'),t
  commit:(update,basis)=>change(()=>{tasks=update(tasks)},basis),manualOrder:()=>productivity.manualOrder(),
 });
 dropDock=installDropDock({today,canEdit,toast,tasks:()=>tasks,capture:()=>cloudEngine?.managed?cloudEngine.capture():null,revealClosed:()=>{$('#hide-done').checked=false},commit:(update,basis)=>change(()=>{tasks=update(tasks)},basis)});
+const boardPeople=()=>[...new Set([...tasks.map(t=>personName(t.owner)).filter(Boolean),...(Array.isArray(directory.people)?directory.people.map(p=>p.name):[])])].sort((a,b)=>a.localeCompare(b,'ru'));
+speedKeys=installSpeedKeys({tasks:()=>tasks,today,canEdit,esc,toast,people:boardPeople,selection:()=>[...selectedIds],
+ setSelection:(ids,add)=>{selectedIds=new Set(add?[...selectedIds,...ids]:ids);selectionAnchor=ids.at(-1)||null;render()},toggleSelect:id=>selectTask(id),
+ apply:(ids,target)=>dropDock.apply(ids,target),openQuick:(id,x,y)=>quickMenu?.open(id,x,y),undo:()=>restore(history,future),ordered:list=>ordered(list,'priority',today())});
 $('#owner-note').insertAdjacentHTML('afterend','<div id="owner-profile" class="owner-profile" hidden></div>');
 function renderOwnerProfile(){const input=field('owner'),person=directory.resolve(input.value),box=$('#owner-profile');if(!box)return;box.hidden=!person;if(!person)return;box.innerHTML=`${person.avatar?`<img src="${esc(person.avatar)}" alt="">`:''}<span><strong>${esc(person.name)}</strong><small>${esc(person.department)} · Bitrix24</small></span>${canEdit()&&input.value!==person.name?'<button type="button" class="text-button" id="use-full-name">Использовать полное имя</button>':''}`;const button=$('#use-full-name');if(button)button.onclick=()=>{input.value=person.name;saveDraft();renderOwnerProfile()};}
 $('#source-dialog').insertAdjacentHTML('beforeend','<p id="directory-state" class="source-meta"></p>');

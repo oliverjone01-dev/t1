@@ -1,5 +1,5 @@
 import {tweenNumber} from './motion.mjs?rev=20261202-speed-22';
-import {FOCUS,TRIAGE,focusCounts,SORTS,matchesFocus,sortTasks,cleanView,cleanPersonal,deadlinePreset,bulkPatch,applyBulk,parseTaskLines,duplicateValues,taskLink,linkedTask} from './productivity-model.mjs?rev=20261202-speed-22';
+import {FOCUS,TRIAGE,focusCounts,overdueDelta,SORTS,matchesFocus,sortTasks,cleanView,cleanPersonal,deadlinePreset,bulkPatch,applyBulk,parseTaskLines,duplicateValues,taskLink,linkedTask} from './productivity-model.mjs?rev=20261202-speed-22';
 import {QUADRANTS,STATUSES,validateBoard} from './model.mjs?rev=20261202-speed-22';
 import {icon} from './icons.mjs?rev=20261202-speed-22';
 
@@ -103,7 +103,9 @@ export function installProductivity(host) {
   // Only chips are counted and rebuilt: the sliding pill and anything else in the strip stays.
   if(strip.querySelectorAll(':scope>[data-triage]').length!==TRIAGE.length){strip.querySelectorAll(':scope>[data-triage]').forEach(n=>n.remove());strip.insertAdjacentHTML('beforeend',TRIAGE.map(([id,label])=>`<button type="button" class="triage-chip" data-triage="${id}"><span>${label}</span><b></b></button>`).join(''));strip.onclick=e=>{const b=e.target.closest('[data-triage]');if(!b)return;focus=b.dataset.triage===focus&&focus!=='all'?'all':b.dataset.triage;host.render()}}
   const counts=focusCounts(host.scope?.()||host.tasks(),host.today(),personal.pins,id=>host.unread(id));
-  for(const b of strip.querySelectorAll(':scope>[data-triage]')){const id=b.dataset.triage,n=counts[id]??0;tweenNumber(b.querySelector('b'),n);b.setAttribute('aria-pressed',String(focus===id));b.dataset.empty=String(!n&&id!=='all'&&focus!==id);b.classList.toggle('is-alert',id==='overdue'&&n>0)}}
+  for(const b of strip.querySelectorAll(':scope>[data-triage]')){const id=b.dataset.triage,n=counts[id]??0;tweenNumber(b.querySelector('b'),n);b.setAttribute('aria-pressed',String(focus===id));b.dataset.empty=String(!n&&id!=='all'&&focus!==id);b.classList.toggle('is-alert',id==='overdue'&&n>0)}
+  // Overdue answers «лучше или хуже»: the change since yesterday, rebuilt from the data.
+  const over=strip.querySelector('[data-triage=overdue]');if(over){const d=overdueDelta(host.scope?.()||host.tasks(),host.today());let mark=over.querySelector('.triage-delta');if(!mark){mark=document.createElement('i');mark.className='triage-delta';over.append(mark)}mark.hidden=!d;mark.textContent=d>0?`+${d}`:String(d);mark.dataset.trend=d>0?'worse':'better';mark.title=`${d>0?'Больше':'Меньше'}, чем вчера: ${Math.abs(d)}`;over.setAttribute('aria-description',d?`со вчера ${d>0?'+':''}${d}`:'со вчера без изменений')}}
  function render(){
   renderTriage();
   $('#focus-filter').value=focus;$('#list-sort').value=sort;

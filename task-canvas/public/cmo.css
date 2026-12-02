@@ -425,3 +425,36 @@
  :is(.matrix-card,.task-card,.day-board-card,.map-task,.calendar-task-wrap).has-glow{background-image:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--primary) 7%,transparent),transparent 70%)}
 }
 @media(prefers-reduced-motion:reduce){.sliding-pill{transition:none}}
+
+/* Speed pass 2. The list turns into «label: value» cards whenever the list itself is narrower than 900 px
+   (container query), not only on a phone: at 768-820 px the title column used to collapse to zero. */
+#task-list{container:tasklist / inline-size}
+@container tasklist (max-width:900px){
+ #task-list table,#task-list tbody{display:block}
+ #task-list thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #task-list tr{display:block;padding:12px 16px;border-bottom:1px solid color-mix(in srgb,var(--line) 40%,transparent)}
+ #task-list td,#task-list :is(th,td):not(:first-child){display:grid;grid-template-columns:120px minmax(0,1fr);align-items:center;gap:12px;padding:4px 0;border:0;font-size:14px;white-space:normal}
+ #task-list td::before{content:attr(data-label);font-size:12px;color:var(--muted)}
+ #task-list td:first-child{display:block;padding-top:0}
+ #task-list td:first-child::before{display:none}
+}
+/* Loading: a skeleton of the board instead of an empty screen (three states stay distinct:
+   loading = skeleton, empty board = «Откройте свои задачи», no matches = «Ничего не найдено»). */
+.board-skeleton{display:none}
+:root[data-board-loading=true] .board-skeleton{position:fixed;z-index:15;top:var(--header-height,56px);left:88px;right:0;bottom:0;display:grid;grid-template-rows:auto auto 1fr;gap:16px;padding:16px 24px;pointer-events:none}
+.board-skeleton i{display:block;border-radius:var(--radius-card);background:var(--subtle);position:relative;overflow:hidden}
+.board-skeleton .sk-row{height:40px;border-radius:var(--radius-control);max-width:720px}
+.board-skeleton .sk-chips{height:32px;max-width:640px;border-radius:var(--radius-control)}
+.board-skeleton .sk-grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:16px;min-height:0}
+.board-skeleton .sk-grid i{min-height:120px}
+.board-skeleton i::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--panel) 45%,transparent),transparent);transform:translateX(-100%);animation:sk 1.4s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes sk{to{transform:translateX(100%)}}
+@media(max-width:767px){:root[data-board-loading=true] .board-skeleton{left:0;top:112px;padding:8px 16px}.board-skeleton .sk-grid{grid-template-columns:1fr;grid-template-rows:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){.board-skeleton i::after{animation:none;display:none}}
+
+/* Tablets and narrow windows (768-1100 px): the toolbar wraps, search takes its own full row instead of
+   collapsing to one letter. */
+@media(min-width:768px) and (max-width:1100px){
+ .toolbar{flex-wrap:wrap;row-gap:8px}
+ .toolbar .search{order:10;flex:1 1 100%;max-width:none}
+}

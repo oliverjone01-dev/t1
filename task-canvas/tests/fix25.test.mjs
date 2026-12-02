@@ -115,5 +115,8 @@ test('a lost create response is reconciled by ID and never repeats the append',a
 test('concurrent different contents for one new ID remain an explicit conflict',async()=>{
  const s=server(),make=title=>{let local={tasks:[{id:'conflicting-new',title,status:'В ожидании'}],owners:[]};return new SyncEngine({api:new s.Client({}),cache:{base:{tasks:[],owners:[]},enabled:true},getLocal:()=>local,apply:b=>local=b,onState:()=>{},withWriterLock:f=>f(),schedule:()=>0,cancel:()=>{}})};
  const a=make('Версия A'),b=make('Версия B');await Promise.all([a.connect(),b.connect()]);await a.flush();await b.flush();
- assert.equal(s.rows,1);assert.ok(a.conflicts.length||b.conflicts.length);assert.equal(s.read().board.tasks[0].title,'Версия A');
+ // Which client writes first is a race (connect may already write); the invariant is one row and an explicit
+ // conflict on the client whose version did not win.
+ assert.equal(s.rows,1);const stored=s.read().board.tasks[0].title;assert.ok(['Версия A','Версия B'].includes(stored));
+ assert.ok((stored==='Версия A'?b:a).conflicts.length,'the losing client keeps its version as an explicit conflict');
 });

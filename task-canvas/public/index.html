@@ -37,6 +37,7 @@
   <body>
     <script>document.documentElement.dataset.boardLoading=String(new URLSearchParams(location.search).get("demo")!=="1")</script>
     <div id="bootstrap-status" role="status" class="bootstrap-status"><strong>Загружаем рабочую доску</strong><span>Проверяем источник задач и доступ к сохранению…</span></div>
+    <div class="board-skeleton" aria-hidden="true"><i class="sk-row"></i><i class="sk-chips"></i><div class="sk-grid"><i></i><i></i><i></i><i></i></div></div>
     <a class="skip-link" href="#workspace-main">Перейти к задачам</a>
     <header class="topbar">
       <a class="brand" href="./" aria-label="Рабочая доска GENGROUP"

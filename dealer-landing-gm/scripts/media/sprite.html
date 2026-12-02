@@ -6,7 +6,9 @@
    ролик уже плавный, берём равномерно от t0 до t1. */
 async function sprite({ src, name, n = 16, size = 480, t0 = 0, t1 = null, q = .78 }) {
   const v = document.createElement('video');
-  v.muted = true; v.src = src; v.preload = 'auto';
+  v.muted = true; v.src = src; v.preload = 'auto'; v.playsInline = true;
+  v.style.cssText = 'position:fixed;left:0;top:0;width:64px;height:64px;opacity:.01;pointer-events:none';
+  document.body.append(v); /* в DOM, иначе кадры после перемотки могут не декодироваться */
   await new Promise((r, j) => { v.onloadeddata = r; v.onerror = j; });
   const end = t1 ?? (v.duration - .05);
   const c = document.getElementById('c'); c.width = size * n; c.height = size;
@@ -14,13 +16,39 @@ async function sprite({ src, name, n = 16, size = 480, t0 = 0, t1 = null, q = .7
   for (let i = 0; i < n; i++) {
     v.currentTime = t0 + (end - t0) * i / (n - 1);
     await new Promise(r => v.onseeked = r);
-    await new Promise(r => setTimeout(r, 60)); /* панель может быть скрыта: rAF не идёт */
+    await new Promise(r => { let done = false; const fin = () => { if (!done) { done = true; r(); } };
+      if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(fin); setTimeout(fin, 250); });
     const s = Math.min(v.videoWidth, v.videoHeight);
     g.drawImage(v, (v.videoWidth - s) / 2, (v.videoHeight - s) / 2, s, s, i * size, 0, size, size);
   }
+  /* проверка: последний кадр должен отличаться от первого */
+  const A = g.getImageData(0, 0, size, size).data, B = g.getImageData((n - 1) * size, 0, size, size).data;
+  let diff = 0; for (let i = 0; i < A.length; i += 4) diff += Math.abs(A[i] - B[i]);
+  diff = +(diff / (A.length / 4)).toFixed(2); v.remove();
+  if (diff < 2) return { name, error: 'кадры не меняются', diff };
   const blob = await new Promise(r => c.toBlob(r, 'image/webp', q));
   const res = await fetch('/out/' + name, { method: 'PUT', body: blob });
-  return { name, kb: Math.round(blob.size / 1024), ok: res.ok, w: v.videoWidth, h: v.videoHeight, d: +v.duration.toFixed(2) };
+  return { name, diff, kb: Math.round(blob.size / 1024), ok: res.ok, w: v.videoWidth, h: v.videoHeight, d: +v.duration.toFixed(2) };
 }
 window.sprite = sprite;
+/* Картинка карточки = первый кадр ролика, чтобы при наведении не было скачка */
+async function still({ src, name, sizes = [800, 400], q = .8 }) {
+  const v = document.createElement('video');
+  v.muted = true; v.src = src; v.preload = 'auto';
+  await new Promise((r, j) => { v.onloadeddata = r; v.onerror = j; });
+  v.currentTime = 0; await new Promise(r => v.onseeked = r); await new Promise(r => setTimeout(r, 80));
+  const res = [];
+  for (const size of sizes) {
+    const c = document.createElement('canvas'); c.width = c.height = size;
+    const g = c.getContext('2d'); g.imageSmoothingQuality = 'high';
+    const s = Math.min(v.videoWidth, v.videoHeight);
+    g.drawImage(v, (v.videoWidth - s) / 2, (v.videoHeight - s) / 2, s, s, 0, 0, size, size);
+    const blob = await new Promise(r => c.toBlob(r, 'image/webp', q));
+    const file = size === sizes[0] ? name + '.webp' : name + '-' + size + '.webp';
+    await fetch('/out/' + file, { method: 'PUT', body: blob });
+    res.push([file, Math.round(blob.size / 1024)]);
+  }
+  return res;
+}
+window.still = still;
 </script>

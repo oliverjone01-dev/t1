@@ -39,3 +39,9 @@
 {"ym":"2026-11","business":"74986385","kind":"boost","spend":815185.31,"rev":9198821,"revAll":9614794,"bonus":0,"orders":107,"platform":"ym"}
 {"ym":"2026-11","business":"74986385","kind":"shelf","spend":21500,"rev":563815,"revAll":0,"bonus":0,"orders":6,"platform":"ym"}
 {"ym":"2026-11","business":"74986385","kind":"shows","spend":58305.43,"rev":955162,"revAll":0,"bonus":6500,"orders":13,"platform":"ym"}
+{"ym":"2026-12","business":"1023124","kind":"boost","spend":0,"rev":0,"revAll":0,"bonus":0,"orders":0,"platform":"ym"}
+{"ym":"2026-12","business":"1023124","kind":"shelf","spend":0,"rev":0,"revAll":0,"bonus":0,"orders":0,"platform":"ym"}
+{"ym":"2026-12","business":"1023124","kind":"shows","spend":0,"rev":0,"revAll":0,"bonus":0,"orders":0,"platform":"ym"}
+{"ym":"2026-12","business":"74986385","kind":"boost","spend":76596.47,"rev":871409,"revAll":871409,"bonus":0,"orders":9,"platform":"ym"}
+{"ym":"2026-12","business":"74986385","kind":"shelf","spend":1000,"rev":85525,"revAll":0,"bonus":0,"orders":1,"platform":"ym"}
+{"ym":"2026-12","business":"74986385","kind":"shows","spend":2900,"rev":0,"revAll":0,"bonus":0,"orders":0,"platform":"ym"}

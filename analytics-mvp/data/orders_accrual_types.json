@@ -10,8 +10,8 @@
   "type_id": 32,
   "name": "Logistic",
   "bucket": "delivery",
-  "sum": -3062911,
-  "n": 1866
+  "sum": -3063183,
+  "n": 1867
  },
  {
   "type_id": 3,
@@ -52,8 +52,8 @@
   "type_id": 59,
   "name": "ReturnFlowLogistic",
   "bucket": "delivery",
-  "sum": -334641,
-  "n": 231
+  "sum": -334913,
+  "n": 232
  },
  {
   "type_id": 22,
@@ -108,8 +108,8 @@
   "type_id": 16,
   "name": "Drop-Off",
   "bucket": "delivery",
-  "sum": -22630,
-  "n": 1510
+  "sum": -22640,
+  "n": 1511
  },
  {
   "type_id": 29,
@@ -178,7 +178,7 @@
   "type_id": 62,
   "name": "RfbsClientDeliveryCharge",
   "bucket": "buyerDelivery",
-  "sum": 2805130,
-  "n": 702
+  "sum": 2828429,
+  "n": 708
  }
 ]

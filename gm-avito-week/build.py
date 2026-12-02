@@ -37,15 +37,15 @@ NOT_NAME = {'Пользователь', 'Покупатель', 'Клиент', 
 def load(paths):
     H, META = {}, {}
     for p in paths:
-        d = json.load(open(p)); O = d['ownerId']
-        cab = 'OLD-G' if (d.get('account') or '').strip() == 'GLASS MEMORY' else 'NEW-B'
+        d = json.load(open(p)); OS = set(d.get('ownerIds') or [d['ownerId']]); O = d['ownerId']   # склеенный файл: ownerIds
+        cab = d.get('cabinet') or ('OLD-G' if (d.get('account') or '').strip() == 'GLASS MEMORY' else 'NEW-B')   # склеенный файл несёт cabinet
         for c in d['chats']:
             nm = ''
             for u in (c.get('users') or []):
-                if u.get('id') != O: nm = (u.get('name') or '').strip()
+                if u.get('id') not in OS: nm = (u.get('name') or '').strip()
             META[c['channelId']] = (cab, ((c.get('context') or {}).get('value') or {}).get('title') or '', nm)
         for ch, v in d['history'].items():
-            h = H.setdefault(ch, {'O': set(), 'cab': cab, 'm': {}}); h['O'].add(O)
+            h = H.setdefault(ch, {'O': set(), 'cab': cab, 'm': {}}); h['O'].update(OS)
             for m in (v.get('result') or {}).get('items', []): h['m'][m['id']] = m
     return H, META
 

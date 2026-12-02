@@ -1,22 +1,22 @@
 {
  "sources": {
   "keysso": {
-   "status": "genglass: empty-response (сводка пуста, снапшот не перезаписан - добрать следующим прогоном) · glass-memory: ok",
-   "date": "2026-12-01",
-   "requests_used": 15,
+   "status": "genglass: empty-response (сводка пуста, снапшот не перезаписан - добрать следующим прогоном) · glass-memory: empty-response (сводка пуста, снапшот не перезаписан - добрать следующим прогоном)",
+   "date": "2026-12-02",
+   "requests_used": 13,
    "limit": 3000,
    "pending_rid": {
     "genglass": "d8a2759dfe3c1d687d2200cf833ff9c0"
    }
   },
   "metrika": {
-   "status": "genglass: error: HTTP 400 {\"errors\":[{\"error_type\":\"query_error\",\"message\":\"Query is too complicated. Please reduce the date interval or sampling.\"}],\"code\": · glass-memory: no-counter (заполни metrika_counter в config/projects.json)",
-   "date": "2026-12-01"
+   "status": "genglass: ok · glass-memory: no-counter (заполни metrika_counter в config/projects.json)",
+   "date": "2026-12-02"
   },
   "direct": {
    "status": "genglass: ok · glass-memory: ok",
-   "date": "2026-12-01"
+   "date": "2026-12-02"
   }
  },
- "updated": "2026-12-01"
+ "updated": "2026-12-02"
 }

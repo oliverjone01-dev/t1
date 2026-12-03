@@ -863,3 +863,10 @@
 {"ym":"2026-10","sku":"GGTP-03-2-M","sold":1,"ret":0,"amount":16045,"from":["149001087"],"platform":"ym","source":"goods-realization"}
 {"ym":"2026-10","sku":"GGTP-20-2","sold":1,"ret":0,"amount":9321,"from":["149001087"],"platform":"ym","source":"goods-realization"}
 {"ym":"2026-11","sku":"GGT-47-2-2-80","sold":1,"ret":0,"amount":21352,"from":["149001087"],"platform":"ym","source":"goods-realization"}
+{"ym":"2026-12","sku":"GGT-03-2-2-L-80","sold":1,"ret":0,"amount":30672,"from":["148992469"],"platform":"ym","source":"goods-realization"}
+{"ym":"2026-12","sku":"GGT-03-2-2-O-20090","sold":1,"ret":0,"amount":44954,"from":["148992469"],"platform":"ym","source":"goods-realization"}
+{"ym":"2026-12","sku":"GGT-03-3-3-E-14080","sold":1,"ret":0,"amount":39025,"from":["148992469"],"platform":"ym","source":"goods-realization"}
+{"ym":"2026-12","sku":"GGT-03-3-3-O-20090","sold":1,"ret":0,"amount":46372,"from":["148992469"],"platform":"ym","source":"goods-realization"}
+{"ym":"2026-12","sku":"GGT-35-1-3-100-180","sold":2,"ret":0,"amount":102969,"from":["148992469"],"platform":"ym","source":"goods-realization"}
+{"ym":"2026-12","sku":"GGT-35-5-1-100-180","sold":2,"ret":0,"amount":99499,"from":["148992469"],"platform":"ym","source":"goods-realization"}
+{"ym":"2026-12","sku":"GGT-47-2-2-90","sold":1,"ret":0,"amount":25260,"from":["149001087"],"platform":"ym","source":"goods-realization"}

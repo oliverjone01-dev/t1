@@ -1,13 +1,13 @@
 {
-  "at": "2026-12-02T03:43:18.719Z",
+  "at": "2026-12-03T08:35:09.549Z",
   "orders_from_netting": 1824,
-  "orders_from_commissions": 377,
-  "accruals_from_netting": 79332829,
-  "accruals_from_commissions": 0,
+  "orders_from_commissions": 383,
+  "accruals_from_netting": 79588378,
+  "accruals_from_commissions": 29131,
   "fees_from_netting": 43708124.56,
-  "fees_from_commissions": 0,
-  "rate_netting": 55.1,
-  "rate_order": null,
+  "fees_from_commissions": 1967.78,
+  "rate_netting": 54.9,
+  "rate_order": 6.8,
   "by_month": {
     "2026-01": {
       "orders_netting": 59,
@@ -112,16 +112,16 @@
     "2026-11": {
       "orders_netting": 188,
       "orders_order": 31,
-      "accruals_netting": 10322673,
-      "accruals_order": 0,
+      "accruals_netting": 10578222,
+      "accruals_order": 29131,
       "fees_netting": 6184583.67,
-      "fees_order": 0,
-      "rate_netting": 59.9,
-      "rate_order": null
+      "fees_order": 1967.78,
+      "rate_netting": 58.5,
+      "rate_order": 6.8
     },
     "2026-12": {
       "orders_netting": 0,
-      "orders_order": 13,
+      "orders_order": 19,
       "accruals_netting": 0,
       "accruals_order": 0,
       "fees_netting": 0,
@@ -130,6 +130,13 @@
       "rate_order": null
     }
   },
-  "gaps": [],
+  "gaps": [
+    {
+      "business": "74986385",
+      "ym": "2026-11",
+      "accruals": 29131,
+      "orders": 1
+    }
+  ],
   "unmapped": {}
 }

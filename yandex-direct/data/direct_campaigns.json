@@ -1,15 +1,15 @@
 {
- "dateFrom": "2026-11-02",
- "dateTo": "2026-12-01",
- "generated_at": "2026-12-02T02:39:18.217Z",
+ "dateFrom": "2026-11-03",
+ "dateTo": "2026-12-02",
+ "generated_at": "2026-12-03T07:28:24.813Z",
  "totals": {
   "campaigns": 35,
   "active": 6,
   "moderation": 29,
-  "spend": 188583.53,
-  "clicks": 2960,
-  "impressions": 219339,
-  "conversions": 2008
+  "spend": 194681.88,
+  "clicks": 3047,
+  "impressions": 226193,
+  "conversions": 2080
  },
  "campaigns": [
   {
@@ -464,12 +464,12 @@
    "start": "2026-07-19",
    "dailyBudget": null,
    "strategy": "AVERAGE_CPC",
-   "imp": 2006,
-   "clicks": 168,
-   "ctr": 8.37,
-   "cpc": 160.71,
-   "spend": 26999.31,
-   "conv": 141
+   "imp": 2041,
+   "clicks": 171,
+   "ctr": 8.38,
+   "cpc": 161.82,
+   "spend": 27671.13,
+   "conv": 143
   },
   {
    "id": 712877517,
@@ -481,12 +481,12 @@
    "start": "2026-07-19",
    "dailyBudget": null,
    "strategy": "AVERAGE_CPC",
-   "imp": 2563,
-   "clicks": 183,
-   "ctr": 7.14,
-   "cpc": 158.26,
-   "spend": 28960.99,
-   "conv": 160
+   "imp": 2684,
+   "clicks": 192,
+   "ctr": 7.15,
+   "cpc": 158.65,
+   "spend": 30461.34,
+   "conv": 169
   },
   {
    "id": 712877525,
@@ -498,12 +498,12 @@
    "start": "2026-07-19",
    "dailyBudget": null,
    "strategy": "AVERAGE_CPC",
-   "imp": 2982,
-   "clicks": 309,
-   "ctr": 10.36,
-   "cpc": 112.98,
-   "spend": 34909.68,
-   "conv": 259
+   "imp": 3099,
+   "clicks": 323,
+   "ctr": 10.42,
+   "cpc": 113.14,
+   "spend": 36545.66,
+   "conv": 271
   },
   {
    "id": 712877530,
@@ -566,12 +566,12 @@
    "start": "2026-08-12",
    "dailyBudget": null,
    "strategy": "SERVING_OFF",
-   "imp": 49589,
-   "clicks": 352,
+   "imp": 50631,
+   "clicks": 361,
    "ctr": 0.71,
-   "cpc": 65.79,
-   "spend": 23156.41,
-   "conv": 109
+   "cpc": 67.28,
+   "spend": 24287.85,
+   "conv": 110
   },
   {
    "id": 713589837,
@@ -583,12 +583,12 @@
    "start": "2026-08-16",
    "dailyBudget": null,
    "strategy": "SERVING_OFF",
-   "imp": 56221,
-   "clicks": 522,
-   "ctr": 0.93,
-   "cpc": 69.57,
-   "spend": 36317.46,
-   "conv": 302
+   "imp": 59643,
+   "clicks": 537,
+   "ctr": 0.9,
+   "cpc": 68.66,
+   "spend": 36871.1,
+   "conv": 318
   },
   {
    "id": 714445486,
@@ -600,12 +600,12 @@
    "start": "2026-09-15",
    "dailyBudget": null,
    "strategy": "SERVING_OFF",
-   "imp": 105978,
-   "clicks": 1426,
+   "imp": 108095,
+   "clicks": 1463,
    "ctr": 1.35,
-   "cpc": 26.82,
-   "spend": 38239.68,
-   "conv": 1037
+   "cpc": 26.55,
+   "spend": 38844.8,
+   "conv": 1069
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
   "dateFrom": "2026-11-03",
   "dateTo": "2026-12-02",
-  "generated_at": "2026-12-03T04:28:47.291Z",
+  "generated_at": "2026-12-03T08:17:16.209Z",
   "totals": {
     "rev": 38367492,
     "units": 550,
@@ -183,7 +183,7 @@
       "retp": 0,
       "aov": 117473,
       "offer": "GGT-35-2-1-100-180",
-      "stock": 25,
+      "stock": 24,
       "pidx": 0,
       "pcol": "WITHOUT_INDEX",
       "price": 117900,
@@ -822,7 +822,7 @@
       "aov": 52772,
       "offer": "GGM-18-2-1",
       "stock": 114,
-      "pidx": 0.84,
+      "pidx": 0.83,
       "pcol": "SUPER",
       "price": 52349,
       "oos": 0
@@ -1064,7 +1064,7 @@
       "aov": 42465,
       "offer": "GGM-02-2-2",
       "stock": 110,
-      "pidx": 0.78,
+      "pidx": 0.77,
       "pcol": "SUPER",
       "price": 43900,
       "oos": 0
@@ -1438,7 +1438,7 @@
       "aov": 55567,
       "offer": "GGM-16-2-2-LED",
       "stock": 29,
-      "pidx": 1.12,
+      "pidx": 1.11,
       "pcol": "RED",
       "price": 84900,
       "oos": 0

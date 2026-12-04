@@ -257,6 +257,82 @@
       if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
     }), { threshold: .3 });
     $$('.m-inv-title, .m-inv-steps', inv).forEach(el => io.observe(el));
+
+    /* Фото по чипам: наведение или фокус меняет кадр и подпись. При первом входе в тёмную
+       секцию варианты один раз проходят сами (около 6 с) и останавливаются на первом;
+       любое касание, наведение или фокус в секции останавливает показ. */
+    const chips = $$('.m-inv-chips a[data-img]', inv), cap = $('.m-inv-cap', inv), capTx = cap && $('span', cap);
+    const defImg = ph && { src: ph.currentSrc || ph.src, pos: '50% 40%', cap: capTx ? capTx.textContent : '' };
+    let curImg = defImg && defImg.src, swapT = 0, front = ph;
+    const pre = new Set();
+    const preload = () => chips.forEach(c => { if (!pre.has(c.dataset.img)) { pre.add(c.dataset.img); const i = new Image(); i.decoding = 'async'; i.src = c.dataset.img; } });
+    const show = (src, pos, text) => {
+      const abs = new URL(src, location.href).href; if (!front || abs === curImg) return; curImg = abs;
+      const next = front.cloneNode(false);
+      next.removeAttribute('srcset'); next.removeAttribute('sizes'); next.removeAttribute('loading');
+      next.src = src; next.alt = ''; next.style.objectPosition = pos;
+      next.classList.add('is-in');
+      front.after(next);
+      const old = front; front = next;
+      const go = () => requestAnimationFrame(() => { next.classList.remove('is-in'); old.classList.add('is-out'); setTimeout(() => old.remove(), 800); });
+      next.decode ? next.decode().then(go, go) : go();
+      if (cap) {
+        cap.classList.add('is-swap'); clearTimeout(swapT);
+        swapT = setTimeout(() => { capTx.textContent = text; cap.classList.remove('is-swap'); }, 250);
+      }
+    };
+    const pick = c => { chips.forEach(x => x.classList.toggle('is-cur', x === c)); show(c.dataset.img, c.dataset.pos, c.dataset.cap); };
+    let tour = 0, toured = false;
+    const stopTour = () => { if (tour) { clearInterval(tour); tour = 0; } };
+    chips.forEach(c => {
+      c.addEventListener('pointerenter', () => { stopTour(); pick(c); });
+      c.addEventListener('focus', () => { stopTour(); pick(c); });
+    });
+    $('.m-inv-chips', inv).addEventListener('pointerleave', () => { if (!tour) pick(chips[1] || chips[0]); });
+    ['pointerdown', 'focusin', 'wheel'].forEach(t => inv.addEventListener(t, e => { if (t !== 'wheel') stopTour(); }, { passive: true }));
+    new IntersectionObserver(es => {
+      if (!es[0].isIntersecting) { stopTour(); return; }
+      preload();
+      if (toured || reduced || !!(navigator.connection || {}).saveData || chips.length < 2) return;
+      toured = true;
+      let k = 0;
+      setTimeout(() => {
+        if (inv.matches(':hover')) return;
+        pick(chips[0]);
+        tour = setInterval(() => {
+          k++;
+          if (k >= chips.length) { stopTour(); pick(chips[1] || chips[0]); return; }
+          pick(chips[k]);
+        }, 1300);
+      }, 900);
+    }, { threshold: .45 }).observe(inv);
+
+    /* Наклон карточки за курсором и блик (только мышь) */
+    if (fine && !reduced && vis) {
+      vis.addEventListener('pointermove', e => {
+        const b = vis.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height;
+        vis.classList.add('is-tilt');
+        vis.style.setProperty('--ry', ((x - .5) * 8).toFixed(2) + 'deg');
+        vis.style.setProperty('--rx', ((.5 - y) * 6).toFixed(2) + 'deg');
+        vis.style.setProperty('--gx', (x * 100).toFixed(1) + '%');
+        vis.style.setProperty('--gy', (y * 100).toFixed(1) + '%');
+      });
+      vis.addEventListener('pointerleave', () => { vis.classList.remove('is-tilt'); vis.style.setProperty('--rx', '0deg'); vis.style.setProperty('--ry', '0deg'); });
+    }
+    /* Кнопка тянется к курсору; блик по ней, когда шаги дорисованы */
+    const goBtn = $('.m-inv-go', inv);
+    if (goBtn && fine && !reduced) {
+      goBtn.addEventListener('pointermove', e => {
+        const b = goBtn.getBoundingClientRect();
+        goBtn.classList.add('is-mag');
+        goBtn.style.setProperty('--mx', ((e.clientX - b.left - b.width / 2) * .06).toFixed(1) + 'px');
+        goBtn.style.setProperty('--my', ((e.clientY - b.top - b.height / 2) * .18).toFixed(1) + 'px');
+      });
+      goBtn.addEventListener('pointerleave', () => { goBtn.classList.remove('is-mag'); goBtn.style.setProperty('--mx', '0px'); goBtn.style.setProperty('--my', '0px'); });
+    }
+    if (goBtn && !reduced) new IntersectionObserver((es, o) => {
+      if (es[0].isIntersecting) { o.disconnect(); setTimeout(() => goBtn.classList.add('is-shine'), 900); }
+    }, { threshold: 1 }).observe(goBtn);
   }
 
   /* ---------- Видео: грузим только рядом с экраном, играем только в кадре ---------- */

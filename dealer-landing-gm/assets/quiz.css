@@ -96,6 +96,8 @@
 .m-q-sz-prev{display:grid;place-items:center;min-height:200px;border-radius:14px;background:#f6f7ed}
 .m-q-prev{width:100%;max-width:220px;height:auto;overflow:visible}
 .m-q-prev-shape{fill:rgba(0,128,77,.08);stroke:#00804d;stroke-width:2;stroke-linejoin:round}
+.m-q-prev-base{fill:#d9ddd6;stroke:#8a958e;stroke-width:1.5;stroke-linejoin:round}
+.m-q-prev-free{stroke-dasharray:6 4}
 .m-q-prev-line{stroke:#00804d;stroke-width:2;fill:none}
 .m-q-prev-dim{stroke:#8a958e;stroke-width:1.2;fill:none}
 .m-q-prev text{font-size:12px;fill:#505a54;font-family:inherit}

@@ -198,7 +198,7 @@
 
   /* Схема пропорций для ползунка */
   const preview = (s, vals) => {
-    const svg = sv('svg', { viewBox: '0 0 220 200', class: 'm-q-prev', 'aria-hidden': 'true' });
+    const svg = sv('svg', { viewBox: '0 0 220 214', class: 'm-q-prev', 'aria-hidden': 'true' });
     const f = s.fields;
     if (f.length === 1) {
       /* Ограждение: длина по периметру, столбики через ~2 м */
@@ -212,20 +212,29 @@
     }
     const [fa, fb] = f;
     const A = vals[fa.id], B = vals[fb.id];
-    const scale = 150 / Math.max(fa.max, fb.max);
+    const scale = 140 / Math.max(fa.max, fb.max);
     const w = Math.max(14, A * scale), h = Math.max(14, B * scale);
-    const x = 100 - w / 2, y = 175 - h;
-    const shape = st.ans.shape;
-    let d;
-    if (shape === 'Арка') { const r = w / 2; d = `M${x} 175V${y + Math.min(r, h)}A${r} ${Math.min(r, h)} 0 0 1 ${x + w} ${y + Math.min(r, h)}V175Z`; }
-    else if (shape === 'Овал') d = `M${x + w / 2} ${y}A${w / 2} ${h / 2} 0 1 1 ${x + w / 2 - .01} ${y}Z`;
-    else d = `M${x} ${y}H${x + w}V175H${x}Z`;
-    svg.append(sv('path', { d, class: 'm-q-prev-shape' }));
-    svg.append(sv('path', { d: `M${x} 188H${x + w}M${x} 183V193M${x + w} 183V193`, class: 'm-q-prev-dim' }));
-    svg.append(sv('path', { d: `M${x + w + 12} ${y}V175M${x + w + 7} ${y}H${x + w + 17}M${x + w + 7} 175H${x + w + 17}`, class: 'm-q-prev-dim' }));
+    /* Стелы стоят на каменном основании, остальные изделия рисуем плоско */
+    const stele = st.k === 'memorial' || st.k === 'stacked';
+    const G = stele ? 160 : 175, x = 100 - w / 2, y = G - h;
+    const shape = st.k === 'memorial' ? st.ans.shape : null;
+    let d, custom = false;
+    if (shape === 'Арка') { const r = Math.min(w / 2, h); d = `M${x} ${G}V${y + r}A${w / 2} ${r} 0 0 1 ${x + w} ${y + r}V${G}Z`; }
+    else if (shape === 'Овал') { const ry = h / 2 + 2.5; d = `M${x} ${G + 5 - ry}A${w / 2} ${ry} 0 1 1 ${x + w} ${G + 5 - ry}A${w / 2} ${ry} 0 1 1 ${x} ${G + 5 - ry}Z`; }
+    else if (shape === 'Свой контур') { custom = true; d = `M${x} ${G}V${y + h * .42}Q${x + w * .12} ${y + h * .02} ${x + w * .48} ${y + h * .1}Q${x + w * .86} ${y + h * .18} ${x + w} ${y}V${G}Z`; }
+    else d = `M${x} ${y}H${x + w}V${G}H${x}Z`;
+    svg.append(sv('path', { d, class: 'm-q-prev-shape' + (custom ? ' m-q-prev-free' : '') }));
+    if (stele) {
+      const bw = w + 28;
+      svg.append(sv('path', { d: `M${100 - bw / 2} ${G}H${100 + bw / 2}V${G + 15}H${100 - bw / 2}Z`, class: 'm-q-prev-base' }));
+    }
+    const yb = (stele ? G + 15 : G) + 12;
+    svg.append(sv('path', { d: `M${x} ${yb}H${x + w}M${x} ${yb - 5}V${yb + 5}M${x + w} ${yb - 5}V${yb + 5}`, class: 'm-q-prev-dim' }));
+    const xr = x + w + (stele ? 22 : 12);
+    svg.append(sv('path', { d: `M${xr} ${y}V${G}M${xr - 5} ${y}H${xr + 5}M${xr - 5} ${G}H${xr + 5}`, class: 'm-q-prev-dim' }));
     const u = unitOf(s);
-    const t1 = sv('text', { x: 100, y: 200, 'text-anchor': 'middle' }); t1.textContent = `${A} ${u}`;
-    const t2 = sv('text', { x: Math.min(214, x + w + 20), y: y + h / 2 + 4, 'text-anchor': 'start' }); t2.textContent = `${B}`;
+    const t1 = sv('text', { x: 100, y: yb + 16, 'text-anchor': 'middle' }); t1.textContent = `${A} ${u}`;
+    const t2 = sv('text', { x: Math.min(212, xr + 8), y: y + h / 2 + 4, 'text-anchor': 'start' }); t2.textContent = `${B}`;
     svg.append(t1, t2);
     return svg;
   };

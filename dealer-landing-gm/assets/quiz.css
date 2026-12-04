@@ -11,7 +11,7 @@
 /* ---------- Иконки: вектор, прорисовка контура и заливка ---------- */
 .m-ic{display:inline-grid;place-items:center;flex:none;color:#00804d}
 .m-ic svg{width:100%;height:100%;display:block;overflow:visible}
-.m-ic path{fill:currentColor;fill-rule:evenodd}
+.m-ic path{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
 .m-ic-s{width:18px;height:18px}
 .m-ic-m{width:28px;height:28px}
 .m-ic-step{width:52px;height:52px;padding:12px;border-radius:16px;background:#e6eee4}
@@ -154,9 +154,8 @@
  .m-q-bar i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-100%);animation:m-q-shine 2.6s ease-in-out infinite}
  @keyframes m-q-shine{60%,100%{transform:translateX(100%)}}
  /* Прорисовка: контур бежит по линии, потом заливается */
- .m-q-in .m-ic-step path,.m-res .m-ic path,.m-est-new .m-ic path{fill-opacity:0;stroke:currentColor;stroke-width:1.2;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;animation:m-draw .9s cubic-bezier(.65,0,.35,1) forwards,m-fill .45s ease .65s forwards}
+ .m-q-in .m-ic-step path,.m-res .m-ic path,.m-est-new .m-ic path,.m-q-ctab[aria-checked="true"] .m-ic path{stroke-dasharray:1 2;stroke-dashoffset:1.02;animation:m-draw 1s cubic-bezier(.65,0,.35,1) .1s forwards}
  @keyframes m-draw{to{stroke-dashoffset:0}}
- @keyframes m-fill{to{fill-opacity:1;stroke-width:0}}
  .m-q-in .m-ic-step{animation:m-q-ic .6s cubic-bezier(.16,1,.3,1) both}
  @keyframes m-q-ic{from{opacity:0;transform:scale(.8) rotate(-6deg)}}
  .m-q-talk .m-q-tip{animation:m-q-bubble .45s cubic-bezier(.16,1,.3,1) both}

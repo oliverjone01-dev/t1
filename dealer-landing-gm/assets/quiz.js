@@ -12,7 +12,7 @@
   const headline = d.querySelector('#contact [data-name="Contact headline"]');
   if (!card || !form || !subject || !headline) return;
 
-  const V = '20261204c';
+  const V = '20261204d';
   const KEY = 'gm-quiz-v1';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const conn = navigator.connection || {};
@@ -33,13 +33,14 @@
   const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { /* приватный режим */ } };
   const load = () => { try { return JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (e) { return null; } };
 
-  /* ---------- Иконки: вектор из листа GPT, прорисовка линий через pathLength ---------- */
+  /* ---------- Иконки: осевые линии из листа GPT, прорисовка пером через pathLength ---------- */
   const ICON = { item: 'stele', shape: 'stele', size: 'ruler', sides: 'panes', base: 'pedestal', portrait: 'portrait', kit: 'composition', when: 'calendar', stand: 'stand', mount: 'mount', material: 'glass', decor: 'brush', length: 'tape', pattern: 'ornament', finish: 'swatch', kind: 'frame', help: 'question', contact: 'document' };
   const icon = (name, cls = '') => {
     const ic = icons[name];
     const w = el('span', 'm-ic ' + cls); w.setAttribute('aria-hidden', 'true');
     if (!ic) return w;
     const svg = sv('svg', { viewBox: ic.box || '0 0 100 100' });
+    if (ic.sw) svg.style.strokeWidth = ic.sw;
     for (const p of ic.d) svg.append(sv('path', { d: p, pathLength: '1' }));
     w.append(svg);
     return w;
@@ -70,18 +71,38 @@
   const est = el('aside', 'm-est'); est.id = 'quiz-est'; est.setAttribute('aria-labelledby', 'm-est-title');
   const status = el('p', 'sr-only'); status.setAttribute('role', 'status'); status.setAttribute('aria-live', 'polite');
 
-  /* Видео помощницы: idle по кругу, nod после ответа, point на новом вопросе */
-  const CLIPS = { idle: 'guide-idle', nod: 'guide-nod', point: 'guide-point' };
-  let clip = null, videoOk = !lite && !reduced, inView = false;
+  /* Видео помощницы. Все клипы начинаются и кончаются в одной позе, поэтому склеиваются без шва.
+     Реакция на ответ, жест на новом вопросе и два цикла ожидания выбираются из пулов без повторов подряд. */
+  const POOLS = {
+    idle: ['idle', 'idle2'],
+    react: ['nod', 'good', 'smile'],
+    ask: ['point', 'left', 'look'],
+    size: ['think', 'look'],
+    final: ['heart']
+  };
+  let clip = null, last = {}, queued = null, videoOk = !lite && !reduced, inView = false, greeted = false;
+  const pick = pool => {
+    const list = POOLS[pool].filter(n => n !== last[pool] && n !== clip);
+    const n = (list.length ? list : POOLS[pool])[Math.floor(Math.random() * (list.length || POOLS[pool].length))];
+    last[pool] = n; return n;
+  };
+  const busy = () => clip && !POOLS.idle.includes(clip) && !vid.paused && !vid.ended;
   const playClip = name => {
     if (!videoOk || !inView) return;
     if (clip === name && !vid.paused) return;
-    clip = name;
-    vid.loop = name === 'idle';
-    vid.src = `assets/quiz/${CLIPS[name]}.mp4?v=${V}`;
+    clip = name; queued = null;
+    vid.loop = false;
+    vid.src = `assets/quiz/guide-${name}.mp4?v=${V}`;
     vid.play().catch(() => { /* автозапуск запрещён: остаётся постер */ });
   };
-  vid.addEventListener('ended', () => playClip('idle'));
+  const idle = () => playClip(pick('idle'));
+  /* Жест к вопросу: если помощница ещё реагирует на ответ, жест идёт следом или пропускается */
+  const cue = pool => {
+    const n = pick(pool);
+    if (busy()) { if (pool === 'final' || Math.random() < .5) queued = n; }
+    else playClip(n);
+  };
+  vid.addEventListener('ended', () => { if (queued) playClip(queued); else idle(); });
   vid.addEventListener('error', () => { videoOk = false; vid.removeAttribute('src'); vid.load(); });
   const say = text => {
     tip.textContent = '';
@@ -173,7 +194,7 @@
     save(); render(focus);
   };
   const next = () => go(st.i + 1);
-  const answered = () => { playClip('nod'); };
+  const answered = () => { playClip(pick('react')); };
 
   /* Схема пропорций для ползунка */
   const preview = (s, vals) => {
@@ -338,7 +359,7 @@
     renderEst();
     status.textContent = `${count.textContent}. ${title.textContent}`;
     if (focus) {
-      playClip('point');
+      cue(final ? 'final' : s.kind === 'size' ? 'size' : 'ask');
       if (final) { (contact || title).focus({ preventScroll: true }); }
       else title.focus({ preventScroll: true });
       const top = root.getBoundingClientRect().top;
@@ -507,7 +528,8 @@
     /* Видео помощницы грузим, только когда квиз на экране */
     new IntersectionObserver(es => {
       inView = es[0].isIntersecting;
-      if (inView) playClip(clip && clip !== 'idle' ? clip : 'idle'); else vid.pause();
+      if (!inView) { vid.pause(); return; }
+      if (!greeted) { greeted = true; playClip('wave'); } else if (vid.paused) idle();
     }, { threshold: .2 }).observe(root);
     goal('quiz_open', {});
   }).catch(() => { /* нет данных - остаётся обычная форма */ });

@@ -215,67 +215,48 @@
     }
   }
 
-  /* ---------- Приглашение в подбор: сцена на прокрутке ----------
-     Секция выше экрана, сцена липнет. Прогресс p 0..1: зелёная карточка раскрывается
-     на весь экран и темнеет, слова заголовка проявляются по одному, изделия выезжают
-     и разворачиваются кадрами того же спрайта, что в каталоге, затем шаги и кнопка.
-     При reduced-motion сцены нет: секция сразу в итоговом виде. */
+  /* ---------- Приглашение в подбор: страница темнеет ----------
+     Линия на 55 % высоты экрана. Пока её пересекает секция подбора, у body класс m-dark:
+     фон страницы и секций перетекает в тёмный тон (переход в CSS). Секции другого тона,
+     чей верх ближе 0,6 экрана к линии, гаснут (m-tone-off), как гаснет и сама секция подбора,
+     пока страница светлая. Заголовок и шаги появляются один раз, фото чуть плывёт. */
   const inv = $('.m-inv');
-  /* Пока сцена подбора на экране, нижняя кнопка «Обсудить изделие» не нужна: там своя кнопка */
+  /* Пока секция подбора на экране, нижняя кнопка «Обсудить изделие» не нужна: там своя кнопка */
   const invOver = vh => { if (!inv) return false; const r = inv.getBoundingClientRect(); return r.top < vh * .6 && r.bottom > vh * .4; };
   if (inv) {
-    const goalInv = item => window.dispatchEvent(new CustomEvent('gm:goal', { detail: { name: 'invite_click', item } }));
-    inv.addEventListener('click', e => { const a = e.target.closest('a[data-subject]'); if (a) goalInv(a.dataset.subject); });
-  }
-  if (inv && !reduced) {
-    inv.classList.add('m-inv-live');
-    const bg = $('.m-inv-bg', inv), words = $$('.m-inv-w', inv), steps = $$('.m-inv-steps li', inv);
-    const ats = $$('[data-at]', inv).map(el => [el, +el.dataset.at]);
-    const conn1 = navigator.connection || {};
-    const lite1 = !!conn1.saveData || /(^|-)2g$/.test(conn1.effectiveType || '');
-    const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-    const items = $$('.m-inv-media', inv).map(media => ({ media, layer: $('.m-inv-turn', media), ready: false, f: -1 }));
-    let loaded = false;
-    const loadSprites = () => {
-      if (loaded || lite1) return; loaded = true;
-      for (const it of items) {
-        const url = 'assets/catalog/turn-' + it.media.dataset.turn + '.webp', img = new Image();
-        img.onload = () => { it.layer.style.backgroundImage = `url("${url}")`; it.ready = true; it.f = -1; paint(); };
-        img.src = url;
+    inv.addEventListener('click', e => {
+      const a = e.target.closest('a[data-subject]');
+      if (a) window.dispatchEvent(new CustomEvent('gm:goal', { detail: { name: 'invite_click', item: a.dataset.subject } }));
+    });
+    const secs = $$('#landing > section, #landing > footer');
+    const ph = $('.m-inv-ph', inv), vis = $('.m-inv-vis', inv);
+    let dark = null, raf = 0;
+    const tone = () => {
+      raf = 0;
+      const vh = innerHeight, line = vh * .55, r = inv.getBoundingClientRect();
+      const on = r.top <= line && r.bottom > line;
+      if (on !== dark) { dark = on; d.body.classList.toggle('m-dark', on); }
+      for (const sec of secs) {
+        const t = sec.getBoundingClientRect().top;
+        const other = (sec === inv) !== on;
+        const near = sec === inv ? r.bottom > 0 && r.top < vh : Math.abs(t - line) < vh * .6;
+        sec.classList.toggle('m-tone-off', other && near);
+      }
+      if (!reduced && ph && r.bottom > 0 && r.top < vh) {
+        const v = vis.getBoundingClientRect();
+        ph.style.setProperty('--py', (((v.top + v.height / 2) - vh / 2) * -.08).toFixed(1) + 'px');
       }
     };
-    const set = (el, k) => el.style.setProperty('--k', k.toFixed(3));
-    let raf = 0, active = false;
-    const paint = () => {
-      raf = 0;
-      const r = inv.getBoundingClientRect(), vh = innerHeight;
-      const p = clamp(-r.top / Math.max(1, r.height - vh), 0, 1);
-      /* Карточка раскрывается, пока секция въезжает и в первой четверти сцены */
-      const open = clamp((vh - r.top) / vh * .75 + p * 4, 0, 1);
-      const ins = innerWidth < 768 ? 12 : 40;
-      bg.style.setProperty('--ins', ((1 - open) * ins).toFixed(1) + 'px');
-      bg.style.setProperty('--rad', ((1 - open) * 32).toFixed(1) + 'px');
-      inv.style.setProperty('--p', clamp(p / .6, 0, 1).toFixed(3));
-      const n = words.length;
-      words.forEach((w, i) => set(w, clamp((p - (.06 + i * .34 / (n - 1))) / .05, 0, 1)));
-      for (const [el, at] of ats) set(el, clamp((p - at) / .1, 0, 1));
-      steps.forEach(li => li.classList.toggle('is-on', +li.style.getPropertyValue('--k') >= .99));
-      items.forEach((it, i) => {
-        if (!it.ready) return;
-        const t = clamp((p - (.3 + i * .08)) / .3, 0, 1), f = Math.round(ease(t) * (TURN_FRAMES - 1));
-        if (f === it.f) return; it.f = f;
-        it.layer.style.backgroundPosition = `${(f / (TURN_FRAMES - 1)) * 100}% 0`;
-        it.media.classList.toggle('is-turning', f > 0);
-      });
-    };
-    const req = () => { if (active && !raf) raf = requestAnimationFrame(paint); };
-    new IntersectionObserver(es => {
-      active = es[0].isIntersecting;
-      if (active) { loadSprites(); req(); }
-    }, { rootMargin: '400px 0px' }).observe(inv);
+    const req = () => { if (!raf) raf = requestAnimationFrame(tone); };
     addEventListener('scroll', req, { passive: true });
     addEventListener('resize', req);
-    paint();
+    tone();
+    /* Слова заголовка: номер для задержки, появление при входе в кадр */
+    $$('.m-inv-title .w', inv).forEach((w, i) => w.style.setProperty('--d', i));
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }), { threshold: .3 });
+    $$('.m-inv-title, .m-inv-steps', inv).forEach(el => io.observe(el));
   }
 
   /* ---------- Видео: грузим только рядом с экраном, играем только в кадре ---------- */

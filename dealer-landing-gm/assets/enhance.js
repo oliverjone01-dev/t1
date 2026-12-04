@@ -47,10 +47,10 @@
      наведении на каталог, на телефоне по первому касанию карточки.
      Рукописная подсказка со стрелкой к первой карточке появляется один раз за сессию,
      когда каталог в кадре, и исчезает после первого поворота. */
-  const TURN_FRAMES = 16, TURN_MS = 750, HOLD_MS = 350;
+  const TURN_FRAMES = 16, TURN_MS = reduced ? 1 : 750, HOLD_MS = 350;
   const catalog = $('.m-catalog');
   const touch = matchMedia('(hover: none) and (pointer: coarse)').matches;
-  if (catalog && !reduced && (fine || touch)) {
+  if (catalog && (fine || touch)) {
     const cards = $$('.m-cat', catalog);
     const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
     const turners = new Map();
@@ -115,9 +115,7 @@
     /* Каталог в кадре: рукописная подсказка в свободном месте, стрелка к первой карточке */
     const conn0 = navigator.connection || {};
     const lite0 = !!conn0.saveData || /(^|-)2g$/.test(conn0.effectiveType || '');
-    const SEEN = 'm-cat-note-v1';
-    let shown = false; try { shown = !!sessionStorage.getItem(SEEN); } catch (e) { /* приватный режим */ }
-    if (!shown && 'IntersectionObserver' in window && cards[0]) {
+    if ('IntersectionObserver' in window && cards[0]) {
       const section = catalog.parentElement, head = $('h2', section), first = cards[0];
       let aim = first;
       const NS = 'http://www.w3.org/2000/svg';
@@ -172,39 +170,112 @@
         const p1 = [b[0] - k * Math.cos(ang - .5), b[1] - k * Math.sin(ang - .5)], p2 = [b[0] - k * Math.cos(ang + .5), b[1] - k * Math.sin(ang + .5)];
         tip.setAttribute('d', `M${p1[0]} ${p1[1]}L${b[0]} ${b[1]}L${p2[0]} ${p2[1]}`);
       };
-      let gone = false, timer = 0;
-      const hide = () => {
-        if (gone) return; gone = true; clearTimeout(timer);
-        note.classList.add('is-out'); setTimeout(() => note.remove(), 700);
+      /* Показ на каждой загрузке страницы, когда каталог задержался в кадре. Пролистал
+         раньше, чем успел прочитать (меньше 3 с), - покажем ещё раз при возврате, всего до 3 раз. */
+      let done = false, on = false, t0 = 0, tries = 0, wait = 0, timers = [];
+      const later = (f, ms) => timers.push(setTimeout(f, ms));
+      const hide = final => {
+        if (!on) return; on = false; timers.forEach(clearTimeout); timers = [];
+        if (final || ++tries >= 3) done = true;
+        note.classList.add('is-out');
+        later(() => { if (!on) note.remove(); }, 700);
         removeEventListener('resize', layout);
       };
+      const show = () => {
+        if (on || done) return; on = true; t0 = Date.now();
+        note.classList.remove('is-on', 'is-out'); section.append(note);
+        layout(); addEventListener('resize', layout);
+        requestAnimationFrame(() => requestAnimationFrame(() => note.classList.add('is-on')));
+        /* Первая карточка поворачивается, когда стрелка дорисована */
+        if (!lite0) {
+          const card = aim, tr = makeTurner(card);
+          later(() => {
+            if (!on || card.classList.contains('m-cat-seen')) return;
+            tr.go(1); card.classList.remove('m-cat-seen');
+            /* Не разворачиваем обратно, если человек уже навёл или зажал эту карточку */
+            later(() => { if (!card.matches(':hover, .m-cat-hold')) tr.go(0); }, 1400);
+          }, reduced ? 600 : 1900);
+        }
+        later(() => hide(true), 6500);
+      };
+      /* Пользователь сам повернул карточку: подсказка выполнила задачу */
+      new MutationObserver((m, mo) => {
+        if (!catalog.querySelector('.m-cat-seen')) return;
+        mo.disconnect(); if (on) later(() => hide(true), 900); else done = true;
+      }).observe(catalog, { subtree: true, attributes: true, attributeFilter: ['class'] });
+      const fontReady = d.fonts && d.fonts.load ? d.fonts.load('600 20px "Caveat Hint"').catch(() => {}) : Promise.resolve();
       const io = new IntersectionObserver(es => {
-        if (!es.some(e => e.isIntersecting)) return;
-        io.disconnect();
-        try { sessionStorage.setItem(SEEN, '1'); } catch (e) { /* приватный режим */ }
-        section.append(note);
-        const go = () => {
-          layout(); addEventListener('resize', layout);
-          requestAnimationFrame(() => note.classList.add('is-on'));
-          /* Первая карточка поворачивается, когда стрелка дорисована */
-          if (!lite0) {
-            const card = aim, tr = makeTurner(card);
-            setTimeout(() => {
-              if (gone || card.classList.contains('m-cat-seen')) return;
-              tr.go(1); card.classList.remove('m-cat-seen');
-              /* Не разворачиваем обратно, если человек уже навёл или зажал эту карточку */
-              setTimeout(() => { if (!card.matches(':hover, .m-cat-hold')) tr.go(0); }, 1400);
-            }, 1900);
-          }
-          timer = setTimeout(hide, 6500);
-          /* Пользователь сам повернул карточку: подсказка выполнила задачу */
-          new MutationObserver((m, mo) => { if (catalog.querySelector('.m-cat-seen')) { mo.disconnect(); setTimeout(hide, 900); } })
-            .observe(catalog, { subtree: true, attributes: true, attributeFilter: ['class'] });
-        };
-        (d.fonts && d.fonts.load ? d.fonts.load('600 20px "Caveat Hint"').catch(() => {}) : Promise.resolve()).then(go);
-      }, { threshold: .35 });
+        const e = es[es.length - 1], vis = e.isIntersecting && e.intersectionRatio >= .3;
+        clearTimeout(wait);
+        if (vis) { if (!on && !done) wait = setTimeout(() => fontReady.then(show), 350); }
+        else if (on) hide(Date.now() - t0 > 3000);
+        if (done) io.disconnect();
+      }, { threshold: [0, .3] });
       io.observe(catalog);
     }
+  }
+
+  /* ---------- Приглашение в подбор: сцена на прокрутке ----------
+     Секция выше экрана, сцена липнет. Прогресс p 0..1: зелёная карточка раскрывается
+     на весь экран и темнеет, слова заголовка проявляются по одному, изделия выезжают
+     и разворачиваются кадрами того же спрайта, что в каталоге, затем шаги и кнопка.
+     При reduced-motion сцены нет: секция сразу в итоговом виде. */
+  const inv = $('.m-inv');
+  /* Пока сцена подбора на экране, нижняя кнопка «Обсудить изделие» не нужна: там своя кнопка */
+  const invOver = vh => { if (!inv) return false; const r = inv.getBoundingClientRect(); return r.top < vh * .6 && r.bottom > vh * .4; };
+  if (inv) {
+    const goalInv = item => window.dispatchEvent(new CustomEvent('gm:goal', { detail: { name: 'invite_click', item } }));
+    inv.addEventListener('click', e => { const a = e.target.closest('a[data-subject]'); if (a) goalInv(a.dataset.subject); });
+  }
+  if (inv && !reduced) {
+    inv.classList.add('m-inv-live');
+    const bg = $('.m-inv-bg', inv), words = $$('.m-inv-w', inv), steps = $$('.m-inv-steps li', inv);
+    const ats = $$('[data-at]', inv).map(el => [el, +el.dataset.at]);
+    const conn1 = navigator.connection || {};
+    const lite1 = !!conn1.saveData || /(^|-)2g$/.test(conn1.effectiveType || '');
+    const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    const items = $$('.m-inv-media', inv).map(media => ({ media, layer: $('.m-inv-turn', media), ready: false, f: -1 }));
+    let loaded = false;
+    const loadSprites = () => {
+      if (loaded || lite1) return; loaded = true;
+      for (const it of items) {
+        const url = 'assets/catalog/turn-' + it.media.dataset.turn + '.webp', img = new Image();
+        img.onload = () => { it.layer.style.backgroundImage = `url("${url}")`; it.ready = true; it.f = -1; paint(); };
+        img.src = url;
+      }
+    };
+    const set = (el, k) => el.style.setProperty('--k', k.toFixed(3));
+    let raf = 0, active = false;
+    const paint = () => {
+      raf = 0;
+      const r = inv.getBoundingClientRect(), vh = innerHeight;
+      const p = clamp(-r.top / Math.max(1, r.height - vh), 0, 1);
+      /* Карточка раскрывается, пока секция въезжает и в первой четверти сцены */
+      const open = clamp((vh - r.top) / vh * .75 + p * 4, 0, 1);
+      const ins = innerWidth < 768 ? 12 : 40;
+      bg.style.setProperty('--ins', ((1 - open) * ins).toFixed(1) + 'px');
+      bg.style.setProperty('--rad', ((1 - open) * 32).toFixed(1) + 'px');
+      inv.style.setProperty('--p', clamp(p / .6, 0, 1).toFixed(3));
+      const n = words.length;
+      words.forEach((w, i) => set(w, clamp((p - (.06 + i * .34 / (n - 1))) / .05, 0, 1)));
+      for (const [el, at] of ats) set(el, clamp((p - at) / .1, 0, 1));
+      steps.forEach(li => li.classList.toggle('is-on', +li.style.getPropertyValue('--k') >= .99));
+      items.forEach((it, i) => {
+        if (!it.ready) return;
+        const t = clamp((p - (.3 + i * .08)) / .3, 0, 1), f = Math.round(ease(t) * (TURN_FRAMES - 1));
+        if (f === it.f) return; it.f = f;
+        it.layer.style.backgroundPosition = `${(f / (TURN_FRAMES - 1)) * 100}% 0`;
+        it.media.classList.toggle('is-turning', f > 0);
+      });
+    };
+    const req = () => { if (active && !raf) raf = requestAnimationFrame(paint); };
+    new IntersectionObserver(es => {
+      active = es[0].isIntersecting;
+      if (active) { loadSprites(); req(); }
+    }, { rootMargin: '400px 0px' }).observe(inv);
+    addEventListener('scroll', req, { passive: true });
+    addEventListener('resize', req);
+    paint();
   }
 
   /* ---------- Видео: грузим только рядом с экраном, играем только в кадре ---------- */
@@ -268,7 +339,7 @@
       const el = d.activeElement;
       /* Не закрываем поле ввода и элемент в фокусе клавиатуры */
       const typing = el && el !== cta && (el.matches('input, textarea') || el.matches(':focus-visible'));
-      cta.classList.toggle('is-on', y > home.offsetHeight * .8 && contact.getBoundingClientRect().top > vh * .85 && !typing);
+      cta.classList.toggle('is-on', y > home.offsetHeight * .8 && contact.getBoundingClientRect().top > vh * .85 && !typing && !invOver(vh));
     }
   }
 

@@ -12,8 +12,8 @@
   const headline = d.querySelector('#contact [data-name="Contact headline"]');
   if (!card || !form || !subject || !headline) return;
 
-  const V = '20261204d';
-  const KEY = 'gm-quiz-v1';
+  const V = '20261204g';
+  const KEY = 'gm-quiz-v2';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const conn = navigator.connection || {};
   const lite = !!conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '');
@@ -34,7 +34,7 @@
   const load = () => { try { return JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (e) { return null; } };
 
   /* ---------- Иконки: осевые линии из листа GPT, прорисовка пером через pathLength ---------- */
-  const ICON = { item: 'stele', shape: 'stele', size: 'ruler', sides: 'panes', base: 'pedestal', portrait: 'portrait', kit: 'composition', when: 'calendar', stand: 'stand', mount: 'mount', material: 'glass', decor: 'brush', length: 'tape', pattern: 'ornament', finish: 'swatch', kind: 'frame', help: 'question', contact: 'document' };
+  const ICON = { item: 'stele', shape: 'stele', size: 'ruler', sides: 'panes', base: 'pedestal', portrait: 'portrait', kit: 'composition', when: 'calendar', stand: 'stand', mount: 'mount', material: 'glass', decor: 'brush', length: 'tape', pattern: 'ornament', finish: 'swatch', thick: 'glass', glass: 'glass', extra: 'swatch', kind: 'frame', help: 'question', contact: 'document' };
   const icon = (name, cls = '') => {
     const ic = icons[name];
     const w = el('span', 'm-ic ' + cls); w.setAttribute('aria-hidden', 'true');
@@ -134,7 +134,7 @@
   };
   const answerText = (s, v) => {
     if (s.kind === 'size') return sizeText(s, v);
-    if (s.kind === 'many') return Array.isArray(v) && v.length ? v.join(', ').toLowerCase() : data.kit.none.toLowerCase();
+    if (s.kind === 'many') return Array.isArray(v) && v.length ? v.map(x => x.charAt(0).toLowerCase() + x.slice(1)).join(', ') : (s.none || data.kit.none).toLowerCase();
     return v === data.unknown ? 'подобрать вместе' : String(v).toLowerCase();
   };
   /* Строки запроса: [подпись, значение, id шага] */
@@ -149,15 +149,68 @@
     }
     return out;
   };
-  const summary = () => lines().map(([a, b]) => a === 'Изделие' ? b.charAt(0).toUpperCase() + b.slice(1) : `${a}: ${b}`).join('. ') + '.';
+  /* ---------- Розничная цена (assets/quiz-price.js) ---------- */
+  const PRICED = { memorial: 1, overlay: 1 };
+  const price = () => {
+    const it = item(), P = window.GMPrice;
+    if (st.help || !it || !PRICED[it.k] || !P) return null;
+    const a = st.ans, U = data.unknown, sz = a.size;
+    if (!sz || sz === U) return null;
+    /* Размер хранится строкой с запятой: «62,5». Вне сетки ползунка цену не показываем */
+    const num = v => parseFloat(String(v || '').replace(',', '.'));
+    const fs = (it.steps.find(x => x.id === 'size') || {}).fields || [];
+    const [w, h] = fs.map(f => num(sz[f.id]));
+    if (!(fs.length === 2 && fs.every((f, i) => [w, h][i] >= f.min && [w, h][i] <= f.max))) return { out: true };
+    const ex = Array.isArray(a.extra) ? a.extra : [];
+    const clar = ex.some(t => /^Осветл/.test(t));
+    /* «от»: если что-то, влияющее на цену, ещё не выбрано или «Не знаю» */
+    let from = false;
+    const pickOpt = (id, map, def) => { const v = a[id]; if (!v || v === U) { from = true; return def; } return map(v); };
+    if (it.k === 'memorial') {
+      const t = pickOpt('thick', v => parseInt(v, 10), 22);
+      /* Форма по правилу калькулятора сайта: есть угол 90° со сторонами от 38 см: ×1,4, без прямых углов: ×1,6.
+         У арки прямые углы внизу; «Свой контур» показываем «от» по нижнему множителю */
+      const straight = h - Math.min(w / 2, h);
+      const shape = pickOpt('shape', v => v === 'Прямоугольник' ? 'rect' : v === 'Овал' ? 'curve'
+        : v === 'Арка' ? (w >= 38 && straight >= 38 ? 'angle' : 'curve') : (from = true, 'angle'), 'rect');
+      const dbl = pickOpt('sides', v => /^Разные/.test(v), false);
+      if (a.extra === undefined) from = true;
+      return { v: P.stele({ w: w * 10, h: h * 10, t, clar, dbl, white: ex.some(t => /^Белый/.test(t)), shape }), from };
+    }
+    const glass = pickOpt('glass', v => v === '10 мм' ? '10' : /^Триплекс/.test(v) ? 'tri' : '8', '8');
+    const white = pickOpt('mount', v => !/расстоянии/.test(v), false);
+    if (a.extra === undefined) from = true;
+    return { v: P.overlay({ w: w * 10, h: h * 10, glass, clar, white }), from };
+  };
+  const rub = n => (Math.round(n / 100) * 100).toLocaleString('ru-RU') + '\u00a0₽';
+  const priceText = p => (p.from ? 'от ' : '≈\u00a0') + rub(p.v);
+  const priceLabel = () => (st.k === 'memorial' ? 'Цена стелы' : 'Цена накладки');
+  const kitOn = () => Array.isArray(st.ans.kit) && st.ans.kit.length > 0;
+  const priceNote = () => 'Розничная цена с НДС по калькулятору glass-memory.ru. Без основания, монтажа и доставки' +
+    (kitOn() ? ', ' + st.ans.kit.join(' и ').toLowerCase() + ' считаем отдельно' : '') + '. Макет и цветопроба от 2\u00a0000\u00a0₽.';
+  const OUT_NOTE = 'Размер вне стандартной сетки: цену рассчитаем в смете.';
+  const summary = () => {
+    const p = price();
+    const pt = p && !p.out ? ` ${priceLabel()}, ориентир: ${priceText(p)} с НДС` + (kitOn() ? ', композиция считается отдельно.' : '.') : '';
+    return lines().map(([a, b]) => a === 'Изделие' ? b.charAt(0).toUpperCase() + b.slice(1) : `${a}: ${b}`).join('. ') + '.' +
+      pt;
+  };
 
   /* ---------- Панель «Состав запроса» ---------- */
   let prevLines = 0;
   const renderEst = () => {
     est.textContent = '';
     const h = el('h3', 'm-est-title', 'Состав запроса'); h.id = 'm-est-title';
-    const note = el('p', 'm-est-note', 'Без цен: стоимость рассчитаем по вашим параметрам.');
-    est.append(h, note);
+    est.append(h);
+    const it0 = item(), p = price();
+    if (p && p.out) est.append(el('p', 'm-est-note', OUT_NOTE));
+    else if (p) {
+      const box = el('div', 'm-est-price'); box.setAttribute('aria-live', 'polite');
+      box.append(el('span', 'm-est-price-l', priceLabel()), el('strong', '', priceText(p)), el('small', '', priceNote()));
+      est.append(box);
+    } else {
+      est.append(el('p', 'm-est-note', it0 && PRICED[it0.k] ? 'Укажите размер, и здесь появится розничная цена.' : 'Стоимость рассчитаем по вашим параметрам.'));
+    }
     const ls = lines();
     const dl = el('dl', 'm-est-lines');
     if (!ls.length) dl.append(el('div', 'm-est-empty', 'Выберите изделие, и здесь соберётся ваш запрос.'));
@@ -247,6 +300,9 @@
     const ctl = el('div', 'm-q-sz-ctl');
     const prevBox = el('div', 'm-q-sz-prev');
     const redraw = () => { prevBox.textContent = ''; prevBox.append(preview(s, vals)); };
+    /* Цена в панели пересчитывается при движении ползунка */
+    const pack = () => { const val = {}; for (const f of s.fields) val[f.id] = String(vals[f.id]).replace('.', ','); return val; };
+    const sync = () => { st.ans[s.id] = pack(); renderEst(); };
     const unit = unitOf(s);
     const rows = s.fields.map(f => {
       const row = el('div', 'm-q-range');
@@ -259,8 +315,8 @@
       const rng = el('input', 'm-q-slider'); rng.type = 'range'; rng.min = f.min; rng.max = f.max; rng.step = f.step; rng.value = Math.min(f.max, vals[f.id]);
       rng.setAttribute('aria-label', f.label);
       const paint = () => rng.style.setProperty('--p', ((Math.min(f.max, vals[f.id]) - f.min) / (f.max - f.min) * 100) + '%');
-      rng.addEventListener('input', () => { vals[f.id] = +rng.value; num.value = rng.value; paint(); redraw(); });
-      num.addEventListener('input', () => { const n = parseFloat(num.value); if (n > 0) { vals[f.id] = n; rng.value = Math.min(f.max, n); paint(); redraw(); } });
+      rng.addEventListener('input', () => { vals[f.id] = +rng.value; num.value = rng.value; paint(); redraw(); sync(); });
+      num.addEventListener('input', () => { const n = parseFloat(num.value); if (n > 0) { vals[f.id] = n; rng.value = Math.min(f.max, n); paint(); redraw(); sync(); } });
       paint();
       row.append(top, rng);
       ctl.append(row);
@@ -282,8 +338,7 @@
     wrap.append(ctl, prevBox);
     const nb = el('button', 'button primary m-q-next', 'Дальше'); nb.type = 'button';
     nb.addEventListener('click', () => {
-      const val = {}; for (const f of s.fields) val[f.id] = String(vals[f.id]).replace('.', ',');
-      st.ans[s.id] = val; goal('quiz_step', { step: s.id }); answered(); renderEst(); next();
+      st.ans[s.id] = pack(); goal('quiz_step', { step: s.id }); answered(); renderEst(); next();
     });
     const unk = optButton(data.unknown, st.ans[s.id] === data.unknown, 'm-q-muted m-q-wide');
     unk.addEventListener('click', () => { st.ans[s.id] = data.unknown; goal('quiz_step', { step: s.id }); answered(); renderEst(); next(); });
@@ -337,9 +392,10 @@
       body.append(tRow);
       if (s.hint && s.kind !== 'size') body.append(el('p', 'm-q-hint', s.hint));
       if (s.kind === 'one') {
-        const g = el('div', 'm-q-list'); g.setAttribute('role', 'group'); g.setAttribute('aria-labelledby', 'm-q-title');
+        const g = el('div', 'm-q-list' + (s.pics ? ' m-q-list-pics' : '')); g.setAttribute('role', 'group'); g.setAttribute('aria-labelledby', 'm-q-title');
         for (const o of [...s.opts, data.unknown]) {
           const b = optButton(o, st.ans[s.id] === o, o === data.unknown ? 'm-q-muted' : '');
+          if (s.pics && s.pics[o]) { const im = el('img'); im.src = `${s.pics[o]}?v=${V}`; im.alt = ''; im.width = 480; im.height = 360; im.loading = 'lazy'; b.prepend(im); b.classList.add('m-q-pic'); }
           b.addEventListener('click', () => {
             st.ans[s.id] = o; goal('quiz_step', { step: s.id }); answered();
             [...g.children].forEach(x => x.setAttribute('aria-pressed', String(x === b)));
@@ -501,6 +557,12 @@
     const c = contact ? contact.value.trim() : '';
     if (c) row(c.includes('@') ? 'mail' : 'phone', 'Контакт', c, ls.length);
     sheet.append(sh, dlist);
+    const pr = price();
+    if (pr && !pr.out) {
+      const pb = el('div', 'm-res-price');
+      pb.append(el('span', '', priceLabel()), el('strong', '', priceText(pr)), el('small', '', priceNote()));
+      sheet.append(pb);
+    }
     /* Что дальше: шкала из четырёх шагов */
     const nx = el('section', 'm-res-steps'); nx.setAttribute('aria-label', 'Что дальше');
     nx.append(el('h4', 'm-res-h', 'Что дальше'));

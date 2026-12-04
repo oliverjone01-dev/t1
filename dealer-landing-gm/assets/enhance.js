@@ -41,43 +41,170 @@
   }
 
   /* ---------- Каталог: при наведении рисунок сменяется фотокопией изделия ---------- */
-  /* ---------- Каталог: изделие разворачивается к зрителю при наведении ----------
-     Кадры разворота (спрайт) грузятся при первом наведении на каталог. */
-  const TURN_FRAMES = 16, TURN_MS = 750;
+  /* ---------- Каталог: изделие разворачивается к зрителю ----------
+     Компьютер: при наведении. Телефон: пока палец зажат на карточке (короткое касание
+     по-прежнему открывает раздел). Кадры разворота (спрайт) грузятся при первом
+     наведении на каталог, на телефоне по первому касанию карточки.
+     Рукописная подсказка со стрелкой к первой карточке появляется один раз за сессию,
+     когда каталог в кадре, и исчезает после первого поворота. */
+  const TURN_FRAMES = 16, TURN_MS = 750, HOLD_MS = 350;
   const catalog = $('.m-catalog');
-  if (fine && catalog && !reduced) {
+  const touch = matchMedia('(hover: none) and (pointer: coarse)').matches;
+  if (catalog && !reduced && (fine || touch)) {
     const cards = $$('.m-cat', catalog);
     const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-    const arm = () => {
-      for (const card of cards) {
-        const media = $('.m-cat-media', card), layer = $('.m-cat-turn', card);
-        const url = 'assets/catalog/turn-' + media.dataset.turn + '.webp';
-        const img = new Image();
-        img.onload = () => {
-          layer.style.backgroundImage = `url("${url}")`;
-          let t = 0, target = 0, last = 0, raf = 0;
-          const draw = () => {
-            const f = Math.round(ease(t) * (TURN_FRAMES - 1));
-            layer.style.backgroundPosition = `${(f / (TURN_FRAMES - 1)) * 100}% 0`;
-            media.classList.toggle('is-turning', t > 0);
-          };
-          const step = now => {
-            const dt = last ? now - last : 16; last = now;
-            t = clamp(t + (target ? 1 : -1) * dt / TURN_MS, 0, 1); draw();
-            raf = t !== target ? requestAnimationFrame(step) : 0;
-            if (!raf) last = 0;
-          };
-          const go = v => { target = v; if (!raf) raf = requestAnimationFrame(step); };
-          card.addEventListener('pointerenter', () => go(1));
-          card.addEventListener('pointerleave', () => go(0));
-          card.addEventListener('focus', () => go(1));
-          card.addEventListener('blur', () => go(0));
-          if (card.matches(':hover')) go(1);
-        };
-        img.src = url;
-      }
+    const turners = new Map();
+    const makeTurner = card => {
+      if (turners.has(card)) return turners.get(card);
+      const media = $('.m-cat-media', card), layer = $('.m-cat-turn', card);
+      const url = 'assets/catalog/turn-' + media.dataset.turn + '.webp';
+      let ready = false, t = 0, target = 0, last = 0, raf = 0;
+      const draw = () => {
+        const f = Math.round(ease(t) * (TURN_FRAMES - 1));
+        layer.style.backgroundPosition = `${(f / (TURN_FRAMES - 1)) * 100}% 0`;
+        media.classList.toggle('is-turning', t > 0);
+      };
+      const step = now => {
+        const dt = last ? now - last : 16; last = now;
+        t = clamp(t + (target ? 1 : -1) * dt / TURN_MS, 0, 1); draw();
+        raf = t !== target ? requestAnimationFrame(step) : 0;
+        if (!raf) last = 0;
+      };
+      const go = v => {
+        target = v;
+        if (v) card.classList.add('m-cat-seen');
+        if (ready && !raf) raf = requestAnimationFrame(step);
+      };
+      const img = new Image();
+      img.onload = () => { layer.style.backgroundImage = `url("${url}")`; ready = true; if (target) go(1); };
+      img.src = url;
+      const api = { go };
+      turners.set(card, api);
+      return api;
     };
-    catalog.addEventListener('pointerenter', arm, { once: true });
+    if (fine) {
+      const arm = () => cards.forEach(card => {
+        const tr = makeTurner(card);
+        card.addEventListener('pointerenter', () => tr.go(1));
+        card.addEventListener('pointerleave', () => tr.go(0));
+        card.addEventListener('focus', () => tr.go(1));
+        card.addEventListener('blur', () => tr.go(0));
+        if (card.matches(':hover')) tr.go(1);
+      });
+      catalog.addEventListener('pointerenter', arm, { once: true });
+    } else {
+      for (const card of cards) {
+        let timer = 0, held = false, x0 = 0, y0 = 0;
+        const release = () => { clearTimeout(timer); timer = 0; if (held) makeTurner(card).go(0); card.classList.remove('m-cat-hold'); };
+        card.addEventListener('touchstart', e => {
+          const p = e.touches[0]; x0 = p.clientX; y0 = p.clientY; held = false;
+          makeTurner(card); /* начинаем грузить кадры сразу */
+          timer = setTimeout(() => { held = true; card.classList.add('m-cat-hold'); makeTurner(card).go(1); }, HOLD_MS);
+        }, { passive: true });
+        card.addEventListener('touchmove', e => {
+          const p = e.touches[0];
+          if (!held && Math.hypot(p.clientX - x0, p.clientY - y0) > 10) release(); /* это прокрутка */
+        }, { passive: true });
+        card.addEventListener('touchend', release);
+        card.addEventListener('touchcancel', release);
+        /* После удержания ссылка не открывается, меню «Открыть ссылку» не появляется */
+        card.addEventListener('click', e => { if (held) { e.preventDefault(); held = false; } });
+        card.addEventListener('contextmenu', e => e.preventDefault());
+      }
+    }
+    /* Каталог в кадре: рукописная подсказка в свободном месте, стрелка к первой карточке */
+    const conn0 = navigator.connection || {};
+    const lite0 = !!conn0.saveData || /(^|-)2g$/.test(conn0.effectiveType || '');
+    const SEEN = 'm-cat-note-v1';
+    let shown = false; try { shown = !!sessionStorage.getItem(SEEN); } catch (e) { /* приватный режим */ }
+    if (!shown && 'IntersectionObserver' in window && cards[0]) {
+      const section = catalog.parentElement, head = $('h2', section), first = cards[0];
+      let aim = first;
+      const NS = 'http://www.w3.org/2000/svg';
+      const note = d.createElement('div'); note.className = 'm-cat-note'; note.setAttribute('aria-hidden', 'true');
+      const tx = d.createElement('span'); tx.className = 'm-note-tx';
+      const verb = fine ? 'Наведите' : 'Зажмите';
+      const TWO = verb + '<br>– измените ракурс', THREE = verb + '<br>– измените<br>ракурс';
+      tx.innerHTML = TWO;
+      const svg = d.createElementNS(NS, 'svg'); svg.setAttribute('class', 'm-note-arrow');
+      const line = d.createElementNS(NS, 'path'), tip = d.createElementNS(NS, 'path');
+      line.setAttribute('class', 'm-note-line'); tip.setAttribute('class', 'm-note-tip');
+      line.setAttribute('pathLength', '1'); tip.setAttribute('pathLength', '1');
+      svg.append(line, tip); note.append(svg, tx);
+      /* Раскладка: текст прижат вправо над сеткой; если там заголовок, текст уходит в верх второй карточки */
+      const layout = () => {
+        const S = section.getBoundingClientRect(), G = catalog.getBoundingClientRect(), C = $('.m-cat-media', first).getBoundingClientRect();
+        tx.innerHTML = TWO;
+        let T = tx.getBoundingClientRect(), tw = T.width, th = T.height;
+        /* Прямоугольники только текста заголовка (обёртки слов бывают блоками на всю ширину) */
+        const lines = [], tw0 = d.createTreeWalker(head, NodeFilter.SHOW_TEXT);
+        for (let n = tw0.nextNode(); n; n = tw0.nextNode()) { if (!n.data.trim()) continue; const r = d.createRange(); r.selectNodeContents(n); lines.push(...r.getClientRects()); }
+        const box = el => $('.m-cat-media', el).getBoundingClientRect();
+        const free = (x, y) => x + tw <= G.right && !lines.some(l => l.right > x - 12 && l.bottom > y - 4 && l.top < y + th + 4);
+        let x, y, a, b, c1, c2;
+        /* Широкий экран: текст сразу за заголовком над сеткой, дуга к первой карточке */
+        const headRight = lines.reduce((m, l) => Math.max(m, l.right), 0);
+        x = Math.min(G.right - tw - 4, Math.max(headRight + 56, C.right + 48)); y = G.top - th - 10;
+        if (free(x, y)) {
+          aim = first;
+          a = [x - 4, y + th * .9]; b = [C.right - C.width * .22, C.top + C.height * .2];
+          c1 = [a[0] - (a[0] - b[0]) * .55, a[1] + 2]; c2 = [b[0] + 18, b[1] - (b[1] - a[1]) * .7 - 10];
+        } else {
+          /* Узкий экран: текст справа от коротких строк заголовка, стрелка по правому краю ко второй карточке */
+          aim = cards[1] || first;
+          tx.innerHTML = THREE; T = tx.getBoundingClientRect(); tw = T.width; th = T.height;
+          const D = box(aim), top = lines.length ? Math.min(...lines.map(l => l.top)) : G.top - th - 10;
+          y = top + 4;
+          x = lines.filter(l => l.bottom > y - 4 && l.top < y + th + 4).reduce((m, l) => Math.max(m, l.right), G.left) + 18;
+          if (!free(x, y)) { x = D.right - tw - 10; y = D.top + 8; }
+          a = [Math.min(x + tw * .8, G.right - 10), y + th + 2]; b = [D.right - D.width * .2, D.top + D.height * .18];
+          c1 = [G.right + 4, a[1] + 26]; c2 = [b[0] + 34, b[1] - 34];
+        }
+        note.style.left = (x - S.left) + 'px'; note.style.top = (y - S.top) + 'px';
+        const xs = [a[0], b[0], c1[0], c2[0]], ys = [a[1], b[1], c1[1], c2[1]];
+        const L = Math.min(...xs) - 16, Tt = Math.min(...ys) - 16, W = Math.max(...xs) - L + 16, H = Math.max(...ys) - Tt + 16;
+        svg.style.left = (L - x) + 'px'; svg.style.top = (Tt - y) + 'px';
+        svg.setAttribute('width', W); svg.setAttribute('height', H); svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+        [a, b, c1, c2].forEach(p => { p[0] -= L; p[1] -= Tt; });
+        line.setAttribute('d', `M${a[0]} ${a[1]}C${c1[0]} ${c1[1]} ${c2[0]} ${c2[1]} ${b[0]} ${b[1]}`);
+        /* Наконечник по направлению последнего отрезка кривой */
+        const ang = Math.atan2(b[1] - c2[1], b[0] - c2[0]), k = 11;
+        const p1 = [b[0] - k * Math.cos(ang - .5), b[1] - k * Math.sin(ang - .5)], p2 = [b[0] - k * Math.cos(ang + .5), b[1] - k * Math.sin(ang + .5)];
+        tip.setAttribute('d', `M${p1[0]} ${p1[1]}L${b[0]} ${b[1]}L${p2[0]} ${p2[1]}`);
+      };
+      let gone = false, timer = 0;
+      const hide = () => {
+        if (gone) return; gone = true; clearTimeout(timer);
+        note.classList.add('is-out'); setTimeout(() => note.remove(), 700);
+        removeEventListener('resize', layout);
+      };
+      const io = new IntersectionObserver(es => {
+        if (!es.some(e => e.isIntersecting)) return;
+        io.disconnect();
+        try { sessionStorage.setItem(SEEN, '1'); } catch (e) { /* приватный режим */ }
+        section.append(note);
+        const go = () => {
+          layout(); addEventListener('resize', layout);
+          requestAnimationFrame(() => note.classList.add('is-on'));
+          /* Первая карточка поворачивается, когда стрелка дорисована */
+          if (!lite0) {
+            const card = aim, tr = makeTurner(card);
+            setTimeout(() => {
+              if (gone || card.classList.contains('m-cat-seen')) return;
+              tr.go(1); card.classList.remove('m-cat-seen');
+              /* Не разворачиваем обратно, если человек уже навёл или зажал эту карточку */
+              setTimeout(() => { if (!card.matches(':hover, .m-cat-hold')) tr.go(0); }, 1400);
+            }, 1900);
+          }
+          timer = setTimeout(hide, 6500);
+          /* Пользователь сам повернул карточку: подсказка выполнила задачу */
+          new MutationObserver((m, mo) => { if (catalog.querySelector('.m-cat-seen')) { mo.disconnect(); setTimeout(hide, 900); } })
+            .observe(catalog, { subtree: true, attributes: true, attributeFilter: ['class'] });
+        };
+        (d.fonts && d.fonts.load ? d.fonts.load('600 20px "Caveat Hint"').catch(() => {}) : Promise.resolve()).then(go);
+      }, { threshold: .35 });
+      io.observe(catalog);
+    }
   }
 
   /* ---------- Видео: грузим только рядом с экраном, играем только в кадре ---------- */

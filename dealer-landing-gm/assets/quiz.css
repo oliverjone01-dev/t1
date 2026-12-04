@@ -223,3 +223,22 @@
  .m-res-next li{flex-direction:row;align-items:center;gap:16px}
  .m-res-act{grid-template-columns:1fr}
 }
+/* Розничная цена */
+.m-est-price{display:flex;flex-direction:column;gap:4px;margin-top:-6px;padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.1)}
+.m-est-price-l{font-size:13px;color:#b8e3cc}
+.m-est-price strong{font-size:30px;line-height:1.15;font-weight:600;font-variant-numeric:tabular-nums;color:#fff}
+.m-est-price small{font-size:12px;line-height:1.45;color:#b8e3cc}
+.m-res-price{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:4px 16px;margin:8px -24px -8px;padding:18px 24px 20px;background:#eef6f1;border-radius:0 0 20px 20px}
+.m-res-price span{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#505a54}
+.m-res-price strong{font-size:28px;line-height:1.15;font-weight:600;font-variant-numeric:tabular-nums;color:#064c3c;justify-self:end}
+.m-res-price small{grid-column:1/-1;font-size:13px;line-height:1.5;color:#505a54}
+@media (max-width:640px){.m-res-price{margin:8px -18px -4px;padding:16px 18px 18px}.m-res-price strong{font-size:24px}}
+/* Варианты с картинкой: схемы крепления */
+.m-q-list-pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.m-q-list-pics .m-q-muted{grid-column:1/-1}
+.m-q-opt.m-q-pic{flex-direction:column;align-items:stretch;gap:10px;padding:10px 10px 14px}
+.m-q-pic img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:#f0ede1}
+.m-q-pic>span{padding:0 6px;font-size:15px}
+@media (max-width:640px){.m-q-list-pics{grid-template-columns:1fr}.m-q-opt.m-q-pic{flex-direction:row;align-items:center;padding:8px 14px 8px 8px}.m-q-pic img{width:96px;flex:none}}
+.m-q-list .m-q-pic::after{position:absolute;top:18px;right:18px;width:22px;background:#fff}
+@media (max-width:640px){.m-q-list .m-q-pic::after{position:static;background:none}}

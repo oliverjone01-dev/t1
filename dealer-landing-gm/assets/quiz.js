@@ -1,19 +1,25 @@
 /* GLASS-MEMORY - квиз-смета в блоке «Обсудим ваше изделие».
-   Вопросы и тексты - в assets/quiz.json. Квиз только собирает параметры и подставляет их
-   в существующую форму; форма по-прежнему готовит запрос на странице и ничего не отправляет.
-   Без JavaScript видна обычная форма. */
+   Вопросы и тексты - в assets/quiz.json, иконки - в assets/quiz/icons.json.
+   Квиз только собирает параметры и подставляет их в существующую форму; форма по-прежнему
+   готовит запрос на странице и ничего не отправляет. Без JavaScript видна обычная форма. */
 (() => {
   'use strict';
   const d = document;
   const card = d.querySelector('[data-native-form]');
   const form = d.getElementById('request-form');
   const subject = d.getElementById('request-subject');
+  const contact = d.getElementById('request-contact');
   const headline = d.querySelector('#contact [data-name="Contact headline"]');
   if (!card || !form || !subject || !headline) return;
 
+  const V = '20261204c';
   const KEY = 'gm-quiz-v1';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const conn = navigator.connection || {};
+  const lite = !!conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '');
   const el = (tag, cls, text) => { const n = d.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  const NS = 'http://www.w3.org/2000/svg';
+  const sv = (tag, attrs) => { const n = d.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); return n; };
   const goal = (name, detail) => {
     /* Цели для аналитики: счётчика на странице пока нет, событие слушается снаружи */
     window.dispatchEvent(new CustomEvent('gm:goal', { detail: { name, ...detail } }));
@@ -21,10 +27,23 @@
   };
 
   let data = null;
+  let icons = {};
   /* Состояние: изделие, ответы, номер шага */
   let st = { k: null, help: false, ans: {}, i: 0 };
   const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { /* приватный режим */ } };
   const load = () => { try { return JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (e) { return null; } };
+
+  /* ---------- Иконки: вектор из листа GPT, прорисовка линий через pathLength ---------- */
+  const ICON = { item: 'stele', shape: 'stele', size: 'ruler', sides: 'panes', base: 'pedestal', portrait: 'portrait', kit: 'composition', when: 'calendar', stand: 'stand', mount: 'mount', material: 'glass', decor: 'brush', length: 'tape', pattern: 'ornament', finish: 'swatch', kind: 'frame', help: 'question', contact: 'document' };
+  const icon = (name, cls = '') => {
+    const ic = icons[name];
+    const w = el('span', 'm-ic ' + cls); w.setAttribute('aria-hidden', 'true');
+    if (!ic) return w;
+    const svg = sv('svg', { viewBox: ic.box || '0 0 100 100' });
+    for (const p of ic.d) svg.append(sv('path', { d: p, pathLength: '1' }));
+    w.append(svg);
+    return w;
+  };
 
   /* ---------- Каркас ---------- */
   const root = el('div', 'm-quiz'); root.id = 'quiz';
@@ -34,12 +53,45 @@
   const count = el('span', 'm-q-count');
   const bar = el('span', 'm-q-bar'); bar.append(el('i'));
   head.append(back, count, bar);
+
+  /* Помощница: видео без звука, подсказка текстом */
+  const guide = el('div', 'm-q-guide');
+  const ava = el('div', 'm-q-ava');
+  const vid = el('video'); vid.muted = true; vid.defaultMuted = true; vid.playsInline = true; vid.setAttribute('playsinline', ''); vid.setAttribute('aria-hidden', 'true'); vid.preload = 'none';
+  vid.poster = `assets/quiz/guide.webp?v=${V}`;
+  ava.append(vid);
+  const tip = el('p', 'm-q-tip');
+  guide.append(ava, tip);
+
   const body = el('div', 'm-q-body');
   const chips = el('p', 'm-q-chips');
-  root.append(head, body, chips);
+  root.append(head, guide, body, chips);
 
   const est = el('aside', 'm-est'); est.id = 'quiz-est'; est.setAttribute('aria-labelledby', 'm-est-title');
   const status = el('p', 'sr-only'); status.setAttribute('role', 'status'); status.setAttribute('aria-live', 'polite');
+
+  /* Видео помощницы: idle по кругу, nod после ответа, point на новом вопросе */
+  const CLIPS = { idle: 'guide-idle', nod: 'guide-nod', point: 'guide-point' };
+  let clip = null, videoOk = !lite && !reduced, inView = false;
+  const playClip = name => {
+    if (!videoOk || !inView) return;
+    if (clip === name && !vid.paused) return;
+    clip = name;
+    vid.loop = name === 'idle';
+    vid.src = `assets/quiz/${CLIPS[name]}.mp4?v=${V}`;
+    vid.play().catch(() => { /* автозапуск запрещён: остаётся постер */ });
+  };
+  vid.addEventListener('ended', () => playClip('idle'));
+  vid.addEventListener('error', () => { videoOk = false; vid.removeAttribute('src'); vid.load(); });
+  const say = text => {
+    tip.textContent = '';
+    if (!text) { guide.hidden = true; return; }
+    guide.hidden = false;
+    if (reduced) { tip.textContent = text; return; }
+    /* Подсказка появляется по словам */
+    text.split(' ').forEach((w, i) => { const s = el('span', '', w + ' '); s.style.setProperty('--i', i); tip.append(s); });
+    guide.classList.remove('m-q-talk'); void guide.offsetWidth; guide.classList.add('m-q-talk');
+  };
 
   /* ---------- Шаги ---------- */
   const item = () => data.items.find(x => x.k === st.k);
@@ -51,11 +103,12 @@
     return [{ id: 'item' }, ...it.steps.filter(shown), ...(it.kit ? [data.kit] : []), data.when, { id: 'contact' }];
   };
 
+  const unitOf = s => s.fields[0].label.split(', ')[1] || '';
   const sizeText = (s, v) => {
     if (!v || v === data.unknown) return 'подобрать вместе';
     const vals = s.fields.map(f => v[f.id]).filter(Boolean);
     if (!vals.length) return 'подобрать вместе';
-    const unit = s.fields[0].label.split(', ')[1] || '';
+    const unit = unitOf(s);
     return vals.join(' × ') + (unit ? ' ' + unit : '');
   };
   const answerText = (s, v) => {
@@ -63,20 +116,22 @@
     if (s.kind === 'many') return Array.isArray(v) && v.length ? v.join(', ').toLowerCase() : data.kit.none.toLowerCase();
     return v === data.unknown ? 'подобрать вместе' : String(v).toLowerCase();
   };
+  /* Строки запроса: [подпись, значение, id шага] */
   const lines = () => {
     const out = [];
-    if (st.help) out.push(['Изделие', 'нужна помощь с выбором']);
+    if (st.help) out.push(['Изделие', 'нужна помощь с выбором', 'help']);
     const it = item();
-    if (it) out.push(['Изделие', it.t]);
+    if (it) out.push(['Изделие', it.t, 'item']);
     for (const s of steps()) {
       if (!s.q || st.ans[s.id] === undefined) continue;
-      out.push([s.label, answerText(s, st.ans[s.id])]);
+      out.push([s.label, answerText(s, st.ans[s.id]), s.id]);
     }
     return out;
   };
   const summary = () => lines().map(([a, b]) => a === 'Изделие' ? b.charAt(0).toUpperCase() + b.slice(1) : `${a}: ${b}`).join('. ') + '.';
 
   /* ---------- Панель «Состав запроса» ---------- */
+  let prevLines = 0;
   const renderEst = () => {
     est.textContent = '';
     const h = el('h3', 'm-est-title', 'Состав запроса'); h.id = 'm-est-title';
@@ -85,7 +140,13 @@
     const ls = lines();
     const dl = el('dl', 'm-est-lines');
     if (!ls.length) dl.append(el('div', 'm-est-empty', 'Выберите изделие, и здесь соберётся ваш запрос.'));
-    for (const [a, b] of ls) { const row = el('div'); row.append(el('dt', '', a), el('dd', '', b)); dl.append(row); }
+    ls.forEach(([a, b, id], n) => {
+      const row = el('div'); const dt = el('dt'); dt.append(icon(ICON[id] || 'stele', 'm-ic-s'), el('span', '', a));
+      row.append(dt, el('dd', '', b));
+      if (n >= prevLines && !reduced) row.classList.add('m-est-new');
+      dl.append(row);
+    });
+    prevLines = ls.length;
     est.append(dl);
     const block = (title, arr) => { if (!arr || !arr.length) return; const w = el('div', 'm-est-block'); w.append(el('h4', '', title)); const ul = el('ul'); arr.forEach(t => ul.append(el('li', '', t))); w.append(ul); est.append(w); };
     const it = item();
@@ -103,6 +164,7 @@
     b.append(el('span', '', text));
     return b;
   };
+  const stagger = parent => [...parent.children].forEach((c, i) => c.style.setProperty('--i', i));
   let lastDir = 1;
   const go = (i, focus = true) => {
     const list = steps();
@@ -111,6 +173,92 @@
     save(); render(focus);
   };
   const next = () => go(st.i + 1);
+  const answered = () => { playClip('nod'); };
+
+  /* Схема пропорций для ползунка */
+  const preview = (s, vals) => {
+    const svg = sv('svg', { viewBox: '0 0 220 200', class: 'm-q-prev', 'aria-hidden': 'true' });
+    const f = s.fields;
+    if (f.length === 1) {
+      /* Ограждение: длина по периметру, столбики через ~2 м */
+      const len = vals[f[0].id], max = f[0].max, w = 40 + 160 * (len - f[0].min) / (max - f[0].min);
+      const x0 = 110 - w / 2, posts = Math.max(2, Math.min(16, Math.round(len / 2) + 1));
+      svg.append(sv('path', { d: `M${x0} 120H${x0 + w}`, class: 'm-q-prev-line' }));
+      for (let i = 0; i < posts; i++) { const x = x0 + w * i / (posts - 1); svg.append(sv('path', { d: `M${x} 70V140`, class: 'm-q-prev-shape' })); }
+      svg.append(sv('path', { d: `M${x0} 160H${x0 + w}M${x0} 154V166M${x0 + w} 154V166`, class: 'm-q-prev-dim' }));
+      const t = sv('text', { x: 110, y: 186, 'text-anchor': 'middle' }); t.textContent = `${String(len).replace('.', ',')} м`; svg.append(t);
+      return svg;
+    }
+    const [fa, fb] = f;
+    const A = vals[fa.id], B = vals[fb.id];
+    const scale = 150 / Math.max(fa.max, fb.max);
+    const w = Math.max(14, A * scale), h = Math.max(14, B * scale);
+    const x = 100 - w / 2, y = 175 - h;
+    const shape = st.ans.shape;
+    let d;
+    if (shape === 'Арка') { const r = w / 2; d = `M${x} 175V${y + Math.min(r, h)}A${r} ${Math.min(r, h)} 0 0 1 ${x + w} ${y + Math.min(r, h)}V175Z`; }
+    else if (shape === 'Овал') d = `M${x + w / 2} ${y}A${w / 2} ${h / 2} 0 1 1 ${x + w / 2 - .01} ${y}Z`;
+    else d = `M${x} ${y}H${x + w}V175H${x}Z`;
+    svg.append(sv('path', { d, class: 'm-q-prev-shape' }));
+    svg.append(sv('path', { d: `M${x} 188H${x + w}M${x} 183V193M${x + w} 183V193`, class: 'm-q-prev-dim' }));
+    svg.append(sv('path', { d: `M${x + w + 12} ${y}V175M${x + w + 7} ${y}H${x + w + 17}M${x + w + 7} 175H${x + w + 17}`, class: 'm-q-prev-dim' }));
+    const u = unitOf(s);
+    const t1 = sv('text', { x: 100, y: 200, 'text-anchor': 'middle' }); t1.textContent = `${A} ${u}`;
+    const t2 = sv('text', { x: Math.min(214, x + w + 20), y: y + h / 2 + 4, 'text-anchor': 'start' }); t2.textContent = `${B}`;
+    svg.append(t1, t2);
+    return svg;
+  };
+
+  const sizeStep = s => {
+    const saved = (st.ans[s.id] && typeof st.ans[s.id] === 'object') ? st.ans[s.id] : {};
+    const vals = {};
+    for (const f of s.fields) { const n = parseFloat(String(saved[f.id] || '').replace(',', '.')); vals[f.id] = n > 0 ? n : f.def; }
+    const wrap = el('div', 'm-q-sz');
+    const ctl = el('div', 'm-q-sz-ctl');
+    const prevBox = el('div', 'm-q-sz-prev');
+    const redraw = () => { prevBox.textContent = ''; prevBox.append(preview(s, vals)); };
+    const unit = unitOf(s);
+    const rows = s.fields.map(f => {
+      const row = el('div', 'm-q-range');
+      const lab = el('label', 'm-q-range-top'); const id = 'q-' + s.id + '-' + f.id;
+      const name = el('span', '', f.label.split(', ')[0]);
+      const num = el('input', 'm-q-num'); num.type = 'number'; num.inputMode = 'decimal'; num.min = f.min; num.max = f.max * 3; num.step = f.step; num.id = id; num.value = vals[f.id];
+      lab.htmlFor = id; lab.append(name);
+      const out = el('span', 'm-q-range-val'); out.append(num, el('span', 'm-q-unit', unit));
+      const top = el('div', 'm-q-range-head'); top.append(lab, out);
+      const rng = el('input', 'm-q-slider'); rng.type = 'range'; rng.min = f.min; rng.max = f.max; rng.step = f.step; rng.value = Math.min(f.max, vals[f.id]);
+      rng.setAttribute('aria-label', f.label);
+      const paint = () => rng.style.setProperty('--p', ((Math.min(f.max, vals[f.id]) - f.min) / (f.max - f.min) * 100) + '%');
+      rng.addEventListener('input', () => { vals[f.id] = +rng.value; num.value = rng.value; paint(); redraw(); });
+      num.addEventListener('input', () => { const n = parseFloat(num.value); if (n > 0) { vals[f.id] = n; rng.value = Math.min(f.max, n); paint(); redraw(); } });
+      paint();
+      row.append(top, rng);
+      ctl.append(row);
+      return [f, rng, num];
+    });
+    if (s.presets) {
+      const pr = el('div', 'm-q-presets'); pr.setAttribute('role', 'group'); pr.setAttribute('aria-label', 'Популярные размеры');
+      for (const p of s.presets) {
+        const b = el('button', 'm-q-preset', p + ' ' + unit); b.type = 'button';
+        b.addEventListener('click', () => {
+          const [a, c] = p.split(' × ').map(Number);
+          [[rows[0], a], [rows[1], c]].forEach(([[f, rng, num], v]) => { vals[f.id] = v; rng.value = v; num.value = v; rng.dispatchEvent(new Event('input')); });
+        });
+        pr.append(b);
+      }
+      ctl.append(pr);
+    }
+    redraw();
+    wrap.append(ctl, prevBox);
+    const nb = el('button', 'button primary m-q-next', 'Дальше'); nb.type = 'button';
+    nb.addEventListener('click', () => {
+      const val = {}; for (const f of s.fields) val[f.id] = String(vals[f.id]).replace('.', ',');
+      st.ans[s.id] = val; goal('quiz_step', { step: s.id }); answered(); renderEst(); next();
+    });
+    const unk = optButton(data.unknown, st.ans[s.id] === data.unknown, 'm-q-muted m-q-wide');
+    unk.addEventListener('click', () => { st.ans[s.id] = data.unknown; goal('quiz_step', { step: s.id }); answered(); renderEst(); next(); });
+    return [wrap, nb, unk];
+  };
 
   const render = (focus) => {
     const list = steps(), s = list[st.i], total = list.length;
@@ -126,9 +274,13 @@
     body.style.setProperty('--m-dir', lastDir);
 
     const title = el('h3', 'm-q-title'); title.tabIndex = -1; title.id = 'm-q-title';
+    const tRow = el('div', 'm-q-trow');
+    const stepIcon = icon(final ? 'document' : (st.help && s.id === 'item' ? 'question' : ICON[s.id] || 'stele'), 'm-ic-step');
+    tRow.append(stepIcon, title);
     if (s.id === 'item') {
       title.textContent = data.start.q;
-      body.append(title, el('p', 'm-q-hint', data.start.hint));
+      say(data.start.tip);
+      body.append(tRow, el('p', 'm-q-hint', data.start.hint));
       const g = el('div', 'm-q-grid'); g.setAttribute('role', 'group'); g.setAttribute('aria-labelledby', 'm-q-title');
       for (const it of data.items) {
         const b = optButton('', st.k === it.k && !st.help, 'm-q-card');
@@ -138,25 +290,34 @@
         b.addEventListener('click', () => choose(it.k));
         g.append(b);
       }
+      stagger(g);
       const help = optButton(data.start.help, st.help, 'm-q-wide');
-      help.addEventListener('click', () => { st = { k: null, help: true, ans: {}, i: 0 }; goal('quiz_item', { item: 'help' }); next(); });
+      help.prepend(icon('question', 'm-ic-s'));
+      help.addEventListener('click', () => { st = { k: null, help: true, ans: {}, i: 0 }; goal('quiz_item', { item: 'help' }); answered(); next(); });
       body.append(g, help);
     } else if (final) {
       title.textContent = 'Проверьте и оставьте контакт';
-      body.append(title, el('p', 'm-q-hint', 'Параметры уже подставлены в запрос. Их можно поправить в поле «Что вас интересует».'));
+      say(st.help ? data.helpTip : data.contactTip);
+      body.append(tRow, el('p', 'm-q-hint', 'Параметры уже подставлены в запрос. Их можно поправить в поле «Что вас интересует».'));
       subject.value = summary().slice(0, 600);
       goal('quiz_contact', { item: st.k || 'help' });
     } else {
       title.textContent = s.q;
-      body.append(title);
-      if (s.hint) body.append(el('p', 'm-q-hint', s.hint));
+      say(s.tip || s.hint);
+      body.append(tRow);
+      if (s.hint && s.kind !== 'size') body.append(el('p', 'm-q-hint', s.hint));
       if (s.kind === 'one') {
         const g = el('div', 'm-q-list'); g.setAttribute('role', 'group'); g.setAttribute('aria-labelledby', 'm-q-title');
         for (const o of [...s.opts, data.unknown]) {
           const b = optButton(o, st.ans[s.id] === o, o === data.unknown ? 'm-q-muted' : '');
-          b.addEventListener('click', () => { st.ans[s.id] = o; goal('quiz_step', { step: s.id }); setTimeout(next, reduced ? 0 : 180); renderEst(); [...g.children].forEach(x => x.setAttribute('aria-pressed', String(x === b))); });
+          b.addEventListener('click', () => {
+            st.ans[s.id] = o; goal('quiz_step', { step: s.id }); answered();
+            [...g.children].forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+            renderEst(); setTimeout(next, reduced ? 0 : 320);
+          });
           g.append(b);
         }
+        stagger(g);
         body.append(g);
       } else if (s.kind === 'many') {
         const cur = new Set(Array.isArray(st.ans[s.id]) ? st.ans[s.id] : []);
@@ -166,31 +327,19 @@
           b.addEventListener('click', () => { cur.has(o) ? cur.delete(o) : cur.add(o); b.setAttribute('aria-pressed', String(cur.has(o))); st.ans[s.id] = [...cur]; save(); renderEst(); });
           g.append(b);
         }
+        stagger(g);
         const nb = el('button', 'button primary m-q-next', 'Дальше'); nb.type = 'button';
-        nb.addEventListener('click', () => { st.ans[s.id] = [...cur]; goal('quiz_step', { step: s.id }); next(); });
+        nb.addEventListener('click', () => { st.ans[s.id] = [...cur]; goal('quiz_step', { step: s.id }); answered(); next(); });
         body.append(g, nb);
       } else if (s.kind === 'size') {
-        const v = (st.ans[s.id] && typeof st.ans[s.id] === 'object') ? st.ans[s.id] : {};
-        const row = el('div', 'm-q-size');
-        const inputs = s.fields.map(f => {
-          const lab = el('label', 'field m-q-field'); lab.append(f.label);
-          const inp = el('input'); inp.type = 'number'; inp.inputMode = 'decimal'; inp.min = '1'; inp.step = 'any'; inp.value = v[f.id] || ''; inp.name = 'quiz-' + f.id;
-          lab.append(inp); row.append(lab); return [f.id, inp];
-        });
-        const nb = el('button', 'button primary m-q-next', 'Дальше'); nb.type = 'button';
-        nb.addEventListener('click', () => {
-          const val = {}; inputs.forEach(([id, inp]) => { const n = parseFloat(String(inp.value).replace(',', '.')); if (n > 0) val[id] = String(n).replace('.', ','); });
-          st.ans[s.id] = Object.keys(val).length ? val : data.unknown; goal('quiz_step', { step: s.id }); renderEst(); next();
-        });
-        const unk = optButton(data.unknown, st.ans[s.id] === data.unknown, 'm-q-muted m-q-wide');
-        unk.addEventListener('click', () => { st.ans[s.id] = data.unknown; goal('quiz_step', { step: s.id }); renderEst(); next(); });
-        body.append(row, nb, unk);
+        body.append(...sizeStep(s));
       }
     }
     renderEst();
     status.textContent = `${count.textContent}. ${title.textContent}`;
     if (focus) {
-      if (final) { (d.getElementById('request-contact') || title).focus({ preventScroll: true }); }
+      playClip('point');
+      if (final) { (contact || title).focus({ preventScroll: true }); }
       else title.focus({ preventScroll: true });
       const top = root.getBoundingClientRect().top;
       if (top < 80 || top > innerHeight * .6) root.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
@@ -201,10 +350,130 @@
     if (st.k !== k) st = { k, help: false, ans: {}, i: 0 };
     st.help = false;
     goal('quiz_item', { item: k });
+    answered();
     go(1);
   };
 
   back.addEventListener('click', () => go(st.i - 1));
+
+  /* ---------- Контакт: телефон или почта, маска +7 ---------- */
+  const contactSwitch = () => {
+    if (!contact || form.querySelector('.m-q-ctype')) return;
+    const label = contact.closest('label');
+    const txt = [...label.childNodes].find(n => n.nodeType === 3 && n.textContent.trim());
+    const sw = el('div', 'm-q-ctype'); sw.setAttribute('role', 'radiogroup'); sw.setAttribute('aria-label', 'Способ связи');
+    const mk = (mode, text, ic) => {
+      const b = el('button', 'm-q-ctab'); b.type = 'button'; b.setAttribute('role', 'radio'); b.dataset.mode = mode;
+      b.append(icon(ic, 'm-ic-s'), el('span', '', text));
+      return b;
+    };
+    const bTel = mk('tel', 'Телефон', 'phone'), bMail = mk('email', 'Email', 'mail');
+    sw.append(bTel, bMail);
+    label.before(sw);
+    const fmt = digits => {
+      let x = digits.replace(/\D/g, '');
+      if (!x) return '';
+      if (x[0] === '8') x = '7' + x.slice(1);
+      if (x[0] !== '7') x = '7' + x;
+      x = x.slice(0, 11);
+      const p = [x.slice(1, 4), x.slice(4, 7), x.slice(7, 9), x.slice(9, 11)];
+      let out = '+7';
+      if (p[0]) out += ' (' + p[0] + (p[0].length === 3 ? ')' : '');
+      if (p[1]) out += ' ' + p[1];
+      if (p[2]) out += '-' + p[2];
+      if (p[3]) out += '-' + p[3];
+      return out;
+    };
+    let mode = 'tel', own = false;
+    const set = (m, focus, keep) => {
+      mode = m;
+      [bTel, bMail].forEach(b => { const on = b.dataset.mode === m; b.setAttribute('aria-checked', String(on)); b.tabIndex = on ? 0 : -1; });
+      sw.style.setProperty('--x', m === 'tel' ? '0%' : '100%');
+      const v = contact.value.trim();
+      if (m === 'tel') {
+        contact.type = 'tel'; contact.inputMode = 'tel'; contact.autocomplete = 'tel'; contact.placeholder = '+7 (___) ___-__-__';
+        if (txt) txt.textContent = 'Телефон *';
+        if (v.includes('@')) contact.value = ''; else contact.value = fmt(v);
+      } else {
+        contact.type = 'email'; contact.inputMode = 'email'; contact.autocomplete = 'email'; contact.placeholder = 'name@mail.ru';
+        if (txt) txt.textContent = 'Email *';
+        if (!keep && !v.includes('@')) contact.value = '';
+      }
+      if (focus) contact.focus();
+    };
+    [bTel, bMail].forEach(b => b.addEventListener('click', () => set(b.dataset.mode, true)));
+    sw.addEventListener('keydown', e => {
+      if (!/^Arrow(Left|Right|Up|Down)$/.test(e.key)) return;
+      e.preventDefault(); const m = mode === 'tel' ? 'email' : 'tel'; set(m, false); (m === 'tel' ? bTel : bMail).focus();
+    });
+    contact.addEventListener('keydown', e => {
+      if (mode !== 'tel' || e.key !== 'Backspace') return;
+      const { selectionStart: a, selectionEnd: b, value } = contact;
+      if (a !== b || a !== value.length) return;
+      /* Стираем цифру, а не скобку или дефис */
+      e.preventDefault();
+      const digits = value.replace(/\D/g, '').slice(0, -1);
+      contact.value = digits.length > 1 ? fmt(digits) : '';
+      own = true; contact.dispatchEvent(new Event('input', { bubbles: true })); own = false;
+    });
+    contact.addEventListener('input', e => {
+      if (mode !== 'tel' || own) return;
+      const v = contact.value;
+      if (/[a-zа-я@]/i.test(v)) { set('email', false, true); return; }
+      const atEnd = contact.selectionStart === v.length;
+      contact.value = fmt(v);
+      if (atEnd) contact.setSelectionRange(contact.value.length, contact.value.length);
+    });
+    set(contact.value.includes('@') ? 'email' : 'tel', false);
+  };
+
+  /* ---------- Экран «Запрос подготовлен» ---------- */
+  const result = d.getElementById('request-result');
+  const decorateResult = () => {
+    if (!result || result.hidden) return;
+    result.querySelector('.m-res')?.remove();
+    result.classList.add('m-res-on');
+    const box = el('div', 'm-res');
+    const hero = el('div', 'm-res-hero');
+    hero.append(icon('document', 'm-ic-res'));
+    const it = item();
+    const ls = lines();
+    const cardEl = el('div', 'm-res-item');
+    if (it) { const img = el('img'); img.src = it.img; img.alt = ''; img.width = 400; img.height = 400; cardEl.append(img); }
+    else cardEl.append(icon('question', 'm-ic-big'));
+    const cap = el('div', 'm-res-cap');
+    cap.append(el('span', 'm-res-k', 'Изделие'), el('strong', '', it ? it.t : 'Поможем с выбором'));
+    cardEl.append(cap);
+    const dl = el('dl', 'm-res-rows');
+    ls.filter(([a]) => a !== 'Изделие').forEach(([a, b, id], n) => {
+      const r = el('div'); r.style.setProperty('--i', n);
+      const dt = el('dt'); dt.append(icon(ICON[id] || 'stele', 'm-ic-s'), el('span', '', a));
+      r.append(dt, el('dd', '', b)); dl.append(r);
+    });
+    const c = contact ? contact.value.trim() : '';
+    if (c) {
+      const r = el('div'); r.style.setProperty('--i', ls.length);
+      const dt = el('dt'); dt.append(icon(c.includes('@') ? 'mail' : 'phone', 'm-ic-s'), el('span', '', 'Контакт'));
+      r.append(dt, el('dd', '', c)); dl.append(r);
+    }
+    const nextT = el('h4', 'm-res-h', 'Что дальше');
+    const ol = el('ol', 'm-res-next');
+    const printed = it && (it.inc || []).some(t => /600/.test(t));
+    [['call', 'Свяжемся и уточним детали'], ['pin', 'Согласуем размеры, при необходимости измерим на месте'],
+     [printed ? 'kiln' : 'shield', printed ? 'Изготовим: печать с обжигом при 600 °C' : 'Изготовим изделие по согласованному макету'],
+     ['truck', 'Обсудим перевозку и монтаж']].forEach(([ic, t], n) => {
+      const li = el('li'); li.style.setProperty('--i', n); li.append(icon(ic, 'm-ic-m'), el('span', '', t)); ol.append(li);
+    });
+    const gd = el('div', 'm-res-guide');
+    const gi = el('img'); gi.src = vid.poster; gi.alt = ''; gi.width = 240; gi.height = 320;
+    gd.append(gi, el('p', 'm-q-tip', 'Запрос собран. Сохраните его или нажмите «Изменить данные», если хотите что-то поправить.'));
+    box.append(hero, cardEl, dl, nextT, ol, gd);
+    const h3 = result.querySelector('h3');
+    (h3 ? h3.nextElementSibling : result.firstChild).after(box);
+  };
+  if (result) new MutationObserver(() => {
+    if (!result.hidden) { goal('request_ready', { item: st.k || 'help' }); if (data) decorateResult(); }
+  }).observe(result, { attributes: true, attributeFilter: ['hidden'] });
 
   /* Кнопки «Обсудить …» и карточки каталога выбирают изделие в квизе */
   const fromSubject = text => {
@@ -220,12 +489,10 @@
     else if (!k && /Пока выбираю|Изделие GLASS/i.test(a.dataset.subject) && !st.k) { st = { k: null, help: false, ans: {}, i: 0 }; save(); render(false); }
   });
 
-  /* Запрос подготовлен: цель и возврат к началу по «Изменить данные» не ломаем */
-  const result = d.getElementById('request-result');
-  if (result) new MutationObserver(() => { if (!result.hidden) goal('request_ready', { item: st.k || 'help' }); }).observe(result, { attributes: true, attributeFilter: ['hidden'] });
-
-  fetch('assets/quiz.json?v=20261204', { cache: 'no-cache' }).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(json => {
+  const iconsReq = fetch(`assets/quiz/icons.json?v=${V}`).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+  fetch(`assets/quiz.json?v=${V}`, { cache: 'no-cache' }).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(async json => {
     data = json;
+    icons = await iconsReq;
     const saved = load();
     if (saved && (saved.k === null || data.items.some(x => x.k === saved.k))) st = { ...st, ...saved };
     if (st.i >= steps().length) st.i = 0;
@@ -235,7 +502,13 @@
     const place = () => { if (narrow.matches) card.after(est); else headline.append(est); };
     place(); narrow.addEventListener('change', place);
     card.classList.add('m-quiz-on');
+    contactSwitch();
     render(false);
+    /* Видео помощницы грузим, только когда квиз на экране */
+    new IntersectionObserver(es => {
+      inView = es[0].isIntersecting;
+      if (inView) playClip(clip && clip !== 'idle' ? clip : 'idle'); else vid.pause();
+    }, { threshold: .2 }).observe(root);
     goal('quiz_open', {});
   }).catch(() => { /* нет данных - остаётся обычная форма */ });
 })();

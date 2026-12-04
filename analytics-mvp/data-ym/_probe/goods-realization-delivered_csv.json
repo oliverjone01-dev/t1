@@ -1,6 +1,6 @@
 {
   "type": "goods-realization-delivered_csv",
-  "at": "2026-12-03T08:25:13.398Z",
+  "at": "2026-12-04T08:06:33.258Z",
   "headers": [
     "PLACEMENT_PROGRAM",
     "PARTNER_ID",
@@ -39,47 +39,8 @@
     "INVOICE_DATE",
     "INVOICE_NUMBER"
   ],
-  "sample_masked": [
-    [
-      "xxx",
-      "999999999",
-      "xxx xxx",
-      "99999999999",
-      "99999999999",
-      "xxxxxxx xxxxxxx",
-      "xxx xxxxx xxxx xxxxxxx x",
-      "xxx-99-9-9-99",
-      "9",
-      "9",
-      "99.99.9999",
-      "99.99.9999",
-      "99.99.9999",
-      "xxxxxxxxxx",
-      "99%",
-      "99999",
-      "99999",
-      "9",
-      "9",
-      "99999",
-      "99999",
-      "99999",
-      "99999",
-      "9999.999",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
-    ]
-  ],
-  "campaign": "149001087",
+  "sample_masked": [],
+  "campaign": "149154933",
   "ym": "2026-12",
   "file": "delivered.csv"
 }

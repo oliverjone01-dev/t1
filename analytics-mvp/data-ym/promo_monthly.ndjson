@@ -39,9 +39,9 @@
 {"ym":"2026-11","business":"74986385","kind":"boost","spend":815185.31,"rev":9198821,"revAll":9614794,"bonus":0,"orders":107,"platform":"ym"}
 {"ym":"2026-11","business":"74986385","kind":"shelf","spend":21500,"rev":620715,"revAll":0,"bonus":0,"orders":7,"platform":"ym"}
 {"ym":"2026-11","business":"74986385","kind":"shows","spend":58305.43,"rev":955162,"revAll":0,"bonus":6500,"orders":13,"platform":"ym"}
-{"ym":"2026-12","business":"1023124","kind":"boost","spend":0,"rev":0,"revAll":0,"bonus":0,"orders":0,"platform":"ym"}
+{"ym":"2026-12","business":"1023124","kind":"boost","spend":5281.34,"rev":54503,"revAll":54503,"bonus":0,"orders":1,"platform":"ym"}
 {"ym":"2026-12","business":"1023124","kind":"shelf","spend":0,"rev":0,"revAll":0,"bonus":0,"orders":0,"platform":"ym"}
 {"ym":"2026-12","business":"1023124","kind":"shows","spend":0,"rev":0,"revAll":0,"bonus":0,"orders":0,"platform":"ym"}
-{"ym":"2026-12","business":"74986385","kind":"boost","spend":93153.56,"rev":1092933,"revAll":1092933,"bonus":0,"orders":11,"platform":"ym"}
-{"ym":"2026-12","business":"74986385","kind":"shelf","spend":2000,"rev":85525,"revAll":0,"bonus":0,"orders":1,"platform":"ym"}
-{"ym":"2026-12","business":"74986385","kind":"shows","spend":5800,"rev":0,"revAll":0,"bonus":0,"orders":0,"platform":"ym"}
+{"ym":"2026-12","business":"74986385","kind":"boost","spend":120142.23,"rev":1428284,"revAll":1428284,"bonus":0,"orders":15,"platform":"ym"}
+{"ym":"2026-12","business":"74986385","kind":"shelf","spend":3000,"rev":85525,"revAll":0,"bonus":0,"orders":1,"platform":"ym"}
+{"ym":"2026-12","business":"74986385","kind":"shows","spend":8627.1,"rev":0,"revAll":0,"bonus":0,"orders":0,"platform":"ym"}

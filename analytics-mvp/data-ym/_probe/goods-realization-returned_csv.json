@@ -1,6 +1,6 @@
 {
   "type": "goods-realization-returned_csv",
-  "at": "2026-12-03T08:25:13.399Z",
+  "at": "2026-12-04T08:06:33.260Z",
   "headers": [
     "PLACEMENT_PROGRAM",
     "PARTNER_ID",
@@ -47,7 +47,7 @@
     "REDEEMED_PRICE"
   ],
   "sample_masked": [],
-  "campaign": "149001087",
+  "campaign": "149154933",
   "ym": "2026-12",
   "file": "returned.csv"
 }

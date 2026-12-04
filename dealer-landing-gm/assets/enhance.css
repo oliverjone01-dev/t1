@@ -317,3 +317,51 @@ body.m-dark,body.m-dark #landing>section,body.m-dark #landing>footer{background-
  .m-js .m-inv-title .w>span,.m-js .m-inv-steps li{transform:none;opacity:1;transition:none}
  body,#landing>section,#landing>footer{transition-duration:.3s}
 }
+
+/* Секция подбора: интерактив. Фото меняется по чипам (наведение, фокус, один показ всех
+   вариантов при входе), карточка наклоняется за курсором с бликом, кольцо текста вокруг
+   бейджа вращается, шаги соединяет прорисованная линия, кнопка тянется к курсору. */
+.m-inv-vis{perspective:1200px;transform:perspective(1200px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s var(--m-ease)}
+.m-inv-vis.is-tilt{transition:transform .12s linear}
+.m-inv-ph{transition:opacity .7s ease,scale 1.4s var(--m-ease)}
+.m-inv-ph.is-in{opacity:0;scale:1.08}
+.m-inv-ph.is-out{opacity:0}
+.m-inv-glare{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,30%),rgba(255,255,255,.28),rgba(255,255,255,0) 45%);opacity:0;transition:opacity .4s}
+.m-inv-vis.is-tilt .m-inv-glare{opacity:1}
+.m-inv-cap{position:absolute;z-index:2;left:20px;bottom:20px;display:flex;align-items:center;gap:10px;padding:10px 16px 10px 12px;border-radius:999px;background:rgba(13,25,21,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font-size:14px;font-weight:600}
+.m-inv-cap i{width:8px;height:8px;border-radius:50%;background:#5fd394;box-shadow:0 0 0 0 rgba(95,211,148,.6);animation:m-ping 2s ease-out infinite}
+.m-inv-cap span{display:inline-block;transition:opacity .3s,transform .4s var(--m-ease)}
+.m-inv-cap.is-swap span{opacity:0;transform:translateY(8px)}
+@keyframes m-ping{70%{box-shadow:0 0 0 9px rgba(95,211,148,0)}100%{box-shadow:0 0 0 0 rgba(95,211,148,0)}}
+.m-inv-badge{width:138px;height:138px}
+.m-inv-ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible;animation:m-spin 18s linear infinite}
+.m-inv-ring text{font-size:7.6px;font-weight:600;fill:#00804d}
+@keyframes m-spin{to{transform:rotate(360deg)}}
+.m-inv-kicker{display:flex;align-items:center;gap:10px}
+.m-inv-kicker i{width:8px;height:8px;border-radius:50%;background:#5fd394;animation:m-ping 2s ease-out infinite}
+.m-inv-steps{position:relative}
+.m-inv-steps::before{content:"";position:absolute;left:21px;top:22px;bottom:22px;width:1.5px;background:rgba(255,255,255,.3);transform-origin:top;transform:scaleY(var(--line,1))}
+.m-js .m-inv-steps::before{--line:0;transition:transform 1.2s var(--m-ease) .3s}
+.m-js .m-inv-steps.in::before{--line:1}
+.m-inv-steps li{position:relative}
+.m-inv-steps i{background:var(--m-tone)}
+.m-inv-chips a.is-cur{background:#fff;color:#0f1318;box-shadow:none}
+.m-inv-go{position:relative;overflow:hidden;transform:translate3d(var(--mx,0px),var(--my,0px),0)}
+.m-inv-go::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(191,232,207,.7),rgba(255,255,255,0));transform:skewX(-18deg);pointer-events:none}
+.m-inv-go.is-shine::after{animation:m-shine 1.2s var(--m-ease)}
+@keyframes m-shine{to{left:130%}}
+.m-inv-go.is-mag{transition:transform .2s linear}
+@media (max-width:767px){
+ .m-inv-badge{width:108px;height:108px}
+ .m-inv-cap{left:14px;bottom:14px;font-size:13px}
+ .m-inv-steps::before{left:18px;top:19px;bottom:19px}
+}
+@media (prefers-reduced-motion:reduce){
+ .m-inv-ring,.m-inv-cap i,.m-inv-kicker i{animation:none}
+ .m-inv-vis{transform:none}
+ .m-inv-ph{transition:opacity .3s}
+ .m-inv-ph.is-in{scale:1}
+ .m-js .m-inv-steps::before{--line:1;transition:none}
+ .m-inv-go{transform:none}
+ .m-inv-go::after{display:none}
+}

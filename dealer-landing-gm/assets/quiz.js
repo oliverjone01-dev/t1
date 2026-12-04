@@ -452,45 +452,65 @@
   const result = d.getElementById('request-result');
   const decorateResult = () => {
     if (!result || result.hidden) return;
-    result.querySelector('.m-res')?.remove();
     result.classList.add('m-res-on');
-    const box = el('div', 'm-res');
-    const hero = el('div', 'm-res-hero');
-    hero.append(icon('document', 'm-ic-res'));
     const it = item();
-    const ls = lines();
-    const cardEl = el('div', 'm-res-item');
-    if (it) { const img = el('img'); img.src = it.img; img.alt = ''; img.width = 400; img.height = 400; cardEl.append(img); }
-    else cardEl.append(icon('question', 'm-ic-big'));
-    const cap = el('div', 'm-res-cap');
-    cap.append(el('span', 'm-res-k', 'Изделие'), el('strong', '', it ? it.t : 'Поможем с выбором'));
-    cardEl.append(cap);
-    const dl = el('dl', 'm-res-rows');
-    ls.filter(([a]) => a !== 'Изделие').forEach(([a, b, id], n) => {
-      const r = el('div'); r.style.setProperty('--i', n);
-      const dt = el('dt'); dt.append(icon(ICON[id] || 'stele', 'm-ic-s'), el('span', '', a));
-      r.append(dt, el('dd', '', b)); dl.append(r);
-    });
-    const c = contact ? contact.value.trim() : '';
-    if (c) {
-      const r = el('div'); r.style.setProperty('--i', ls.length);
-      const dt = el('dt'); dt.append(icon(c.includes('@') ? 'mail' : 'phone', 'm-ic-s'), el('span', '', 'Контакт'));
-      r.append(dt, el('dd', '', c)); dl.append(r);
+    const ls = lines().filter(([a]) => a !== 'Изделие');
+    /* Шапка: существующие заголовок и текст переезжают в тёмную полосу, фото изделия справа */
+    let top = result.querySelector('.m-res-top');
+    if (!top) {
+      top = el('div', 'm-res-top');
+      const txt = el('div', 'm-res-top-txt');
+      txt.append(icon('document', 'm-ic-res'));
+      [...result.children].filter(n => n.matches('.eyebrow, h3, p:not(.form-note)')).forEach(n => txt.append(n));
+      top.append(txt, el('div', 'm-res-pic'));
+      result.prepend(top);
+      /* Кнопки в один ряд */
+      const act = el('div', 'm-res-act');
+      const dl = d.getElementById('download-request'), ed = d.getElementById('edit-request');
+      if (dl && ed) { dl.before(act); act.append(dl, ed); const note = result.querySelector('.form-note'); if (note) act.after(note); }
     }
-    const nextT = el('h4', 'm-res-h', 'Что дальше');
+    const pic = top.querySelector('.m-res-pic'); pic.textContent = '';
+    if (it) { const img = el('img'); img.src = it.img; img.alt = ''; img.width = 400; img.height = 400; pic.append(img); }
+    else pic.append(icon('question', 'm-ic-big'));
+    const name = el('p', 'm-res-name', it ? it.t : 'Поможем с выбором');
+    top.querySelector('.m-res-name')?.remove();
+    top.querySelector('.m-res-top-txt h3').after(name);
+
+    result.querySelector('.m-res')?.remove();
+    const box = el('div', 'm-res');
+    /* Паспорт изделия: один лист, строки подпись-значение */
+    const sheet = el('section', 'm-res-sheet'); sheet.setAttribute('aria-label', 'Параметры запроса');
+    const sh = el('div', 'm-res-sheet-h');
+    sh.append(el('h4', '', 'Параметры'));
+    const dlist = el('dl', 'm-res-rows');
+    const row = (ic, a, b, n) => {
+      const r = el('div'); r.style.setProperty('--i', n);
+      const dt = el('dt'); dt.append(icon(ic, 'm-ic-s'), el('span', '', a));
+      r.append(dt, el('dd', '', b)); dlist.append(r);
+    };
+    ls.forEach(([a, b, id], n) => row(ICON[id] || 'stele', a, b, n));
+    const c = contact ? contact.value.trim() : '';
+    if (c) row(c.includes('@') ? 'mail' : 'phone', 'Контакт', c, ls.length);
+    sheet.append(sh, dlist);
+    /* Что дальше: шкала из четырёх шагов */
+    const nx = el('section', 'm-res-steps'); nx.setAttribute('aria-label', 'Что дальше');
+    nx.append(el('h4', 'm-res-h', 'Что дальше'));
     const ol = el('ol', 'm-res-next');
     const printed = it && (it.inc || []).some(t => /600/.test(t));
-    [['call', 'Свяжемся и уточним детали'], ['pin', 'Согласуем размеры, при необходимости измерим на месте'],
-     [printed ? 'kiln' : 'shield', printed ? 'Изготовим: печать с обжигом при 600 °C' : 'Изготовим изделие по согласованному макету'],
-     ['truck', 'Обсудим перевозку и монтаж']].forEach(([ic, t], n) => {
-      const li = el('li'); li.style.setProperty('--i', n); li.append(icon(ic, 'm-ic-m'), el('span', '', t)); ol.append(li);
+    [['call', 'Свяжемся', 'и уточним детали'], ['pin', 'Согласуем размеры', 'при необходимости измерим на месте'],
+     [printed ? 'kiln' : 'shield', 'Изготовим', printed ? 'печать с обжигом при 600 °C' : 'по согласованному макету'],
+     ['truck', 'Обсудим перевозку', 'и монтаж']].forEach(([ic, t, sub], n) => {
+      const li = el('li'); li.style.setProperty('--i', n);
+      const dot = el('span', 'm-res-dot'); dot.append(icon(ic, 'm-ic-m'));
+      const tx = el('span', 'm-res-tx'); tx.append(el('strong', '', t), el('span', '', sub));
+      li.append(dot, tx); ol.append(li);
     });
+    nx.append(ol);
     const gd = el('div', 'm-res-guide');
     const gi = el('img'); gi.src = vid.poster; gi.alt = ''; gi.width = 240; gi.height = 320;
     gd.append(gi, el('p', 'm-q-tip', 'Запрос собран. Сохраните его или нажмите «Изменить данные», если хотите что-то поправить.'));
-    box.append(hero, cardEl, dl, nextT, ol, gd);
-    const h3 = result.querySelector('h3');
-    (h3 ? h3.nextElementSibling : result.firstChild).after(box);
+    box.append(sheet, nx, gd);
+    top.after(box);
   };
   if (result) new MutationObserver(() => {
     if (!result.hidden) { goal('request_ready', { item: st.k || 'help' }); if (data) decorateResult(); }

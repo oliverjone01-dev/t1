@@ -1,12 +1,7 @@
 {
  "counter": "104369223",
- "measured": "2026-12-04",
+ "measured": "2026-12-05",
  "visits_30d": [
-  {
-   "date": "2026-11-04",
-   "visits": 2,
-   "search_visits": 0
-  },
   {
    "date": "2026-11-05",
    "visits": 318,
@@ -149,8 +144,13 @@
   },
   {
    "date": "2026-12-03",
-   "visits": 654,
+   "visits": 655,
    "search_visits": 102
+  },
+  {
+   "date": "2026-12-04",
+   "visits": 704,
+   "search_visits": 69
   }
  ],
  "top_phrases": [
@@ -164,7 +164,7 @@
   },
   {
    "phrase": "genglass",
-   "visits": 17
+   "visits": 18
   },
   {
    "phrase": "зеркало на заказ",
@@ -199,6 +199,10 @@
    "visits": 6
   },
   {
+   "phrase": "генгласс столы",
+   "visits": 6
+  },
+  {
    "phrase": "зеркала на заказ",
    "visits": 6
   },
@@ -208,10 +212,6 @@
   },
   {
    "phrase": "где купить реечные перегородки для зонирования",
-   "visits": 5
-  },
-  {
-   "phrase": "генгласс столы",
    "visits": 5
   },
   {
@@ -240,6 +240,10 @@
   },
   {
    "phrase": "зеркала на заказ в москве",
+   "visits": 3
+  },
+  {
+   "phrase": "распашные перегородки межкомнатные",
    "visits": 3
   },
   {
@@ -303,6 +307,10 @@
    "visits": 2
   },
   {
+   "phrase": "перегородка реечная",
+   "visits": 2
+  },
+  {
    "phrase": "перегородки межкомнатные",
    "visits": 2
   },
@@ -316,10 +324,6 @@
   },
   {
    "phrase": "раздвижные перегородки",
-   "visits": 2
-  },
-  {
-   "phrase": "распашные перегородки межкомнатные",
    "visits": 2
   },
   {
@@ -349,20 +353,16 @@
   {
    "phrase": "стол genglass раздвижной",
    "visits": 2
-  },
-  {
-   "phrase": "стол раздвижной обеденный konux d100/180 х 100см, бронзовый/экошпон",
-   "visits": 2
   }
  ],
  "top_pages": [
   {
    "url": "/",
-   "visits": 485
+   "visits": 495
   },
   {
    "url": "/zerkala-na-zakaz/",
-   "visits": 135
+   "visits": 144
   },
   {
    "url": "/stoly-na-zakaz/",
@@ -370,11 +370,11 @@
   },
   {
    "url": "/mezhkomnatnye-peregorodki-na-zakaz/",
-   "visits": 67
+   "visits": 68
   },
   {
    "url": "/product-category/tables/",
-   "visits": 63
+   "visits": 64
   },
   {
    "url": "/product-category/mirrors/",
@@ -386,15 +386,19 @@
   },
   {
    "url": "/blog/populyarnye-modeli-zerkal-2026-goda-i-aktualnye-interernye-resheniya/",
-   "visits": 50
+   "visits": 51
   },
   {
    "url": "/stellazhi-i-polki-na-zakaz/",
-   "visits": 50
+   "visits": 51
   },
   {
    "url": "/blog/peregorodka-garmoshka-ili-razdvizhnaya-sistema-chto-udobnee-dlya-shirokogo-proyoma/",
    "visits": 49
+  },
+  {
+   "url": "/blog/zerkalo-nad-rakovinoj-kak-podobrat-shirinu-i-vysotu-pod-tumbu/",
+   "visits": 41
   },
   {
    "url": "/mezhkomnatnye-peregorodki-na-zakaz/razdvizhnye-steklyannye-peregorodki/",
@@ -405,24 +409,20 @@
    "visits": 40
   },
   {
-   "url": "/blog/zerkalo-nad-rakovinoj-kak-podobrat-shirinu-i-vysotu-pod-tumbu/",
+   "url": "/product-category/mezhkomnatnye-peregorodki/reechnye-peregorodki/",
    "visits": 40
   },
   {
-   "url": "/product-category/mezhkomnatnye-peregorodki/reechnye-peregorodki/",
+   "url": "/blog/idei-zonirovaniya-komnaty-peregorodkami/",
    "visits": 39
   },
   {
-   "url": "/blog/idei-zonirovaniya-komnaty-peregorodkami/",
+   "url": "/product-category/mirrors/zerkalo-na-shtange/",
    "visits": 37
   },
   {
-   "url": "/product-category/mirrors/zerkalo-na-shtange/",
-   "visits": 36
-  },
-  {
    "url": "/product-category/mezhkomnatnye-peregorodki/",
-   "visits": 33
+   "visits": 34
   },
   {
    "url": "/product-category/tables/kitchen-tables/",
@@ -430,6 +430,10 @@
   },
   {
    "url": "/dushevye-ograzhdeniya-na-zakaz/dushevye-dveri-na-zakaz/",
+   "visits": 30
+  },
+  {
+   "url": "/mezhkomnatnye-peregorodki-na-zakaz/loft-peregorodki/",
    "visits": 29
   },
   {
@@ -437,12 +441,8 @@
    "visits": 28
   },
   {
-   "url": "/mezhkomnatnye-peregorodki-na-zakaz/loft-peregorodki/",
-   "visits": 28
-  },
-  {
    "url": "/blog/led-podsvetka-u-zerkala-sovremennoe-reshenie-dlya-komfortnogo-osveshheniya-i-stilnogo-interera/",
-   "visits": 26
+   "visits": 27
   },
   {
    "url": "/magnitno-markernie-doski-na-zakaz/",
@@ -457,11 +457,11 @@
    "visits": 24
   },
   {
-   "url": "/mezhkomnatnye-peregorodki-na-zakaz/matovye-peregorodki/",
-   "visits": 23
+   "url": "/product-category/steklyannye-doski/",
+   "visits": 24
   },
   {
-   "url": "/product-category/steklyannye-doski/",
+   "url": "/mezhkomnatnye-peregorodki-na-zakaz/matovye-peregorodki/",
    "visits": 23
   },
   {
@@ -478,6 +478,6 @@
   }
  ],
  "goals": [],
- "bounce_rate": 19.5,
+ "bounce_rate": 19.4,
  "depth": 2.4
 }

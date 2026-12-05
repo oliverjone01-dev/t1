@@ -3,15 +3,15 @@
   "type_id": 69,
   "name": "SaleCommission",
   "bucket": "commission",
-  "sum": -98445972,
-  "n": 3876
+  "sum": -98488988,
+  "n": 3878
  },
  {
   "type_id": 32,
   "name": "Logistic",
   "bucket": "delivery",
-  "sum": -3105247,
-  "n": 1898
+  "sum": -3105612,
+  "n": 1899
  },
  {
   "type_id": 3,
@@ -38,8 +38,8 @@
   "type_id": 95,
   "name": "CustomerReviews",
   "bucket": "other",
-  "sum": -554307,
-  "n": 2215
+  "sum": -555399,
+  "n": 2217
  },
  {
   "type_id": 74,
@@ -108,15 +108,15 @@
   "type_id": 16,
   "name": "Drop-Off",
   "bucket": "delivery",
-  "sum": -22930,
-  "n": 1540
+  "sum": -22940,
+  "n": 1541
  },
  {
   "type_id": 29,
   "name": "LastMileCourier",
   "bucket": "delivery",
-  "sum": -8676,
-  "n": 962
+  "sum": -8683,
+  "n": 963
  },
  {
   "type_id": 14,

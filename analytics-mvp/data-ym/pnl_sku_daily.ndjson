@@ -1429,3 +1429,4 @@
 {"d":"2026-12-03","sku":"GGT-47-5-1-80","units":1,"pay":22485,"accruals":55999,"commission":-269,"delivery":-1021,"acquiring":-1568,"storage":0,"cofin":-29414,"promo":-4339,"otherSvc":0,"amount":19388,"platform":"ym"}
 {"d":"2026-12-04","sku":"GGT-03-2-1-O-20090","units":1,"pay":51832,"accruals":112282,"commission":0,"delivery":0,"acquiring":0,"storage":0,"cofin":-58902,"promo":0,"otherSvc":0,"amount":53380,"platform":"ym"}
 {"d":"2026-12-04","sku":"GGT-47-5-1-90","units":1,"pay":25141,"accruals":60291,"commission":0,"delivery":0,"acquiring":0,"storage":0,"cofin":-34093,"promo":0,"otherSvc":0,"amount":26198,"platform":"ym"}
+{"d":"2026-12-05","sku":"GGM-16-2-2","units":1,"pay":18770,"accruals":45768,"commission":0,"delivery":0,"acquiring":0,"storage":0,"cofin":0,"promo":0,"otherSvc":0,"amount":45768,"platform":"ym"}

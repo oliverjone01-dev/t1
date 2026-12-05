@@ -293,10 +293,11 @@
 {"d":"2026-11-25","accruals":713093,"commission":-358294,"delivery":-14610,"fees":-387662,"payout":325431,"ops":10}
 {"d":"2026-11-26","accruals":737976,"commission":-357440,"delivery":-19342,"fees":-396742,"payout":341234,"ops":15}
 {"d":"2026-11-27","accruals":302802,"commission":-132549,"delivery":-3713,"fees":-148145,"payout":154657,"ops":8}
-{"d":"2026-11-28","accruals":169760,"commission":-74220,"delivery":-4488,"fees":-87526,"payout":82234,"ops":5}
+{"d":"2026-11-28","accruals":200660,"commission":-90288,"delivery":-5039,"fees":-104547,"payout":96113,"ops":6}
 {"d":"2026-11-29","accruals":312062,"commission":-162272,"delivery":-10149,"fees":-193803,"payout":118259,"ops":7}
-{"d":"2026-11-30","accruals":64533,"commission":-33557,"delivery":-2911,"fees":-47566,"payout":16967,"ops":2}
-{"d":"2026-12-01","accruals":215500,"commission":-111441,"delivery":-5756,"fees":-127797,"payout":87703,"ops":5}
+{"d":"2026-11-30","accruals":64533,"commission":-33557,"delivery":-3477,"fees":-48132,"payout":16401,"ops":2}
+{"d":"2026-12-01","accruals":267400,"commission":-137910,"delivery":-8879,"fees":-158343,"payout":109057,"ops":6}
 {"d":"2026-12-02","accruals":133146,"commission":-68173,"delivery":-1215,"fees":-79322,"payout":53824,"ops":3}
 {"d":"2026-12-03","accruals":0,"commission":0,"delivery":0,"fees":-4449,"payout":-4449,"ops":0}
 {"d":"2026-12-04","accruals":0,"commission":0,"delivery":0,"fees":-6739,"payout":-6739,"ops":0}
+{"d":"2026-12-05","accruals":0,"commission":0,"delivery":0,"fees":-6040,"payout":-6040,"ops":0}

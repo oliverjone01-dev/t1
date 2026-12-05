@@ -3,15 +3,15 @@
   "type_id": 69,
   "name": "SaleCommission",
   "bucket": "commission",
-  "sum": -98488988,
-  "n": 3878
+  "sum": -98531525,
+  "n": 3880
  },
  {
   "type_id": 32,
   "name": "Logistic",
   "bucket": "delivery",
-  "sum": -3105612,
-  "n": 1899
+  "sum": -3109049,
+  "n": 1903
  },
  {
   "type_id": 3,
@@ -38,8 +38,15 @@
   "type_id": 95,
   "name": "CustomerReviews",
   "bucket": "other",
-  "sum": -555399,
-  "n": 2217
+  "sum": -556475,
+  "n": 2219
+ },
+ {
+  "type_id": 59,
+  "name": "ReturnFlowLogistic",
+  "bucket": "delivery",
+  "sum": -337803,
+  "n": 238
  },
  {
   "type_id": 74,
@@ -47,13 +54,6 @@
   "bucket": "other",
   "sum": -337193,
   "n": 422
- },
- {
-  "type_id": 59,
-  "name": "ReturnFlowLogistic",
-  "bucket": "delivery",
-  "sum": -337058,
-  "n": 236
  },
  {
   "type_id": 22,
@@ -87,8 +87,8 @@
   "type_id": 101,
   "name": "OversizedExtraHandling",
   "bucket": "other",
-  "sum": -74760,
-  "n": 269
+  "sum": -75040,
+  "n": 270
  },
  {
   "type_id": 10,
@@ -108,15 +108,15 @@
   "type_id": 16,
   "name": "Drop-Off",
   "bucket": "delivery",
-  "sum": -22940,
-  "n": 1541
+  "sum": -22980,
+  "n": 1545
  },
  {
   "type_id": 29,
   "name": "LastMileCourier",
   "bucket": "delivery",
-  "sum": -8683,
-  "n": 963
+  "sum": -8702,
+  "n": 965
  },
  {
   "type_id": 14,

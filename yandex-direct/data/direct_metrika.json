@@ -1,37 +1,37 @@
 {
- "dateFrom": "2026-11-05",
- "dateTo": "2026-12-04",
- "generated_at": "2026-12-05T15:40:21.582Z",
+ "dateFrom": "2026-11-06",
+ "dateTo": "2026-12-05",
+ "generated_at": "2026-12-06T15:42:09.351Z",
  "counter": 104369223,
  "goals": {
   "leads": 487033158,
   "contacts": 477925360
  },
  "totals": {
-  "direct_clicks_30d": 3256,
-  "ad_visits_30d": 7908,
-  "yd_visits_30d": 6193,
-  "ad_leads_30d": 120
+  "direct_clicks_30d": 3190,
+  "ad_visits_30d": 8035,
+  "yd_visits_30d": 6261,
+  "ad_leads_30d": 123
  },
  "by_engine": [
   {
    "engine": "Yandex: Direct",
-   "visits": 6047,
-   "users": 5222,
-   "leads": 114,
-   "contacts": 99
+   "visits": 6117,
+   "users": 5288,
+   "leads": 117,
+   "contacts": 103
   },
   {
    "engine": "Other ad: identified by tags",
-   "visits": 1707,
-   "users": 661,
+   "visits": 1766,
+   "users": 676,
    "leads": 3,
    "contacts": 2
   },
   {
    "engine": "Yandex Direct: Not defined",
-   "visits": 146,
-   "users": 132,
+   "visits": 144,
+   "users": 144,
    "leads": 2,
    "contacts": 2
   },
@@ -46,49 +46,49 @@
  "by_utm": [
   {
    "utm": "peregorodki",
-   "visits": 3576,
-   "leads": 71,
-   "contacts": 62
+   "visits": 3687,
+   "leads": 73,
+   "contacts": 65
   },
   {
    "utm": "genglass",
-   "visits": 1680,
+   "visits": 1739,
    "leads": 3,
    "contacts": 2
   },
   {
    "utm": "peregorodki_714445486",
-   "visits": 1191,
-   "leads": 6,
+   "visits": 1187,
+   "leads": 5,
    "contacts": 5
   },
   {
    "utm": "peregorodki_713589837",
-   "visits": 459,
-   "leads": 17,
-   "contacts": 16
+   "visits": 446,
+   "leads": 20,
+   "contacts": 17
   },
   {
    "utm": "peregorodki_712877525",
-   "visits": 315,
+   "visits": 307,
    "leads": 11,
    "contacts": 8
   },
   {
    "utm": "peregorodki_712877517",
-   "visits": 195,
+   "visits": 193,
    "leads": 5,
    "contacts": 4
   },
   {
    "utm": "peregorodki_712877513",
-   "visits": 167,
+   "visits": 159,
    "leads": 3,
    "contacts": 2
   },
   {
    "utm": "peregorodki_713496953",
-   "visits": 156,
+   "visits": 149,
    "leads": 2,
    "contacts": 3
   },
@@ -99,14 +99,14 @@
    "contacts": 4
   },
   {
-   "utm": "vidy_mezhkomnatnyh_peregorodok",
-   "visits": 28,
+   "utm": "Присмотрели?_Теперь — до 50% выгоднее.",
+   "visits": 30,
    "leads": 0,
    "contacts": 0
   },
   {
-   "utm": "Присмотрели?_Теперь — до 50% выгоднее.",
-   "visits": 24,
+   "utm": "vidy_mezhkomnatnyh_peregorodok",
+   "visits": 28,
    "leads": 0,
    "contacts": 0
   },
@@ -147,12 +147,6 @@
    "contacts": 0
   },
   {
-   "utm": "igrovaya_komnata_za_steklom",
-   "visits": 11,
-   "leads": 0,
-   "contacts": 0
-  },
-  {
    "utm": "razdelit'_komnatu_bez_sten_i_remonta",
    "visits": 11,
    "leads": 0,
@@ -166,6 +160,12 @@
   },
   {
    "utm": "bolshoe_zerkalo_v_interere",
+   "visits": 8,
+   "leads": 0,
+   "contacts": 0
+  },
+  {
+   "utm": "igrovaya_komnata_za_steklom",
    "visits": 8,
    "leads": 0,
    "contacts": 0
@@ -219,6 +219,12 @@
    "contacts": 0
   },
   {
+   "utm": "primerte_peregorodku_do_pokupki",
+   "visits": 3,
+   "leads": 0,
+   "contacts": 0
+  },
+  {
    "utm": "tm_campaign=reklama_na_transporte",
    "visits": 3,
    "leads": 0,
@@ -244,12 +250,6 @@
   },
   {
    "utm": "pochemu_v_skandinavskom_dizajne_tak_mnogo_stekla_i_sveta",
-   "visits": 2,
-   "leads": 0,
-   "contacts": 0
-  },
-  {
-   "utm": "primerte_peregorodku_do_pokupki",
    "visits": 2,
    "leads": 0,
    "contacts": 0
@@ -366,41 +366,41 @@
  "by_source": [
   {
    "source": "Ad traffic",
-   "visits": 7908,
-   "users": 5982,
-   "bounce": 19.6256955,
-   "leads": 120,
-   "contacts": 103
+   "visits": 8035,
+   "users": 6062,
+   "bounce": 19.46484132,
+   "leads": 123,
+   "contacts": 107
   },
   {
    "source": "Link traffic",
-   "visits": 4848,
-   "users": 4698,
-   "bounce": 1.13448845,
+   "visits": 4953,
+   "users": 4804,
+   "bounce": 1.09024833,
    "leads": 17,
    "contacts": 18
   },
   {
    "source": "Search engine traffic",
-   "visits": 3933,
-   "users": 2891,
-   "bounce": 17.69641495,
-   "leads": 166,
-   "contacts": 137
+   "visits": 3926,
+   "users": 2900,
+   "bounce": 17.90626592,
+   "leads": 163,
+   "contacts": 132
   },
   {
    "source": "Direct traffic",
-   "visits": 3052,
-   "users": 2616,
-   "bounce": 50.75360419,
-   "leads": 69,
-   "contacts": 51
+   "visits": 3032,
+   "users": 2600,
+   "bounce": 50.82453826,
+   "leads": 66,
+   "contacts": 48
   },
   {
    "source": "Internal traffic",
-   "visits": 577,
+   "visits": 575,
    "users": 283,
-   "bounce": 16.4644714,
+   "bounce": 16.52173913,
    "leads": 12,
    "contacts": 11
   },
@@ -422,9 +422,9 @@
   },
   {
    "source": "Mailing traffic",
-   "visits": 24,
-   "users": 24,
-   "bounce": 8.33333333,
+   "visits": 30,
+   "users": 28,
+   "bounce": 6.66666667,
    "leads": 0,
    "contacts": 0
   },

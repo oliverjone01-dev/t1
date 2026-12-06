@@ -1,7 +1,7 @@
 {
   "dateFrom": "2026-11-06",
   "dateTo": "2026-12-05",
-  "generated_at": "2026-12-06T14:44:41.548Z",
+  "generated_at": "2026-12-06T18:47:39.824Z",
   "totals": {
     "rev": 35148535,
     "units": 510,
@@ -646,8 +646,8 @@
       "aov": 92900,
       "offer": "GGT-03-3-3-E-14080",
       "stock": 164,
-      "pidx": 1.07,
-      "pcol": "YELLOW",
+      "pidx": 0.7,
+      "pcol": "SUPER",
       "price": 92900,
       "oos": 0
     },
@@ -997,7 +997,7 @@
       "retp": 16.7,
       "aov": 42301,
       "offer": "GGM-02-2-2",
-      "stock": 109,
+      "stock": 108,
       "pidx": 0.75,
       "pcol": "SUPER",
       "price": 43461,
@@ -2670,8 +2670,8 @@
       "aov": 74453,
       "offer": "GGT-03-2-3-E-14080",
       "stock": 188,
-      "pidx": 1.07,
-      "pcol": "RED",
+      "pidx": 0.73,
+      "pcol": "SUPER",
       "price": 92900,
       "oos": 0
     },

@@ -3274,7 +3274,7 @@
 {"d":"2026-11-23","sku":"3492814812","accruals":183843,"commission":-95598,"delivery":-5707,"acquiring":0,"storage":0,"otherSvc":-1195,"amount":81342}
 {"d":"2026-11-23","sku":"4865596071","accruals":56900,"commission":-29019,"delivery":0,"acquiring":0,"storage":0,"otherSvc":-370,"amount":27511}
 {"d":"2026-11-23","sku":"5426756030","accruals":115803,"commission":-59060,"delivery":0,"acquiring":0,"storage":0,"otherSvc":-753,"amount":55991}
-{"d":"2026-11-23","sku":"3492811903","accruals":70900,"commission":0,"delivery":-1226,"acquiring":0,"storage":0,"otherSvc":-461,"amount":69213}
+{"d":"2026-11-23","sku":"3492811903","accruals":70900,"commission":0,"delivery":-1226,"acquiring":0,"storage":0,"otherSvc":-485,"amount":69189}
 {"d":"2026-11-23","sku":"3564836245","accruals":82759,"commission":-42207,"delivery":0,"acquiring":0,"storage":0,"otherSvc":-538,"amount":40014}
 {"d":"2026-11-23","sku":"3492815039","accruals":50703,"commission":-25351,"delivery":-413,"acquiring":0,"storage":0,"otherSvc":-330,"amount":24609}
 {"d":"2026-11-23","sku":"3734276157","accruals":121900,"commission":-62169,"delivery":0,"acquiring":0,"storage":0,"otherSvc":-792,"amount":58939}
@@ -3322,16 +3322,17 @@
 {"d":"2026-11-28","sku":"3497337152","accruals":30900,"commission":-16068,"delivery":-551,"acquiring":0,"storage":0,"otherSvc":-402,"amount":13879}
 {"d":"2026-11-28","sku":"3497364008","accruals":55900,"commission":-29068,"delivery":-809,"acquiring":0,"storage":0,"otherSvc":-1007,"amount":25017}
 {"d":"2026-11-28","sku":"3497364205","accruals":40900,"commission":-21268,"delivery":-613,"acquiring":0,"storage":0,"otherSvc":-532,"amount":18487}
-{"d":"2026-11-28","sku":"3564818585","accruals":54060,"commission":-14056,"delivery":-2058,"acquiring":0,"storage":0,"otherSvc":-703,"amount":37243}
+{"d":"2026-11-28","sku":"3564818585","accruals":54060,"commission":-14056,"delivery":-2940,"acquiring":0,"storage":0,"otherSvc":-703,"amount":36361}
 {"d":"2026-11-29","sku":"3497335713","accruals":45900,"commission":-23868,"delivery":-960,"acquiring":0,"storage":0,"otherSvc":-877,"amount":20196}
 {"d":"2026-11-29","sku":"3492804359","accruals":45900,"commission":-23868,"delivery":-2339,"acquiring":0,"storage":0,"otherSvc":-877,"amount":18816}
+{"d":"2026-11-29","sku":"3492813002","accruals":38322,"commission":-19927,"delivery":-878,"acquiring":0,"storage":0,"otherSvc":-498,"amount":17019}
 {"d":"2026-11-29","sku":"3492814812","accruals":122562,"commission":-63732,"delivery":-5437,"acquiring":0,"storage":0,"otherSvc":-1593,"amount":51799}
 {"d":"2026-11-29","sku":"3492813785","accruals":18900,"commission":-9828,"delivery":-817,"acquiring":0,"storage":0,"otherSvc":-246,"amount":8009}
 {"d":"2026-11-29","sku":"3496311550","accruals":47900,"commission":-24908,"delivery":-347,"acquiring":0,"storage":0,"otherSvc":-623,"amount":22022}
 {"d":"2026-11-29","sku":"3492811273","accruals":30900,"commission":-16068,"delivery":-249,"acquiring":0,"storage":0,"otherSvc":-402,"amount":14181}
 {"d":"2026-11-30","sku":"3492804359","accruals":45900,"commission":-23868,"delivery":-869,"acquiring":0,"storage":0,"otherSvc":-877,"amount":20286}
 {"d":"2026-12-01","sku":"3492816101","accruals":30900,"commission":-16068,"delivery":-1192,"acquiring":0,"storage":0,"otherSvc":-402,"amount":13238}
-{"d":"2026-12-01","sku":"3492804359","accruals":91800,"commission":-47736,"delivery":-3824,"acquiring":0,"storage":0,"otherSvc":-1753,"amount":38486}
+{"d":"2026-12-01","sku":"3492804359","accruals":137700,"commission":-71604,"delivery":-6002,"acquiring":0,"storage":0,"otherSvc":-2630,"amount":57464}
 {"d":"2026-12-01","sku":"3492811273","accruals":30900,"commission":-16068,"delivery":-258,"acquiring":0,"storage":0,"otherSvc":-402,"amount":14172}
 {"d":"2026-12-01","sku":"3564817123","accruals":51900,"commission":-26469,"delivery":-2169,"acquiring":0,"storage":0,"otherSvc":-675,"amount":22587}
 {"d":"2026-12-01","sku":"6218809826","accruals":61900,"commission":-31569,"delivery":-482,"acquiring":0,"storage":0,"otherSvc":-1085,"amount":28764}
@@ -3339,3 +3340,4 @@
 {"d":"2026-12-02","sku":"3564840861","accruals":40900,"commission":-20859,"delivery":-386,"acquiring":0,"storage":0,"otherSvc":-812,"amount":18843}
 {"d":"2026-12-02","sku":"3492804359","accruals":45900,"commission":-23868,"delivery":-1299,"acquiring":0,"storage":0,"otherSvc":-877,"amount":19856}
 {"d":"2026-12-02","sku":"6218809915","accruals":65346,"commission":-33326,"delivery":-537,"acquiring":0,"storage":0,"otherSvc":-1129,"amount":30353}
+{"d":"2026-12-04","sku":"3564850101","accruals":40900,"commission":-20859,"delivery":-395,"acquiring":0,"storage":0,"otherSvc":-812,"amount":18834}

@@ -1,12 +1,7 @@
 {
  "counter": "104369223",
- "measured": "2026-12-06",
+ "measured": "2026-12-07",
  "visits_30d": [
-  {
-   "date": "2026-11-06",
-   "visits": 677,
-   "search_visits": 105
-  },
   {
    "date": "2026-11-07",
    "visits": 749,
@@ -151,32 +146,33 @@
    "date": "2026-12-05",
    "visits": 527,
    "search_visits": 69
+  },
+  {
+   "date": "2026-12-06",
+   "visits": 578,
+   "search_visits": 91
   }
  ],
  "top_phrases": [
   {
    "phrase": "genglass официальный сайт",
-   "visits": 57
+   "visits": 55
   },
   {
    "phrase": "генгласс",
-   "visits": 26
+   "visits": 24
   },
   {
    "phrase": "genglass",
-   "visits": 18
+   "visits": 19
   },
   {
    "phrase": "зеркало на заказ",
-   "visits": 12
+   "visits": 13
   },
   {
    "phrase": "обеденный стол на заказ по индивидуальным размерам",
    "visits": 9
-  },
-  {
-   "phrase": "дженгласс",
-   "visits": 8
   },
   {
    "phrase": "gen glass",
@@ -191,23 +187,23 @@
    "visits": 7
   },
   {
+   "phrase": "генгласс столы",
+   "visits": 7
+  },
+  {
+   "phrase": "дженгласс",
+   "visits": 7
+  },
+  {
    "phrase": "столы на заказ",
    "visits": 7
   },
   {
-   "phrase": "генгласс столы",
-   "visits": 6
-  },
-  {
-   "phrase": "зеркала на заказ",
-   "visits": 6
-  },
-  {
-   "phrase": "genglass.ru",
+   "phrase": "где купить реечные перегородки для зонирования",
    "visits": 5
   },
   {
-   "phrase": "где купить реечные перегородки для зонирования",
+   "phrase": "зеркала на заказ",
    "visits": 5
   },
   {
@@ -220,6 +216,10 @@
   },
   {
    "phrase": "genglass столы",
+   "visits": 4
+  },
+  {
+   "phrase": "genglass.ru",
    "visits": 4
   },
   {
@@ -315,10 +315,6 @@
    "visits": 2
   },
   {
-   "phrase": "поворотные перегородки",
-   "visits": 2
-  },
-  {
    "phrase": "путпдфыы",
    "visits": 2
   },
@@ -343,34 +339,38 @@
    "visits": 2
   },
   {
-   "phrase": "стеклянные межкомнатные перегородки",
-   "visits": 2
-  },
-  {
    "phrase": "стоимость реечных перегородок",
    "visits": 2
   },
   {
    "phrase": "стол genglass раздвижной",
    "visits": 2
+  },
+  {
+   "phrase": "стол раздвижной обеденный konux d100/180 х 100см, бронзовый/экошпон",
+   "visits": 2
+  },
+  {
+   "phrase": "что такое лед подсветка в зеркале",
+   "visits": 2
   }
  ],
  "top_pages": [
   {
    "url": "/",
-   "visits": 481
+   "visits": 473
   },
   {
    "url": "/zerkala-na-zakaz/",
-   "visits": 148
+   "visits": 149
   },
   {
    "url": "/mezhkomnatnye-peregorodki-na-zakaz/",
-   "visits": 69
+   "visits": 67
   },
   {
    "url": "/product-category/tables/",
-   "visits": 65
+   "visits": 67
   },
   {
    "url": "/stoly-na-zakaz/",
@@ -378,71 +378,71 @@
   },
   {
    "url": "/product-category/mirrors/",
-   "visits": 62
+   "visits": 61
   },
   {
    "url": "/dushevye-ograzhdeniya-na-zakaz/dushevye-peregorodki-na-zakaz/",
-   "visits": 55
+   "visits": 56
   },
   {
    "url": "/stellazhi-i-polki-na-zakaz/",
-   "visits": 52
-  },
-  {
-   "url": "/blog/populyarnye-modeli-zerkal-2026-goda-i-aktualnye-interernye-resheniya/",
-   "visits": 50
+   "visits": 53
   },
   {
    "url": "/blog/peregorodka-garmoshka-ili-razdvizhnaya-sistema-chto-udobnee-dlya-shirokogo-proyoma/",
    "visits": 49
   },
   {
+   "url": "/blog/populyarnye-modeli-zerkal-2026-goda-i-aktualnye-interernye-resheniya/",
+   "visits": 46
+  },
+  {
    "url": "/product-category/mezhkomnatnye-peregorodki/reechnye-peregorodki/",
-   "visits": 44
+   "visits": 45
+  },
+  {
+   "url": "/blog/idei-zonirovaniya-komnaty-peregorodkami/",
+   "visits": 42
   },
   {
    "url": "/blog/zerkalo-nad-rakovinoj-kak-podobrat-shirinu-i-vysotu-pod-tumbu/",
    "visits": 42
   },
   {
-   "url": "/blog/idei-zonirovaniya-komnaty-peregorodkami/",
+   "url": "/blog/peregorodka-i-natyazhnoj-potolok-chto-predusmotret-do-montazha/",
    "visits": 41
   },
   {
    "url": "/mezhkomnatnye-peregorodki-na-zakaz/razdvizhnye-steklyannye-peregorodki/",
-   "visits": 41
-  },
-  {
-   "url": "/blog/peregorodka-i-natyazhnoj-potolok-chto-predusmotret-do-montazha/",
-   "visits": 40
-  },
-  {
-   "url": "/product-category/mirrors/zerkalo-na-shtange/",
-   "visits": 36
+   "visits": 39
   },
   {
    "url": "/product-category/mezhkomnatnye-peregorodki/",
-   "visits": 34
+   "visits": 36
+  },
+  {
+   "url": "/product-category/mirrors/zerkalo-na-shtange/",
+   "visits": 35
   },
   {
    "url": "/product-category/tables/kitchen-tables/",
-   "visits": 34
+   "visits": 35
   },
   {
    "url": "/dushevye-ograzhdeniya-na-zakaz/dushevye-dveri-na-zakaz/",
-   "visits": 30
-  },
-  {
-   "url": "/mezhkomnatnye-peregorodki-na-zakaz/loft-peregorodki/",
-   "visits": 29
-  },
-  {
-   "url": "/blog/led-podsvetka-u-zerkala-sovremennoe-reshenie-dlya-komfortnogo-osveshheniya-i-stilnogo-interera/",
-   "visits": 28
+   "visits": 33
   },
   {
    "url": "/mezhkomnatnye-peregorodki-na-zakaz/arochnye-peregorodki/",
    "visits": 28
+  },
+  {
+   "url": "/mezhkomnatnye-peregorodki-na-zakaz/loft-peregorodki/",
+   "visits": 28
+  },
+  {
+   "url": "/blog/led-podsvetka-u-zerkala-sovremennoe-reshenie-dlya-komfortnogo-osveshheniya-i-stilnogo-interera/",
+   "visits": 26
   },
   {
    "url": "/magnitno-markernie-doski-na-zakaz/",
@@ -450,7 +450,7 @@
   },
   {
    "url": "/product-category/steklyannye-doski/",
-   "visits": 24
+   "visits": 25
   },
   {
    "url": "/mezhkomnatnye-peregorodki-na-zakaz/matovye-peregorodki/",
@@ -458,22 +458,22 @@
   },
   {
    "url": "/mezhkomnatnye-peregorodki-na-zakaz/peregorodki-garmoshka/",
-   "visits": 23
+   "visits": 21
   },
   {
    "url": "/product-category/mirrors/dizajnerskie/",
-   "visits": 22
-  },
-  {
-   "url": "/product-category/mirrors/zerkalo-v-zolotoj-rame/",
-   "visits": 19
-  },
-  {
-   "url": "/product-category/mirrors/rotatable/",
-   "visits": 18
+   "visits": 21
   },
   {
    "url": "/product/razdvizhnaya-peregorodka-s-riflenym-steklom-chairovia-300-h-260-sm/",
+   "visits": 19
+  },
+  {
+   "url": "/product-category/mezhkomnatnye-peregorodki/metallicheskie-peregorodki/",
+   "visits": 18
+  },
+  {
+   "url": "/product-category/mirrors/rotatable/",
    "visits": 18
   }
  ],

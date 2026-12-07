@@ -2,7 +2,7 @@
   "domain": "lain-loft.ru",
   "report": "dashboard",
   "db": "msk",
-  "measured": "2026-11-30T12:12:04.769Z",
+  "measured": "2026-12-07T12:02:46.052Z",
   "url": "https://api.keys.so/report/simple/domain_dashboard?base=msk&domain=lain-loft.ru",
   "data": {
     "id": 322813373,
@@ -12,102 +12,96 @@
       {
         "did": 30654137,
         "name": "m.avito.ru",
-        "cnt": 5309,
-        "it50": 20760786,
-        "vis": 2349642,
-        "perc": 0.025572249528510147
+        "cnt": 5287,
+        "it50": 21194215,
+        "vis": 2523155,
+        "perc": 0.024945486303691835
       },
       {
         "did": 29917497,
         "name": "market.yandex.ru",
-        "cnt": 3799,
-        "it50": 17535811,
-        "vis": 1146679,
-        "perc": 0.021664238967904023
+        "cnt": 3904,
+        "it50": 17672970,
+        "vis": 1306117,
+        "perc": 0.022090231579638284
       },
       {
         "did": 29918353,
         "name": "ozon.ru",
-        "cnt": 3122,
-        "it50": 18908634,
-        "vis": 3140166,
-        "perc": 0.016510975885407692
+        "cnt": 3222,
+        "it50": 19310352,
+        "vis": 3504701,
+        "perc": 0.016685350945441078
       },
       {
         "did": 29918348,
         "name": "wildberries.ru",
-        "cnt": 2990,
-        "it50": 15057095,
-        "vis": 2023150,
-        "perc": 0.019857748124721266
+        "cnt": 3091,
+        "it50": 15480583,
+        "vis": 2073980,
+        "perc": 0.019966948273201342
       },
       {
         "did": 374680290,
         "name": "lemanapro.ru",
-        "cnt": 2785,
-        "it50": 3080673,
-        "vis": 449791,
-        "perc": 0.0904023244271625
-      },
-      {
-        "did": 121577103,
-        "name": "uslugi.yandex.ru",
-        "cnt": 1997,
-        "it50": 3031174,
-        "vis": 502881,
-        "perc": 0.06588206417711422
+        "cnt": 2782,
+        "it50": 3020369,
+        "vis": 382421,
+        "perc": 0.09210795104836529
       },
       {
         "did": 262623812,
         "name": "dzen.ru",
-        "cnt": 1974,
-        "it50": 49736815,
-        "vis": 4274389,
-        "perc": 0.003968891051829515
+        "cnt": 2061,
+        "it50": 50014493,
+        "vis": 4828848,
+        "perc": 0.004120805543305218
+      },
+      {
+        "did": 121577103,
+        "name": "uslugi.yandex.ru",
+        "cnt": 1928,
+        "it50": 2999455,
+        "vis": 507372,
+        "perc": 0.06427834389914168
       },
       {
         "did": 29918498,
         "name": "livemaster.ru",
-        "cnt": 1495,
-        "it50": 2759765,
-        "vis": 81138,
-        "perc": 0.05417127907629816
-      },
-      {
-        "did": 30654137,
-        "name": "m.avito.ru",
-        "cnt": 1448,
-        "it50": 20760786,
-        "vis": 2349642,
-        "perc": 0.006974687759895026
+        "cnt": 1505,
+        "it50": 2748269,
+        "vis": 78668,
+        "perc": 0.05476174275516698
       },
       {
         "did": 333146076,
         "name": "glassstore.org",
-        "cnt": 1371,
-        "it50": 4303,
-        "vis": 627,
-        "perc": 31.861491982337903
+        "cnt": 1345,
+        "it50": 4325,
+        "vis": 505,
+        "perc": 31.09826589595376
+      },
+      {
+        "did": 29918164,
+        "name": "yandex.ru",
+        "cnt": 1250,
+        "it50": 46635752,
+        "vis": 9839161,
+        "perc": 0.0026803470436158076
       }
     ],
-    "it1": 203,
-    "it3": 673,
-    "it5": 1186,
-    "it10": 2342,
-    "it50": 6743,
+    "it1": 196,
+    "it3": 711,
+    "it5": 1222,
+    "it10": 2432,
+    "it50": 6724,
     "childsCount": 0,
     "keys": [
       {
         "pos": 1,
-        "word": "рифленое стекло",
-        "ws": 17523,
-        "wsk": 1326
-      },
-      {
-        "pos": 1,
-        "word": "матовое стекло",
-        "ws": 68316,
-        "wsk": 1213
+        "word": "витраж тиффани",
+        "ws": 2639,
+        "wsk": 371
       },
       {
         "pos": 1,
@@ -117,15 +111,15 @@
       },
       {
         "pos": 1,
-        "word": "каленое стекло купить",
-        "ws": 2637,
-        "wsk": 275
-      },
-      {
-        "pos": 1,
         "word": "рифленое стекло купить",
         "ws": 2281,
         "wsk": 208
+      },
+      {
+        "pos": 1,
+        "word": "безрамочное остекление",
+        "ws": 620,
+        "wsk": 187
       },
       {
         "pos": 1,
@@ -147,6 +141,12 @@
       },
       {
         "pos": 1,
+        "word": "осветленное стекло",
+        "ws": 1300,
+        "wsk": 128
+      },
+      {
+        "pos": 1,
         "word": "умное стекло",
         "ws": 3771,
         "wsk": 120
@@ -158,52 +158,52 @@
         "wsk": 110
       }
     ],
-    "topkeys": 58460,
+    "topkeys": 58781,
     "pages": [
       {
-        "it50": 510,
+        "it50": 478,
         "url": "/kupit-steklo/kalenoe-steklo"
       },
       {
-        "it50": 244,
+        "it50": 248,
         "url": "/dver-garmoshka"
       },
       {
-        "it50": 236,
+        "it50": 224,
         "url": "/"
-      },
-      {
-        "it50": 188,
-        "url": "/razdvizhnye-peregorodki"
       },
       {
         "it50": 185,
         "url": "/santehnicheskie-peregorodki"
       },
       {
-        "it50": 184,
+        "it50": 181,
+        "url": "/dekorativnye-peregorodki"
+      },
+      {
+        "it50": 180,
         "url": "/kupit-steklo/riflenoe-steklo"
       },
       {
         "it50": 178,
-        "url": "/dekorativnye-peregorodki"
-      },
-      {
-        "it50": 176,
         "url": "/shkafy-na-balkon"
       },
       {
-        "it50": 148,
+        "it50": 176,
+        "url": "/razdvizhnye-peregorodki"
+      },
+      {
+        "it50": 152,
         "url": "/kupit-steklo/skinali-dlya-kuhni"
       },
       {
-        "it50": 148,
-        "url": "/kupit-steklo/smart-steklo"
+        "it50": 139,
+        "url": "/kupit-steklo/steklo-tripleks"
       }
     ],
-    "pagesinindex": 194,
-    "vis": 337,
-    "topvis": 26193,
+    "pagesinindex": 192,
+    "vis": 279,
+    "topvis": 29967,
     "adconcs": [],
     "adkeys": [],
     "adkeyscnt": 0,
@@ -226,18 +226,6 @@
     },
     "restop5": 18,
     "history": {
-      "2025.06": {
-        "it1": 80,
-        "it3": 305,
-        "it5": 642,
-        "it10": 1420,
-        "it50": 5002,
-        "pagesInIndex": 131,
-        "adsCount": 10,
-        "adKeysCount": 19,
-        "visAvg": 126,
-        "aiCnt": 0
-      },
       "2025.07": {
         "it1": 23,
         "it3": 85,
@@ -431,26 +419,31 @@
         "aiCnt": 299
       },
       "2026.11": {
-        "it1": 203,
-        "it3": 673,
-        "it5": 1186,
-        "it10": 2342,
-        "it50": 6743,
-        "pagesInIndex": 194,
+        "it1": 202,
+        "it3": 701,
+        "it5": 1231,
+        "it10": 2415,
+        "it50": 6793,
+        "pagesInIndex": 193,
         "adsCount": 0,
         "adKeysCount": 0,
-        "visAvg": 337,
-        "aiCnt": 391
+        "visAvg": 346,
+        "aiCnt": 396
+      },
+      "2026.12": {
+        "it1": 196,
+        "it3": 711,
+        "it5": 1222,
+        "it10": 2432,
+        "it50": 6724,
+        "pagesInIndex": 192,
+        "adsCount": 0,
+        "adKeysCount": 0,
+        "visAvg": 279,
+        "aiCnt": 362
       }
     },
     "linksHistory": {
-      "2025.05": [
-        12,
-        655,
-        9,
-        3,
-        0
-      ],
       "2025.06": [
         13,
         654,
@@ -576,11 +569,18 @@
         34,
         2,
         67
+      ],
+      "2026.12": [
+        105,
+        687,
+        35,
+        2,
+        70
       ]
     },
-    "aiAnswersCnt": 391,
+    "aiAnswersCnt": 362,
     "aiState": 0,
-    "dr": 24,
+    "dr": 20,
     "iconUrl": "https://keys-so-domain-icons.keys.so/domain-icons/916abd6bc0d80423a48405381227b1fd7cc9111e9d1679fca0cbf87dacad7673.png",
     "name": "lain-loft.ru"
   }

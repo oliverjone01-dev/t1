@@ -2,7 +2,7 @@
   "domain": "vo-zavod.ru",
   "report": "dashboard",
   "db": "msk",
-  "measured": "2026-11-30T12:08:44.084Z",
+  "measured": "2026-12-07T12:00:15.657Z",
   "url": "https://api.keys.so/report/simple/domain_dashboard?base=msk&domain=vo-zavod.ru",
   "data": {
     "id": 30965359,
@@ -12,89 +12,89 @@
       {
         "did": 29918164,
         "name": "yandex.ru",
-        "cnt": 546,
-        "it50": 47017435,
-        "vis": 10075343,
-        "perc": 0.0011612713454062307
+        "cnt": 559,
+        "it50": 46635752,
+        "vis": 9839161,
+        "perc": 0.0011986511979049893
       },
       {
         "did": 30654137,
         "name": "m.avito.ru",
-        "cnt": 482,
-        "it50": 20760786,
-        "vis": 2349642,
-        "perc": 0.0023216847377551123
-      },
-      {
-        "did": 29918392,
-        "name": "zoon.ru",
-        "cnt": 360,
-        "it50": 13360124,
-        "vis": 411595,
-        "perc": 0.002694585768814721
+        "cnt": 495,
+        "it50": 21194215,
+        "vis": 2523155,
+        "perc": 0.0023355429771756116
       },
       {
         "did": 29917679,
         "name": "2gis.ru",
+        "cnt": 363,
+        "it50": 16356850,
+        "vis": 2964053,
+        "perc": 0.0022192537071624428
+      },
+      {
+        "did": 29918392,
+        "name": "zoon.ru",
         "cnt": 357,
-        "it50": 16431272,
-        "vis": 3304203,
-        "perc": 0.002172686326414656
+        "it50": 13333691,
+        "vis": 424390,
+        "perc": 0.0026774281779891255
       },
       {
         "did": 31079457,
         "name": "vk.ru",
-        "cnt": 320,
-        "it50": 50000409,
-        "vis": 5782150,
-        "perc": 0.0006399947648428236
+        "cnt": 348,
+        "it50": 51349938,
+        "vis": 5764178,
+        "perc": 0.0006777028630492213
       },
       {
         "did": 262623812,
         "name": "dzen.ru",
-        "cnt": 283,
-        "it50": 49736815,
-        "vis": 4274389,
-        "perc": 0.0005689950190819416
+        "cnt": 310,
+        "it50": 50014493,
+        "vis": 4828848,
+        "perc": 0.0006198203388765733
       },
       {
         "did": 121577103,
         "name": "uslugi.yandex.ru",
-        "cnt": 282,
-        "it50": 3031174,
-        "vis": 502881,
-        "perc": 0.009303326038030149
+        "cnt": 284,
+        "it50": 2999455,
+        "vis": 507372,
+        "perc": 0.009468386756927509
       },
       {
         "did": 258022726,
         "name": "oknafactoria.ru",
-        "cnt": 264,
-        "it50": 46779,
-        "vis": 1296,
-        "perc": 0.5643558006797922
+        "cnt": 283,
+        "it50": 46784,
+        "vis": 1323,
+        "perc": 0.6049076607387142
       },
       {
         "did": 30695597,
         "name": "m.youtube.com",
-        "cnt": 247,
-        "it50": 50293221,
-        "vis": 3330713,
-        "perc": 0.0004911198668305615
+        "cnt": 259,
+        "it50": 50264576,
+        "vis": 3696679,
+        "perc": 0.0005152734203905351
       },
       {
-        "did": 30678142,
-        "name": "oknazavr.ru",
-        "cnt": 230,
-        "it50": 16126,
-        "vis": 253,
-        "perc": 1.426268138410021
+        "did": 51933482,
+        "name": "okna-germany.ru",
+        "cnt": 232,
+        "it50": 20473,
+        "vis": 704,
+        "perc": 1.133199824158648
       }
     ],
-    "it1": 34,
-    "it3": 91,
-    "it5": 155,
-    "it10": 285,
-    "it50": 926,
+    "it1": 33,
+    "it3": 96,
+    "it5": 148,
+    "it10": 304,
+    "it50": 963,
     "childsCount": 0,
     "keys": [
       {
@@ -158,27 +158,31 @@
         "wsk": 12
       }
     ],
-    "topkeys": 263142,
+    "topkeys": 255544,
     "pages": [
       {
-        "it50": 145,
+        "it50": 144,
         "url": "/"
       },
       {
-        "it50": 100,
+        "it50": 106,
         "url": "/article/plesen-na-okne"
       },
       {
-        "it50": 48,
+        "it50": 46,
         "url": "/kontakty"
       },
       {
-        "it50": 46,
+        "it50": 45,
+        "url": "/article/kak-vybrat-okno"
+      },
+      {
+        "it50": 44,
         "url": "/plastikokna-rostov-na-donu"
       },
       {
-        "it50": 34,
-        "url": "/article/zamenaokna-gid-po-cenam"
+        "it50": 33,
+        "url": "/article/duet-iz-okna"
       },
       {
         "it50": 32,
@@ -186,119 +190,42 @@
       },
       {
         "it50": 31,
-        "url": "/article/kak-vybrat-okno"
+        "url": "/article/zamenaokna-gid-po-cenam"
       },
       {
-        "it50": 28,
-        "url": "/article/duet-iz-okna"
-      },
-      {
-        "it50": 27,
+        "it50": 29,
         "url": "/osteklenie-balkonov-i-lodzhij"
       },
       {
-        "it50": 25,
+        "it50": 27,
         "url": "/plastikovye-okna-tambov"
       }
     ],
-    "pagesinindex": 92,
+    "pagesinindex": 91,
     "vis": 24,
-    "topvis": 168189,
-    "adconcs": [
-      {
-        "did": 319474147,
-        "name": "npo-energon.ru",
-        "cnt": 4,
-        "it50": 1999,
-        "vis": 41,
-        "adkeyscnt": 6,
-        "adscnt": 6
-      }
-    ],
-    "adkeys": [
-      {
-        "p": [
-          1,
-          2
-        ],
-        "pos": 2,
-        "sr": 1,
-        "word": "предприятия воронежа",
-        "ws": 3920,
-        "wsk": 78
-      },
-      {
-        "p": [
-          1,
-          15
-        ],
-        "pos": 15,
-        "sr": 1,
-        "word": "бобронариум воронеж",
-        "ws": 737,
-        "wsk": 299
-      }
-    ],
-    "adkeyscnt": 4,
-    "ads": [
-      {
-        "facts": "",
-        "header": "Производство в Воронеже от «Воз»",
-        "id": 3007318711,
-        "keyscnt": 1,
-        "links": "",
-        "txt": "Предлагаем широкий ассортимент услуг от производителя в Воронеже."
-      },
-      {
-        "facts": "",
-        "header": "Производственное предприятие «Воз» в Воронеже",
-        "id": 3010819197,
-        "keyscnt": 1,
-        "links": "",
-        "txt": "Цены, условия и контактная информация на сайте"
-      },
-      {
-        "facts": "",
-        "header": "Окна «Воз» в Воронеже",
-        "id": 565976956,
-        "keyscnt": 1,
-        "links": "",
-        "txt": "Цены, условия и контактная информация на сайте"
-      },
-      {
-        "facts": "",
-        "header": "Производственное предприятие «Воз» в Воронеже — цены",
-        "id": 1820824196,
-        "keyscnt": 1,
-        "links": "",
-        "txt": "Цены, условия и контактная информация на сайте."
-      }
-    ],
-    "adscnt": 4,
-    "adtraf": 1,
+    "topvis": 165788,
+    "adconcs": [],
+    "adkeys": [],
+    "adkeyscnt": 0,
+    "ads": [],
+    "adscnt": 0,
+    "adtraf": 0,
     "adcost": {
-      "average": 311,
-      "bdg100": 534,
-      "bdg5": 5,
-      "bdg62": 479,
-      "bdg85": 529,
-      "bdg9": 5,
-      "max": 534
+      "bdg100": 0,
+      "bdg85": 0,
+      "bdg62": 0,
+      "bdg9": 0,
+      "bdg5": 0,
+      "average": 0,
+      "max": 0,
+      "contextTotals": {
+        "ads": 0,
+        "ad_concs": 0,
+        "adkeys": 0
+      }
     },
-    "restop5": 17,
+    "restop5": 15,
     "history": {
-      "2025.06": {
-        "it1": 14,
-        "it3": 20,
-        "it5": 33,
-        "it10": 77,
-        "it50": 637,
-        "pagesInIndex": 53,
-        "adsCount": 0,
-        "adKeysCount": 0,
-        "visAvg": 16,
-        "aiCnt": 0
-      },
       "2025.07": {
         "it1": 14,
         "it3": 21,
@@ -492,26 +419,31 @@
         "aiCnt": 156
       },
       "2026.11": {
-        "it1": 34,
-        "it3": 91,
-        "it5": 155,
-        "it10": 285,
-        "it50": 926,
-        "pagesInIndex": 92,
+        "it1": 33,
+        "it3": 94,
+        "it5": 152,
+        "it10": 289,
+        "it50": 945,
+        "pagesInIndex": 91,
         "adsCount": 4,
         "adKeysCount": 4,
+        "visAvg": 25,
+        "aiCnt": 202
+      },
+      "2026.12": {
+        "it1": 33,
+        "it3": 96,
+        "it5": 148,
+        "it10": 304,
+        "it50": 963,
+        "pagesInIndex": 91,
+        "adsCount": 0,
+        "adKeysCount": 0,
         "visAvg": 24,
-        "aiCnt": 196
+        "aiCnt": 228
       }
     },
     "linksHistory": {
-      "2025.05": [
-        151,
-        514,
-        79,
-        10,
-        96
-      ],
       "2025.06": [
         145,
         517,
@@ -637,11 +569,18 @@
         106,
         18,
         197
+      ],
+      "2026.12": [
+        260,
+        3203,
+        108,
+        17,
+        195
       ]
     },
-    "aiAnswersCnt": 196,
+    "aiAnswersCnt": 228,
     "aiState": 0,
-    "dr": 24,
+    "dr": 22,
     "iconUrl": "https://keys-so-domain-icons.keys.so/domain-icons/40d128efa4c1feca98bc0c1170146507c444f66c3df6e53dc09fede90c30a249.png",
     "name": "vo-zavod.ru"
   }

@@ -2,14 +2,20 @@
   "domain": "genglass.ru",
   "report": "ad_history",
   "db": "msk",
-  "measured": "2026-11-30T12:03:46.955Z",
+  "measured": "2026-12-07T11:55:23.434Z",
   "url": "https://api.keys.so/report/simple/domain_ad_history?base=msk&domain=genglass.ru",
   "data": {
+    "2026-12": {
+      "adCost": 343705,
+      "adsCount": 310,
+      "adTraf": 28,
+      "adKeysCount": 838
+    },
     "2026-11": {
-      "adCost": 185239,
-      "adsCount": 259,
-      "adTraf": 18,
-      "adKeysCount": 598
+      "adCost": 196894,
+      "adsCount": 272,
+      "adTraf": 19,
+      "adKeysCount": 646
     },
     "2026-10": {
       "adCost": 161513,

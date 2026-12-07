@@ -2,7 +2,7 @@
   "domain": "mosgor-okna.ru",
   "report": "dashboard",
   "db": "msk",
-  "measured": "2026-11-30T12:07:04.112Z",
+  "measured": "2026-12-07T11:58:37.148Z",
   "url": "https://api.keys.so/report/simple/domain_dashboard?base=msk&domain=mosgor-okna.ru",
   "data": {
     "id": 125542640,
@@ -259,7 +259,7 @@
         "visAvg": 0,
         "aiCnt": 0
       },
-      "2026.11": {
+      "2026.12": {
         "it1": 0,
         "it3": 0,
         "it5": 0,
@@ -273,13 +273,6 @@
       }
     },
     "linksHistory": {
-      "2025.05": [
-        248,
-        136,
-        54,
-        4,
-        0
-      ],
       "2025.06": [
         248,
         135,
@@ -356,6 +349,13 @@
         80,
         4,
         130
+      ],
+      "2026.12": [
+        388,
+        135,
+        80,
+        4,
+        129
       ]
     },
     "aiAnswersCnt": 0,

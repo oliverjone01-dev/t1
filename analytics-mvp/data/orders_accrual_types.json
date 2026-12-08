@@ -3,15 +3,15 @@
   "type_id": 69,
   "name": "SaleCommission",
   "bucket": "commission",
-  "sum": -99949988,
-  "n": 3922
+  "sum": -100034958,
+  "n": 3926
  },
  {
   "type_id": 32,
   "name": "Logistic",
   "bucket": "delivery",
-  "sum": -3119597,
-  "n": 1915
+  "sum": -3123360,
+  "n": 1919
  },
  {
   "type_id": 3,
@@ -38,15 +38,15 @@
   "type_id": 95,
   "name": "CustomerReviews",
   "bucket": "other",
-  "sum": -580576,
-  "n": 2259
+  "sum": -582700,
+  "n": 2263
  },
  {
   "type_id": 59,
   "name": "ReturnFlowLogistic",
   "bucket": "delivery",
-  "sum": -340600,
-  "n": 242
+  "sum": -340781,
+  "n": 243
  },
  {
   "type_id": 74,
@@ -87,8 +87,8 @@
   "type_id": 101,
   "name": "OversizedExtraHandling",
   "bucket": "other",
-  "sum": -76440,
-  "n": 275
+  "sum": -76720,
+  "n": 276
  },
  {
   "type_id": 68,
@@ -108,15 +108,15 @@
   "type_id": 16,
   "name": "Drop-Off",
   "bucket": "delivery",
-  "sum": -23100,
-  "n": 1557
+  "sum": -23140,
+  "n": 1561
  },
  {
   "type_id": 29,
   "name": "LastMileCourier",
   "bucket": "delivery",
-  "sum": -8774,
-  "n": 973
+  "sum": -8804,
+  "n": 977
  },
  {
   "type_id": 14,
@@ -157,15 +157,15 @@
   "type_id": 45,
   "name": "PickUpPointReturnAcceptance",
   "bucket": "delivery",
-  "sum": -1485,
-  "n": 99
+  "sum": -1500,
+  "n": 100
  },
  {
   "type_id": 143,
   "name": "CourierDeliveryReinvoiceReturn",
   "bucket": "other",
-  "sum": -89,
-  "n": 5
+  "sum": -99,
+  "n": 6
  },
  {
   "type_id": 6,

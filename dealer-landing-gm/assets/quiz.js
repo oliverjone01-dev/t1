@@ -611,9 +611,10 @@
     card.prepend(root); card.append(status);
     const narrow = matchMedia('(max-width: 1023px)');
     const place = () => {
-      headline.after(est);
-      if (narrow.matches) est.after(card);
-      else headline.append(card);
+      card.style.gridColumnStart = narrow.matches ? '' : '1';
+      est.style.marginTop = '0';
+      if (narrow.matches) card.before(est);
+      else card.after(est);
     };
     place(); narrow.addEventListener('change', place);
     card.classList.add('m-quiz-on');

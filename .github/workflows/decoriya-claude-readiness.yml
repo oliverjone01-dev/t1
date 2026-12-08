@@ -1,0 +1,56 @@
+name: Decoriya Claude readiness
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - codex/decoriya-claude
+    paths:
+      - .github/workflows/decoriya-claude-readiness.yml
+
+permissions: {}
+concurrency:
+  group: decoriya-claude-readiness
+  cancel-in-progress: false
+
+jobs:
+  readiness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Check the configured Claude integration with a synthetic example
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import urllib.error
+          import urllib.request
+
+          key = os.environ.get("ANTHROPIC_API_KEY")
+          if not key:
+              raise SystemExit("Anthropic credential is unavailable for this workflow.")
+          payload = {
+              "model": "claude-sonnet-5",
+              "max_tokens": 64,
+              "messages": [{"role": "user", "content":
+                  "Учебная фраза «Пришлите смету на фотозону». Ответь только словом ESTIMATE."}],
+          }
+          req = urllib.request.Request("https://api.anthropic.com/v1/messages",
+              data=json.dumps(payload).encode(), headers={
+                  "x-api-key": key, "anthropic-version": "2023-06-01",
+                  "Content-Type": "application/json"})
+          try:
+              with urllib.request.urlopen(req, timeout=20) as response:
+                  result = json.load(response)
+          except urllib.error.HTTPError as error:
+              raise SystemExit(f"Claude request rejected, HTTP {error.code}") from None
+          except (urllib.error.URLError, TimeoutError):
+              raise SystemExit("Claude endpoint unavailable.") from None
+          text = "".join(part["text"] for part in result["content"] if part["type"] == "text").strip()
+          if text != "ESTIMATE":
+              raise SystemExit("Synthetic estimate did not classify as expected.")
+          print(json.dumps({"model": result["model"], "usage": result["usage"]}))
+          PY

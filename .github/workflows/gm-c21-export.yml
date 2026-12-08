@@ -1,0 +1,32 @@
+name: GM C21 export (зашифровано)
+
+on:
+  push:
+    branches: [claude/gm-c21-export-20261208]
+    paths: [gm-c21-export/**, .github/workflows/gm-c21-export.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: gm-c21-export
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Export
+        env:
+          B24_WEBHOOK_URL: ${{ secrets.B24_WEBHOOK_URL }}
+        run: |
+          echo "::add-mask::$B24_WEBHOOK_URL"
+          node gm-c21-export/export.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c21-enc
+          path: c21.enc
+          retention-days: 2

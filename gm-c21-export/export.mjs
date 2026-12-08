@@ -71,6 +71,19 @@ for (let i = 0; i < compIds.length; i += 50) {
 }
 log('companies', res.companies.length);
 
+// Контакты дилерских сделок и все компании с телефонами/почтой для сопоставления
+const ctIds = [...new Set(res.deals.map(d => +d.CONTACT_ID).filter(x => x > 0))];
+res.contacts = [];
+for (let i = 0; i < ctIds.length; i += 50) {
+  const d = await req('crm.contact.list', { filter: { '@ID': ctIds.slice(i, i + 50) }, select: ['ID', 'NAME', 'LAST_NAME', 'SECOND_NAME', 'COMPANY_ID', 'POST', 'PHONE', 'EMAIL', 'ADDRESS_CITY', 'DATE_CREATE', 'COMMENTS'], start: -1 });
+  res.contacts.push(...d.result);
+}
+res.contactCompanies = {};
+for (const id of ctIds) { try { res.contactCompanies[id] = (await req('crm.contact.company.items.get', { id })).result; } catch (e) {} }
+log('contacts', res.contacts.length);
+res.allCompanies = await allById('crm.company.list', { select: ['ID', 'TITLE', 'PHONE', 'EMAIL', 'ADDRESS_CITY', 'COMPANY_TYPE', 'DATE_CREATE'] });
+log('all companies', res.allCompanies.length);
+
 const plain = gzipSync(Buffer.from(JSON.stringify(res)));
 const key = randomBytes(32), iv = randomBytes(12);
 const c = createCipheriv('aes-256-gcm', key, iv);

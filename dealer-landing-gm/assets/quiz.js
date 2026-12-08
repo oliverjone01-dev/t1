@@ -609,9 +609,12 @@
     if (saved && (saved.k === null || data.items.some(x => x.k === saved.k))) st = { ...st, ...saved };
     if (st.i >= steps().length) st.i = 0;
     card.prepend(root); card.append(status);
-    /* Панель запроса: на компьютере слева под заголовком, на телефоне под карточкой */
     const narrow = matchMedia('(max-width: 1023px)');
-    const place = () => { if (narrow.matches) card.after(est); else headline.append(est); };
+    const place = () => {
+      headline.after(est);
+      if (narrow.matches) est.after(card);
+      else headline.append(card);
+    };
     place(); narrow.addEventListener('change', place);
     card.classList.add('m-quiz-on');
     contactSwitch();

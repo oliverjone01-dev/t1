@@ -1,30 +1,30 @@
 {
- "dateFrom": "2026-11-07",
- "dateTo": "2026-12-06",
- "generated_at": "2026-12-07T19:40:25.600Z",
+ "dateFrom": "2026-11-08",
+ "dateTo": "2026-12-07",
+ "generated_at": "2026-12-08T18:32:40.545Z",
  "counter": 104369223,
  "goals": {
   "leads": 487033158,
   "contacts": 477925360
  },
  "totals": {
-  "direct_clicks_30d": 3067,
-  "ad_visits_30d": 7944,
-  "yd_visits_30d": 6172,
-  "ad_leads_30d": 118
+  "direct_clicks_30d": 2988,
+  "ad_visits_30d": 7865,
+  "yd_visits_30d": 6078,
+  "ad_leads_30d": 121
  },
  "by_engine": [
   {
    "engine": "Yandex: Direct",
-   "visits": 6036,
-   "users": 5220,
-   "leads": 112,
-   "contacts": 102
+   "visits": 5942,
+   "users": 5122,
+   "leads": 115,
+   "contacts": 103
   },
   {
    "engine": "Other ad: identified by tags",
-   "visits": 1764,
-   "users": 674,
+   "visits": 1780,
+   "users": 677,
    "leads": 3,
    "contacts": 2
   },
@@ -37,8 +37,8 @@
   },
   {
    "engine": "Instagram",
-   "visits": 8,
-   "users": 8,
+   "visits": 7,
+   "users": 7,
    "leads": 1,
    "contacts": 0
   }
@@ -46,61 +46,61 @@
  "by_utm": [
   {
    "utm": "peregorodki",
-   "visits": 3678,
-   "leads": 68,
-   "contacts": 62
+   "visits": 3654,
+   "leads": 67,
+   "contacts": 59
   },
   {
    "utm": "genglass",
-   "visits": 1737,
+   "visits": 1748,
    "leads": 3,
    "contacts": 2
   },
   {
    "utm": "peregorodki_714445486",
-   "visits": 1123,
+   "visits": 1050,
    "leads": 5,
    "contacts": 5
   },
   {
    "utm": "peregorodki_713589837",
-   "visits": 445,
-   "leads": 22,
-   "contacts": 19
+   "visits": 444,
+   "leads": 25,
+   "contacts": 22
   },
   {
    "utm": "peregorodki_712877525",
-   "visits": 303,
+   "visits": 307,
    "leads": 9,
    "contacts": 8
   },
   {
    "utm": "peregorodki_712877517",
    "visits": 188,
-   "leads": 5,
-   "contacts": 4
+   "leads": 6,
+   "contacts": 5
   },
   {
    "utm": "peregorodki_712877513",
-   "visits": 154,
+   "visits": 158,
    "leads": 3,
    "contacts": 2
   },
   {
    "utm": "peregorodki_713496953",
-   "visits": 149,
+   "visits": 154,
    "leads": 2,
    "contacts": 3
   },
   {
    "utm": "organization",
-   "visits": 59,
+   "visits": 61,
    "leads": 3,
    "contacts": 4
   },
   {
    "utm": "Присмотрели?_Теперь — до 50% выгоднее.",
-   "visits": 31,
+   "visits": 37,
    "leads": 0,
    "contacts": 0
   },
@@ -366,41 +366,41 @@
  "by_source": [
   {
    "source": "Ad traffic",
-   "visits": 7944,
-   "users": 5986,
-   "bounce": 19.5367573,
-   "leads": 118,
-   "contacts": 106
+   "visits": 7865,
+   "users": 5887,
+   "bounce": 19.19898284,
+   "leads": 121,
+   "contacts": 107
   },
   {
    "source": "Link traffic",
-   "visits": 4985,
-   "users": 4840,
-   "bounce": 0.94282849,
-   "leads": 17,
-   "contacts": 18
+   "visits": 4981,
+   "users": 4828,
+   "bounce": 0.6022887,
+   "leads": 21,
+   "contacts": 21
   },
   {
    "source": "Search engine traffic",
-   "visits": 3908,
-   "users": 2896,
-   "bounce": 18.03991812,
-   "leads": 155,
-   "contacts": 126
+   "visits": 3945,
+   "users": 2906,
+   "bounce": 18.20025349,
+   "leads": 157,
+   "contacts": 128
   },
   {
    "source": "Direct traffic",
-   "visits": 3011,
-   "users": 2587,
-   "bounce": 50.61441382,
+   "visits": 3017,
+   "users": 2581,
+   "bounce": 50.1823003,
    "leads": 66,
-   "contacts": 48
+   "contacts": 49
   },
   {
    "source": "Internal traffic",
-   "visits": 572,
-   "users": 281,
-   "bounce": 17.13286713,
+   "visits": 589,
+   "users": 288,
+   "bounce": 16.97792869,
    "leads": 12,
    "contacts": 11
   },
@@ -413,19 +413,19 @@
    "contacts": 0
   },
   {
-   "source": "Social network traffic",
-   "visits": 33,
-   "users": 22,
-   "bounce": 27.27272727,
-   "leads": 1,
+   "source": "Mailing traffic",
+   "visits": 37,
+   "users": 33,
+   "bounce": 10.81081081,
+   "leads": 0,
    "contacts": 0
   },
   {
-   "source": "Mailing traffic",
-   "visits": 31,
-   "users": 29,
-   "bounce": 6.4516129,
-   "leads": 0,
+   "source": "Social network traffic",
+   "visits": 32,
+   "users": 22,
+   "bounce": 25,
+   "leads": 1,
    "contacts": 0
   },
   {

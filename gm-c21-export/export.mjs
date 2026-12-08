@@ -10,8 +10,10 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const log = (...a) => console.log(...a);
 
 async function req(method, params = {}) {
-  for (let i = 0; i < 6; i++) {
-    const r = await fetch(base + method + '.json', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(params) });
+  for (let i = 0; i < 8; i++) {
+    let r;
+    try { r = await fetch(base + method + '.json', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(params), signal: AbortSignal.timeout(60000) }); }
+    catch (e) { console.log('retry', method, i, e.cause?.code || e.name); await sleep(3000 * (i + 1)); continue; }
     const d = await r.json().catch(() => ({}));
     if (d.error === 'QUERY_LIMIT_EXCEEDED' || r.status === 503) { await sleep(1500 * (i + 1)); continue; }
     if (d.error) throw new Error(`${method}: ${d.error}`);

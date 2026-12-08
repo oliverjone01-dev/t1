@@ -24,7 +24,7 @@ jobs:
           B24_WEBHOOK_URL: ${{ secrets.B24_WEBHOOK_URL }}
         run: |
           echo "::add-mask::$B24_WEBHOOK_URL"
-          node gm-c21-export/export.mjs
+          node gm-c21-export/req.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: c21-enc

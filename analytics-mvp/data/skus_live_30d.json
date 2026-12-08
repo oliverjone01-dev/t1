@@ -1,7 +1,7 @@
 {
   "dateFrom": "2026-11-08",
   "dateTo": "2026-12-07",
-  "generated_at": "2026-12-08T05:18:54.399Z",
+  "generated_at": "2026-12-08T07:17:55.995Z",
   "totals": {
     "rev": 35347180,
     "units": 515,
@@ -293,7 +293,7 @@
       "retp": 0,
       "aov": 45441,
       "offer": "GGM-24-2",
-      "stock": 3,
+      "stock": 2,
       "pidx": 0.62,
       "pcol": "SUPER",
       "price": 45900,
@@ -799,7 +799,7 @@
       "retp": 12.5,
       "aov": 38222,
       "offer": "GGM-02-1-2",
-      "stock": 88,
+      "stock": 87,
       "pidx": 0.79,
       "pcol": "SUPER",
       "price": 43900,

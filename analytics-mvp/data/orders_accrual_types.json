@@ -10,8 +10,8 @@
   "type_id": 32,
   "name": "Logistic",
   "bucket": "delivery",
-  "sum": -3118808,
-  "n": 1914
+  "sum": -3119597,
+  "n": 1915
  },
  {
   "type_id": 3,
@@ -45,8 +45,8 @@
   "type_id": 59,
   "name": "ReturnFlowLogistic",
   "bucket": "delivery",
-  "sum": -339933,
-  "n": 241
+  "sum": -340600,
+  "n": 242
  },
  {
   "type_id": 74,
@@ -80,15 +80,15 @@
   "type_id": 93,
   "name": "DefectFineErrors",
   "bucket": "other",
-  "sum": -89484,
-  "n": 38
+  "sum": -90049,
+  "n": 40
  },
  {
   "type_id": 101,
   "name": "OversizedExtraHandling",
   "bucket": "other",
-  "sum": -76160,
-  "n": 274
+  "sum": -76440,
+  "n": 275
  },
  {
   "type_id": 68,
@@ -108,15 +108,15 @@
   "type_id": 16,
   "name": "Drop-Off",
   "bucket": "delivery",
-  "sum": -23090,
-  "n": 1556
+  "sum": -23100,
+  "n": 1557
  },
  {
   "type_id": 29,
   "name": "LastMileCourier",
   "bucket": "delivery",
-  "sum": -8762,
-  "n": 972
+  "sum": -8774,
+  "n": 973
  },
  {
   "type_id": 14,
@@ -157,8 +157,8 @@
   "type_id": 45,
   "name": "PickUpPointReturnAcceptance",
   "bucket": "delivery",
-  "sum": -1470,
-  "n": 98
+  "sum": -1485,
+  "n": 99
  },
  {
   "type_id": 143,
@@ -185,7 +185,7 @@
   "type_id": 62,
   "name": "RfbsClientDeliveryCharge",
   "bucket": "buyerDelivery",
-  "sum": 3020604,
-  "n": 749
+  "sum": 3080001,
+  "n": 762
  }
 ]

@@ -164,7 +164,7 @@ async function keyso() {
   for (const base of ["msk", "gru"]) {
     await step("ks_dashboard_" + base, () => kget(`${K}/report/simple/domain_dashboard?domain=${DOM}&base=${base}`, H));
     const c = await step("ks_competitors_" + base, () => kget(`${K}/report/simple/organic/concurents?domain=${DOM}&base=${base}&top=10`, H));
-    if (base === "msk" && c) comp = ((c.data || c.items || (Array.isArray(c) ? c : [])) || []).map((x) => x.name || x.domain).filter(Boolean).slice(0, 5);
+    comp = ["pomnivsegda.ru", "danila-master.ru", "pqd.ru", "dymovskiy.ru", "postament.ru"]; // тематические, без маркетплейсов (тариф не строит отчёт по гигантам)
   }
   for (const base of ["msk", "gru"]) {
     await step("ks_group_" + base, async () => {

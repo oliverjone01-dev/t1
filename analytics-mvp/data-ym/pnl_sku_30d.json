@@ -422,8 +422,8 @@
     },
     "GGM-16-2-2": {
       "accruals": 91536,
-      "commission": 0,
-      "amount": 59806,
+      "commission": -224,
+      "amount": 55990,
       "ops": 2
     },
     "GGT-03-2-2-E-14080": {

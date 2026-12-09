@@ -3,8 +3,8 @@
   "type_id": 69,
   "name": "SaleCommission",
   "bucket": "commission",
-  "sum": -100034958,
-  "n": 3926
+  "sum": -100164072,
+  "n": 3929
  },
  {
   "type_id": 32,
@@ -38,8 +38,8 @@
   "type_id": 95,
   "name": "CustomerReviews",
   "bucket": "other",
-  "sum": -582700,
-  "n": 2263
+  "sum": -585976,
+  "n": 2266
  },
  {
   "type_id": 59,
@@ -80,8 +80,8 @@
   "type_id": 93,
   "name": "DefectFineErrors",
   "bucket": "other",
-  "sum": -90049,
-  "n": 40
+  "sum": -90238,
+  "n": 41
  },
  {
   "type_id": 101,
@@ -94,8 +94,8 @@
   "type_id": 68,
   "name": "RfbsServiceFee",
   "bucket": "other",
-  "sum": -38740,
-  "n": 1937
+  "sum": -38800,
+  "n": 1940
  },
  {
   "type_id": 10,
@@ -185,7 +185,7 @@
   "type_id": 62,
   "name": "RfbsClientDeliveryCharge",
   "bucket": "buyerDelivery",
-  "sum": 3080001,
-  "n": 762
+  "sum": 3116947,
+  "n": 772
  }
 ]

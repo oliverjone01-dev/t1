@@ -1,0 +1,57 @@
+name: GM SEO fresh snapshot (аудит ТЗ переезда)
+
+# Разовый срез Метрика + Вебмастер + Директ + Keys.so по glass-memory.ru.
+# Репозиторий публичный: результат шифруется открытым ключом gm-seo-fresh/pub.pem
+# (закрытый ключ только у владельца локально), в логи данные не печатаются.
+
+on:
+  push:
+    branches: ["claude/gm-seo-fresh-*"]
+    paths: ["gm-seo-fresh/collect.mjs", "gm-seo-fresh/run.txt", ".github/workflows/gm-seo-fresh.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gm-seo-fresh
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Сбор
+        env:
+          YM_TOKEN: ${{ secrets.YM_TOKEN }}
+          YANDEX_METRIKA_TOKEN: ${{ secrets.YANDEX_METRIKA_TOKEN }}
+          YANDEX_OAUTH_TOKEN: ${{ secrets.YANDEX_OAUTH_TOKEN }}
+          YD_TOKEN: ${{ secrets.YD_TOKEN }}
+          YD_LOGIN: ${{ secrets.YD_LOGIN }}
+          YANDEX_DIRECT_TOKEN: ${{ secrets.YANDEX_DIRECT_TOKEN }}
+          YANDEX_DIRECT_LOGIN: ${{ secrets.YANDEX_DIRECT_LOGIN }}
+          KEYSO_TOKEN: ${{ secrets.KEYSO_TOKEN }}
+          KEYSSO_API_KEY: ${{ secrets.KEYSSO_API_KEY }}
+        run: node gm-seo-fresh/collect.mjs "$RUNNER_TEMP/out_raw"
+      - name: Шифрование и коммит
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          tar czf out.tgz out_raw
+          openssl rand -hex 32 > k.txt
+          openssl enc -aes-256-cbc -pbkdf2 -salt -in out.tgz -out out.tgz.enc -pass file:k.txt
+          openssl pkeyutl -encrypt -pubin -inkey "$GITHUB_WORKSPACE/gm-seo-fresh/pub.pem" -pkeyopt rsa_padding_mode:oaep -in k.txt -out k.enc
+          shred -u k.txt out.tgz; rm -rf out_raw
+          cd "$GITHUB_WORKSPACE"
+          mkdir -p gm-seo-fresh/out
+          cp "$RUNNER_TEMP/out.tgz.enc" "$RUNNER_TEMP/k.enc" gm-seo-fresh/out/
+          mv status_public.json gm-seo-fresh/out/status_public.json
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add gm-seo-fresh/out
+          git commit -m "data(gm-seo): зашифрованный срез для аудита ТЗ"
+          for i in 1 2 3 4; do git push && break || sleep $((2**i)); done

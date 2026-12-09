@@ -10,7 +10,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 from capture import merge_capture
 from catalog_capture import merge_catalogs
-from competitor_units import repair_december_units
+from competitor_units import repair_december_units, is_december
 
 
 def accept(previous, incoming, now=None, backfill_since=None):
@@ -49,6 +49,8 @@ def accept(previous, incoming, now=None, backfill_since=None):
     if 'competitors' in incoming:
         new = incoming['competitors']; old_comp = previous.get('competitors')
         if new != old_comp:
+            if any(is_december(e.get('headers', [])) for e in new.get('exports', [])) and new.get('units') != 'percentage-points-v1':
+                raise ValueError('December competitor percentage-point provenance required')
             stamp = dt.datetime.fromisoformat(new['captured_at'].replace('Z', '+00:00'))
             if stamp > now+dt.timedelta(minutes=5) or (not backfill_since and now-stamp > dt.timedelta(hours=36)):
                 raise ValueError('Competitor collection outside freshness window')

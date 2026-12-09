@@ -41,3 +41,12 @@ class CompetitorUnitsTests(unittest.TestCase):
             self.assertFalse(repair_december_units(old,bad))
         with self.assertRaisesRegex(ValueError,'roll back'):
             accept({'snapshots':[],'competitors':new},{'snapshots':[],'competitors':self.corrected(new)},NOW)
+
+    def test_fresh_timestamp_cannot_remove_or_omit_unit_provenance(self):
+        old=self.fixture();marked=self.corrected(old)
+        for previous in [old,marked]:
+            bad=copy.deepcopy(old);bad['captured_at']='2026-11-09T10:00:00Z'
+            with self.assertRaisesRegex(ValueError,'provenance'):
+                accept({'snapshots':[],'competitors':previous},{'snapshots':[],'competitors':bad},NOW)
+        unchanged,_=accept({'snapshots':[],'competitors':old},{'snapshots':[],'competitors':old},NOW)
+        self.assertEqual(unchanged['competitors'],old)

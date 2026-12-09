@@ -70,3 +70,11 @@ the native total. Competitors accept exact historical 32/35-column and December
 visible, and comparison readers resolve metrics by header. The November Tests
 price table verifies its dated November observation; the catalog verifies the
 latest realization price. Native files and personal order fields stay private.
+
+December competitor conversions, discount, promotion share and locality use
+source fractions and are normalized to percentage points. Buyout and DRR already
+use percentage points and are retained. Historical 32/35-column formats retain
+their existing units. `competitors.units=percentage-points-v1` records the new
+basis. A one-time exact repair may normalize an unmarked December observation
+with identical timestamps, hashes, identities and all other cells. Marked data
+cannot be normalized again or changed under that same-observation exception.

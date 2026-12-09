@@ -2,7 +2,7 @@ import {describe,it,expect} from 'vitest';
 import {mkdtempSync,writeFileSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {numericFields,textFields,competitorHeaders,competitorHeadersNovember,validateSupplements,catalogGaps,supplements} from './cabinet-supplements.js';
+import {numericFields,textFields,competitorHeaders,competitorHeadersNovember,competitorHeadersDecember,validateSupplements,catalogGaps,supplements} from './cabinet-supplements.js';
 import {currentCompetitorPage} from './cabinet-data-page.js';
 import {JSDOM} from 'jsdom';
 import {readGapDaily,readGapMarked} from '../gap-daily.js';
@@ -23,7 +23,7 @@ describe('catalog and competitor completeness',()=>{
  }));
  it('rejects different competitor column orders and missing labels in every file',()=>{const c=competitors();validateSupplements({competitors:c});[c.exports[2]!.headers[1],c.exports[2]!.headers[2]]=[c.exports[2]!.headers[2]!,c.exports[2]!.headers[1]!];expect(()=>validateSupplements({competitors:c})).toThrow('columns');for(const e of c.exports)e.headers.pop();expect(()=>validateSupplements({competitors:c})).toThrow('columns')});
  it('accepts both complete known schemas without dropping the November columns',()=>{
-  for(const headers of [competitorHeaders,competitorHeadersNovember]){const c=competitors(headers),saved=structuredClone(c);validateSupplements({competitors:c});expect(c).toEqual(saved)}
+  for(const headers of [competitorHeaders,competitorHeadersNovember,competitorHeadersDecember]){const c=competitors(headers),saved=structuredClone(c);validateSupplements({competitors:c});expect(c).toEqual(saved)}
  });
  it.each(['extra','reorder','missing','mixed'])('rejects malformed extended schema: %s',kind=>{
   const c=competitors(competitorHeadersNovember);
@@ -51,4 +51,17 @@ describe('catalog and competitor completeness',()=>{
   dom.window.close();
  });
  it('never labels missing logistics or acquiring as complete tariffs',()=>withDir(d=>{const f:any=fixture();for(const k of ['logistics_fbo_min','logistics_fbo_max','logistics_fbs_min','logistics_fbs_max','acquiring'])f.catalogs[0].items[0][k]=null;writeFileSync(join(d,'cabinet_capture.json'),JSON.stringify({version:1,company:'GENGLASS',snapshots:[],...f}));const h=sourceHealth(d,new Date('2026-11-09T10:00:00Z'));expect(h.find(r=>r.source==='Комиссии каталога')?.status).toBe('ok');expect(h.find(r=>r.source==='Расчётная логистика каталога')?.status).toBe('error');expect(h.find(r=>r.source==='Эквайринг каталога')?.status).toBe('error')}));
+});
+
+it('December native order retains locality, promotion and moved review/rating fields',()=>{
+ const c:any=competitors(competitorHeadersDecember);
+ for(const e of c.exports){const row=e.rows[0];row[e.headers.indexOf('Доля локальных продаж')]=25;row[e.headers.indexOf('Продвижение')]='Оплата за клик';row[e.headers.indexOf('Отзывы')]=137;row[e.headers.indexOf('Рейтинг товара')]=4.9}
+ validateSupplements({competitors:c});
+ const d=new JSDOM(currentCompetitorPage(c),{runScripts:'dangerously'});
+ const population=d.window.document.querySelector<HTMLSelectElement>('#population')!;population.value='genglass-all';population.dispatchEvent(new d.window.Event('change'));
+ const cells=[...d.window.document.querySelectorAll('#rows tr:first-child td')].map(e=>e.textContent);
+ expect(cells[competitorHeadersDecember.indexOf('Доля локальных продаж')]).toBe('25');
+ expect(cells[competitorHeadersDecember.indexOf('Продвижение')]).toBe('Оплата за клик');
+ c.exports[0].rows[0][competitorHeadersDecember.indexOf('Отзывы')]=1.5;
+ expect(()=>validateSupplements({competitors:c})).toThrow('review count');d.window.close();
 });

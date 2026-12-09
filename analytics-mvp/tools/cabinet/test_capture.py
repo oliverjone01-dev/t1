@@ -34,6 +34,31 @@ class CaptureTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'Unexpected analytics schema at '+col):
                 analytics_records([{'sheet':'По товарам','rows':changed}])
 
+    def test_december_layout_reads_counts_not_neighboring_conversions(self):
+        labels={'G':'Схема работы','H':'SKU','I':'Артикул','J':'День',
+                'O':'Позиция в поиске\nи каталоге','P':'Показы всего',
+                'R':'Показы в поиске и\nкаталоге','V':'Посещения карточки товара',
+                'Z':'Добавления в\nкорзину всего','AB':'Заказано товаров'}
+        values={c:'0' for c in ['M','N','P','R','T','V','X','Z','AB','AC','AE','AF','AG']}
+        values.update({'G':'FBS','H':'123','I':'offer','J':'2026-10-29','O':'4',
+                       'P':'120','R':'70','V':'30','Z':'10','AB':'2','Q':'0.02','W':'0.3'})
+        rows=[{'row':1,'cells':{'A':{'value':'Период: 29.10.2026 – 29.10.2026'}}},
+              {'row':5,'cells':{'A':{'value':'Все товары'}}},
+              {'row':8,'cells':{'A':{'value':'Продавец: GENGLASS'}}},
+              {'row':10,'cells':{c:{'value':v} for c,v in labels.items() if c in 'GHIJ'}},
+              {'row':11,'cells':{c:{'value':labels.get(c,c)} for c in set(values)-set('GHIJ')}},
+              {'row':12,'cells':{}},
+              {'row':13,'cells':{c:{'value':v} for c,v in dict(values,A='Итого и среднее').items()}},
+              {'row':14,'cells':{c:{'value':v} for c,v in values.items()}}]
+        sheet=[{'sheet':'По товарам','rows':rows}]
+        with patch('capture.read_xlsx',return_value=sheet):
+            capture=make_capture('synthetic.xlsx',['123'],STAMP,'once',NOW)
+        self.assertEqual(capture['totals'],{'views':120,'search_views':70,'pdp_views':30,'cart':10,'ordered_units':2})
+        self.assertEqual(capture['items'][0]['search_position'],4)
+        changed=copy.deepcopy(sheet)
+        changed[0]['rows'][4]['cells']['V']['value']='Другая метрика'
+        with self.assertRaisesRegex(ValueError,'schema at V'):analytics_records(changed)
+
     def build(self,rows=None,meta=None,stamp=STAMP):
         with patch('capture.read_xlsx',return_value=[]),patch('capture.analytics_records',return_value=(rows or [record()],{},meta or checks())):
             return make_capture('unused.xlsx',['123','456'],stamp,'once',NOW)

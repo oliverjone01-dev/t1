@@ -40,7 +40,7 @@ def competitors(run):
                 for c in cols:
                     v=r.get(c)
                     # Percentages remain source percentage points, exactly as labelled.
-                    row.append(float(v) if v is not None and c not in ['A','B','C','D','E','F','G','S','AF'] and re.fullmatch(r'-?\d+(?:\.\d+)?',v) else (v or None))
+                    row.append(float(v) if v is not None and headers[cols.index(c)+1] not in ['Название товара','Ссылка на товар','Продавец','Бренд','Категория 1 уровня','Категория 3 уровня','Признак товара','Схема работы','Продвижение','Дата создания карточки товара'] and re.fullmatch(r'-?\d+(?:\.\d+)?',v) else (v or None))
                 rows.append(row)
             exports.append({'kind':kind,'days':days,'headers':headers,'rows':rows,'sha256':digest})
     return {'captured_at':context['finished_at'],'source_updated_at':context['source_updated_at'], 'exports':exports,'watch':watch}

@@ -7,7 +7,7 @@ type Cabinet = {
  source_updated_at:string;
  captured_at:string;
  watch:Watch[];
- exports:{days:number;kind:string;rows:(string|number|null)[][]}[];
+ exports:{days:number;kind:string;headers?:string[];rows:(string|number|null)[][]}[];
 };
 
 const metrics = [
@@ -39,14 +39,17 @@ export function cabinetComparisonPage(c:Cabinet|null,targeted?:TargetedExports){
  }
  const pairs=[...groups.values()];
  const needed=new Set(pairs.flatMap(g=>[g.product.sku,...g.rivals.map(r=>r.sku)]));
- const columns=metrics.map(([header])=>competitorHeaders.indexOf(header!));
+ const aliases:Record<string,string>={'Заказано, штуки':'Заказано товаров','Заказано на сумму, ₽':'Заказано на сумму','Средняя цена, ₽':'Средняя цена','Просмотры карточки':'Посещения карточки товара','Конверсия из показа в заказ, %':'Конверсия из показа в заказ','Доля выкупа, %':'Доля выкупа','Доля рекламных расходов, %':'ДРР'};
  // A targeted report can fill gaps only within the same source snapshot and window.
  const extra=targeted?.source_updated_at===c.source_updated_at ? targeted.exports : [];
  const windows=Object.fromEntries([7,28].map(days=>{
   const rows=new Map<string,{name:string|null;seller:string|null;values:(number|null)[]}>();
   const exports=[...c.exports,...extra].filter(e=>e.days===days);
   for(const kind of ['genglass-all','tables','mirrors','targeted']){
-   for(const row of exports.find(e=>e.kind===kind)?.rows??[]){
+   const exported=exports.find(e=>e.kind===kind);
+   const headers=exported?.headers??competitorHeaders;
+   const columns=metrics.map(([name])=>{const i=headers.indexOf(name!);return i>=0?i:headers.indexOf(aliases[name!]??name!)});
+   for(const row of exported?.rows??[]){
     const sku=String(row[0]);
     if(!needed.has(sku)||rows.has(sku))continue;
     rows.set(sku,{name:typeof row[1]==='string'?row[1]:null,seller:typeof row[3]==='string'?row[3]:null,

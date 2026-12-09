@@ -24,8 +24,13 @@ if(data.catalogs.length){
  assert(readGapMarked(join(dir,'gap_daily.ndjson')).rows.every(r=>r.src!=='catalog_realization'));
  const testDom=page('katya-tests.html'),testDoc=testDom.window.document;
  const row=[...testDoc.querySelectorAll('.nd-price')].find(e=>e.textContent?.includes(selected.art!))?.closest('tr');
- assert(row,'Fresh realization price must remain in the existing November price table');
- assert.equal(number(row.querySelectorAll('td')[5]!.firstChild!.textContent!),selected.buyer);
+ assert(row,'Tracked product must remain in the existing November price table');
+ // The archived November table cannot be compared to the latest December price.
+ const november=catalogGaps(data.catalogs).filter(r=>r.art===selected.art&&r.date>='2026-11-01'&&r.date<='2026-11-30').sort((a,b)=>a.date.localeCompare(b.date)).at(-1);
+ if(november){
+  assert.equal(number(row.querySelectorAll('td')[5]!.firstChild!.textContent!),november.buyer);
+  assert(row.textContent?.includes(november.date.slice(8)+'.'+november.date.slice(5,7)), 'November observation date must be visible');
+ }
  assert(testDoc.body.textContent?.includes('Цена реализации'));
  assert(testDoc.body.textContent?.includes('Разрыв к цене реализации'));
  const definitions=JSON.parse(readFileSync('tools/tests/tests.json','utf8')).тесты_цены??[];

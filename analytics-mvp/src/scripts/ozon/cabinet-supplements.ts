@@ -15,6 +15,7 @@ export const competitorHeaders=["SKU", "Название товара", "Ссы�
 // comparison readers use those indexes, and archived 32-column XLSX stay valid.
 export const competitorHeadersNovember=[...competitorHeaders,
  'Конверсия из показа в карточку, %','Отзывы','Рейтинг'];
+export const competitorHeadersDecember=["SKU", "Название товара", "Ссылка на товар", "Продавец", "Бренд", "Категория 1 уровня", "Категория 3 уровня", "Признак товара", "Заказано на сумму", "Динамика", "Заказано товаров", "Средняя цена", "Самая низкая цена", "Доля выкупа", "Упущенные продажи", "Дней без остатков", "Доля локальных продаж", "Среднесуточные продажи, ₽", "Среднесуточные продажи, штуки", "Остаток на конец периода, штуки", "Схема работы", "Объем товара", "Показы всего", "Показы в поиске и каталоге", "Посещения карточки товара", "Конверсия из показа в карточку", "Конверсия из показа в заказ", "Конверсия из поиска и каталога в корзину", "Конверсия из карточки в корзину", "Скидка", "Доля суммы заказов по акциям", "Дней в акциях", "Продвижение", "Дней с продвижением", "ДРР", "Рейтинг товара", "Отзывы", "Дата создания карточки товара"];
 export function validateSupplements(raw:any){
  if(raw.catalogs!==undefined){
   if(!Array.isArray(raw.catalogs)||raw.catalogs.length>1500)throw Error('Catalog list');
@@ -42,7 +43,7 @@ export function validateSupplements(raw:any){
   const c=raw.competitors;keys(c,['captured_at','source_updated_at','exports','watch']);
   if(!stamp(c.captured_at)||!stamp(c.source_updated_at)||Date.parse(c.source_updated_at)>Date.parse(c.captured_at)||!Array.isArray(c.exports)||c.exports.length!==6)throw Error('Competitor provenance');
   const seen=new Set();
-  const schemas=[competitorHeaders,competitorHeadersNovember].map(h=>JSON.stringify(h));
+  const schemas=[competitorHeaders,competitorHeadersNovember,competitorHeadersDecember].map(h=>JSON.stringify(h));
   let batchHeaders:string|undefined;
   for(const e of c.exports){
    keys(e,['kind','days','headers','rows','sha256']);
@@ -57,8 +58,9 @@ export function validateSupplements(raw:any){
     if(!Array.isArray(row)||row.length!==e.headers.length||!/^\d+$/.test(row[0])||skus.has(row[0]))throw Error('Competitor duplicate/schema');
     skus.add(row[0]);
     for(const v of row)if(v!==null&&!(typeof v==='number'?Number.isFinite(v):safe(v)))throw Error('Competitor value');
-    if(e.headers.length===competitorHeadersNovember.length){
-     const [ctr,reviews,rating]=row.slice(competitorHeaders.length);
+    if(e.headers.length===competitorHeadersNovember.length||e.headers.length===competitorHeadersDecember.length){
+     const at=(name:string)=>row[e.headers.indexOf(name)];
+     const ctr=at(e.headers.length===competitorHeadersDecember.length?'Конверсия из показа в карточку':'Конверсия из показа в карточку, %'),reviews=at('Отзывы'),rating=at(e.headers.length===competitorHeadersDecember.length?'Рейтинг товара':'Рейтинг');
      for(const v of [ctr,reviews,rating])if(v!==null&&(typeof v!=='number'||!Number.isFinite(v)||v<0))throw Error('Competitor new metric');
      if(reviews!==null&&!Number.isSafeInteger(reviews))throw Error('Competitor review count');
      if(rating!==null&&rating>5)throw Error('Competitor rating');

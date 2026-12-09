@@ -42,7 +42,7 @@ export function validateSupplements(raw:any){
  if(raw.competitors!==undefined){
   const c=raw.competitors;keys(c,['captured_at','source_updated_at','exports','watch','units']);
   if(!stamp(c.captured_at)||!stamp(c.source_updated_at)||Date.parse(c.source_updated_at)>Date.parse(c.captured_at)||!Array.isArray(c.exports)||c.exports.length!==6)throw Error('Competitor provenance');
-  if(c.units!==undefined&&c.units!=='percentage-points-v1')throw Error('Competitor units');
+  if(c.units!==undefined&&!['percentage-points-v1','percentage-points-v2'].includes(c.units))throw Error('Competitor units');
   const seen=new Set();
   const schemas=[competitorHeaders,competitorHeadersNovember,competitorHeadersDecember].map(h=>JSON.stringify(h));
   let batchHeaders:string|undefined;

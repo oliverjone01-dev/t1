@@ -65,3 +65,15 @@ it('December native order retains locality, promotion and moved review/rating fi
  c.exports[0].rows[0][competitorHeadersDecember.indexOf('Отзывы')]=1.5;
  expect(()=>validateSupplements({competitors:c})).toThrow('review count');d.window.close();
 });
+
+it('accepts known v1/v2 provenance for legacy reading and rejects unknown unit versions',()=>{
+ for(const units of ['percentage-points-v1','percentage-points-v2']){const c:any=competitors(competitorHeadersDecember);c.units=units;validateSupplements({competitors:c})}
+ const c:any=competitors(competitorHeadersDecember);c.units='percentage-points-v3';expect(()=>validateSupplements({competitors:c})).toThrow('units');
+});
+it('renders signed Dynamics percentage points without clamping large growth',()=>{
+ const c:any=competitors(competitorHeadersDecember);c.units='percentage-points-v2';
+ for(const e of c.exports)e.rows[0][e.headers.indexOf('Динамика')]=e.days===7?-50:127.5;
+ validateSupplements({competitors:c});const dom=new JSDOM(currentCompetitorPage(c),{runScripts:'dangerously'}),d=dom.window.document;
+ const population=d.querySelector<HTMLSelectElement>('#population')!;population.value='genglass-all';population.dispatchEvent(new dom.window.Event('change'));
+ for(const [days,value] of [['7','-50'],['28','127,5']]){const select=d.querySelector<HTMLSelectElement>('#window')!;select.value=days!;select.dispatchEvent(new dom.window.Event('change'));expect(d.querySelectorAll('#rows tr:first-child td')[competitorHeadersDecember.indexOf('Динамика')]?.textContent).toBe(value)}dom.window.close();
+});

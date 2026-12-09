@@ -78,3 +78,18 @@ their existing units. `competitors.units=percentage-points-v1` records the new
 basis. A one-time exact repair may normalize an unmarked December observation
 with identical timestamps, hashes, identities and all other cells. Marked data
 cannot be normalized again or changed under that same-observation exception.
+
+December Dynamics uses a fraction with native format0% as well. V2 normalizes
+this signed change to percentage points; it can be negative or exceed100%.
+Legacy32/35-column Dynamics already uses percentage points. Raw imports now
+record percentage-points-v2. An exact V1-to-V2 repair changes only Dynamics and
+the marker, retaining observation timestamps, hashes, identities and all other
+cells. Changed December inputs require V2; unchanged V1 remains readable for
+migration. V2 cannot be normalized again. Source-unit evidence must enumerate
+ALL percent-formatted source columns, with the explicit buyout exception.
+The raw adapter inventories every used percent-formatted cell in the XLSX XML
+(including native0% Dynamics), then compares the full set of columns to the
+observed schema. December expects nine formatted percentage columns, with the
+explicit buyout exception; legacy exports expect General formats. Missing or
+new percentage columns fail before package generation. The check ignores the
+unreliable worksheet dimension, so A1:A1 cannot hide the source data.

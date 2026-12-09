@@ -1,0 +1,29 @@
+{
+ "date": "2026-12-09T10:36:41.291Z",
+ "status": {
+  "ks_dashboard_msk": {
+   "ok": true,
+   "rows": 0
+  },
+  "ks_competitors_msk": {
+   "ok": true,
+   "rows": 25
+  },
+  "ks_dashboard_gru": {
+   "ok": true,
+   "rows": 0
+  },
+  "ks_competitors_gru": {
+   "ok": true,
+   "rows": 25
+  },
+  "ks_group_msk": {
+   "ok": true,
+   "rows": 0
+  },
+  "ks_group_gru": {
+   "ok": true,
+   "rows": 0
+  }
+ }
+}

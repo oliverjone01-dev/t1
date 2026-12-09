@@ -60,3 +60,13 @@ Before publication the workflow runs `verify_supplements.ts` on staged pages:
 full latest catalog count, exact displayed prices, shared price history,
 competitor windows and missing watchlist coverage. Source health checks
 commissions, logistics and acquiring separately. Missing values never become zero.
+
+## December native layouts
+
+Daily reports accept historical position P and observed December position O.
+Consumed metric headers are checked before mapping; additive controls match
+the native total. Competitors accept exact historical 32/35-column and December
+37-column native schemas, plus derived SKU. Locality and promotion remain
+visible, and comparison readers resolve metrics by header. The November Tests
+price table verifies its dated November observation; the catalog verifies the
+latest realization price. Native files and personal order fields stay private.

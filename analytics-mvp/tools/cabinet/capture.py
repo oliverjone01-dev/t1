@@ -50,17 +50,18 @@ def make_capture(source, expected_skus, captured_at, phase, now=None):
     age = (today - dt.date.fromisoformat(day)).days
     if not 0 <= age <= 14:
         raise ValueError('Source day outside allowed lookback')
+    fields = checks.get('metric_columns', FIELDS)
     items = []
     for r in records:
         v = r['source_values']
         item = {'sku': r['sku'], 'scheme': r['scheme'] or None}
-        for field, col in FIELDS.items():
+        for field, col in fields.items():
             item[field] = number(v[col], integer=field != 'search_position')
         items.append(item)
     received = {r['sku'] for r in items}
     totals = {field: sum(r[field] for r in items) if all(r[field] is not None for r in items) else None
-              for field in FIELDS if field != 'search_position'}
-    for field, col in FIELDS.items():
+              for field in fields if field != 'search_position'}
+    for field, col in fields.items():
         if field != 'search_position' and Decimal(str(totals[field])) != Decimal(checks['internal_controls'][col]['reported']):
             raise ValueError('Snapshot/source total mismatch')
     return {'version': 1, 'company': 'GENGLASS', 'day': day,

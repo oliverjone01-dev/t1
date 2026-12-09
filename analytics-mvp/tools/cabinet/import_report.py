@@ -109,10 +109,20 @@ def analytics_records(sheets, expected_count=None):
     rows = {r['row']: r['cells'] for r in sheet['rows']}
     headers = {c: v['value'] for c, v in rows[10].items() if c <= 'J' and len(c) == 1}
     headers.update({c: v['value'] for c, v in rows[11].items() if v['value'] is not None})
-    for col, label in {'G': 'Схема работы', 'H': 'SKU', 'I': 'Артикул', 'J': 'День',
-                       'P': 'Позиция в поиске\nи каталоге', 'Q': 'Показы всего',
-                       'S': 'Показы в поиске и\nкаталоге', 'W': 'Посещения карточки товара',
-                       'AA': 'Добавления в\nкорзину всего', 'AC': 'Заказано товаров'}.items():
+    # Two observed native layouts: December removed the column before position.
+    december = headers.get('O') == 'Позиция в поиске\nи каталоге'
+    fields = {'views': 'P' if december else 'Q',
+              'search_views': 'R' if december else 'S',
+              'pdp_views': 'V' if december else 'W',
+              'cart': 'Z' if december else 'AA',
+              'ordered_units': 'AB' if december else 'AC',
+              'search_position': 'O' if december else 'P'}
+    labels = {'views': 'Показы всего', 'search_views': 'Показы в поиске и\nкаталоге',
+              'pdp_views': 'Посещения карточки товара', 'cart': 'Добавления в\nкорзину всего',
+              'ordered_units': 'Заказано товаров', 'search_position': 'Позиция в поиске\nи каталоге'}
+    required = {'G': 'Схема работы', 'H': 'SKU', 'I': 'Артикул', 'J': 'День',
+                **{fields[k]: v for k, v in labels.items()}}
+    for col, label in required.items():
         if headers.get(col) != label:
             raise ValueError('Unexpected analytics schema at ' + col)
     period = rows[1]['A']['value']
@@ -145,7 +155,8 @@ def analytics_records(sheets, expected_count=None):
     if expected_count is not None and len(records) != expected_count:
         raise ValueError('Analytics coverage mismatch')
     controls = {}
-    for c in ['M', 'N', 'Q', 'S', 'U', 'W', 'Y', 'AA', 'AC', 'AD', 'AF', 'AG', 'AH']:
+    control_cols = ['M', 'N', 'P', 'R', 'T', 'V', 'X', 'Z', 'AB', 'AC', 'AE', 'AF', 'AG'] if december else ['M', 'N', 'Q', 'S', 'U', 'W', 'Y', 'AA', 'AC', 'AD', 'AF', 'AG', 'AH']
+    for c in control_cols:
         actual = sum(Decimal(r['source_values'][c]) for r in records)
         reported = Decimal(totals[0][c])
         controls[c] = {'label': headers[c], 'reported': str(reported), 'detail_sum': str(actual),
@@ -154,7 +165,7 @@ def analytics_records(sheets, expected_count=None):
             raise ValueError('Analytics additive count mismatch in ' + c)
     checks = {'rows': len(records), 'unique_sku': len({r['sku'] for r in records}),
               'period_from': start, 'period_to': end, 'expected_count': expected_count,
-              'coverage': 'unverified_against_catalog',
+              'coverage': 'unverified_against_catalog', 'metric_columns': fields,
               'source_company': rows[8]['A']['value'],
               'source_scope': rows[5]['A']['value'], 'internal_controls': controls,
               'dashboard_update': 'not_performed'}

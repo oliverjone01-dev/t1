@@ -130,3 +130,4 @@
 {"ai_answers": 99, "date": "2026-11-30", "project": "gg", "source": "keys.so", "top1": 35, "top10": 542, "top3": 117, "top50": 2600, "visibility": 37}
 {"ai_answers": 12, "date": "2026-11-30", "project": "gm", "source": "keys.so", "top1": 7, "top10": 60, "top3": 15, "top50": 606, "visibility": 2}
 {"ai_answers": 14, "date": "2026-12-01", "project": "gm", "source": "keys.so", "top1": 6, "top10": 57, "top3": 15, "top50": 610, "visibility": 2}
+{"ai_answers": 24, "date": "2026-12-09", "project": "gm", "source": "keys.so", "top1": 5, "top10": 62, "top3": 16, "top50": 616, "visibility": 2}

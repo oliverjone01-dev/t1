@@ -13,6 +13,7 @@ import re
 from catalog_capture import catalog_capture, merge_catalogs
 from capture import atomic_json
 from import_report import read_xlsx
+from competitor_units import DECEMBER_PERCENT_FIELDS, is_december, percentage_points
 
 
 def competitors(run):
@@ -39,11 +40,22 @@ def competitors(run):
                 row=[match[1]]
                 for c in cols:
                     v=r.get(c)
-                    # Percentages remain source percentage points, exactly as labelled.
-                    row.append(float(v) if v is not None and headers[cols.index(c)+1] not in ['Название товара','Ссылка на товар','Продавец','Бренд','Категория 1 уровня','Категория 3 уровня','Признак товара','Схема работы','Продвижение','Дата создания карточки товара'] and re.fullmatch(r'-?\d+(?:\.\d+)?',v) else (v or None))
+                    label = headers[cols.index(c)+1]
+                    text_fields = ['Название товара','Ссылка на товар','Продавец','Бренд',
+                                   'Категория 1 уровня','Категория 3 уровня','Признак товара',
+                                   'Схема работы','Продвижение','Дата создания карточки товара']
+                    if v is not None and label not in text_fields and re.fullmatch(r'-?\d+(?:\.\d+)?', v):
+                        # December fractions have explicit source-specific labels.
+                        # Buyout share and DRR already contain percentage points.
+                        row.append(percentage_points(v) if is_december(headers) and label in DECEMBER_PERCENT_FIELDS else float(v))
+                    else:
+                        row.append(v or None)
                 rows.append(row)
             exports.append({'kind':kind,'days':days,'headers':headers,'rows':rows,'sha256':digest})
-    return {'captured_at':context['finished_at'],'source_updated_at':context['source_updated_at'], 'exports':exports,'watch':watch}
+    result = {'captured_at':context['finished_at'],'source_updated_at':context['source_updated_at'], 'exports':exports,'watch':watch}
+    if all(is_december(e['headers']) for e in exports):
+        result['units'] = 'percentage-points-v1'
+    return result
 
 
 def package(previous, runs, since, competitor_run, out):

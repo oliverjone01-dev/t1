@@ -40,8 +40,9 @@ export function validateSupplements(raw:any){
   }
  }
  if(raw.competitors!==undefined){
-  const c=raw.competitors;keys(c,['captured_at','source_updated_at','exports','watch']);
+  const c=raw.competitors;keys(c,['captured_at','source_updated_at','exports','watch','units']);
   if(!stamp(c.captured_at)||!stamp(c.source_updated_at)||Date.parse(c.source_updated_at)>Date.parse(c.captured_at)||!Array.isArray(c.exports)||c.exports.length!==6)throw Error('Competitor provenance');
+  if(c.units!==undefined&&c.units!=='percentage-points-v1')throw Error('Competitor units');
   const seen=new Set();
   const schemas=[competitorHeaders,competitorHeadersNovember,competitorHeadersDecember].map(h=>JSON.stringify(h));
   let batchHeaders:string|undefined;
@@ -53,6 +54,7 @@ export function validateSupplements(raw:any){
    if(!Array.isArray(e.headers)||new Set(e.headers).size!==e.headers.length||!schemas.includes(headerKey)||e.headers[0]!=='SKU'||e.headers.some((v:any)=>!safe(v))||!Array.isArray(e.rows)||!e.rows.length||e.rows.length>20000)throw Error('Competitor columns');
    if(batchHeaders!==undefined&&headerKey!==batchHeaders)throw Error('Competitor mixed columns');
    batchHeaders=headerKey;
+   if(c.units!==undefined&&headerKey!==JSON.stringify(competitorHeadersDecember))throw Error('Competitor units/schema');
    const skus=new Set();
    for(const row of e.rows){
     if(!Array.isArray(row)||row.length!==e.headers.length||!/^\d+$/.test(row[0])||skus.has(row[0]))throw Error('Competitor duplicate/schema');

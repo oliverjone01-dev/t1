@@ -22,6 +22,18 @@ async function get(url, headers, opts = {}) {
   }
   const e = new Error("HTTP retry-exhausted"); e.code = 599; throw e;
 }
+// keys.so: 202 = отчёт готовится, ждём до ~6 минут; 5xx/429 фиксируем настоящим кодом
+async function kget(url, headers, opts = {}) {
+  let last = 0, body = "";
+  for (let i = 0; i < 26; i++) {
+    const res = await fetch(url, Object.assign({ headers }, opts)); last = res.status; body = await res.text();
+    let j = null; try { j = JSON.parse(body); } catch {}
+    if (res.ok && !(j && j.code === 202)) return j ?? body;
+    if (res.ok || res.status === 429 || res.status >= 500) { await sleep(15000); continue; }
+    break;
+  }
+  const e = new Error("HTTP " + last); e.code = last; e.body = body.slice(0, 300); throw e;
+}
 async function step(name, fn) {
   try { const v = await fn(); save(name, v); const n = Array.isArray(v) ? v.length : (v && (v.data || v.queries || v.samples || v.hosts || v.text_indicator_to_statistics || []).length) || 0; status[name] = { ok: true, rows: n }; return v; }
   catch (e) { status[name] = { ok: false, code: e.code || 0, msg: String(e.message).slice(0, 60) }; save(name + ".err", { code: e.code || 0, body: e.body || String(e.message).slice(0, 300) }); return null; }
@@ -150,21 +162,20 @@ async function keyso() {
   const DOM = "glass-memory.ru";
   let comp = [];
   for (const base of ["msk", "gru"]) {
-    await step("ks_dashboard_" + base, () => get(`${K}/report/simple/domain_dashboard?domain=${DOM}&base=${base}`, H));
-    const c = await step("ks_competitors_" + base, () => get(`${K}/report/simple/organic/concurents?domain=${DOM}&base=${base}&top=10`, H));
+    await step("ks_dashboard_" + base, () => kget(`${K}/report/simple/domain_dashboard?domain=${DOM}&base=${base}`, H));
+    const c = await step("ks_competitors_" + base, () => kget(`${K}/report/simple/organic/concurents?domain=${DOM}&base=${base}&top=10`, H));
     if (base === "msk" && c) comp = ((c.data || c.items || (Array.isArray(c) ? c : [])) || []).map((x) => x.name || x.domain).filter(Boolean).slice(0, 5);
   }
   for (const base of ["msk", "gru"]) {
     await step("ks_group_" + base, async () => {
       const domains = [DOM, ...comp]; if (domains.length < 2) domains.push("yandex.ru");
-      const cr = await get(K + "/report/group", Object.assign({ "Content-Type": "application/json" }, H), { method: "POST", body: JSON.stringify({ base, top: 50, domains, name: `gmseo-${base}-${D2}` }) });
+      const cr = await kget(K + "/report/group", Object.assign({ "Content-Type": "application/json" }, H), { method: "POST", body: JSON.stringify({ base, top: 50, domains, name: `gmseo-${base}-${D2}` }) });
       const rid = cr.rid || cr.id; if (!rid) { const e = new Error("no rid"); e.code = 597; throw e; }
       const out = { rid, domains, keywords: [], sitepages: [] };
       for (const [key, path, pages, per] of [["keywords", "organic/keywords", 8, 100], ["sitepages", "organic/sitepages", 6, 50]]) {
         for (let pg = 1; pg <= pages; pg++) {
           let j = null;
-          for (let w = 0; w < 20; w++) { j = await get(`${K}/report/group/${path}/${rid}?page=${pg}&per_page=${per}`, H); if (!(j && j.code === 202)) break; await sleep(15000); }
-          if (!j || j.code === 202) break;
+          j = await kget(`${K}/report/group/${path}/${rid}?page=${pg}&per_page=${per}`, H);
           const rows = j.data || j.items || []; out[key].push(...rows); if (pg === 1) out[key + "_meta"] = Object.assign({}, j, { data: undefined, items: undefined });
           if (rows.length < per) break; await sleep(400);
         }
@@ -174,7 +185,9 @@ async function keyso() {
   }
 }
 
+const ONLY = (E.ONLY || "").split(",").filter(Boolean);
 for (const [n, f] of [["metrika", metrika], ["webmaster", webmaster], ["direct", direct], ["keyso", keyso]]) {
+  if (ONLY.length && !ONLY.includes(n)) continue;
   try { await f(); } catch (e) { status[n + "_fatal"] = { ok: false, msg: String(e.message).slice(0, 60) }; }
 }
 save("_status", { date: new Date().toISOString(), range_end: D2, status });

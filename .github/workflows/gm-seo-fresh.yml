@@ -27,6 +27,7 @@ jobs:
           node-version: "22"
       - name: Сбор
         env:
+          ONLY: "keyso"
           YM_TOKEN: ${{ secrets.YM_TOKEN }}
           YANDEX_METRIKA_TOKEN: ${{ secrets.YANDEX_METRIKA_TOKEN }}
           YANDEX_OAUTH_TOKEN: ${{ secrets.YANDEX_OAUTH_TOKEN }}
@@ -47,11 +48,11 @@ jobs:
           openssl pkeyutl -encrypt -pubin -inkey "$GITHUB_WORKSPACE/gm-seo-fresh/pub.pem" -pkeyopt rsa_padding_mode:oaep -in k.txt -out k.enc
           shred -u k.txt out.tgz; rm -rf out_raw
           cd "$GITHUB_WORKSPACE"
-          mkdir -p gm-seo-fresh/out
-          cp "$RUNNER_TEMP/out.tgz.enc" "$RUNNER_TEMP/k.enc" gm-seo-fresh/out/
-          mv status_public.json gm-seo-fresh/out/status_public.json
+          mkdir -p gm-seo-fresh/out2
+          cp "$RUNNER_TEMP/out.tgz.enc" "$RUNNER_TEMP/k.enc" gm-seo-fresh/out2/
+          mv status_public.json gm-seo-fresh/out2/status_public.json
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add gm-seo-fresh/out
+          git add gm-seo-fresh/out2
           git commit -m "data(gm-seo): зашифрованный срез для аудита ТЗ"
           for i in 1 2 3 4; do git push && break || sleep $((2**i)); done

@@ -1,29 +1,29 @@
 {
- "dateFrom": "2026-11-08",
- "dateTo": "2026-12-07",
- "generated_at": "2026-12-08T18:32:40.545Z",
+ "dateFrom": "2026-11-09",
+ "dateTo": "2026-12-08",
+ "generated_at": "2026-12-09T21:06:13.534Z",
  "counter": 104369223,
  "goals": {
   "leads": 487033158,
   "contacts": 477925360
  },
  "totals": {
-  "direct_clicks_30d": 2988,
-  "ad_visits_30d": 7865,
-  "yd_visits_30d": 6078,
-  "ad_leads_30d": 121
+  "direct_clicks_30d": 2900,
+  "ad_visits_30d": 7778,
+  "yd_visits_30d": 5982,
+  "ad_leads_30d": 130
  },
  "by_engine": [
   {
    "engine": "Yandex: Direct",
-   "visits": 5942,
-   "users": 5122,
-   "leads": 115,
-   "contacts": 103
+   "visits": 5846,
+   "users": 5033,
+   "leads": 124,
+   "contacts": 114
   },
   {
    "engine": "Other ad: identified by tags",
-   "visits": 1780,
+   "visits": 1789,
    "users": 677,
    "leads": 3,
    "contacts": 2
@@ -46,61 +46,61 @@
  "by_utm": [
   {
    "utm": "peregorodki",
-   "visits": 3654,
-   "leads": 67,
-   "contacts": 59
+   "visits": 3637,
+   "leads": 71,
+   "contacts": 64
   },
   {
    "utm": "genglass",
-   "visits": 1748,
+   "visits": 1755,
    "leads": 3,
    "contacts": 2
   },
   {
    "utm": "peregorodki_714445486",
-   "visits": 1050,
+   "visits": 987,
    "leads": 5,
    "contacts": 5
   },
   {
    "utm": "peregorodki_713589837",
-   "visits": 444,
-   "leads": 25,
-   "contacts": 22
+   "visits": 422,
+   "leads": 27,
+   "contacts": 24
   },
   {
    "utm": "peregorodki_712877525",
-   "visits": 307,
-   "leads": 9,
-   "contacts": 8
+   "visits": 312,
+   "leads": 10,
+   "contacts": 10
   },
   {
    "utm": "peregorodki_712877517",
-   "visits": 188,
-   "leads": 6,
-   "contacts": 5
+   "visits": 193,
+   "leads": 7,
+   "contacts": 6
   },
   {
    "utm": "peregorodki_712877513",
-   "visits": 158,
+   "visits": 161,
    "leads": 3,
    "contacts": 2
   },
   {
    "utm": "peregorodki_713496953",
-   "visits": 154,
-   "leads": 2,
-   "contacts": 3
+   "visits": 152,
+   "leads": 3,
+   "contacts": 4
   },
   {
    "utm": "organization",
-   "visits": 61,
+   "visits": 62,
    "leads": 3,
    "contacts": 4
   },
   {
    "utm": "Присмотрели?_Теперь — до 50% выгоднее.",
-   "visits": 37,
+   "visits": 40,
    "leads": 0,
    "contacts": 0
   },
@@ -351,6 +351,12 @@
    "contacts": 0
   },
   {
+   "utm": "statya",
+   "visits": 1,
+   "leads": 0,
+   "contacts": 0
+  },
+  {
    "utm": "stol",
    "visits": 1,
    "leads": 0,
@@ -366,57 +372,57 @@
  "by_source": [
   {
    "source": "Ad traffic",
-   "visits": 7865,
-   "users": 5887,
-   "bounce": 19.19898284,
-   "leads": 121,
-   "contacts": 107
+   "visits": 7778,
+   "users": 5796,
+   "bounce": 18.87374646,
+   "leads": 130,
+   "contacts": 118
   },
   {
    "source": "Link traffic",
-   "visits": 4981,
-   "users": 4828,
-   "bounce": 0.6022887,
-   "leads": 21,
+   "visits": 5053,
+   "users": 4873,
+   "bounce": 0.61349693,
+   "leads": 22,
    "contacts": 21
   },
   {
    "source": "Search engine traffic",
-   "visits": 3945,
-   "users": 2906,
-   "bounce": 18.20025349,
-   "leads": 157,
-   "contacts": 128
+   "visits": 3950,
+   "users": 2894,
+   "bounce": 18.55696203,
+   "leads": 159,
+   "contacts": 131
   },
   {
    "source": "Direct traffic",
-   "visits": 3017,
-   "users": 2581,
-   "bounce": 50.1823003,
-   "leads": 66,
-   "contacts": 49
+   "visits": 3005,
+   "users": 2563,
+   "bounce": 49.91680532,
+   "leads": 67,
+   "contacts": 51
   },
   {
    "source": "Internal traffic",
-   "visits": 589,
+   "visits": 597,
    "users": 288,
-   "bounce": 16.97792869,
+   "bounce": 17.08542714,
    "leads": 12,
    "contacts": 11
   },
   {
    "source": "Messenger traffic",
-   "visits": 40,
-   "users": 2,
-   "bounce": 2.5,
+   "visits": 41,
+   "users": 3,
+   "bounce": 2.43902439,
    "leads": 0,
    "contacts": 0
   },
   {
    "source": "Mailing traffic",
-   "visits": 37,
-   "users": 33,
-   "bounce": 10.81081081,
+   "visits": 40,
+   "users": 35,
+   "bounce": 10,
    "leads": 0,
    "contacts": 0
   },
@@ -438,8 +444,8 @@
   },
   {
    "source": "Recommendation system traffic",
-   "visits": 6,
-   "users": 6,
+   "visits": 7,
+   "users": 7,
    "bounce": 0,
    "leads": 0,
    "contacts": 0

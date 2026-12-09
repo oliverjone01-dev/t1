@@ -1,0 +1,127 @@
+{
+ "date": "2026-12-09T10:01:52.618Z",
+ "status": {
+  "metrika_token": {
+   "ok": true,
+   "which": "YM_TOKEN"
+  },
+  "ym_counter": {
+   "ok": true,
+   "rows": 0
+  },
+  "ym_goals": {
+   "ok": true,
+   "rows": 0
+  },
+  "ym_sources_monthly": {
+   "ok": true,
+   "rows": 7
+  },
+  "ym_engines_monthly": {
+   "ok": true,
+   "rows": 7
+  },
+  "ym_organic_weekly": {
+   "ok": true,
+   "rows": 6
+  },
+  "ym_landing_org_90d": {
+   "ok": true,
+   "rows": 2320
+  },
+  "ym_landing_org_365d": {
+   "ok": true,
+   "rows": 5000
+  },
+  "ym_landing_all_365d": {
+   "ok": true,
+   "rows": 5000
+  },
+  "ym_domain_org_365d": {
+   "ok": true,
+   "rows": 731
+  },
+  "ym_phrases_365d": {
+   "ok": true,
+   "rows": 2000
+  },
+  "ym_device_org_90d": {
+   "ok": true,
+   "rows": 4
+  },
+  "ym_source_detail_365d": {
+   "ok": true,
+   "rows": 138
+  },
+  "ym_referers_365d": {
+   "ok": true,
+   "rows": 110
+  },
+  "ym_region_org_365d": {
+   "ok": true,
+   "rows": 200
+  },
+  "ym_pageviews_365d": {
+   "ok": true,
+   "rows": 5000
+  },
+  "ym_goals_by_source_365d": {
+   "ok": true,
+   "rows": 11
+  },
+  "ym_goals_by_landing_org_365d": {
+   "ok": true,
+   "rows": 2000
+  },
+  "ym_goals_by_domain_365d": {
+   "ok": true,
+   "rows": 322
+  },
+  "wm_token_YM_TOKEN": {
+   "ok": false,
+   "code": 403
+  },
+  "wm_token_YD_TOKEN": {
+   "ok": false,
+   "code": 403
+  },
+  "yd_YD_campaigns": {
+   "ok": true,
+   "rows": 35
+  },
+  "yd_YD_campaign_perf_90d": {
+   "ok": true,
+   "rows": 25
+  },
+  "yd_YD_search_queries_90d": {
+   "ok": true,
+   "rows": 13049
+  },
+  "ks_dashboard_msk": {
+   "ok": true,
+   "rows": 0
+  },
+  "ks_competitors_msk": {
+   "ok": true,
+   "rows": 0
+  },
+  "ks_dashboard_gru": {
+   "ok": true,
+   "rows": 0
+  },
+  "ks_competitors_gru": {
+   "ok": true,
+   "rows": 0
+  },
+  "ks_group_msk": {
+   "ok": false,
+   "code": 599,
+   "msg": "HTTP retry-exhausted"
+  },
+  "ks_group_gru": {
+   "ok": false,
+   "code": 599,
+   "msg": "HTTP retry-exhausted"
+  }
+ }
+}

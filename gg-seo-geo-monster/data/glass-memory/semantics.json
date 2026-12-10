@@ -1,804 +1,804 @@
 {
- "measured": "2026-12-09",
+ "measured": "2026-12-10",
  "phrases": [
   {
-   "phrase": "золотое зеркало",
+   "phrase": "илики",
    "pos": null,
-   "freq": 7410,
+   "freq": 2642,
    "url": "",
-   "cluster": "золотое",
+   "cluster": "илики",
    "intent": "commercial"
   },
   {
-   "phrase": "полки из стекла",
+   "phrase": "профиль для зеркала алюминиевый",
    "pos": null,
-   "freq": 4919,
+   "freq": 740,
    "url": "",
-   "cluster": "полки",
+   "cluster": "профиль",
    "intent": "commercial"
   },
   {
-   "phrase": "какой гранит лучше для памятника",
+   "phrase": "зеркала оптом",
    "pos": null,
-   "freq": 582,
-   "url": "",
-   "cluster": "какой",
-   "intent": "informational"
-  },
-  {
-   "phrase": "еврейское кладбище спб",
-   "pos": null,
-   "freq": 305,
-   "url": "",
-   "cluster": "еврейское",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "сколько весит памятник из гранита",
-   "pos": null,
-   "freq": 212,
-   "url": "",
-   "cluster": "сколько",
-   "intent": "informational"
-  },
-  {
-   "phrase": "как правильно установить швеллер",
-   "pos": null,
-   "freq": 159,
-   "url": "",
-   "cluster": "правильно",
-   "intent": "informational"
-  },
-  {
-   "phrase": "сколько стоит установить памятник на могилу",
-   "pos": null,
-   "freq": 130,
-   "url": "",
-   "cluster": "сколько",
-   "intent": "informational"
-  },
-  {
-   "phrase": "оформление могилы на кладбище своими руками",
-   "pos": null,
-   "freq": 43,
-   "url": "",
-   "cluster": "оформление",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "серафимовское кладбище",
-   "pos": null,
-   "freq": 5612,
-   "url": "",
-   "cluster": "серафимовское",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "могила жанны фриске фото сегодня",
-   "pos": null,
-   "freq": 30,
-   "url": "",
-   "cluster": "могила",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "муринское кладбище как доехать",
-   "pos": null,
-   "freq": 31,
-   "url": "",
-   "cluster": "муринское",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "шуваловское кладбище",
-   "pos": null,
-   "freq": 655,
-   "url": "",
-   "cluster": "шуваловское",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "стеклянная полка на заказ",
-   "pos": null,
-   "freq": 413,
-   "url": "",
-   "cluster": "стеклянная",
-   "intent": "transactional"
-  },
-  {
-   "phrase": "виды памятников на могилу",
-   "pos": null,
-   "freq": 2541,
-   "url": "",
-   "cluster": "виды",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "как выбрать памятник на могилу",
-   "pos": null,
-   "freq": 135,
-   "url": "",
-   "cluster": "выбрать",
-   "intent": "informational"
-  },
-  {
-   "phrase": "как установить памятник самостоятельно",
-   "pos": null,
-   "freq": 161,
-   "url": "",
-   "cluster": "установить",
-   "intent": "informational"
-  },
-  {
-   "phrase": "лучшие памятники на могилу",
-   "pos": null,
-   "freq": 1888,
-   "url": "",
-   "cluster": "лучшие",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "как установить памятник на кладбище самостоятельно",
-   "pos": null,
-   "freq": 52,
-   "url": "",
-   "cluster": "установить",
-   "intent": "informational"
-  },
-  {
-   "phrase": "габбро диабаз свойства",
-   "pos": null,
-   "freq": 400,
-   "url": "",
-   "cluster": "габбро",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "как сделать памятник своими руками",
-   "pos": null,
-   "freq": 159,
-   "url": "",
-   "cluster": "сделать",
-   "intent": "informational"
-  },
-  {
-   "phrase": "могила жанны фриске фото",
-   "pos": null,
-   "freq": 87,
-   "url": "",
-   "cluster": "могила",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "когда ставят памятник на могилу",
-   "pos": null,
-   "freq": 924,
-   "url": "",
-   "cluster": "когда",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "могила фриске фото",
-   "pos": null,
-   "freq": 105,
-   "url": "",
-   "cluster": "могила",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "памятник на могилу",
-   "pos": null,
-   "freq": 151257,
-   "url": "",
-   "cluster": "памятник",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "керамическая печать на стекле",
-   "pos": null,
-   "freq": 62,
-   "url": "",
-   "cluster": "керамическая",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "кладбище порошкино",
-   "pos": null,
-   "freq": 216,
-   "url": "",
-   "cluster": "кладбище",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "что прочнее мрамор или гранит",
-   "pos": null,
-   "freq": 111,
-   "url": "",
-   "cluster": "прочнее",
-   "intent": "informational"
-  },
-  {
-   "phrase": "кладбище в комарово",
-   "pos": null,
-   "freq": 275,
-   "url": "",
-   "cluster": "кладбище",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "зеркала оптом от производителя",
-   "pos": null,
-   "freq": 30,
+   "freq": 616,
    "url": "",
    "cluster": "зеркала",
    "intent": "commercial"
   },
   {
-   "phrase": "обелиск фото",
+   "phrase": "как установить памятник на могилу самостоятельно",
    "pos": null,
-   "freq": 1360,
-   "url": "",
-   "cluster": "обелиск",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "кладбище ковалево",
-   "pos": null,
-   "freq": 448,
-   "url": "",
-   "cluster": "кладбище",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "мемориал значение слова",
-   "pos": null,
-   "freq": 34,
-   "url": "",
-   "cluster": "мемориал",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "памятник фриске",
-   "pos": null,
-   "freq": 367,
-   "url": "",
-   "cluster": "памятник",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "красненькое кладбище схема",
-   "pos": null,
-   "freq": 42,
-   "url": "",
-   "cluster": "красненькое",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "перегородка из металлопрофиля",
-   "pos": null,
-   "freq": 522,
-   "url": "",
-   "cluster": "перегородка",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "какие бывают памятники",
-   "pos": null,
-   "freq": 1492,
-   "url": "",
-   "cluster": "какие",
-   "intent": "informational"
-  },
-  {
-   "phrase": "памятники на могилу в спб недорого",
-   "pos": null,
-   "freq": 185,
-   "url": "",
-   "cluster": "памятники",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "поребрик из петербурга",
-   "pos": null,
-   "freq": 63,
-   "url": "",
-   "cluster": "поребрик",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "южное кладбище спб",
-   "pos": null,
-   "freq": 2361,
-   "url": "",
-   "cluster": "южное",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "серафимовское кладбище спб",
-   "pos": null,
-   "freq": 388,
-   "url": "",
-   "cluster": "серафимовское",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "мебель из профильной трубы",
-   "pos": null,
-   "freq": 1714,
-   "url": "",
-   "cluster": "мебель",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "волковское лютеранское кладбище",
-   "pos": null,
-   "freq": 410,
-   "url": "",
-   "cluster": "волковское",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "когда ставят ограду на могилу",
-   "pos": null,
-   "freq": 81,
-   "url": "",
-   "cluster": "когда",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "столешница из лиственницы",
-   "pos": null,
-   "freq": 1203,
-   "url": "",
-   "cluster": "столешница",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "колпинское кладбище",
-   "pos": null,
-   "freq": 796,
-   "url": "",
-   "cluster": "колпинское",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "фундамент под памятник на кладбище",
-   "pos": null,
-   "freq": 259,
-   "url": "",
-   "cluster": "фундамент",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "зеркало в стиле лофт",
-   "pos": null,
-   "freq": 400,
-   "url": "",
-   "cluster": "зеркало",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "ковалевское кладбище спб",
-   "pos": null,
-   "freq": 121,
-   "url": "",
-   "cluster": "ковалевское",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "сертоловское кладбище",
-   "pos": null,
-   "freq": 141,
-   "url": "",
-   "cluster": "сертоловское",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "кузьмоловское кладбище официальный сайт",
-   "pos": null,
-   "freq": 29,
-   "url": "",
-   "cluster": "кузьмоловское",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "технология укладки гранитной брусчатки",
-   "pos": null,
-   "freq": 42,
-   "url": "",
-   "cluster": "технология",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "муринское кладбище",
-   "pos": null,
-   "freq": 748,
-   "url": "",
-   "cluster": "муринское",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "южное кладбище спб адрес",
-   "pos": null,
-   "freq": 30,
-   "url": "",
-   "cluster": "южное",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "плитка на могилу",
-   "pos": null,
-   "freq": 8486,
-   "url": "",
-   "cluster": "плитка",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "блю перл гранит",
-   "pos": null,
-   "freq": 319,
-   "url": "",
-   "cluster": "перл",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "озерковское кладбище",
-   "pos": null,
-   "freq": 293,
-   "url": "",
-   "cluster": "озерковское",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "шокшинский кварцит",
-   "pos": null,
-   "freq": 409,
-   "url": "",
-   "cluster": "шокшинский",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "ковалевское кладбище санкт петербург",
-   "pos": null,
-   "freq": 648,
-   "url": "",
-   "cluster": "ковалевское",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "надгробные памятники спб",
-   "pos": null,
-   "freq": 45,
-   "url": "",
-   "cluster": "надгробные",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "масса гранита",
-   "pos": null,
-   "freq": 542,
-   "url": "",
-   "cluster": "масса",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "как делают памятники из гранита",
-   "pos": null,
-   "freq": 55,
-   "url": "",
-   "cluster": "делают",
-   "intent": "informational"
-  },
-  {
-   "phrase": "изготовление памятников своими руками",
-   "pos": null,
-   "freq": 16,
-   "url": "",
-   "cluster": "изготовление",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "как правильно поставить памятник на могилу",
-   "pos": null,
-   "freq": 25,
-   "url": "",
-   "cluster": "правильно",
-   "intent": "informational"
-  },
-  {
-   "phrase": "как поставить гранитный памятник",
-   "pos": null,
-   "freq": 35,
-   "url": "",
-   "cluster": "поставить",
-   "intent": "informational"
-  },
-  {
-   "phrase": "поребрик санкт петербург",
-   "pos": null,
-   "freq": 82,
-   "url": "",
-   "cluster": "поребрик",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "гравировка портрета на памятнике",
-   "pos": null,
-   "freq": 431,
-   "url": "",
-   "cluster": "гравировка",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "казанское кладбище пушкин адрес",
-   "pos": null,
-   "freq": 17,
-   "url": "",
-   "cluster": "казанское",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "как правильно установить памятник на кладбище",
-   "pos": null,
-   "freq": 58,
-   "url": "",
-   "cluster": "правильно",
-   "intent": "informational"
-  },
-  {
-   "phrase": "как установить гранитный памятник",
-   "pos": null,
-   "freq": 437,
+   "freq": 92,
    "url": "",
    "cluster": "установить",
    "intent": "informational"
   },
   {
-   "phrase": "краска для памятников",
+   "phrase": "сверло по мрамору",
    "pos": null,
-   "freq": 3176,
+   "freq": 406,
    "url": "",
-   "cluster": "краска",
+   "cluster": "сверло",
    "intent": "commercial"
   },
   {
-   "phrase": "крепление гранита к стене узлы",
+   "phrase": "кладбище памяти жертв 9 января",
    "pos": null,
-   "freq": 4,
-   "url": "",
-   "cluster": "крепление",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "надгробие своими руками",
-   "pos": null,
-   "freq": 234,
-   "url": "",
-   "cluster": "надгробие",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "сверление камня",
-   "pos": null,
-   "freq": 949,
-   "url": "",
-   "cluster": "сверление",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "чем отмыть мраморный памятник",
-   "pos": null,
-   "freq": 265,
-   "url": "",
-   "cluster": "отмыть",
-   "intent": "informational"
-  },
-  {
-   "phrase": "чем чистить мрамор",
-   "pos": null,
-   "freq": 288,
-   "url": "",
-   "cluster": "чистить",
-   "intent": "informational"
-  },
-  {
-   "phrase": "кладбище жертв 9 января адрес",
-   "pos": null,
-   "freq": 26,
+   "freq": 513,
    "url": "",
    "cluster": "кладбище",
    "intent": "commercial"
   },
   {
-   "phrase": "гранит питкяранта",
+   "phrase": "киновеевское кладбище",
    "pos": null,
-   "freq": 62,
+   "freq": 864,
+   "url": "",
+   "cluster": "киновеевское",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "смоленское кладбище часы работы",
+   "pos": null,
+   "freq": 472,
+   "url": "",
+   "cluster": "смоленское",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "гранит петрозаводск",
+   "pos": null,
+   "freq": 814,
    "url": "",
    "cluster": "гранит",
    "intent": "commercial"
   },
   {
-   "phrase": "как просверлить камень в домашних условиях",
+   "phrase": "ножки для табурета",
    "pos": null,
-   "freq": 53,
+   "freq": 1394,
    "url": "",
-   "cluster": "просверлить",
+   "cluster": "ножки",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "зеркало лофт",
+   "pos": null,
+   "freq": 1662,
+   "url": "",
+   "cluster": "зеркало",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "glass furniture",
+   "pos": null,
+   "freq": 64,
+   "url": "",
+   "cluster": "glass",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "как правильно установить памятник на могилу",
+   "pos": null,
+   "freq": 99,
+   "url": "",
+   "cluster": "правильно",
    "intent": "informational"
   },
   {
-   "phrase": "когда лучше устанавливать памятник на могилу",
+   "phrase": "кладбище мурино",
    "pos": null,
-   "freq": 92,
-   "url": "",
-   "cluster": "когда",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "надпись на памятнике родителям обоим",
-   "pos": null,
-   "freq": 27,
-   "url": "",
-   "cluster": "надпись",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "фото на памятник варианты",
-   "pos": null,
-   "freq": 612,
-   "url": "",
-   "cluster": "фото",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "удельный вес габбро диабаза",
-   "pos": null,
-   "freq": 7,
-   "url": "",
-   "cluster": "удельный",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "облицовка могилы гранитной плиткой",
-   "pos": null,
-   "freq": 52,
-   "url": "",
-   "cluster": "облицовка",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "стандартный памятник на могилу",
-   "pos": null,
-   "freq": 302,
-   "url": "",
-   "cluster": "стандартный",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "муринское кладбище адрес",
-   "pos": null,
-   "freq": 41,
-   "url": "",
-   "cluster": "муринское",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "декор из нержавеющей стали",
-   "pos": null,
-   "freq": 180,
-   "url": "",
-   "cluster": "декор",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "серафимовское кладбище как доехать",
-   "pos": null,
-   "freq": 97,
-   "url": "",
-   "cluster": "серафимовское",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "конструктор памятников онлайн",
-   "pos": null,
-   "freq": 269,
-   "url": "",
-   "cluster": "конструктор",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "репинское кладбище",
-   "pos": null,
-   "freq": 45,
-   "url": "",
-   "cluster": "репинское",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "павловск кладбище",
-   "pos": null,
-   "freq": 456,
-   "url": "",
-   "cluster": "павловск",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "как установить гранитный памятник своими руками",
-   "pos": null,
-   "freq": 75,
-   "url": "",
-   "cluster": "установить",
-   "intent": "informational"
-  },
-  {
-   "phrase": "через какое время ставят памятник на могилу",
-   "pos": null,
-   "freq": 269,
-   "url": "",
-   "cluster": "через",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "изготовление стеклянных полок на заказ в москве",
-   "pos": null,
-   "freq": 26,
-   "url": "",
-   "cluster": "изготовление",
-   "intent": "transactional"
-  },
-  {
-   "phrase": "кладбище арбузово",
-   "pos": null,
-   "freq": 171,
+   "freq": 257,
    "url": "",
    "cluster": "кладбище",
    "intent": "commercial"
   },
   {
-   "phrase": "как склеить мраморный памятник",
+   "phrase": "смоленское кладбище метро",
    "pos": null,
-   "freq": 18,
+   "freq": 1641,
    "url": "",
-   "cluster": "склеить",
+   "cluster": "смоленское",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "как сделать дырку в камне",
+   "pos": null,
+   "freq": 110,
+   "url": "",
+   "cluster": "сделать",
    "intent": "informational"
   },
   {
-   "phrase": "изготовление скульптур из мрамора",
+   "phrase": "мастерская по резке стекла",
    "pos": null,
-   "freq": 11,
+   "freq": 533,
    "url": "",
-   "cluster": "изготовление",
+   "cluster": "мастерская",
    "intent": "commercial"
   },
   {
-   "phrase": "через сколько ставят памятник на могилу",
+   "phrase": "комаровский некрополь",
    "pos": null,
-   "freq": 416,
+   "freq": 89,
    "url": "",
-   "cluster": "через",
+   "cluster": "комаровский",
    "intent": "commercial"
   },
   {
-   "phrase": "какой мрамор лучше для памятника",
+   "phrase": "кладбище памяти жертв 9 го января",
    "pos": null,
-   "freq": 130,
+   "freq": 323,
+   "url": "",
+   "cluster": "кладбище",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "что дороже гранит или мрамор",
+   "pos": null,
+   "freq": 917,
+   "url": "",
+   "cluster": "дороже",
+   "intent": "informational"
+  },
+  {
+   "phrase": "сертолово кладбище",
+   "pos": null,
+   "freq": 139,
+   "url": "",
+   "cluster": "сертолово",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "что такое брусчатка",
+   "pos": null,
+   "freq": 967,
+   "url": "",
+   "cluster": "такое",
+   "intent": "informational"
+  },
+  {
+   "phrase": "установка надгробий",
+   "pos": null,
+   "freq": 822,
+   "url": "",
+   "cluster": "установка",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "кладбище илики",
+   "pos": null,
+   "freq": 210,
+   "url": "",
+   "cluster": "кладбище",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "что крепче гранит или мрамор",
+   "pos": null,
+   "freq": 106,
+   "url": "",
+   "cluster": "крепче",
+   "intent": "informational"
+  },
+  {
+   "phrase": "лофт дизайн мебель",
+   "pos": null,
+   "freq": 687,
+   "url": "",
+   "cluster": "лофт",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "тротуарная плитка на могилу",
+   "pos": null,
+   "freq": 1320,
+   "url": "",
+   "cluster": "тротуарная",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "могила жанны фриске",
+   "pos": null,
+   "freq": 651,
+   "url": "",
+   "cluster": "могила",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "укладка тротуарной плитки на могиле",
+   "pos": null,
+   "freq": 278,
+   "url": "",
+   "cluster": "укладка",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "комаровское кладбище",
+   "pos": null,
+   "freq": 1123,
+   "url": "",
+   "cluster": "комаровское",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "пороховское кладбище спб",
+   "pos": null,
+   "freq": 53,
+   "url": "",
+   "cluster": "пороховское",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "как установить памятник на могилу",
+   "pos": null,
+   "freq": 2829,
+   "url": "",
+   "cluster": "установить",
+   "intent": "informational"
+  },
+  {
+   "phrase": "мебель из стекла воронеж",
+   "pos": null,
+   "freq": 35,
+   "url": "",
+   "cluster": "мебель",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "как установить памятник",
+   "pos": null,
+   "freq": 8100,
+   "url": "",
+   "cluster": "установить",
+   "intent": "informational"
+  },
+  {
+   "phrase": "благовещенское кладбище",
+   "pos": null,
+   "freq": 655,
+   "url": "",
+   "cluster": "благовещенское",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "ковалевское кладбище",
+   "pos": null,
+   "freq": 2101,
+   "url": "",
+   "cluster": "ковалевское",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "кладбище остров декабристов",
+   "pos": null,
+   "freq": 127,
+   "url": "",
+   "cluster": "кладбище",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "столешница из лиственницы для кухни",
+   "pos": null,
+   "freq": 133,
+   "url": "",
+   "cluster": "столешница",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "когда можно устанавливать памятник на могилу",
+   "pos": null,
+   "freq": 96,
+   "url": "",
+   "cluster": "когда",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "каркас для табурета купить",
+   "pos": null,
+   "freq": 30,
+   "url": "",
+   "cluster": "каркас",
+   "intent": "transactional"
+  },
+  {
+   "phrase": "казанское кладбище официальный сайт",
+   "pos": null,
+   "freq": 75,
+   "url": "",
+   "cluster": "казанское",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "когда лучше ставить памятник на могилу",
+   "pos": null,
+   "freq": 157,
+   "url": "",
+   "cluster": "когда",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "какой памятник лучше поставить на могилу",
+   "pos": null,
+   "freq": 107,
    "url": "",
    "cluster": "какой",
    "intent": "informational"
   },
   {
-   "phrase": "высота памятника",
+   "phrase": "кладбище красная горка всеволожский район",
    "pos": null,
-   "freq": 7207,
+   "freq": 166,
    "url": "",
-   "cluster": "высота",
+   "cluster": "кладбище",
    "intent": "commercial"
   },
   {
-   "phrase": "светлый гранит фото",
+   "phrase": "что написать на памятнике",
+   "pos": null,
+   "freq": 4045,
+   "url": "",
+   "cluster": "написать",
+   "intent": "informational"
+  },
+  {
+   "phrase": "заказать памятник в спб",
+   "pos": null,
+   "freq": 469,
+   "url": "",
+   "cluster": "памятник",
+   "intent": "transactional"
+  },
+  {
+   "phrase": "красненькое кладбище",
+   "pos": null,
+   "freq": 1615,
+   "url": "",
+   "cluster": "красненькое",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "гранитех",
+   "pos": null,
+   "freq": 193,
+   "url": "",
+   "cluster": "гранитех",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "ножки для табурета металлические купить",
+   "pos": null,
+   "freq": 37,
+   "url": "",
+   "cluster": "ножки",
+   "intent": "transactional"
+  },
+  {
+   "phrase": "надпись на могиле",
+   "pos": null,
+   "freq": 3842,
+   "url": "",
+   "cluster": "надпись",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "карельский габбро диабаз",
+   "pos": null,
+   "freq": 405,
+   "url": "",
+   "cluster": "карельский",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "стеклянные полки под заказ",
+   "pos": null,
+   "freq": 94,
+   "url": "",
+   "cluster": "стеклянные",
+   "intent": "transactional"
+  },
+  {
+   "phrase": "как сделать отверстие в камне",
+   "pos": null,
+   "freq": 419,
+   "url": "",
+   "cluster": "сделать",
+   "intent": "informational"
+  },
+  {
+   "phrase": "установка памятника своими руками",
+   "pos": null,
+   "freq": 1608,
+   "url": "",
+   "cluster": "установка",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "песочинское кладбище",
+   "pos": null,
+   "freq": 71,
+   "url": "",
+   "cluster": "песочинское",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "сверление мрамора",
+   "pos": null,
+   "freq": 78,
+   "url": "",
+   "cluster": "сверление",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "шокша камень",
+   "pos": null,
+   "freq": 56,
+   "url": "",
+   "cluster": "шокша",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "виды надгробных памятников",
+   "pos": null,
+   "freq": 127,
+   "url": "",
+   "cluster": "виды",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "гравировка портрета",
+   "pos": null,
+   "freq": 1160,
+   "url": "",
+   "cluster": "гравировка",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "инструкция по установке памятника",
+   "pos": null,
+   "freq": 31,
+   "url": "",
+   "cluster": "инструкция",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "как выбрать памятник",
+   "pos": null,
+   "freq": 458,
+   "url": "",
+   "cluster": "выбрать",
+   "intent": "informational"
+  },
+  {
+   "phrase": "как правильно выбрать памятник на могилу",
+   "pos": null,
+   "freq": 16,
+   "url": "",
+   "cluster": "правильно",
+   "intent": "informational"
+  },
+  {
+   "phrase": "как установить памятник на кладбище",
+   "pos": null,
+   "freq": 197,
+   "url": "",
+   "cluster": "установить",
+   "intent": "informational"
+  },
+  {
+   "phrase": "лестница лофт",
+   "pos": null,
+   "freq": 1831,
+   "url": "",
+   "cluster": "лестница",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "материалы для изготовления памятников",
+   "pos": null,
+   "freq": 66,
+   "url": "",
+   "cluster": "материалы",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "месторождение габбро",
+   "pos": null,
+   "freq": 289,
+   "url": "",
+   "cluster": "месторождение",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "полки из закаленного стекла",
+   "pos": null,
+   "freq": 2507,
+   "url": "",
+   "cluster": "полки",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "разрешение на установку памятника",
+   "pos": null,
+   "freq": 2365,
+   "url": "",
+   "cluster": "разрешение",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "стеклянные памятники",
+   "pos": null,
+   "freq": 2762,
+   "url": "",
+   "cluster": "стеклянные",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "фундамент под памятник",
+   "pos": null,
+   "freq": 917,
+   "url": "",
+   "cluster": "фундамент",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "чем приклеить гранит к граниту",
+   "pos": null,
+   "freq": 425,
+   "url": "",
+   "cluster": "приклеить",
+   "intent": "informational"
+  },
+  {
+   "phrase": "дизайнерская мебель из металла",
+   "pos": null,
+   "freq": 55,
+   "url": "",
+   "cluster": "дизайнерская",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "установка памятника на могилу своими руками пошагово",
+   "pos": null,
+   "freq": 79,
+   "url": "",
+   "cluster": "установка",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "лазерная гравировка на памятниках",
+   "pos": null,
+   "freq": 316,
+   "url": "",
+   "cluster": "лазерная",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "стол из профильной трубы",
+   "pos": null,
+   "freq": 9568,
+   "url": "",
+   "cluster": "стол",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "памятник из бетона своими руками",
+   "pos": null,
+   "freq": 85,
+   "url": "",
+   "cluster": "памятник",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "как правильно установить памятник",
+   "pos": null,
+   "freq": 1639,
+   "url": "",
+   "cluster": "правильно",
+   "intent": "informational"
+  },
+  {
+   "phrase": "кладбище в пушкине спб",
+   "pos": null,
+   "freq": 125,
+   "url": "",
+   "cluster": "кладбище",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "кладбище в девяткино",
+   "pos": null,
+   "freq": 44,
+   "url": "",
+   "cluster": "кладбище",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "ковалевское кладбище отзывы",
+   "pos": null,
+   "freq": 129,
+   "url": "",
+   "cluster": "ковалевское",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "кладбище арбузово ленинградская область",
+   "pos": null,
+   "freq": 66,
+   "url": "",
+   "cluster": "кладбище",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "портрет на стекле",
+   "pos": null,
+   "freq": 1087,
+   "url": "",
+   "cluster": "портрет",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "обязательно ли ставить памятник на могилу",
+   "pos": null,
+   "freq": 38,
+   "url": "",
+   "cluster": "обязательно",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "иликовское кладбище",
    "pos": null,
    "freq": 147,
    "url": "",
-   "cluster": "светлый",
+   "cluster": "иликовское",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "памяти жертв 9 января",
+   "pos": null,
+   "freq": 632,
+   "url": "",
+   "cluster": "памяти",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "стоимость гравировки на памятниках",
+   "pos": null,
+   "freq": 105,
+   "url": "",
+   "cluster": "гравировки",
+   "intent": "transactional"
+  },
+  {
+   "phrase": "из какого камня делают памятники",
+   "pos": null,
+   "freq": 159,
+   "url": "",
+   "cluster": "какого",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "плотность габбро диабаза",
+   "pos": null,
+   "freq": 156,
+   "url": "",
+   "cluster": "плотность",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "гранит карелии архангельск",
+   "pos": null,
+   "freq": 67,
+   "url": "",
+   "cluster": "гранит",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "памятник волна",
+   "pos": null,
+   "freq": 962,
+   "url": "",
+   "cluster": "памятник",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "репино кладбище",
+   "pos": null,
+   "freq": 44,
+   "url": "",
+   "cluster": "репино",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "рамка круглая для зеркала",
+   "pos": null,
+   "freq": 221,
+   "url": "",
+   "cluster": "рамка",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "гранит вес",
+   "pos": null,
+   "freq": 3398,
+   "url": "",
+   "cluster": "гранит",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "чем просверлить мрамор",
+   "pos": null,
+   "freq": 103,
+   "url": "",
+   "cluster": "просверлить",
+   "intent": "informational"
+  },
+  {
+   "phrase": "что прочнее гранит или мрамор для памятника",
+   "pos": null,
+   "freq": 19,
+   "url": "",
+   "cluster": "прочнее",
+   "intent": "informational"
+  },
+  {
+   "phrase": "гранитный поребрик на могилу",
+   "pos": null,
+   "freq": 136,
+   "url": "",
+   "cluster": "гранитный",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "через сколько после похорон можно ставить памятник",
+   "pos": null,
+   "freq": 75,
+   "url": "",
+   "cluster": "через",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "склейка мрамора",
+   "pos": null,
+   "freq": 64,
+   "url": "",
+   "cluster": "склейка",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "ооо премьер лазер",
+   "pos": null,
+   "freq": 21,
+   "url": "",
+   "cluster": "премьер",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "шрифт на памятник",
+   "pos": null,
+   "freq": 1242,
+   "url": "",
+   "cluster": "шрифт",
    "intent": "commercial"
   }
  ]

@@ -1,5 +1,5 @@
 {
- "measured": "2026-11-30",
+ "measured": "2026-12-10",
  "phrases": [
   {
    "phrase": "перегородка в комнату для зонирования купить",
@@ -10,6 +10,30 @@
    "intent": "transactional"
   },
   {
+   "phrase": "стол genglass",
+   "pos": 1,
+   "freq": 474,
+   "url": "",
+   "cluster": "стол",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "зеркало на заказ по индивидуальным размерам москва",
+   "pos": 1,
+   "freq": 42,
+   "url": "",
+   "cluster": "зеркало",
+   "intent": "transactional"
+  },
+  {
+   "phrase": "распашная стеклянная перегородка",
+   "pos": 1,
+   "freq": 221,
+   "url": "",
+   "cluster": "распашная",
+   "intent": "commercial"
+  },
+  {
    "phrase": "выдвижная перегородка для зонирования комнаты",
    "pos": 1,
    "freq": 58,
@@ -18,11 +42,11 @@
    "intent": "commercial"
   },
   {
-   "phrase": "столешница 160х80",
+   "phrase": "арочная перегородка",
    "pos": 1,
-   "freq": 108,
+   "freq": 256,
    "url": "",
-   "cluster": "столешница",
+   "cluster": "арочная",
    "intent": "commercial"
   },
   {
@@ -42,44 +66,20 @@
    "intent": "commercial"
   },
   {
+   "phrase": "изготовление перегородок для зонирования комнаты",
+   "pos": 1,
+   "freq": 43,
+   "url": "",
+   "cluster": "изготовление",
+   "intent": "commercial"
+  },
+  {
    "phrase": "изготовление стеклянных столов на заказ",
    "pos": 1,
    "freq": 20,
    "url": "",
    "cluster": "изготовление",
    "intent": "transactional"
-  },
-  {
-   "phrase": "арка стеклянная",
-   "pos": 1,
-   "freq": 376,
-   "url": "",
-   "cluster": "арка",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "прозрачная стенка",
-   "pos": 1,
-   "freq": 3784,
-   "url": "",
-   "cluster": "прозрачная",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "стеклянный стол на заказ",
-   "pos": 1,
-   "freq": 121,
-   "url": "",
-   "cluster": "стеклянный",
-   "intent": "transactional"
-  },
-  {
-   "phrase": "полукруглая перегородка",
-   "pos": 1,
-   "freq": 264,
-   "url": "",
-   "cluster": "полукруглая",
-   "intent": "commercial"
   }
  ]
 }

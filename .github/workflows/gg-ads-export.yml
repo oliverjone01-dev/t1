@@ -1,0 +1,36 @@
+name: GG ads export (зашифровано)
+
+on:
+  push:
+    branches: [claude/gg-partitions-ads-20261210]
+    paths: [gg-ads-export/**, .github/workflows/gg-ads-export.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: gg-ads-export
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Export
+        env:
+          B24_WEBHOOK_URL: ${{ secrets.B24_WEBHOOK_URL }}
+          ROISTAT_API: ${{ secrets.ROISTAT_API }}
+          ROISTAT_PROJECTID: ${{ secrets.ROISTAT_PROJECTID }}
+        run: |
+          echo "::add-mask::$B24_WEBHOOK_URL"
+          [ -n "$ROISTAT_API" ] && echo "::add-mask::$ROISTAT_API"
+          node gg-ads-export/export.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gg-enc
+          path: gg.enc
+          retention-days: 2

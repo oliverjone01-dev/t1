@@ -46,7 +46,7 @@ res.leadFields = await safe('leadFields', async () => (await req('crm.lead.field
 res.categories = (await req('crm.dealcategory.list')).result;
 const def = await safe('defCat', async () => (await req('crm.dealcategory.default.get')).result);
 res.defaultCategory = def;
-res.statuses = await allById('crm.status.list', {}, 'ID');
+res.statuses = (await req('crm.status.list', {})).result;
 log('categories', res.categories.map(c => `${c.ID}:${c.NAME}`).join(' | '), '| default:', def?.NAME);
 
 const BASE = ['ID','TITLE','STAGE_ID','STAGE_SEMANTIC_ID','OPPORTUNITY','CURRENCY_ID','DATE_CREATE','DATE_MODIFY','CLOSEDATE','CLOSED','SOURCE_ID','SOURCE_DESCRIPTION','LEAD_ID','TYPE_ID','ASSIGNED_BY_ID','IS_RETURN_CUSTOMER','IS_REPEATED_APPROACH','UTM_SOURCE','UTM_MEDIUM','UTM_CAMPAIGN','UTM_CONTENT','UTM_TERM'];

@@ -28,9 +28,8 @@ jobs:
         run: |
           echo "::add-mask::$B24_WEBHOOK_URL"
           [ -n "$ROISTAT_API" ] && echo "::add-mask::$ROISTAT_API"
-          node gg-ads-export/probe.mjs
-      - if: false
-        uses: actions/upload-artifact@v4
+          node gg-ads-export/export.mjs
+      - uses: actions/upload-artifact@v4
         with:
           name: gg-enc
           path: gg.enc

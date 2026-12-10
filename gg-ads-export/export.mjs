@@ -49,7 +49,7 @@ res.defaultCategory = def;
 res.statuses = await allById('crm.status.list', {}, 'ID');
 log('categories', res.categories.map(c => `${c.ID}:${c.NAME}`).join(' | '), '| default:', def?.NAME);
 
-res.deals = await allById('crm.deal.list', { filter: { '>=DATE_MODIFY': FROM }, select: ['*', 'UF_*', 'UTM_SOURCE', 'UTM_MEDIUM', 'UTM_CAMPAIGN', 'UTM_CONTENT', 'UTM_TERM'] });
+res.deals = await allById('crm.deal.list', { filter: { CATEGORY_ID: 49, '>=DATE_MODIFY': FROM }, select: ['*', 'UF_*', 'UTM_SOURCE', 'UTM_MEDIUM', 'UTM_CAMPAIGN', 'UTM_CONTENT', 'UTM_TERM'] });
 log('deals modified 2026', res.deals.length);
 const byCat = {}; for (const d of res.deals) byCat[d.CATEGORY_ID] = (byCat[d.CATEGORY_ID] || 0) + 1; log('by category', JSON.stringify(byCat));
 const utmFill = {}; for (const d of res.deals) for (const k of ['UTM_SOURCE', 'UTM_CAMPAIGN', 'UTM_TERM', 'UTM_CONTENT', 'SOURCE_ID', 'LEAD_ID']) if (d[k]) utmFill[`${d.CATEGORY_ID}.${k}`] = (utmFill[`${d.CATEGORY_ID}.${k}`] || 0) + 1;
@@ -64,18 +64,7 @@ for (let i = 0; i < leadIds.length; i += 50) {
 }
 log('leads', res.leads.length, 'of', leadIds.length);
 
-// Товары сделок пачками через batch
-res.productRows = {};
-const ids = res.deals.map(d => d.ID);
-for (let i = 0; i < ids.length; i += 50) {
-  const cmd = {}; for (const id of ids.slice(i, i + 50)) cmd['d' + id] = `crm.deal.productrows.get?id=${id}`;
-  const d = await safe('productrows', () => req('batch', { halt: 0, cmd }));
-  if (d) for (const [k, v] of Object.entries(d.result?.result || {})) if (v?.length) res.productRows[k.slice(1)] = v.map(p => ({ n: p.PRODUCT_NAME, pid: p.PRODUCT_ID, price: p.PRICE, q: p.QUANTITY, sum: +p.PRICE * +p.QUANTITY }));
-  if (i % 2000 === 0) log('productrows', i, '/', ids.length);
-}
-log('deals with products', Object.keys(res.productRows).length);
-
-res.dealHistory = await safe('history', () => allById('crm.stagehistory.list', { entityTypeId: 2, filter: { '>=CREATED_TIME': FROM }, select: ['ID', 'TYPE_ID', 'OWNER_ID', 'CREATED_TIME', 'CATEGORY_ID', 'STAGE_ID', 'STAGE_SEMANTIC_ID'] }, 'ID', d => d.result?.items));
+res.dealHistory = await safe('history', () => allById('crm.stagehistory.list', { entityTypeId: 2, filter: { CATEGORY_ID: 49, '>=CREATED_TIME': FROM }, select: ['ID', 'TYPE_ID', 'OWNER_ID', 'CREATED_TIME', 'CATEGORY_ID', 'STAGE_ID', 'STAGE_SEMANTIC_ID'] }, 'ID', d => d.result?.items));
 log('history', res.dealHistory?.length);
 
 // Roistat: заказы с визитами и аналитика по уровням меток
@@ -87,7 +76,7 @@ if (rk && rp) {
   };
   res.roistat = { orders: [], analytics: {} };
   await safe('roistatOrders', async () => {
-    for (let off = 0; off < 200000; off += 1000) {
+    for (let off = 0; off < 60000; off += 1000) {
       const d = await rs('project/integration/order/list', { filters: [['creation_date', '>', '2026-01-01T00:00:00+0300']], extend: ['visit', 'source'], limit: 1000, offset: off });
       res.roistat.orders.push(...(d.data || [])); if ((d.data || []).length < 1000) break;
     }

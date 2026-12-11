@@ -1,0 +1,36 @@
+name: ROMI collect (зашифровано)
+
+on:
+  push:
+    branches: [claude/gg-romi-collect-20261211]
+    paths: [romi-collect/**, .github/workflows/romi-collect.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: romi-collect
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Collect
+        env:
+          YANDEX_DIRECT_TOKEN: ${{ secrets.YANDEX_DIRECT_TOKEN || secrets.YD_TOKEN }}
+          YANDEX_DIRECT_LOGIN: ${{ secrets.YANDEX_DIRECT_LOGIN || secrets.YD_LOGIN }}
+          YANDEX_METRIKA_TOKEN: ${{ secrets.YANDEX_METRIKA_TOKEN || secrets.YM_TOKEN }}
+          YANDEX_METRIKA_COUNTER: ${{ secrets.YANDEX_METRIKA_COUNTER || '104369223' }}
+          YANDEX_OAUTH_TOKEN: ${{ secrets.YANDEX_OAUTH_TOKEN }}
+          ROISTAT_API: ${{ secrets.ROISTAT_API }}
+          ROISTAT_PROJECTID: ${{ secrets.ROISTAT_PROJECTID }}
+        run: node romi-collect/collect.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: romi-enc
+          path: romi.enc
+          retention-days: 2

@@ -36,6 +36,17 @@ export class GoogleAuth {
     this.rememberedEmail=String(email||'').toLowerCase();
     try {this.env.localStorage?.setItem(this.sessionKey,JSON.stringify({version:1,clientId:this.config.clientId,token:this.token,expiresAt:this.expiresAt,identityOnly:!!this.config.identityOnly,email:this.rememberedEmail}))}catch{}
   }
+  sheetsClient(Api, beforeWrite, fetcher = (...args) => fetch(...args)) {
+    // Handle 401 per request in the browser. The shared Apps Script client
+    // must not invalidate a different grant after a tab has renewed access.
+    const credentials = { getToken: () => this.getToken() };
+    return new Api(credentials, async (url, options) => {
+      const sent = options.headers.Authorization;
+      const response = await fetcher(url, options);
+      if (response.status === 401 && sent === `Bearer ${this.token}`) this.invalidate();
+      return response;
+    }, beforeWrite);
+  }
   invalidate(rejected = this.token) {
     // A late 401 from this tab must not clear a newer grant from another tab
     // or resurrect a session that was explicitly disconnected.

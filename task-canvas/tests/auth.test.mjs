@@ -146,3 +146,17 @@ test('a late unauthorized response cannot invalidate a renewed session or undo e
  assert.equal(saved.size,0);
  assert.equal(tab().rememberedEmail,'');
 });
+
+test('Sheets 401 only expires the grant used for that request',async()=>{
+ const {DirectSheetsApi}=await import('../public/sheets-api.mjs');
+ const auth=new GoogleAuth({clientId:'browser-test'},{environment:{}});
+ auth.token='old';auth.expiresAt=Date.now()+60000;
+ const api=auth.sheetsClient(DirectSheetsApi,undefined,async()=>{
+   auth.token='renewed';
+   return {ok:false,status:401,json:async()=>({})};
+ });
+ await assert.rejects(api.request(''),e=>e.auth);
+ assert.equal(auth.getToken(),'renewed');
+ await assert.rejects(api.request(''),e=>e.auth);
+ assert.throws(()=>auth.getToken(),e=>e.auth);
+});

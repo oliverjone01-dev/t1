@@ -51,7 +51,7 @@ import { TeamApi } from "./team-api.mjs?rev=20261203-conflict-25";
 import { TeamSourceBridge } from "./team-source.mjs?rev=20261203-conflict-25";
 import { GROUP_NAMES, groupValue } from "./team-model.mjs?rev=20261203-conflict-25";
 import { GoogleAuth } from "./google-auth.mjs?rev=20261214-session-27";
-import { SheetsApi, DirectSheetsApi } from "./sheets-api.mjs?rev=20261214-session-27";
+import { SheetsApi, DirectSheetsApi } from "./sheets-api.mjs?rev=20261203-conflict-25";
 import { FIELD_NAMES, comparable, mergeBoards } from "./sync-model.mjs?rev=20261203-conflict-25";
 import { dataSignature, writeBoard, recoverBoard } from "./storage.mjs?rev=20261203-conflict-25";
 import { ChangeInbox, CHANGE_FIELDS } from "./changes.mjs?rev=20261203-conflict-25";
@@ -2847,7 +2847,7 @@ if (!DEMO) {
     .then(async ([config, team]) => {
       googleAuth = new GoogleAuth(config);
       cloudEngine.googleAuth = googleAuth;
-      cloudEngine.api = new (SHEETS_ONLY?DirectSheetsApi:SheetsApi)(googleAuth, undefined, writeGuard);
+      cloudEngine.api = googleAuth.sheetsClient(SHEETS_ONLY ? DirectSheetsApi : SheetsApi, writeGuard);
       viewer = SHEETS_ONLY ? new SheetViewer({api:publicSheets,initial:modeBootstrap,onData:applyPublic,onState:renderViewerState,onControl:observeStorageControl}) : new BoardViewer({
         config: team,
         boardId: team.boardId,
@@ -3092,7 +3092,7 @@ async function changeStorageMode(target,cancelPending=false){
   if(!googleAuth)throw new Error('Google ещё загружается. Повторите через несколько секунд.');
   googleAuth.config.identityOnly=false;await googleAuth.authorize();
   const profile=await googleAuth.profile();if(profile.email.toLowerCase()!==MODE_OWNER)throw new Error('Режим хранения меняет владелец доски.');
-  const api=new SheetsApi(googleAuth),current=await api.readStorageControl();
+  const api=googleAuth.sheetsClient(SheetsApi),current=await api.readStorageControl();
   if(modePending(current)&&(!cancelPending||target!==current.ack.mode))throw new Error('Предыдущее переключение ещё не завершено.');
   saveDraft();persist();const request=await api.requestStorageMode(target,profile.email);observeStorageControl({...current,request});
   clearTimeout(modeMonitor);modeMonitor=setTimeout(monitorStorageMode,1500);

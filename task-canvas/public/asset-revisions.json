@@ -1,14 +1,15 @@
 {
-  "release": "20261214-session-27",
+  "release": "20261214-quick-28",
   "default": "20261203-conflict-25",
   "assets": {
-    "app.mjs": "20261214-session-27",
-    "quick-menu.mjs": "20261214-weekly-edit-26",
-    "weekly/weekly.mjs": "20261214-session-27",
+    "app.mjs": "20261214-quick-28",
+    "quick-menu.mjs": "20261214-quick-28",
+    "weekly/weekly.mjs": "20261214-quick-28",
     "weekly/report.mjs": "20261214-weekly-edit-26",
-    "weekly/report.css": "20261214-weekly-edit-26",
+    "weekly/report.css": "20261214-quick-28",
     "weekly-report-model.mjs": "20261214-weekly-edit-26",
     "sync-engine.mjs": "20261214-session-27",
-    "google-auth.mjs": "20261214-session-27"
+    "google-auth.mjs": "20261214-session-27",
+    "quick-menu-model.mjs": "20261214-quick-28"
   }
 }

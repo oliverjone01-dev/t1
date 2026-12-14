@@ -41,3 +41,27 @@ test('a colleague edit made while the quick menu was open survives: only the tou
   assert.deepEqual(sheetCells(remote,r.task),['priority']);
   assert.equal(r.task.title,'Новое название коллеги');assert.equal(r.task.due,'2026-11-30');assert.equal(r.task.status,'Готово');assert.equal(r.task.owner,'Софа');
 });
+
+test('report drafts preserve typing and refresh only unchanged menu fields',async()=>{
+ const {reconcileQuickDraft}=await import('../public/quick-menu-model.mjs');
+ const base={id:'a',title:'Report',owner:'A',status:'В работе',due:'2026-12-14'};
+ const live={...base,owner:'B',due:'2026-12-18',priority:'do'};
+ const merged=reconcileQuickDraft(base,{...base,title:'Typed'},live);
+ assert.equal(merged.form.title,'Typed');
+ assert.equal(merged.form.due,'2026-12-18');
+ assert.equal(merged.form.owner,'B');
+ assert.equal(merged.form.priority,'do');
+ assert.deepEqual(merged.conflicts,[]);
+ assert.deepEqual(quickPatch(merged.base,merged.form).changed,['title']);
+ assert.throws(()=>reconcileQuickDraft(base,base,null),/недоступна/);
+ assert.throws(()=>reconcileQuickDraft(base,base,{...live,id:'b'}),/недоступна/);
+});
+test('a conflicting live change keeps the old basis so save cannot overwrite it',async()=>{
+ const {reconcileQuickDraft}=await import('../public/quick-menu-model.mjs');
+ const base={id:'a',title:'Report',owner:'A'},live={...base,owner:'B'};
+ const {base:verified,form,conflicts}=reconcileQuickDraft(base,{...base,owner:'C'},live);
+ assert.equal(form.owner,'C');
+ assert.equal(verified.owner,'A');
+ assert.equal(live.owner,'B');
+ assert.deepEqual(conflicts,['owner']);
+});

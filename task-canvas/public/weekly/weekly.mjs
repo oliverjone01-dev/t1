@@ -31,6 +31,16 @@ function openReportEditor(url, trigger, point) {
  const focus=src.searchParams.get('focus');
  editorFocus=['status','start','due','description'].includes(focus)?focus:null;
  editorTrigger=trigger;
+ editorDialog.classList.toggle('quick-loading',!!point);
+ editorFrame.quickPreview=null;
+ if(point){
+  // Never use the historic fact or the normalized report projection as an edit base.
+  const task=data?.liveTasks.find(t=>t.id===editorTask);
+  if(task&&$('#error').hidden)editorFrame.quickPreview={task,people:directory.people?.map(p=>p.name)||[]};
+  editorDialog.style.setProperty('--quick-x',Math.round(point.x)+'px');
+  editorDialog.style.setProperty('--quick-y',Math.round(point.y)+'px');
+ }
+ $('#report-editor-loading h2').textContent=point?'Быстрая правка':'Редактор задачи';
  editorFrame.hidden=true;
  editorLoading.hidden=false;
  editorFallback.href=src.href;
@@ -99,6 +109,7 @@ editorDialog.addEventListener('close',()=>{
  if(editorDialog.open)return;
  clearTimeout(editorTimer);
  editorTask=null;
+ editorFrame.quickPreview=null;
  editorFrame.removeAttribute('src');
  if(editorTrigger?.isConnected)editorTrigger.focus({preventScroll:true});
  editorTrigger=null;
@@ -107,8 +118,9 @@ window.addEventListener('message',event=>{
  if(event.origin!==location.origin||event.source!==editorFrame.contentWindow||!editorDialog.open)return;
  const {type,taskId,state}=event.data||{};
  if(type!=='gengroup:report-editor'||taskId!==editorTask)return;
- if(state==='ready'){
+ if(state==='ready'||state==='preview'){
   clearTimeout(editorTimer);
+  editorDialog.classList.remove('quick-loading');
   editorLoading.hidden=true;
   editorFrame.hidden=false;
   const menu=editorFrame.contentDocument?.querySelector('dialog.quick-menu[open] textarea');
@@ -141,7 +153,7 @@ window.addEventListener('message',event=>{
 });
 async function csv(id,header){const c=new AbortController(),timer=setTimeout(()=>c.abort(),20000);try{const r=await fetch(`https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=${id}&range=A1:G30000&_=${Date.now()}`,{credentials:'omit',cache:'no-store',signal:c.signal});if(!r.ok)throw Error('Архив недели пока недоступен.');const rows=parseDelimited(await r.text(),',');if(rows[0]?.[0]!==header||rows.length>=30000)throw Error('Архив повреждён или превышает размер чтения. Данные не усечены.');return rows}finally{clearTimeout(timer)}}
 async function load(){if(loading){await loading;return load()}
- let finish;loading=new Promise(resolve=>{finish=resolve});$('#refresh').disabled=true;try{const [live,snaps,events,state]=await Promise.all([new PublicSheetsApi().read(),csv(SNAPSHOT_TAB,'Неделя'),csv(EVENT_TAB,'Обнаружено'),csv(1909260103,'Проверено')]);const observed=new Map(state.slice(2).filter(r=>r[2]).map(r=>[r[2],JSON.parse(r[3])]));data={tasks:live.records.map(r=>normalize({...r,task:observedTask(r.task,observed.get(r.id))})),snapshots:parseSnapshots(snaps),events:parseEvents(events),at:new Date().toISOString(),sourceAt:state[1]?.[0]||''};$('#error').hidden=true;render();return true;}catch(e){$('#error').hidden=false;$('#error').textContent=(data?'Обновление не удалось. Ниже последняя загруженная версия. ':'')+weeklyError(e);$('#fresh').textContent=data?'Последняя загрузка: '+stamp(data.at)+' МСК':'Свежие данные не загружены';if(!data)$('#report-count').textContent='Данные не загружены';return false;}finally{loading=false;finish();$('#refresh').disabled=false}}
+ let finish;loading=new Promise(resolve=>{finish=resolve});$('#refresh').disabled=true;try{const [live,snaps,events,state]=await Promise.all([new PublicSheetsApi().read(),csv(SNAPSHOT_TAB,'Неделя'),csv(EVENT_TAB,'Обнаружено'),csv(1909260103,'Проверено')]);const observed=new Map(state.slice(2).filter(r=>r[2]).map(r=>[r[2],JSON.parse(r[3])]));data={liveTasks:live.records.map(r=>r.task),tasks:live.records.map(r=>normalize({...r,task:observedTask(r.task,observed.get(r.id))})),snapshots:parseSnapshots(snaps),events:parseEvents(events),at:new Date().toISOString(),sourceAt:state[1]?.[0]||''};$('#error').hidden=true;render();return true;}catch(e){$('#error').hidden=false;$('#error').textContent=(data?'Обновление не удалось. Ниже последняя загруженная версия. ':'')+weeklyError(e);$('#fresh').textContent=data?'Последняя загрузка: '+stamp(data.at)+' МСК':'Свежие данные не загружены';if(!data)$('#report-count').textContent='Данные не загружены';return false;}finally{loading=false;finish();$('#refresh').disabled=false}}
 function render(){if(!data)return;
  const overview=tab==='report';
  $('#summary').hidden=overview;$('#table').hidden=overview;$('#report').hidden=!overview;$('.rules').hidden=overview;

@@ -33,3 +33,20 @@ export function applyQuickEdit(current,base,form){
  for(const k of changed)own[k]=form[k];
  return {task:quickPatch(current,own).task,changed};
 }
+
+// Reconcile a report draft against the board before enabling save or expand.
+// If both changed one field, leave that field's original base for the normal conflict guard.
+export function reconcileQuickDraft(base,form,current){
+ if(!current||current.id!==base.id)throw Error('Задача недоступна.');
+ const verified=structuredClone(current),values={...form},conflicts=[];
+ const value=(t,k)=>t[k]||(k==='status'?'Не указан':'');
+ for(const k of QUICK_FIELDS){
+  const before=value(base,k),typed=value(form,k),live=value(current,k);
+  if(typed===before)values[k]=live;
+  else if(live!==before&&typed!==live){
+   verified[k]=base[k];
+   conflicts.push(k);
+  }
+ }
+ return {base:verified,form:values,conflicts};
+}

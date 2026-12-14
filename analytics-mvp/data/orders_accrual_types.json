@@ -45,8 +45,8 @@
   "type_id": 59,
   "name": "ReturnFlowLogistic",
   "bucket": "delivery",
-  "sum": -341355,
-  "n": 245
+  "sum": -342527,
+  "n": 246
  },
  {
   "type_id": 74,
@@ -157,8 +157,8 @@
   "type_id": 45,
   "name": "PickUpPointReturnAcceptance",
   "bucket": "delivery",
-  "sum": -1515,
-  "n": 101
+  "sum": -1530,
+  "n": 102
  },
  {
   "type_id": 143,
@@ -185,7 +185,7 @@
   "type_id": 62,
   "name": "RfbsClientDeliveryCharge",
   "bucket": "buyerDelivery",
-  "sum": 3188525,
-  "n": 788
+  "sum": 3195125,
+  "n": 790
  }
 ]

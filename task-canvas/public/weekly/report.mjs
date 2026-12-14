@@ -1,4 +1,4 @@
-import {REPORT_KEY, REPORT_ZOOMS, FACT_OUTCOMES, reportPreferences, composeReport} from '../weekly-report-model.mjs?rev=20261203-conflict-25';
+import {REPORT_KEY, REPORT_ZOOMS, FACT_OUTCOMES, reportPreferences, composeReport} from '../weekly-report-model.mjs?rev=20261214-weekly-edit-26';
 import {statusBadge} from '../quick-controls.mjs?rev=20261203-conflict-25';
 import {STATUS_STYLE} from '../status-model.mjs?rev=20261203-conflict-25';
 import {workProgress} from '../work-progress.mjs?rev=20261203-conflict-25';
@@ -66,7 +66,7 @@ export function installReport({$, esc, ownerName, range, stamp, fmt, redraw}) {
         ${showReportDate ? `<div class="report-task-meta report-snapshot-date">Даты в отчёте · ${esc(date)}</div>` : ''}
         ${shortcuts}
       </div>
-      <div class="report-task-actions">${badgeControl}<button type="button" class="icon-button report-hide-task" data-report-hide="${esc(task.id)}" data-report-section="${section}" aria-label="Исключить из отчёта: ${esc(task.title)}" title="Исключить из отчёта">${icon('close')}</button></div>
+      <div class="report-task-actions">${badgeControl}${task.canOpen ? `<button type="button" class="icon-button report-quick" data-report-quick aria-haspopup="dialog" title="Быстрая правка" aria-label="Быстрая правка: ${esc(task.title)}">${icon('more')}</button>` : ''}<button type="button" class="icon-button report-hide-task" data-report-hide="${esc(task.id)}" data-report-section="${section}" aria-label="Исключить из отчёта: ${esc(task.title)}" title="Исключить из отчёта">${icon('close')}</button></div>
     </article>`;
   }
 

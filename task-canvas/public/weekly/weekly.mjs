@@ -1,4 +1,4 @@
-import {installReport} from './report.mjs?rev=20261203-conflict-25';
+import {installReport} from './report.mjs?rev=20261214-weekly-edit-26';
 import {filterWeeklyRows,weeklyMetrics,weeklyError} from '../weekly-scope.mjs?rev=20261203-conflict-25';
 import {installThemeToggle} from '../appearance.mjs?rev=20261203-conflict-25';
 import {workProgress,installExecutionControls} from '../work-progress.mjs?rev=20261203-conflict-25';
@@ -23,7 +23,7 @@ const range=w=>`${fmt(w)} — ${fmt(weekEnd(w))} ${w.slice(0,4)}`;
 const editorDialog=$('#report-editor-dialog'), editorFrame=$('#report-editor-frame'),
   editorLoading=$('#report-editor-loading'), editorFallback=$('#report-editor-fallback');
 let editorTask, editorTimer, editorTrigger, editorFocus;
-function openReportEditor(url, trigger) {
+function openReportEditor(url, trigger, point) {
  const src=new URL(url, location.href);
  if(editorDialog.open||src.origin!==location.origin||src.pathname!==new URL('../',location.href).pathname)return;
  editorTask=src.searchParams.get('task');
@@ -37,12 +37,58 @@ function openReportEditor(url, trigger) {
  $('#report-editor-state').textContent='Загружаем задачу…';
  $('#report-editor-notice').textContent='';
  src.searchParams.set('reportEditor','1');
+ if(point){
+  src.searchParams.set('quickX', Math.round(point.x));
+  src.searchParams.set('quickY', Math.round(point.y));
+ }
  editorFrame.src=src.href;
  editorDialog.showModal();
  editorTimer=setTimeout(()=>{$('#report-editor-state').textContent='Редактор ещё загружается. Задачу можно открыть на доске.'},15000);
 }
+function reportTarget(target){
+ const row=target?.closest('.report-task,#table tbody tr');
+ if(!row)return;
+ const link=row.querySelector('.report-task-title a[data-report-edit],td a[href^="../?task="]');
+ if(!link)return;
+ return {row,link};
+}
+function quickEdit(hit,point){
+ const trigger=hit.row.querySelector('[data-report-quick]')||hit.link;
+ const rect=trigger.getBoundingClientRect();
+ openReportEditor(hit.link.href,trigger,point||{x:rect.left,y:rect.bottom});
+}
+document.addEventListener('contextmenu',event=>{
+ const hit=reportTarget(event.target);
+ if(!hit||event.target.closest('input,textarea,select,[data-report-hide]'))return;
+ event.preventDefault();
+ quickEdit(hit,event.clientX||event.clientY?{x:event.clientX,y:event.clientY}:null);
+});
+document.addEventListener('keydown',event=>{
+ if(event.key!=='ContextMenu'&&!(event.shiftKey&&event.key==='F10'))return;
+ const hit=reportTarget(event.target);
+ if(!hit)return;
+ event.preventDefault();
+ quickEdit(hit);
+});
+let touch;
+function cancelPress(){clearTimeout(touch?.timer);touch=null}
+document.addEventListener('pointerdown',event=>{
+ cancelPress();
+ if(event.pointerType!=='touch'||!event.isPrimary||event.target.closest('button,input,select,textarea,summary'))return;
+ const hit=reportTarget(event.target);
+ if(!hit)return;
+ const point={x:event.clientX,y:event.clientY};
+ touch={...point,timer:setTimeout(()=>{cancelPress();quickEdit(hit,point)},500)};
+});
+document.addEventListener('pointermove',event=>{
+ if(touch&&Math.hypot(event.clientX-touch.x,event.clientY-touch.y)>8)cancelPress();
+});
+for(const name of ['pointerup','pointercancel','scroll','contextmenu'])document.addEventListener(name,cancelPress,true);
 document.addEventListener('click', event=>{
- const link=event.target.closest('a[data-report-edit],#table a[href^="../?task="]');
+ const hit=reportTarget(event.target);
+ if(hit&&event.target.closest('[data-report-quick]'))return quickEdit(hit);
+ const background=hit&&hit.row.matches('.report-task')&&!event.target.closest('button,a,input,select,textarea')&&!window.getSelection()?.toString();
+ const link=background?hit.link:event.target.closest('a[data-report-edit],#table a[href^="../?task="]');
  if(!link||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
  event.preventDefault();
  openReportEditor(link.href,link);
@@ -65,6 +111,8 @@ window.addEventListener('message',event=>{
   clearTimeout(editorTimer);
   editorLoading.hidden=true;
   editorFrame.hidden=false;
+  const menu=editorFrame.contentDocument?.querySelector('dialog.quick-menu[open] textarea');
+  if(menu){menu.focus({preventScroll:true});menu.select();return}
   const editor=editorFrame.contentDocument?.querySelector('#editor');
   const field=editorFocus&&editor?.querySelector(`[name="${editorFocus}"]:enabled`);
   (field||editor?.querySelector('#editor-title'))?.focus();
@@ -75,7 +123,7 @@ window.addEventListener('message',event=>{
   editorDialog.close();
   if(state==='saved'){
    $('#report-editor-notice').textContent='Задача сохранена. Обновляем отчёт…';
-   const previousTrigger=editorTrigger?.getAttribute('href');
+   const previousTrigger=editorTrigger?.getAttribute('href')||reportTarget(editorTrigger)?.link.getAttribute('href');
    load().then(ok=>{
     $('#report-editor-notice').textContent=ok?'Задача сохранена.':'Задача сохранена. Отчёт пока не получил свежие данные.';
     if(!editorDialog.open&&document.activeElement===document.body){

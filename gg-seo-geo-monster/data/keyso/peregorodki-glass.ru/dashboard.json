@@ -2,7 +2,7 @@
   "domain": "peregorodki-glass.ru",
   "report": "dashboard",
   "db": "msk",
-  "measured": "2026-12-07T11:59:25.688Z",
+  "measured": "2026-12-14T17:55:10.409Z",
   "url": "https://api.keys.so/report/simple/domain_dashboard?base=msk&domain=peregorodki-glass.ru",
   "data": {
     "id": 309180640,
@@ -13,92 +13,98 @@
         "did": 30654137,
         "name": "m.avito.ru",
         "cnt": 156,
-        "it50": 21194215,
-        "vis": 2523155,
-        "perc": 0.0007360499079583745
+        "it50": 21556038,
+        "vis": 2539254,
+        "perc": 0.0007236951428643798
       },
       {
         "did": 278166136,
         "name": "zavod-peregorodok.ru",
-        "cnt": 132,
-        "it50": 969,
-        "vis": 8,
-        "perc": 13.622291021671828
+        "cnt": 131,
+        "it50": 991,
+        "vis": 7,
+        "perc": 13.218970736629666
       },
       {
         "did": 30700481,
         "name": "gstrong.ru",
-        "cnt": 130,
-        "it50": 3097,
-        "vis": 78,
-        "perc": 4.197610590894414
+        "cnt": 127,
+        "it50": 2914,
+        "vis": 80,
+        "perc": 4.358270418668496
       },
       {
         "did": 30202337,
         "name": "glasstroy.ru",
-        "cnt": 130,
-        "it50": 9318,
-        "vis": 126,
-        "perc": 1.3951491736424124
+        "cnt": 125,
+        "it50": 9115,
+        "vis": 117,
+        "perc": 1.3713658804168951
       },
       {
         "did": 322813373,
         "name": "lain-loft.ru",
         "cnt": 124,
-        "it50": 6724,
-        "vis": 279,
-        "perc": 1.8441403926234385
+        "it50": 6723,
+        "vis": 283,
+        "perc": 1.8444146958203183
       },
       {
         "did": 30670319,
         "name": "oki-doki.ru",
-        "cnt": 120,
-        "it50": 1751,
-        "vis": 71,
-        "perc": 6.853226727584237
+        "cnt": 116,
+        "it50": 1677,
+        "vis": 73,
+        "perc": 6.9171138938580805
       },
       {
         "did": 239735018,
         "name": "glgrup.ru",
-        "cnt": 117,
-        "it50": 1731,
-        "vis": 16,
-        "perc": 6.759098786828424
+        "cnt": 109,
+        "it50": 1682,
+        "vis": 13,
+        "perc": 6.480380499405469
       },
       {
         "did": 30153427,
         "name": "perilaglavsnab.ru",
-        "cnt": 111,
-        "it50": 16285,
-        "vis": 1161,
-        "perc": 0.6816088424930918
+        "cnt": 106,
+        "it50": 17285,
+        "vis": 1128,
+        "perc": 0.6132484813422042
+      },
+      {
+        "did": 29917497,
+        "name": "market.yandex.ru",
+        "cnt": 105,
+        "it50": 17874625,
+        "vis": 1383966,
+        "perc": 0.0005874249110121192
       },
       {
         "did": 329921063,
         "name": "doors4u.ru",
-        "cnt": 105,
-        "it50": 9253,
-        "vis": 606,
-        "perc": 1.1347671025613315
-      },
-      {
-        "did": 272188389,
-        "name": "fdmebel.ru",
-        "cnt": 104,
-        "it50": 2182,
-        "vis": 93,
-        "perc": 4.766269477543538
+        "cnt": 99,
+        "it50": 8709,
+        "vis": 563,
+        "perc": 1.1367550809507405
       }
     ],
     "it1": 0,
     "it3": 0,
-    "it5": 0,
-    "it10": 6,
-    "it50": 209,
+    "it5": 2,
+    "it10": 7,
+    "it50": 208,
     "childsCount": 0,
     "keys": [
       {
-        "pos": 6,
+        "pos": 4,
+        "word": "мобильная стена в квартире",
+        "ws": 13,
+        "wsk": 2
+      },
+      {
+        "pos": 4,
         "word": "перегородки офисные стеклянные калькулятор",
         "ws": 1,
         "wsk": 1
@@ -116,22 +122,22 @@
         "wsk": 2
       },
       {
-        "pos": 7,
-        "word": "мобильная стена в квартире",
-        "ws": 13,
-        "wsk": 2
-      },
-      {
-        "pos": 8,
-        "word": "стекло в проеме",
-        "ws": 1576,
-        "wsk": 0
+        "pos": 9,
+        "word": "стеклянные перегородки пример",
+        "ws": 59,
+        "wsk": 1
       },
       {
         "pos": 10,
         "word": "заказать стеклянную перегородку",
         "ws": 458,
         "wsk": 7
+      },
+      {
+        "pos": 10,
+        "word": "конструкции стеклянных перегородок",
+        "ws": 76,
+        "wsk": 0
       },
       {
         "pos": 11,
@@ -150,58 +156,52 @@
         "word": "мобильная комната",
         "ws": 3415,
         "wsk": 1
-      },
-      {
-        "pos": 15,
-        "word": "конструктор стеклянных перегородок",
-        "ws": 1,
-        "wsk": 0
       }
     ],
-    "topkeys": 675787,
+    "topkeys": 672175,
     "pages": [
       {
-        "it50": 138,
+        "it50": 128,
         "url": "/"
       },
       {
-        "it50": 12,
+        "it50": 15,
         "url": "/our-works/mobilnyie-peregorodki"
       },
       {
-        "it50": 9,
+        "it50": 11,
         "url": "/our-works/loft-peregorodki"
       },
       {
         "it50": 8,
-        "url": "/our-works/razdvizhnyie-peregorodki"
+        "url": "/our-works/skladnyie-peregorodki"
       },
       {
-        "it50": 7,
+        "it50": 8,
         "url": "/our-works/peregorodki-dlya-zonirovaniya-komnat"
       },
       {
         "it50": 6,
-        "url": "/our-works/skladnyie-peregorodki"
+        "url": "/our-works/mezhkomnatnyie-peregorodki"
       },
       {
-        "it50": 5,
-        "url": "/our-works/mezhkomnatnyie-peregorodki"
+        "it50": 6,
+        "url": "/our-works/razdvizhnyie-peregorodki"
       },
       {
         "it50": 4,
         "url": "/articles/kak-professionalno-ustanovit-steklyannuyu-peregorodku"
       },
       {
-        "it50": 4,
+        "it50": 3,
         "url": "/articles/mobilnyie-peregorodki-dlya-zonirovaniya-prostranstva"
       },
       {
         "it50": 3,
-        "url": "/calculator"
+        "url": "/our-works/peregorodki-v-kvartire"
       }
     ],
-    "pagesinindex": 17,
+    "pagesinindex": 20,
     "vis": 0,
     "topvis": 1000000,
     "adconcs": [],
@@ -224,7 +224,7 @@
         "adkeys": 0
       }
     },
-    "restop5": 0,
+    "restop5": 1,
     "history": {
       "2025.07": {
         "it1": 0,
@@ -433,14 +433,14 @@
       "2026.12": {
         "it1": 0,
         "it3": 0,
-        "it5": 0,
-        "it10": 6,
-        "it50": 209,
-        "pagesInIndex": 17,
+        "it5": 2,
+        "it10": 7,
+        "it50": 208,
+        "pagesInIndex": 20,
         "adsCount": 0,
         "adKeysCount": 0,
         "visAvg": 0,
-        "aiCnt": 26
+        "aiCnt": 37
       }
     },
     "linksHistory": {
@@ -565,15 +565,15 @@
       ],
       "2026.12": [
         1,
-        28,
+        29,
         1,
         2,
         1
       ]
     },
-    "aiAnswersCnt": 26,
+    "aiAnswersCnt": 37,
     "aiState": 0,
-    "dr": 4,
+    "dr": 5,
     "iconUrl": "https://keys-so-domain-icons.keys.so/domain-icons/10df735f4ea2b936f65758356dd87113282d06ab4b80560bea1bf14626d01a24.png",
     "name": "peregorodki-glass.ru"
   }

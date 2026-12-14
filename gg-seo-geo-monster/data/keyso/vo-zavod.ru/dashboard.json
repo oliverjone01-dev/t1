@@ -2,7 +2,7 @@
   "domain": "vo-zavod.ru",
   "report": "dashboard",
   "db": "msk",
-  "measured": "2026-12-07T12:00:15.657Z",
+  "measured": "2026-12-14T17:56:00.727Z",
   "url": "https://api.keys.so/report/simple/domain_dashboard?base=msk&domain=vo-zavod.ru",
   "data": {
     "id": 30965359,
@@ -12,89 +12,89 @@
       {
         "did": 29918164,
         "name": "yandex.ru",
-        "cnt": 559,
-        "it50": 46635752,
-        "vis": 9839161,
-        "perc": 0.0011986511979049893
+        "cnt": 569,
+        "it50": 46191024,
+        "vis": 9758613,
+        "perc": 0.0012318410607221005
       },
       {
         "did": 30654137,
         "name": "m.avito.ru",
-        "cnt": 495,
-        "it50": 21194215,
-        "vis": 2523155,
-        "perc": 0.0023355429771756116
-      },
-      {
-        "did": 29917679,
-        "name": "2gis.ru",
-        "cnt": 363,
-        "it50": 16356850,
-        "vis": 2964053,
-        "perc": 0.0022192537071624428
-      },
-      {
-        "did": 29918392,
-        "name": "zoon.ru",
-        "cnt": 357,
-        "it50": 13333691,
-        "vis": 424390,
-        "perc": 0.0026774281779891255
+        "cnt": 496,
+        "it50": 21556038,
+        "vis": 2539254,
+        "perc": 0.0023009794285944385
       },
       {
         "did": 31079457,
         "name": "vk.ru",
-        "cnt": 348,
-        "it50": 51349938,
-        "vis": 5764178,
-        "perc": 0.0006777028630492213
+        "cnt": 373,
+        "it50": 51960411,
+        "vis": 5791477,
+        "perc": 0.000717854214047691
       },
       {
         "did": 262623812,
         "name": "dzen.ru",
-        "cnt": 310,
-        "it50": 50014493,
-        "vis": 4828848,
-        "perc": 0.0006198203388765733
+        "cnt": 356,
+        "it50": 50168978,
+        "vis": 4912629,
+        "perc": 0.0007096018579449635
       },
       {
-        "did": 121577103,
-        "name": "uslugi.yandex.ru",
-        "cnt": 284,
-        "it50": 2999455,
-        "vis": 507372,
-        "perc": 0.009468386756927509
+        "did": 29917679,
+        "name": "2gis.ru",
+        "cnt": 353,
+        "it50": 16221930,
+        "vis": 2926630,
+        "perc": 0.0021760665962681385
+      },
+      {
+        "did": 29918392,
+        "name": "zoon.ru",
+        "cnt": 348,
+        "it50": 13230722,
+        "vis": 422026,
+        "perc": 0.002630241947491603
       },
       {
         "did": 258022726,
         "name": "oknafactoria.ru",
-        "cnt": 283,
-        "it50": 46784,
-        "vis": 1323,
-        "perc": 0.6049076607387142
+        "cnt": 293,
+        "it50": 46469,
+        "vis": 1340,
+        "perc": 0.6305278788009211
+      },
+      {
+        "did": 121577103,
+        "name": "uslugi.yandex.ru",
+        "cnt": 286,
+        "it50": 2955991,
+        "vis": 503513,
+        "perc": 0.009675266264342482
       },
       {
         "did": 30695597,
         "name": "m.youtube.com",
-        "cnt": 259,
-        "it50": 50264576,
-        "vis": 3696679,
-        "perc": 0.0005152734203905351
+        "cnt": 274,
+        "it50": 50131225,
+        "vis": 3693390,
+        "perc": 0.0005465655387435675
       },
       {
         "did": 51933482,
         "name": "okna-germany.ru",
-        "cnt": 232,
-        "it50": 20473,
-        "vis": 704,
-        "perc": 1.133199824158648
+        "cnt": 237,
+        "it50": 20697,
+        "vis": 707,
+        "perc": 1.1450934918104072
       }
     ],
     "it1": 33,
-    "it3": 96,
-    "it5": 148,
-    "it10": 304,
-    "it50": 963,
+    "it3": 98,
+    "it5": 157,
+    "it10": 318,
+    "it50": 992,
     "childsCount": 0,
     "keys": [
       {
@@ -153,35 +153,35 @@
       },
       {
         "pos": 1,
-        "word": "из под окна дует",
-        "ws": 510,
-        "wsk": 12
+        "word": "производство окон воронеж",
+        "ws": 176,
+        "wsk": 13
       }
     ],
-    "topkeys": 255544,
+    "topkeys": 248935,
     "pages": [
       {
-        "it50": 144,
+        "it50": 147,
         "url": "/"
       },
       {
-        "it50": 106,
+        "it50": 111,
         "url": "/article/plesen-na-okne"
       },
       {
-        "it50": 46,
-        "url": "/kontakty"
-      },
-      {
-        "it50": 45,
+        "it50": 57,
         "url": "/article/kak-vybrat-okno"
       },
       {
-        "it50": 44,
+        "it50": 48,
         "url": "/plastikokna-rostov-na-donu"
       },
       {
-        "it50": 33,
+        "it50": 44,
+        "url": "/kontakty"
+      },
+      {
+        "it50": 36,
         "url": "/article/duet-iz-okna"
       },
       {
@@ -189,21 +189,21 @@
         "url": "/article/tihie-okna"
       },
       {
-        "it50": 31,
+        "it50": 32,
         "url": "/article/zamenaokna-gid-po-cenam"
       },
       {
-        "it50": 29,
+        "it50": 30,
         "url": "/osteklenie-balkonov-i-lodzhij"
       },
       {
-        "it50": 27,
+        "it50": 26,
         "url": "/plastikovye-okna-tambov"
       }
     ],
     "pagesinindex": 91,
-    "vis": 24,
-    "topvis": 165788,
+    "vis": 26,
+    "topvis": 159724,
     "adconcs": [],
     "adkeys": [],
     "adkeyscnt": 0,
@@ -224,7 +224,7 @@
         "adkeys": 0
       }
     },
-    "restop5": 15,
+    "restop5": 16,
     "history": {
       "2025.07": {
         "it1": 14,
@@ -432,15 +432,15 @@
       },
       "2026.12": {
         "it1": 33,
-        "it3": 96,
-        "it5": 148,
-        "it10": 304,
-        "it50": 963,
+        "it3": 98,
+        "it5": 157,
+        "it10": 318,
+        "it50": 992,
         "pagesInIndex": 91,
         "adsCount": 0,
         "adKeysCount": 0,
-        "visAvg": 24,
-        "aiCnt": 228
+        "visAvg": 26,
+        "aiCnt": 213
       }
     },
     "linksHistory": {
@@ -571,14 +571,14 @@
         197
       ],
       "2026.12": [
-        260,
-        3203,
-        108,
-        17,
+        262,
+        2714,
+        107,
+        19,
         195
       ]
     },
-    "aiAnswersCnt": 228,
+    "aiAnswersCnt": 213,
     "aiState": 0,
     "dr": 22,
     "iconUrl": "https://keys-so-domain-icons.keys.so/domain-icons/40d128efa4c1feca98bc0c1170146507c444f66c3df6e53dc09fede90c30a249.png",

@@ -2,7 +2,7 @@
   "domain": "lain-loft.ru",
   "report": "dashboard",
   "db": "msk",
-  "measured": "2026-12-07T12:02:46.052Z",
+  "measured": "2026-12-14T17:58:32.884Z",
   "url": "https://api.keys.so/report/simple/domain_dashboard?base=msk&domain=lain-loft.ru",
   "data": {
     "id": 322813373,
@@ -12,89 +12,89 @@
       {
         "did": 30654137,
         "name": "m.avito.ru",
-        "cnt": 5287,
-        "it50": 21194215,
-        "vis": 2523155,
-        "perc": 0.024945486303691835
+        "cnt": 5339,
+        "it50": 21556038,
+        "vis": 2539254,
+        "perc": 0.024768002357390538
       },
       {
         "did": 29917497,
         "name": "market.yandex.ru",
-        "cnt": 3904,
-        "it50": 17672970,
-        "vis": 1306117,
-        "perc": 0.022090231579638284
+        "cnt": 4052,
+        "it50": 17874625,
+        "vis": 1383966,
+        "perc": 0.02266900704210578
       },
       {
         "did": 29918353,
         "name": "ozon.ru",
-        "cnt": 3222,
-        "it50": 19310352,
-        "vis": 3504701,
-        "perc": 0.016685350945441078
+        "cnt": 3419,
+        "it50": 19960774,
+        "vis": 3682081,
+        "perc": 0.017128594312024174
       },
       {
         "did": 29918348,
         "name": "wildberries.ru",
-        "cnt": 3091,
-        "it50": 15480583,
-        "vis": 2073980,
-        "perc": 0.019966948273201342
+        "cnt": 3262,
+        "it50": 15897182,
+        "vis": 2169714,
+        "perc": 0.020519359972100713
       },
       {
         "did": 374680290,
         "name": "lemanapro.ru",
-        "cnt": 2782,
-        "it50": 3020369,
-        "vis": 382421,
-        "perc": 0.09210795104836529
+        "cnt": 2800,
+        "it50": 2980196,
+        "vis": 369076,
+        "perc": 0.09395355204825455
       },
       {
         "did": 262623812,
         "name": "dzen.ru",
-        "cnt": 2061,
-        "it50": 50014493,
-        "vis": 4828848,
-        "perc": 0.004120805543305218
+        "cnt": 2102,
+        "it50": 50168978,
+        "vis": 4912629,
+        "perc": 0.004189840183708745
       },
       {
         "did": 121577103,
         "name": "uslugi.yandex.ru",
-        "cnt": 1928,
-        "it50": 2999455,
-        "vis": 507372,
-        "perc": 0.06427834389914168
+        "cnt": 1846,
+        "it50": 2955991,
+        "vis": 503513,
+        "perc": 0.062449445888028754
       },
       {
         "did": 29918498,
         "name": "livemaster.ru",
-        "cnt": 1505,
-        "it50": 2748269,
-        "vis": 78668,
-        "perc": 0.05476174275516698
+        "cnt": 1482,
+        "it50": 2722599,
+        "vis": 74235,
+        "perc": 0.05443328231590476
       },
       {
         "did": 333146076,
         "name": "glassstore.org",
-        "cnt": 1345,
-        "it50": 4325,
-        "vis": 505,
-        "perc": 31.09826589595376
+        "cnt": 1339,
+        "it50": 4363,
+        "vis": 497,
+        "perc": 30.689892275956907
       },
       {
         "did": 29918164,
         "name": "yandex.ru",
-        "cnt": 1250,
-        "it50": 46635752,
-        "vis": 9839161,
-        "perc": 0.0026803470436158076
+        "cnt": 1233,
+        "it50": 46191024,
+        "vis": 9758613,
+        "perc": 0.0026693497853608962
       }
     ],
     "it1": 196,
-    "it3": 711,
-    "it5": 1222,
-    "it10": 2432,
-    "it50": 6724,
+    "it3": 719,
+    "it5": 1231,
+    "it10": 2457,
+    "it50": 6723,
     "childsCount": 0,
     "keys": [
       {
@@ -129,6 +129,18 @@
       },
       {
         "pos": 1,
+        "word": "прозрачное стекло",
+        "ws": 61598,
+        "wsk": 158
+      },
+      {
+        "pos": 1,
+        "word": "раздвижные балконные двери",
+        "ws": 971,
+        "wsk": 158
+      },
+      {
+        "pos": 1,
         "word": "перегородки для туалетных кабинок",
         "ws": 245,
         "wsk": 136
@@ -144,66 +156,54 @@
         "word": "осветленное стекло",
         "ws": 1300,
         "wsk": 128
-      },
-      {
-        "pos": 1,
-        "word": "умное стекло",
-        "ws": 3771,
-        "wsk": 120
-      },
-      {
-        "pos": 1,
-        "word": "армированное стекло купить",
-        "ws": 614,
-        "wsk": 110
       }
     ],
-    "topkeys": 58781,
+    "topkeys": 58586,
     "pages": [
       {
-        "it50": 478,
+        "it50": 465,
         "url": "/kupit-steklo/kalenoe-steklo"
       },
       {
-        "it50": 248,
+        "it50": 253,
         "url": "/dver-garmoshka"
       },
       {
-        "it50": 224,
+        "it50": 220,
         "url": "/"
       },
       {
-        "it50": 185,
-        "url": "/santehnicheskie-peregorodki"
-      },
-      {
-        "it50": 181,
-        "url": "/dekorativnye-peregorodki"
-      },
-      {
-        "it50": 180,
+        "it50": 196,
         "url": "/kupit-steklo/riflenoe-steklo"
       },
       {
-        "it50": 178,
+        "it50": 183,
+        "url": "/dekorativnye-peregorodki"
+      },
+      {
+        "it50": 174,
         "url": "/shkafy-na-balkon"
       },
       {
-        "it50": 176,
+        "it50": 169,
+        "url": "/santehnicheskie-peregorodki"
+      },
+      {
+        "it50": 163,
         "url": "/razdvizhnye-peregorodki"
       },
       {
-        "it50": 152,
+        "it50": 158,
         "url": "/kupit-steklo/skinali-dlya-kuhni"
       },
       {
-        "it50": 139,
-        "url": "/kupit-steklo/steklo-tripleks"
+        "it50": 146,
+        "url": "/kupit-steklo"
       }
     ],
-    "pagesinindex": 192,
-    "vis": 279,
-    "topvis": 29967,
+    "pagesinindex": 195,
+    "vis": 283,
+    "topvis": 29510,
     "adconcs": [],
     "adkeys": [],
     "adkeyscnt": 0,
@@ -432,15 +432,15 @@
       },
       "2026.12": {
         "it1": 196,
-        "it3": 711,
-        "it5": 1222,
-        "it10": 2432,
-        "it50": 6724,
-        "pagesInIndex": 192,
+        "it3": 719,
+        "it5": 1231,
+        "it10": 2457,
+        "it50": 6723,
+        "pagesInIndex": 195,
         "adsCount": 0,
         "adKeysCount": 0,
-        "visAvg": 279,
-        "aiCnt": 362
+        "visAvg": 283,
+        "aiCnt": 449
       }
     },
     "linksHistory": {
@@ -572,13 +572,13 @@
       ],
       "2026.12": [
         105,
-        687,
+        870,
         35,
         2,
         70
       ]
     },
-    "aiAnswersCnt": 362,
+    "aiAnswersCnt": 449,
     "aiState": 0,
     "dr": 20,
     "iconUrl": "https://keys-so-domain-icons.keys.so/domain-icons/916abd6bc0d80423a48405381227b1fd7cc9111e9d1679fca0cbf87dacad7673.png",

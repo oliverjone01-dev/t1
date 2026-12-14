@@ -2,7 +2,7 @@
   "domain": "intereruyut.ru",
   "report": "dashboard",
   "db": "msk",
-  "measured": "2026-12-07T12:04:30.032Z",
+  "measured": "2026-12-14T18:01:05.723Z",
   "url": "https://api.keys.so/report/simple/domain_dashboard?base=msk&domain=intereruyut.ru",
   "data": {
     "id": 30530749,
@@ -12,89 +12,89 @@
       {
         "did": 29917497,
         "name": "market.yandex.ru",
-        "cnt": 8916,
-        "it50": 17672970,
-        "vis": 1306117,
-        "perc": 0.05044992437603866
-      },
-      {
-        "did": 374680290,
-        "name": "lemanapro.ru",
-        "cnt": 7811,
-        "it50": 3020369,
-        "vis": 382421,
-        "perc": 0.2586107856357948
+        "cnt": 9513,
+        "it50": 17874625,
+        "vis": 1383966,
+        "perc": 0.053220696937697994
       },
       {
         "did": 29918353,
         "name": "ozon.ru",
-        "cnt": 7710,
-        "it50": 19310352,
-        "vis": 3504701,
-        "perc": 0.039926770884342246
+        "cnt": 8401,
+        "it50": 19960774,
+        "vis": 3682081,
+        "perc": 0.04208754630456715
+      },
+      {
+        "did": 374680290,
+        "name": "lemanapro.ru",
+        "cnt": 8231,
+        "it50": 2980196,
+        "vis": 369076,
+        "perc": 0.27618988818185114
       },
       {
         "did": 30654137,
         "name": "m.avito.ru",
-        "cnt": 7114,
-        "it50": 21194215,
-        "vis": 2523155,
-        "perc": 0.03356576311035818
-      },
-      {
-        "did": 30030622,
-        "name": "169.ru",
-        "cnt": 7106,
-        "it50": 88935,
-        "vis": 3454,
-        "perc": 7.990105132962276
+        "cnt": 7610,
+        "it50": 21556038,
+        "vis": 2539254,
+        "perc": 0.03530333357178161
       },
       {
         "did": 30134448,
         "name": "dvertsov.ru",
-        "cnt": 6874,
-        "it50": 24574,
-        "vis": 671,
-        "perc": 27.972654024578823
+        "cnt": 7149,
+        "it50": 24477,
+        "vis": 674,
+        "perc": 29.207010663071454
       },
       {
         "did": 29918348,
         "name": "wildberries.ru",
-        "cnt": 6517,
-        "it50": 15480583,
-        "vis": 2073980,
-        "perc": 0.04209789773421324
+        "cnt": 7075,
+        "it50": 15897182,
+        "vis": 2169714,
+        "perc": 0.04450474304188
+      },
+      {
+        "did": 30030622,
+        "name": "169.ru",
+        "cnt": 6959,
+        "it50": 85843,
+        "vis": 3477,
+        "perc": 8.106659832484885
       },
       {
         "did": 80337046,
         "name": "dveriunas.ru",
-        "cnt": 6514,
-        "it50": 21736,
-        "vis": 1633,
-        "perc": 29.968715495031283
+        "cnt": 6649,
+        "it50": 21273,
+        "vis": 1639,
+        "perc": 31.255582193390683
       },
       {
         "did": 30135923,
         "name": "rf-dveri.ru",
-        "cnt": 6325,
-        "it50": 19129,
-        "vis": 494,
-        "perc": 33.064979873490515
+        "cnt": 6545,
+        "it50": 19150,
+        "vis": 474,
+        "perc": 34.177545691906005
       },
       {
         "did": 30182400,
         "name": "dveri-tut.com",
-        "cnt": 5487,
-        "it50": 15301,
-        "vis": 272,
-        "perc": 35.86040128096203
+        "cnt": 5713,
+        "it50": 16247,
+        "vis": 224,
+        "perc": 35.163414784267864
       }
     ],
-    "it1": 253,
-    "it3": 940,
-    "it5": 1813,
-    "it10": 4445,
-    "it50": 14866,
+    "it1": 238,
+    "it3": 935,
+    "it5": 1840,
+    "it10": 4493,
+    "it50": 15551,
     "childsCount": 0,
     "keys": [
       {
@@ -147,63 +147,63 @@
       },
       {
         "pos": 1,
-        "word": "двери межкомнатные из массива сосны",
-        "ws": 622,
-        "wsk": 108
+        "word": "двери из массива сосны",
+        "ws": 3094,
+        "wsk": 121
       },
       {
         "pos": 1,
-        "word": "дверь деревянная с коробкой",
-        "ws": 7833,
-        "wsk": 102
+        "word": "двери межкомнатные из массива сосны",
+        "ws": 622,
+        "wsk": 108
       }
     ],
-    "topkeys": 29312,
+    "topkeys": 28095,
     "pages": [
       {
-        "it50": 912,
+        "it50": 968,
         "url": "/catalog/skrytye-dveri"
       },
       {
-        "it50": 683,
+        "it50": 780,
         "url": "/catalog/mezhkomnatnye-dveri"
       },
       {
-        "it50": 583,
+        "it50": 599,
         "url": "/catalog/dveri-iz-massiva"
       },
       {
-        "it50": 384,
+        "it50": 382,
         "url": "/catalog/mezhkomnatnye-dvernye-ruchki"
       },
       {
-        "it50": 369,
+        "it50": 378,
         "url": "/catalog/razdvizhnye-dveri"
       },
       {
-        "it50": 317,
+        "it50": 322,
         "url": "/catalog/dr-vnutrennie-paneli"
       },
       {
-        "it50": 302,
+        "it50": 281,
         "url": "/services/ustanovka-dverej"
       },
       {
-        "it50": 254,
+        "it50": 274,
         "url": "/catalog/razdvizhnye-peregorodki"
       },
       {
-        "it50": 250,
-        "url": "/catalog/bravo"
+        "it50": 260,
+        "url": "/catalog/dveri-knizhka"
       },
       {
-        "it50": 249,
-        "url": "/catalog/dveri-knizhka"
+        "it50": 252,
+        "url": "/catalog/bravo"
       }
     ],
-    "pagesinindex": 1544,
-    "vis": 595,
-    "topvis": 16314,
+    "pagesinindex": 1573,
+    "vis": 592,
+    "topvis": 16379,
     "adconcs": [],
     "adkeys": [],
     "adkeyscnt": 0,
@@ -431,16 +431,16 @@
         "aiCnt": 219
       },
       "2026.12": {
-        "it1": 253,
-        "it3": 940,
-        "it5": 1813,
-        "it10": 4445,
-        "it50": 14866,
-        "pagesInIndex": 1544,
+        "it1": 238,
+        "it3": 935,
+        "it5": 1840,
+        "it10": 4493,
+        "it50": 15551,
+        "pagesInIndex": 1573,
         "adsCount": 0,
         "adKeysCount": 0,
-        "visAvg": 595,
-        "aiCnt": 341
+        "visAvg": 592,
+        "aiCnt": 376
       }
     },
     "linksHistory": {
@@ -571,14 +571,14 @@
         692
       ],
       "2026.12": [
-        2248,
-        11873,
-        292,
+        2249,
+        12049,
+        294,
         20,
         692
       ]
     },
-    "aiAnswersCnt": 341,
+    "aiAnswersCnt": 376,
     "aiState": 0,
     "dr": 35,
     "iconUrl": "https://keys-so-domain-icons.keys.so/domain-icons/8ca977d93caea090093885456e6c251f9495fd9e43785078fb83d96e392f8161.png",

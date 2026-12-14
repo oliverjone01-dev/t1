@@ -2,7 +2,7 @@
   "domain": "fantasia-stekla.ru",
   "report": "dashboard",
   "db": "msk",
-  "measured": "2026-12-07T12:04:26.833Z",
+  "measured": "2026-12-14T18:00:16.410Z",
   "url": "https://api.keys.so/report/simple/domain_dashboard?base=msk&domain=fantasia-stekla.ru",
   "data": {
     "id": 80428092,
@@ -12,89 +12,89 @@
       {
         "did": 30654137,
         "name": "m.avito.ru",
-        "cnt": 2645,
-        "it50": 21194215,
-        "vis": 2523155,
-        "perc": 0.012479820554807055
+        "cnt": 2694,
+        "it50": 21556038,
+        "vis": 2539254,
+        "perc": 0.012497658428696405
       },
       {
         "did": 29917497,
         "name": "market.yandex.ru",
-        "cnt": 2126,
-        "it50": 17672970,
-        "vis": 1306117,
-        "perc": 0.01202967016862474
-      },
-      {
-        "did": 374680290,
-        "name": "lemanapro.ru",
-        "cnt": 1730,
-        "it50": 3020369,
-        "vis": 382421,
-        "perc": 0.05727776970297338
+        "cnt": 2232,
+        "it50": 17874625,
+        "vis": 1383966,
+        "perc": 0.012486975251229047
       },
       {
         "did": 29918353,
         "name": "ozon.ru",
-        "cnt": 1693,
-        "it50": 19310352,
-        "vis": 3504701,
-        "perc": 0.008767318172138966
+        "cnt": 1831,
+        "it50": 19960774,
+        "vis": 3682081,
+        "perc": 0.009172990987223241
+      },
+      {
+        "did": 374680290,
+        "name": "lemanapro.ru",
+        "cnt": 1760,
+        "it50": 2980196,
+        "vis": 369076,
+        "perc": 0.05905651843033143
       },
       {
         "did": 29918348,
         "name": "wildberries.ru",
-        "cnt": 1655,
-        "it50": 15480583,
-        "vis": 2073980,
-        "perc": 0.010690811838288003
+        "cnt": 1725,
+        "it50": 15897182,
+        "vis": 2169714,
+        "perc": 0.010850979752260494
       },
       {
         "did": 30172018,
         "name": "steklo-kom.ru",
-        "cnt": 1016,
-        "it50": 6407,
-        "vis": 279,
-        "perc": 15.857655689090059
+        "cnt": 1000,
+        "it50": 6374,
+        "vis": 248,
+        "perc": 15.688735487919674
       },
       {
         "did": 30202337,
         "name": "glasstroy.ru",
-        "cnt": 987,
-        "it50": 9318,
-        "vis": 126,
-        "perc": 10.592401802962009
+        "cnt": 974,
+        "it50": 9115,
+        "vis": 117,
+        "perc": 10.685682940208446
       },
       {
         "did": 121577103,
         "name": "uslugi.yandex.ru",
-        "cnt": 904,
-        "it50": 2999455,
-        "vis": 507372,
-        "perc": 0.030138808550219956
+        "cnt": 876,
+        "it50": 2955991,
+        "vis": 503513,
+        "perc": 0.029634731634839213
       },
       {
-        "did": 31005713,
-        "name": "steklostilmsk.ru",
-        "cnt": 874,
-        "it50": 2835,
-        "vis": 38,
-        "perc": 30.828924162257493
+        "did": 262623812,
+        "name": "dzen.ru",
+        "cnt": 868,
+        "it50": 50168978,
+        "vis": 4912629,
+        "perc": 0.0017301528446523266
       },
       {
         "did": 255793192,
         "name": "msk-zerkala.ru",
-        "cnt": 864,
-        "it50": 4781,
-        "vis": 68,
-        "perc": 18.071533152060237
+        "cnt": 840,
+        "it50": 4616,
+        "vis": 70,
+        "perc": 18.197573656845755
       }
     ],
-    "it1": 130,
-    "it3": 381,
-    "it5": 637,
-    "it10": 1260,
-    "it50": 3677,
+    "it1": 134,
+    "it3": 392,
+    "it5": 680,
+    "it10": 1325,
+    "it50": 3660,
     "childsCount": 0,
     "keys": [
       {
@@ -153,27 +153,27 @@
       },
       {
         "pos": 1,
-        "word": "зеркало на стену на заказ",
-        "ws": 129,
-        "wsk": 52
+        "word": "заказать стекло для душевой кабины",
+        "ws": 307,
+        "wsk": 61
       }
     ],
-    "topkeys": 95841,
+    "topkeys": 95709,
     "pages": [
       {
-        "it50": 262,
+        "it50": 269,
         "url": "/glass_showers"
       },
       {
-        "it50": 158,
+        "it50": 149,
         "url": "/glass_showers/steklyannye-shtorki-dlya-vannoy"
       },
       {
-        "it50": 145,
+        "it50": 140,
         "url": "/glass_partitions/mezhkomnatnye-steklyannye-peregorodki"
       },
       {
-        "it50": 118,
+        "it50": 113,
         "url": "/mirrors"
       },
       {
@@ -181,66 +181,50 @@
         "url": "/services/stekla-dlya-dushevykh-kabin-zakaz"
       },
       {
-        "it50": 105,
+        "it50": 109,
         "url": "/steklyannyye-dveri/steklyannye-dveri-dlya-shkafa-kupe"
       },
       {
-        "it50": 103,
+        "it50": 107,
         "url": "/mirrors/zerkalnoe-panno"
       },
       {
-        "it50": 89,
+        "it50": 84,
         "url": "/mirrors/bolshie-zerkala"
       },
       {
-        "it50": 76,
+        "it50": 79,
         "url": "/steklyannyye-dveri/razdvizhnye-dveri-steklyannye-na-terrasu"
       },
       {
-        "it50": 73,
+        "it50": 79,
         "url": "/ograzhdeniya-iz-stekla/steklyannye-ograzhdeniya-dlya-lestnitsy"
       }
     ],
-    "pagesinindex": 153,
-    "vis": 129,
-    "topvis": 53548,
+    "pagesinindex": 148,
+    "vis": 138,
+    "topvis": 51052,
     "adconcs": [],
-    "adkeys": [
-      {
-        "p": [
-          0,
-          12
-        ],
-        "pos": 12,
-        "sr": 0,
-        "word": "зеркала и стекла на заказ",
-        "ws": 90,
-        "wsk": 10
-      }
-    ],
-    "adkeyscnt": 1,
-    "ads": [
-      {
-        "facts": "",
-        "header": "Зеркала на заказ по индивидуальным размерам в Москве в стекольной компании Фантазия Стекла",
-        "id": 2800351500,
-        "keyscnt": 1,
-        "links": "Онлайн-калькулятор, Рассрочка 0%, От производителя, Свяжитесь с нами",
-        "txt": "Изготовление зеркал на заказ по низким ценам в стекольной мастерской Фантазия Стекла. Доставка и монтаж зеркал по Москве и области."
-      }
-    ],
-    "adscnt": 1,
+    "adkeys": [],
+    "adkeyscnt": 0,
+    "ads": [],
+    "adscnt": 0,
     "adtraf": 0,
     "adcost": {
-      "average": 416,
-      "bdg100": 1000,
-      "bdg5": 11,
-      "bdg62": 327,
-      "bdg85": 730,
-      "bdg9": 11,
-      "max": 1000
+      "bdg100": 0,
+      "bdg85": 0,
+      "bdg62": 0,
+      "bdg9": 0,
+      "bdg5": 0,
+      "average": 0,
+      "max": 0,
+      "contextTotals": {
+        "ads": 0,
+        "ad_concs": 0,
+        "adkeys": 0
+      }
     },
-    "restop5": 17,
+    "restop5": 19,
     "history": {
       "2025.07": {
         "it1": 33,
@@ -447,16 +431,16 @@
         "aiCnt": 161
       },
       "2026.12": {
-        "it1": 130,
-        "it3": 381,
-        "it5": 637,
-        "it10": 1260,
-        "it50": 3677,
-        "pagesInIndex": 153,
-        "adsCount": 1,
-        "adKeysCount": 1,
-        "visAvg": 129,
-        "aiCnt": 199
+        "it1": 134,
+        "it3": 392,
+        "it5": 680,
+        "it10": 1325,
+        "it50": 3660,
+        "pagesInIndex": 148,
+        "adsCount": 0,
+        "adKeysCount": 0,
+        "visAvg": 138,
+        "aiCnt": 253
       }
     },
     "linksHistory": {
@@ -588,13 +572,13 @@
       ],
       "2026.12": [
         868,
-        1464,
+        1474,
         100,
         11,
         205
       ]
     },
-    "aiAnswersCnt": 199,
+    "aiAnswersCnt": 253,
     "aiState": 0,
     "dr": 28,
     "iconUrl": "https://keys-so-domain-icons.keys.so/domain-icons/8d90010d740484b756d24cc5dff2e1f6a431ce9e144c276e30b62ce964ad3aae.png",

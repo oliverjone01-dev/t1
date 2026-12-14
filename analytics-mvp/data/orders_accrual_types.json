@@ -3,15 +3,15 @@
   "type_id": 69,
   "name": "SaleCommission",
   "bucket": "commission",
-  "sum": -102179994,
-  "n": 3997
+  "sum": -102255868,
+  "n": 4000
  },
  {
   "type_id": 32,
   "name": "Logistic",
   "bucket": "delivery",
-  "sum": -3167739,
-  "n": 1954
+  "sum": -3171283,
+  "n": 1956
  },
  {
   "type_id": 3,
@@ -38,8 +38,8 @@
   "type_id": 95,
   "name": "CustomerReviews",
   "bucket": "other",
-  "sum": -635017,
-  "n": 2330
+  "sum": -636946,
+  "n": 2333
  },
  {
   "type_id": 59,
@@ -87,15 +87,15 @@
   "type_id": 101,
   "name": "OversizedExtraHandling",
   "bucket": "other",
-  "sum": -79800,
-  "n": 287
+  "sum": -80080,
+  "n": 288
  },
  {
   "type_id": 68,
   "name": "RfbsServiceFee",
   "bucket": "other",
-  "sum": -39380,
-  "n": 1969
+  "sum": -39400,
+  "n": 1970
  },
  {
   "type_id": 10,
@@ -108,8 +108,8 @@
   "type_id": 16,
   "name": "Drop-Off",
   "bucket": "delivery",
-  "sum": -23480,
-  "n": 1595
+  "sum": -23490,
+  "n": 1596
  },
  {
   "type_id": 29,
@@ -150,8 +150,8 @@
   "type_id": 98,
   "name": "DeliveryToHandoverPlaceByOzon",
   "bucket": "delivery",
-  "sum": -3525,
-  "n": 143
+  "sum": -3550,
+  "n": 144
  },
  {
   "type_id": 45,
@@ -164,8 +164,8 @@
   "type_id": 143,
   "name": "CourierDeliveryReinvoiceReturn",
   "bucket": "other",
-  "sum": -162,
-  "n": 10
+  "sum": -191,
+  "n": 11
  },
  {
   "type_id": 6,

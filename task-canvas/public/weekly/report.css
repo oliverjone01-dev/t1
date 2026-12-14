@@ -33,8 +33,11 @@
 .report-status-link{display:inline-flex;align-items:center;gap:var(--space-1);padding-inline-end:var(--space-1);border-radius:var(--radius-control);color:var(--muted);text-decoration:none}
 .report-status-link:is(:hover,:focus-visible){background:var(--subtle)}
 .report-status-link .ui-icon{width:14px;height:14px;flex:none}
-.report-task-actions .report-hide-task{width:var(--control-compact);height:var(--control-compact);min-width:var(--control-compact);min-height:var(--control-compact);background:transparent;border:0;color:var(--muted);padding:7px}
-.report-hide-task:hover{background:var(--panel)}
+.report-task-actions :is(.report-quick,.report-hide-task){width:var(--control-compact);height:var(--control-compact);min-width:var(--control-compact);min-height:var(--control-compact);background:transparent;border:0;color:var(--muted);padding:7px}
+.report-task-actions .report-quick{margin-inline-start:auto;padding:4px;color:var(--text)}
+.report-task-actions :is(.report-quick,.report-hide-task):is(:hover,:focus-visible){background:var(--panel)}
+.report-task:has([data-report-quick]){cursor:pointer;-webkit-touch-callout:none}
+.report-task:has([data-report-quick]):hover{border-color:var(--field-line)}
 #report-dialog{width:min(700px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:var(--space-4);color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-popover);box-shadow:var(--shadow)}
 #report-dialog::backdrop{background:var(--backdrop)}
 #report-dialog :is(header,footer){display:flex;align-items:center;justify-content:space-between;gap:var(--space-2)}
@@ -60,6 +63,9 @@
 #report-settings-error:empty{display:none}
 #report-editor-dialog{position:fixed;inset:0 0 0 auto;margin:0;padding:0;width:min(540px,100vw);max-width:100vw;height:100dvh;max-height:100dvh;border:0;border-radius:var(--radius-popover) 0 0 var(--radius-popover);background:var(--panel);color:var(--text);box-shadow:var(--shadow)}
 #report-editor-dialog::backdrop{background:var(--backdrop)}
+#report-editor-dialog:has(iframe:not([hidden])){width:100vw;border-radius:0;box-shadow:none;background:transparent}
+#report-editor-dialog:has(iframe:not([hidden]))::backdrop{background:transparent}
+#report-editor-dialog iframe[hidden]{display:block!important;visibility:hidden;position:fixed;inset:0;width:100vw;height:100dvh}
 #report-editor-dialog iframe{display:block;width:100%;height:100%;border:0}
 #report-editor-dialog [hidden]{display:none}
 #report-editor-loading{padding:var(--space-4)}
@@ -71,11 +77,12 @@
  .week-main .segments{flex-wrap:wrap;width:100%}
  .week-header .panel-toggles{margin-left:auto}
  .report-pair{grid-template-columns:minmax(0,1fr);gap:var(--space-2)}
- .report-task-actions :is(.task-status,.report-hide-task),.report-task-link{min-height:var(--control-touch)}
+ .report-task-actions :is(.task-status,.report-quick,.report-hide-task),.report-task-link{min-height:var(--control-touch)}
+ .report-task-actions :is(.report-quick,.report-hide-task){min-width:var(--control-touch)}
  .report-rule-grid{grid-template-columns:1fr}
 }
 @media print{
- .report-tools,.report-hide-task,.report-status-link>.ui-icon,.segments,.list-heading,#report-dialog,#report-editor-dialog,#report-editor-notice{display:none!important}
+ .report-tools,.report-quick,.report-hide-task,.report-status-link>.ui-icon,.segments,.list-heading,#report-dialog,#report-editor-dialog,#report-editor-notice{display:none!important}
  .report-conditions-link,.report-task-link .ui-icon,.report-task:has(.report-snapshot-date) .report-task-shortcuts{display:none!important}
  .report-task-link{padding:0;min-height:0}
  #report-grid{zoom:1}

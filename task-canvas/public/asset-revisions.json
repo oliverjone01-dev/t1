@@ -1,5 +1,12 @@
 {
-  "release": "20261203-conflict-25",
+  "release": "20261214-weekly-edit-26",
   "default": "20261203-conflict-25",
-  "assets": {}
+  "assets": {
+    "app.mjs": "20261214-weekly-edit-26",
+    "quick-menu.mjs": "20261214-weekly-edit-26",
+    "weekly/weekly.mjs": "20261214-weekly-edit-26",
+    "weekly/report.mjs": "20261214-weekly-edit-26",
+    "weekly/report.css": "20261214-weekly-edit-26",
+    "weekly-report-model.mjs": "20261214-weekly-edit-26"
+  }
 }

@@ -5,7 +5,7 @@ import {googleStatusLabel,sheetFailureStatus,connectionAction} from './sync-indi
 import {installThemeToggle} from './appearance.mjs?rev=20261203-conflict-25';
 import {workProgress,installExecutionControls} from './work-progress.mjs?rev=20261203-conflict-25';
 import {installBoardZoom} from './board-zoom.mjs?rev=20261203-conflict-25';
-import {installQuickMenu} from './quick-menu.mjs?rev=20261203-conflict-25';
+import {installQuickMenu} from './quick-menu.mjs?rev=20261214-weekly-edit-26';
 import {installEditorLayout} from './editor-layout.mjs?rev=20261203-conflict-25';
 import {installDropDock} from './drop-dock.mjs?rev=20261203-conflict-25';
 import {revertRecord,invert} from './undo-model.mjs?rev=20261203-conflict-25';
@@ -1535,19 +1535,10 @@ async function submitTask(forceNew = false) {
     );
     return;
   }
-  if (reportEditor && !DEMO) {
+  if (reportEditor) {
     text("#draft-state", "Отправляем изменения…");
-    reportEditorFlushing = true;
-    try {
-      if (renewingSession) await renewingSession;
-      await cloudEngine?.flush();
-    } catch {
-      // The board already persisted the local change. A failed flush is still pending.
-    } finally {
-      reportEditorFlushing = false;
-    }
-    reportEditorResult = cloudEngine?.status === "synced" && !cloudEngine.pending() ? "saved" : "queued";
-  } else if (reportEditor) reportEditorResult = "saved";
+    await flushReportEdit();
+  }
   submitTask.busy = false;
   if (reportEditor) $("#task-form").inert = false;
   try {
@@ -1561,6 +1552,21 @@ async function submitTask(forceNew = false) {
   renderDraftBanner();
   savedToast("Задача сохранена");
   return true;
+}
+async function flushReportEdit() {
+  if (DEMO) { reportEditorResult = "saved"; return; }
+  reportEditorFlushing = true;
+  try {
+    if (renewingSession) await renewingSession;
+    await cloudEngine?.flush();
+  } catch {
+    // Local persistence succeeded. Only a successful flush can confirm delivery.
+    reportEditorResult = "queued";
+    return;
+  } finally {
+    reportEditorFlushing = false;
+  }
+  reportEditorResult = cloudEngine?.status === "synced" && !cloudEngine.pending() ? "saved" : "queued";
 }
 $("#task-form").onsubmit = (e) => {
   e.preventDefault();
@@ -2506,7 +2512,7 @@ cloudEngine.flush = async () => {
   }
   if (
     !cloudEngine.managed &&
-    (gesture || (!reportEditorFlushing && editorBlocksSync($("#editor"))) || $("#import-dialog").open || document.querySelector("dialog.quick-menu")?.open)
+    (gesture || (!reportEditorFlushing && (editorBlocksSync($("#editor")) || document.querySelector("dialog.quick-menu")?.open)) || $("#import-dialog").open)
   ) {
     cloudEngine.later(1500);
     return;
@@ -2807,7 +2813,9 @@ window.addEventListener("online", () => {
 document.addEventListener("visibilitychange", () => {
   if (!document.hidden && cloudEngine.connected) cloudEngine.flush();
 });
+let restoringEditor = false;
 if (!DEMO) {
+  restoringEditor = reportEditor && SHEETS_ONLY;
   if(!SHEETS_ONLY){cloudEngine.bridge = new TeamSourceBridge(cloudEngine);cloudEngine.ready().catch((error) => toast(error.message));}
   Promise.all(
     ["google-config.json", "team-config.json"].map((path) =>
@@ -2828,13 +2836,14 @@ if (!DEMO) {
         onState: renderViewerState,
       });
       if (accessMode === "view") viewer.start();
-      if(SHEETS_ONLY)queueMicrotask(restorePersonalSession);
+      if(SHEETS_ONLY)queueMicrotask(()=>restorePersonalSession().finally(()=>{restoringEditor=false}));
       if(!SHEETS_ONLY)cloudEngine.repository = new TeamApi({
         config: team,
         boardId: team.boardId,
       });
     })
     .catch((error) => {
+      restoringEditor=false;
       text("#google-error", error.message);
       renderViewerState({ status: "view-error", message: error.message });
     });
@@ -2898,7 +2907,31 @@ productivity=installProductivity({storage,storageKey:STORAGE,esc,toast,today,can
 });
 installExecutionControls({canEdit,tasks:()=>tasks,capture:()=>cloudEngine?.managed?cloudEngine.capture():null,commit:(update,basis)=>change(()=>{tasks=update(tasks)},basis),toast});
 installQuickControls({canEdit,tasks:()=>tasks,capture:()=>cloudEngine?.managed?cloudEngine.capture():null,commit:(update,basis)=>change(()=>{tasks=update(tasks)},basis),toast});
-quickMenu=installQuickMenu({esc,canEdit,today,toast,tasks:()=>tasks,people:()=>{try{return (Array.isArray(directory.people)?directory.people:[]).map(p=>p.name).filter(Boolean)}catch{return []}},openTask:id=>openTask(id),capture:()=>cloudEngine?.managed?cloudEngine.capture():null,commit:(update,basis)=>change(()=>{tasks=update(tasks)},basis)});
+quickMenu=installQuickMenu({esc,canEdit,today,toast,tasks:()=>tasks,people:()=>{try{return (Array.isArray(directory.people)?directory.people:[]).map(p=>p.name).filter(Boolean)}catch{return []}},openTask:id=>openTask(id),
+ capture:()=>cloudEngine?.managed?cloudEngine.capture():null,
+ commit:async(update,basis)=>{
+   const ok=await change(()=>{tasks=update(tasks)},basis);
+   if(reportEditor&&ok)await flushReportEdit();
+   return ok;
+ },
+ onClose:()=>{if(reportEditor&&!$("#editor").open)notifyReportEditor(reportEditorResult)},
+ expand:reportEditor?expandReportMenu:null,
+});
+function expandReportMenu(base, next) {
+  const current=tasks.find(t=>t.id===base.id);
+  if(!current)throw Error("Задача уже недоступна. Обновите отчёт.");
+  const previous=memoryDrafts.get(base.id)||drafts.read(base.id);
+  const draft=resumeDraft(current,previous);
+  const original=editorValues(base), values=editorValues(next);
+  for(const key of EDIT_FIELDS){
+    if(original[key]===values[key])continue;
+    if(draft.base[key]!==draft.values[key]&&draft.values[key]!==values[key])
+      throw Error("Это поле уже изменено в черновике. Откройте карточку по названию и проверьте изменения.");
+    draft.base[key]=original[key];
+    draft.values[key]=values[key];
+  }
+  return ()=>{openTask(base.id,draft);saveDraft()};
+}
 installCardPeek({esc,today,tasks:()=>tasks});
 installPointerGlow();installSlidingPill($('.sidebar .views'),'.view.active','pill-subtle');
 priorityEditor=installPriorityEditor({dialog:$('#editor'),area:$('.board-area'),mode:()=>mode,save:saveDraft,taskId:()=>editing,onToggle:renderMatrix});
@@ -3028,11 +3061,16 @@ if(!reportEditor&&linkedTask&&/^\d{4}-\d{2}-\d{2}$/.test(reportWeek||"")){
 if(linkedTask){
   let attempts=0;
   const timer=setInterval(()=>{
-    if(!tasks.some(t=>t.id===linkedTask)){
+    if(restoringEditor||!tasks.some(t=>t.id===linkedTask)){
       if(++attempts>=60){clearInterval(timer);notifyReportEditor("unavailable")}
       return;
     }
     clearInterval(timer);
+    if(reportEditor&&linkedParams.has("quickX")&&canEdit()){
+      quickMenu.open(linkedTask,Number(linkedParams.get("quickX"))||0,Number(linkedParams.get("quickY"))||0);
+      notifyReportEditor("ready");
+      return;
+    }
     openTask(linkedTask);
     if(reportBack.href&&$("#editor").open)reportBack.hidden=false;
     if(linkedParams.get("focus")==="status")field("status").focus();

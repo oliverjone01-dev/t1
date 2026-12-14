@@ -72,7 +72,10 @@ export function composeReport(data, {week, currentWeek, prefs}) {
   }
   const planDefaults = pool.filter(task => {
     if (isArchived(task) || (!active(task) && !prefs.rules.terminal)) return false;
-    return overlapsRange(task, week, weekEnd(week))
+    // Only the live plan rolls work forward. Historical plans retain their snapshot.
+    const carry = week === currentWeek && task.status === 'В работе'
+      && (!task.start || task.start < week) && (!task.due || task.due < week);
+    return carry || overlapsRange(task, week, weekEnd(week))
       || prefs.rules.overdue && !!task.due && task.due < week
       || prefs.rules.undated && !task.start && !task.due;
   });

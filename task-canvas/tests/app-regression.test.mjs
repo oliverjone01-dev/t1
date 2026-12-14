@@ -97,3 +97,25 @@ test("the report editor distinguishes a confirmed save from a pending sync", asy
     assert.equal(form.inert, false);
   }
 });
+
+test("report menu keeps edits and unrelated drafts when expanding, guards conflicting drafts", async () => {
+  const { resumeDraft, editorValues, EDIT_FIELDS } = await import("../public/editor.mjs");
+  const task = { id:"x", title:"Initial", description:"Original", due:"2026-12-13" };
+  const base = editorValues(task);
+  const previous = { base, values:{...base, description:"Unsaved"} };
+  let expanded;
+  const context = vm.createContext({
+    tasks:[task], memoryDrafts:new Map([[task.id,previous]]), resumeDraft, editorValues, EDIT_FIELDS,
+    openTask:(_,draft)=>{expanded=draft}, saveDraft:()=>true,
+  });
+  const start = source.indexOf("function expandReportMenu(");
+  const expand = vm.runInContext(source.slice(start,source.indexOf("installCardPeek(",start))+";expandReportMenu",context);
+  expand(task,{...task,title:"Updated",due:"2026-12-17"})();
+  assert.equal(expanded.values.description,"Unsaved");
+  assert.equal(expanded.values.title,"Updated");
+  assert.equal(expanded.values.due,"2026-12-17");
+  assert.equal(expanded.base.due,task.due);
+  previous.values.title="Another draft";
+  assert.throws(()=>expand(task,{...task,title:"Changes"}), /черновике/);
+  assert.equal(previous.values.title,"Another draft");
+});

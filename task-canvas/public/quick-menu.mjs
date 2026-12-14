@@ -25,27 +25,42 @@ export function installQuickMenu(host){
  function place(x,y){const w=dialog.offsetWidth,h=dialog.offsetHeight;dialog.style.margin='0';dialog.style.left=Math.max(12,Math.min(innerWidth-w-12,x))+'px';dialog.style.top=Math.max(12,Math.min(innerHeight-h-12,y))+'px'}
  function open(id,x,y){if(dialog.open)return;if(!host.canEdit()){host.toast('Быстрая правка доступна после входа редактора.');return}const base=host.tasks().find(t=>t.id===id);if(!base)return;context={base:structuredClone(base),basis:host.capture?.()};draw();dialog.showModal();if(innerWidth<768){dialog.classList.add('is-sheet');dialog.style.left='';dialog.style.top=''}else{dialog.classList.remove('is-sheet');place(x,y)}dialog.querySelector('textarea').focus({preventScroll:true});dialog.querySelector('textarea').select()}
  const pick=(attr,value)=>{for(const b of dialog.querySelectorAll(`[${attr}]`))b.setAttribute('aria-pressed',String(b.getAttribute(attr)===value))};
- async function save(){const c=context;if(!c||c.busy)return;const f=dialog.querySelector('form');c.form.title=f.title.value;c.form.owner=f.owner.value;c.form.due=f.due.value;
+ function readForm(c){
+  const fields=dialog.querySelector('form').elements;
+  for(const key of ['title','owner','due'])c.form[key]=fields.namedItem(key).value;
+ }
+ async function save(){const c=context;if(!c||c.busy)return;readForm(c);
   let patch;try{patch=quickPatch(c.base,c.form)}catch(e){dialog.querySelector('.qm-error').textContent=e.message;return}
   if(!patch.changed.length){dialog.close();return}
   c.busy=true;dialog.querySelectorAll('button,input,textarea').forEach(b=>b.disabled=true);
   try{const ok=await host.commit(current=>{const t=current.find(t=>t.id===c.base.id);if(!t)throw Error('Задача удалена. Обновите доску.');
     for(const k of patch.changed){if(!QUICK_FIELDS.includes(k))continue;if(String(t[k]||'')!==String(c.base[k]||''))throw Error('Это поле уже изменили на другом устройстве. Откройте задачу и проверьте новую версию.')}
     const next=applyQuickEdit(t,c.base,c.form).task;return current.map(x=>x.id===t.id?next:x)},c.basis);
-   if(ok!==false){dialog.close();host.toast('Сохранено')}}
+   if(ok!==false){dialog.close();if(!host.expand)host.toast('Сохранено')}else dialog.querySelector('.qm-error').textContent='Не удалось сохранить задачу. Проверьте доступ и повторите попытку.'}
   catch(e){dialog.querySelector('.qm-error').textContent=e.message||String(e)}
   finally{if(c===context){c.busy=false;dialog.querySelectorAll('button,input,textarea').forEach(b=>b.disabled=false)}}}
- dialog.addEventListener('click',e=>{if(e.target===dialog){dialog.close();return}const b=e.target.closest('button');if(!b||!context)return;const f=context.form;
+ dialog.addEventListener('click',e=>{if(context?.busy)return;if(e.target===dialog){dialog.close();return}const b=e.target.closest('button');if(!b||!context)return;const f=context.form;
   if(b.hasAttribute('data-qm-close'))dialog.close();
   if(b.hasAttribute('data-qm-priority')){f.priority=b.dataset.qmPriority;pick('data-qm-priority',f.priority)}
   if(b.hasAttribute('data-qm-status')){f.status=b.dataset.qmStatus;pick('data-qm-status',f.status)}
   if(b.hasAttribute('data-qm-due')){f.due=b.dataset.qmDue;dialog.querySelector('[name=due]').value=f.due;pick('data-qm-due',f.due)}
-  if(b.hasAttribute('data-qm-open')){const id=context.base.id;dialog.close();host.openTask(id)}});
+  if(b.hasAttribute('data-qm-open')){
+   const id=context.base.id;
+   let expand=()=>host.openTask(id);
+   if(host.expand){
+    readForm(context);
+    try{
+     const patch=quickPatch(context.base,context.form);
+     if(patch.changed.length)expand=host.expand(context.base,patch.task);
+    }catch(error){dialog.querySelector('.qm-error').textContent=error.message;return}
+   }
+   dialog.close();expand();
+  }});
  dialog.addEventListener('input',e=>{if(e.target.name==='due')pick('data-qm-due',e.target.value)});
  dialog.addEventListener('submit',e=>{e.preventDefault();save()});
  dialog.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&e.target.tagName==='TEXTAREA'){e.preventDefault();save()}});
  dialog.addEventListener('cancel',e=>{if(context?.busy)e.preventDefault()});
- dialog.addEventListener('close',()=>{const id=context?.base.id;context=null;if(id)document.querySelector(`[data-quick-id="${CSS.escape(encodeURIComponent(id))}"]`)?.focus({preventScroll:true})});
+ dialog.addEventListener('close',()=>{const id=context?.base.id;context=null;host.onClose?.();if(id)document.querySelector(`[data-quick-id="${CSS.escape(encodeURIComponent(id))}"]`)?.focus({preventScroll:true})});
  document.addEventListener('contextmenu',e=>{if(e.target.closest('input,textarea,select,a[href],dialog'))return;const hit=taskIdFrom(e.target);if(!hit)return;e.preventDefault();open(hit.id,e.clientX,e.clientY)});
  document.addEventListener('keydown',e=>{if(!(e.key==='ContextMenu'||(e.shiftKey&&e.key==='F10')))return;const hit=taskIdFrom(document.activeElement||document.body);if(!hit)return;e.preventDefault();const r=hit.card.getBoundingClientRect();open(hit.id,r.left+16,r.top+16)});
  // Long press on touch: 500 ms without moving. A drag or scroll cancels it.

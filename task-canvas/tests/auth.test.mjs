@@ -128,3 +128,35 @@ test('a revoked grant is invalidated while its remembered verified account survi
  await assert.rejects(a.profile(async()=>({ok:false,status:401,json:async()=>({error:'revoked'})})),e=>e.auth);
  assert.equal(a.rememberedEmail,'owner@example.test');assert.throws(()=>a.getToken(),e=>e.auth);assert.equal(new GoogleAuth({clientId:'revoked-test'},{environment}).rememberedEmail,'owner@example.test');
 });
+
+test('a late unauthorized response cannot invalidate a renewed session or undo explicit logout in another tab',async()=>{
+ const saved=new Map(),environment={localStorage:{getItem:k=>saved.get(k)||null,setItem:(k,v)=>saved.set(k,v),removeItem:k=>saved.delete(k)}};
+ const tab=()=>new GoogleAuth({clientId:'two-tabs'},{environment});
+ const first=tab();
+ first.token='earlier';first.expiresAt=Date.now()+60000;first.remember('owner@example.test');
+ const second=tab();
+ await assert.rejects(first.profile(async()=>{
+   second.token='newer';second.expiresAt=Date.now()+120000;second.remember();
+   return {ok:false,status:401,json:async()=>({})};
+ }),e=>e.auth);
+ assert.equal(tab().getToken(),'newer');
+ assert.equal(first.getToken(),'newer');
+ second.disconnect();
+ first.invalidate('newer');
+ assert.equal(saved.size,0);
+ assert.equal(tab().rememberedEmail,'');
+});
+
+test('Sheets 401 only expires the grant used for that request',async()=>{
+ const {DirectSheetsApi}=await import('../public/sheets-api.mjs');
+ const auth=new GoogleAuth({clientId:'browser-test'},{environment:{}});
+ auth.token='old';auth.expiresAt=Date.now()+60000;
+ const api=auth.sheetsClient(DirectSheetsApi,undefined,async()=>{
+   auth.token='renewed';
+   return {ok:false,status:401,json:async()=>({})};
+ });
+ await assert.rejects(api.request(''),e=>e.auth);
+ assert.equal(auth.getToken(),'renewed');
+ await assert.rejects(api.request(''),e=>e.auth);
+ assert.throws(()=>auth.getToken(),e=>e.auth);
+});

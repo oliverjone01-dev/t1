@@ -160,6 +160,21 @@ export class SyncEngine {
     this.state(this.connected ? "pending" : "signin");
     this.later(1000);
   }
+  // Use a newly read Sheet while write access is being renewed. Rebase only
+  // against a known baseline. Never send writes or resolve a conflict here.
+  refreshFromPublic(board, checkedAt) {
+    if (!this.base || this.busy || this.cacheInvalid || this.conflicts.length ||
+        !Number.isFinite(checkedAt) || checkedAt < this.lastReadAt) return false;
+    const remote = cleanBoard(board), local = cleanBoard(this.getLocal());
+    const plan = mergeBoards(this.base, local, remote);
+    this.onRemote(remoteChanges(this.base, remote, local));
+    this.base = remote;
+    this.lastReadAt = checkedAt;
+    this.conflicts = plan.conflicts;
+    this.apply(plan.board, this.snapshot());
+    this.state(this.conflicts.length ? "conflict" : this.status, this.message);
+    return true;
+  }
   async connect() {
     if (this.readOnly)
       throw new Error("В демонстрации синхронизация с Google отключена.");

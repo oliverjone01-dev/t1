@@ -42,7 +42,7 @@ import {
   fitCamera,
   importBoard,parseDelimited,
 } from "./model.mjs?rev=20261203-conflict-25";
-import { SyncEngine } from "./sync-engine.mjs?rev=20261203-conflict-25";
+import { SyncEngine } from "./sync-engine.mjs?rev=20261214-session-27";
 import { TeamSyncEngine } from "./team-engine.mjs?rev=20261203-conflict-25";
 import { TeamDraftStore } from "./team-drafts.mjs?rev=20261203-conflict-25";
 import { BoardViewer } from "./board-viewer.mjs?rev=20261203-conflict-25";
@@ -50,7 +50,7 @@ import { remoteChanges } from "./changes.mjs?rev=20261203-conflict-25";
 import { TeamApi } from "./team-api.mjs?rev=20261203-conflict-25";
 import { TeamSourceBridge } from "./team-source.mjs?rev=20261203-conflict-25";
 import { GROUP_NAMES, groupValue } from "./team-model.mjs?rev=20261203-conflict-25";
-import { GoogleAuth } from "./google-auth.mjs?rev=20261203-conflict-25";
+import { GoogleAuth } from "./google-auth.mjs?rev=20261214-session-27";
 import { SheetsApi, DirectSheetsApi } from "./sheets-api.mjs?rev=20261203-conflict-25";
 import { FIELD_NAMES, comparable, mergeBoards } from "./sync-model.mjs?rev=20261203-conflict-25";
 import { dataSignature, writeBoard, recoverBoard } from "./storage.mjs?rev=20261203-conflict-25";
@@ -85,6 +85,7 @@ function notifyReportEditor(state) {
   if (reportEditor) window.parent.postMessage({type:"gengroup:report-editor",taskId:linkedTask,state},location.origin);
 }
 const MODE_KEY='gengroup.task-canvas.storage-mode.v1';
+const sessionStartedAt=Date.now();
 const publicSheets=new PublicSheetsApi();
 let modeBootstrap=null,storageControl=structuredClone(LEGACY_CONTROL),modeReadError='';
 if(!DEMO){
@@ -98,6 +99,7 @@ const STORAGE = DEMO
     : SHEETS_ONLY ? "gengroup.task-canvas.sheets.v1" : "gengroup.task-canvas.team.v2",
   PREFS = "gengroup.task-canvas.preferences.v1";
 const VIEW_STORAGE = SHEETS_ONLY?"gengroup.task-canvas.sheet-view.v1":"gengroup.task-canvas.public-view.v1";
+let freshPublicRead = false;
 let accessMode = DEMO ? "edit" : "view",
   viewer = null,
   editorLocalBoard = { tasks: [], owners: [] },
@@ -2373,7 +2375,8 @@ function applyPublic(board, meta) {
   tasks = board.tasks;
   extraOwners = board.owners;
   if (!meta.fromCache) {
-    viewerReadAt = Date.now();
+    freshPublicRead = true;
+    viewerReadAt = meta.source?.checkedAt || Date.now();
     viewerHasBaseline = true;
   }
   if ($("#editor").open) {
@@ -2512,7 +2515,7 @@ cloudEngine.flush = async () => {
   }
   if (
     !cloudEngine.managed &&
-    (gesture || (!reportEditorFlushing && (editorBlocksSync($("#editor")) || document.querySelector("dialog.quick-menu")?.open)) || $("#import-dialog").open)
+    (gesture || (accessMode !== "connecting" && !reportEditorFlushing && (editorBlocksSync($("#editor")) || document.querySelector("dialog.quick-menu")?.open)) || $("#import-dialog").open)
   ) {
     cloudEngine.later(1500);
     return;
@@ -2643,7 +2646,7 @@ $("#google-authorize").onclick = async () => {
         sourceState: cloudEngine.sourceState,
       },
     });
-    if (reportEditor && $("#editor").open) openTask(linkedTask);
+    if ($("#editor").open) openTask(editing);
   } catch (error) {
     if (accessMode === "connecting") {
       if (SHEETS_ONLY && !stateLoadError && !cloudEngine.cacheInvalid && cloudEngine.base)
@@ -2805,73 +2808,105 @@ $("#resolve-conflicts").onclick = async () => {
     button.disabled = false;
   }
 };
-window.addEventListener("online", () => {
-  if (cloudEngine.connected) cloudEngine.flush();
-  else if(SHEETS_ONLY&&accessMode==="edit")restorePersonalSession();
-  else if (!DEMO && accessMode === "view") viewer?.start();
-});
-document.addEventListener("visibilitychange", () => {
-  if (!document.hidden && cloudEngine.connected) cloudEngine.flush();
-});
-let restoringEditor = false;
+// Resuming a tab must not reset its editor, undo history or pending changes.
+let publicRefresh = null, initializing = !DEMO;
+async function resumeBoard() {
+  if (DEMO || initializing || document.hidden || accessMode === "connecting") return;
+  if (cloudEngine.connected) return cloudEngine.flush();
+  if (accessMode === "view") return SHEETS_ONLY ? viewer?.start() : undefined;
+  if (!SHEETS_ONLY || !canEdit() || renewingSession || publicRefresh) return;
+  if (googleAuth.restore() && googleAuth.rememberedEmail===MODE_OWNER) return renewPersonalSession();
+  if ($("#editor").open || document.querySelector("dialog.quick-menu")?.open) return;
+  publicRefresh = publicSheets.read();
+  try {
+    const fresh = await publicRefresh;
+    if (cloudEngine.connected || !canEdit() || renewingSession || $("#editor").open ||
+        document.querySelector("dialog.quick-menu")?.open) return;
+    observeStorageControl(fresh.control);
+    if (canEdit() && !storageConflict && !storageFailed) cloudEngine.refreshFromPublic(fresh.board,fresh.checkedAt);
+  } catch (error) {
+    if (!cloudEngine.connected && canEdit()) cloudEngine.state(sheetFailureStatus(error),error.message);
+  } finally { publicRefresh = null; }
+}
+window.addEventListener("online", resumeBoard);
+document.addEventListener("visibilitychange", resumeBoard);
+window.addEventListener("pageshow", event=>{if(event.persisted)resumeBoard()});
+
+async function loadConnectionConfig(path) {
+  const read = () => fetch("./" + path, {cache:"no-store",signal:AbortSignal.timeout(15000)});
+  const response = await read().catch(()=>read());
+  if (!response.ok) throw new Error("Настройки Google недоступны.");
+  return response.json();
+}
+let initialSession;
 if (!DEMO) {
-  restoringEditor = reportEditor && SHEETS_ONLY;
   if(!SHEETS_ONLY){cloudEngine.bridge = new TeamSourceBridge(cloudEngine);cloudEngine.ready().catch((error) => toast(error.message));}
-  Promise.all(
-    ["google-config.json", "team-config.json"].map((path) =>
-      fetch("./" + path, { cache: "no-store" }).then((r) => {
-        if (!r.ok) throw new Error("Настройки Google недоступны.");
-        return r.json();
-      }),
-    ),
+  initialSession = Promise.all(
+    (SHEETS_ONLY ? ["google-config.json"] : ["google-config.json", "team-config.json"]).map(loadConnectionConfig),
   )
-    .then(([config, team]) => {
+    .then(async ([config, team]) => {
       googleAuth = new GoogleAuth(config);
       cloudEngine.googleAuth = googleAuth;
-      cloudEngine.api = new (SHEETS_ONLY?DirectSheetsApi:SheetsApi)(googleAuth, undefined, writeGuard);
+      cloudEngine.api = googleAuth.sheetsClient(SHEETS_ONLY ? DirectSheetsApi : SheetsApi, writeGuard);
       viewer = SHEETS_ONLY ? new SheetViewer({api:publicSheets,initial:modeBootstrap,onData:applyPublic,onState:renderViewerState,onControl:observeStorageControl}) : new BoardViewer({
         config: team,
         boardId: team.boardId,
         onData: applyPublic,
         onState: renderViewerState,
       });
-      if (accessMode === "view") viewer.start();
-      if(SHEETS_ONLY)queueMicrotask(()=>restorePersonalSession().finally(()=>{restoringEditor=false}));
-      if(!SHEETS_ONLY)cloudEngine.repository = new TeamApi({
+      const firstRead = accessMode === "view" ? viewer.start() : null;
+      if (SHEETS_ONLY) {
+        await firstRead;
+        await restorePersonalSession();
+      } else cloudEngine.repository = new TeamApi({
         config: team,
         boardId: team.boardId,
       });
     })
     .catch((error) => {
-      restoringEditor=false;
+      if (SHEETS_ONLY && modeBootstrap && !freshPublicRead) applyPublic(modeBootstrap.board,{fromCache:false,source:modeBootstrap});
       text("#google-error", error.message);
       renderViewerState({ status: "view-error", message: error.message });
     });
 }
 let renewingSession=null;
 async function restorePersonalSession(){
- if(!googleAuth||!SHEETS_ONLY||modePending(storageControl))return;
+ if(!googleAuth||!SHEETS_ONLY||modePending(storageControl)||storageControl.ack.mode!==STORAGE_MODE)return;
  if(needsSheetRecovery())return;
+ const attempt=connectionAttempt;
  let valid=googleAuth.restore();const remembered=googleAuth.rememberedEmail===MODE_OWNER;
  if(!valid&&!remembered)return;
- let message='Вход сохранён. При следующем изменении обновим разрешение Google.';
+ let fallback='signin',message='Вход сохранён. При следующем изменении обновим разрешение Google.';
  if(valid){
-  try{const p=await googleAuth.profile();if(p.email.toLowerCase()!==MODE_OWNER){googleAuth.disconnect();return}}
+  try{
+   const p=await googleAuth.profile();
+   if(attempt!==connectionAttempt)return;
+   if(p.email.toLowerCase()!==MODE_OWNER){googleAuth.disconnect();return}
+  }
   catch(error){
+   if(attempt!==connectionAttempt)return;
    if(error.identity){googleAuth.disconnect();return}
    if(!remembered||!cloudEngine.base||stateLoadError){text('#google-error',error.message);return}
-   valid=false;message=error.message;
+   valid=false;
+   fallback=error.auth?'signin':'offline';
+   message=error.auth?error.message:'Проверка Google временно недоступна. Вход сохранён.';
   }
  }
- if(!valid&&(!cloudEngine.base||stateLoadError))return;
+ if(attempt!==connectionAttempt||(!valid&&(!cloudEngine.base||stateLoadError)))return;
  try{
   viewer?.stop();tasks=structuredClone(editorLocalBoard.tasks);extraOwners=[...editorLocalBoard.owners];accessMode='connecting';
   if(valid){
    await cloudEngine.connect();
-   requirePersonalConnection();
-  }else {cloudEngine.enabled=true;cloudEngine.state('signin',message);}
+   if(attempt!==connectionAttempt)return;
+   // Offline or expired is not an explicit sign-out. Keep the owner's queue,
+   // but leave the normal Google permission and write checks in place.
+   if(!remembered||!cloudEngine.base||storageConflict||storageFailed||
+      !['offline','signin'].includes(cloudEngine.status))requirePersonalConnection();
+  }else {cloudEngine.enabled=true;cloudEngine.state(fallback,message);}
+  if(freshPublicRead && ['signin','offline'].includes(cloudEngine.status))
+    cloudEngine.refreshFromPublic(lastPublicBoard,viewerReadAt);
   accessMode='edit';$('#view-access').hidden=true;$('#google-disconnect').hidden=false;persist();render();cloudState({...syncState,status:cloudEngine.status,conflicts:cloudEngine.conflicts,pending:cloudEngine.pending()});
-  if (reportEditor && $("#editor").open) openTask(linkedTask);
+  if ($("#editor").open) openTask(editing);
  }catch(error){
   await cloudEngine.disconnect();
   text('#google-error',error.message);
@@ -2879,10 +2914,18 @@ async function restorePersonalSession(){
  }
 }
 function renewPersonalSession(){
- if(renewingSession||!SHEETS_ONLY||accessMode!=='edit'||!googleAuth?.needsRefresh())return;
- // Start inside the trusted user event: GIS requires a user gesture for renewal.
- renewingSession=googleAuth.authorize().then(async()=>{
-  const p=await googleAuth.profile();if(p.email.toLowerCase()!==MODE_OWNER){googleAuth.disconnect();throw new Error('Выберите Google-аккаунт владельца доски.');}
+ if(renewingSession||!SHEETS_ONLY||!canEdit()||!googleAuth)return renewingSession;
+ const needsGrant=googleAuth.needsRefresh(5000);
+ if(!needsGrant&&cloudEngine.connected)return;
+ const attempt=connectionAttempt;
+ // Only a user gesture can request a new grant. A valid grant can be
+ // rechecked after a network outage without another Google prompt.
+ const grant=needsGrant?googleAuth.authorize():Promise.resolve();
+ renewingSession=grant.then(async()=>{
+  if(attempt!==connectionAttempt||!canEdit())return;
+  const p=await googleAuth.profile();
+  if(attempt!==connectionAttempt||!canEdit())return;
+  if(p.email.toLowerCase()!==MODE_OWNER){googleAuth.disconnect();throw new Error('Выберите Google-аккаунт владельца доски.');}
   googleAuth.remember(p.email);
   if(cloudEngine.connected)await cloudEngine.flush();else await cloudEngine.connect();
   render();
@@ -2890,7 +2933,21 @@ function renewPersonalSession(){
 }
 document.addEventListener('click',e=>{if(e.isTrusted&&!e.target.closest('#google-disconnect,#google-authorize,#google-cancel,#cloud-reset'))renewPersonalSession()},true);
 document.addEventListener('keydown',e=>{if(e.isTrusted&&!e.repeat&&e.key==='Enter')renewPersonalSession()},true);
-window.addEventListener('storage',e=>{if(e.key!==googleAuth?.sessionKey)return;if(e.newValue){googleAuth.restore();if(SHEETS_ONLY&&accessMode==='edit'&&!cloudEngine.connected&&!googleAuth.needsRefresh(5000))cloudEngine.connect()}else if(SHEETS_ONLY&&accessMode==='edit'){$('#google-disconnect').click()}});
+window.addEventListener('storage',async e=>{
+ if(!googleAuth||e.key!==googleAuth.sessionKey)return;
+ if(!SHEETS_ONLY){if(e.newValue)googleAuth.restore();return}
+ if(!e.newValue){
+   if(accessMode==='edit')$('#google-disconnect').click();
+   else {
+     cancelConnection();
+     if(accessMode==='connecting'){await cloudEngine.disconnect();startViewer()}
+   }
+   return;
+ }
+ if(!googleAuth.restore()||googleAuth.rememberedEmail!==MODE_OWNER||initializing)return;
+ if(accessMode==='edit'&&!cloudEngine.connected&&!renewingSession)await renewPersonalSession();
+ else if(accessMode==='view'&&!connecting)await restorePersonalSession();
+});
 if(SHEETS_ONLY){text('#cloud-title','Сохранение в Google Таблице');text('#cloud-mode-note','Если связи нет, правки остаются на этом устройстве и отправятся после подключения.');text('#cloud-mode-description','Задачи сохраняются в вашей таблице. Вы редактируете доску, коллеги могут смотреть её по ссылке.');}
 productivity=installProductivity({storage,storageKey:STORAGE,esc,toast,today,canEdit,requireEditor,personName,
  isGrouped:usesGroupedBoard,viewState:()=>({department:$('#department-filter').value,...dateRange,archive:archiveScope,group:displayControls?.requestedGroup()||'auto'}),restoreView:v=>{const sel=$('#department-filter');if(v.department&&![...sel.options].some(o=>o.value===v.department))sel.add(new Option(v.department+' · нет на доске',v.department));sel.value=v.department;archiveScope=v.archive;dateRange={from:v.from,to:v.to};calendar?.setRange(dateRange);displayControls?.setGroup(v.group,v.mode,false)},
@@ -3035,7 +3092,7 @@ async function changeStorageMode(target,cancelPending=false){
   if(!googleAuth)throw new Error('Google ещё загружается. Повторите через несколько секунд.');
   googleAuth.config.identityOnly=false;await googleAuth.authorize();
   const profile=await googleAuth.profile();if(profile.email.toLowerCase()!==MODE_OWNER)throw new Error('Режим хранения меняет владелец доски.');
-  const api=new SheetsApi(googleAuth),current=await api.readStorageControl();
+  const api=googleAuth.sheetsClient(SheetsApi),current=await api.readStorageControl();
   if(modePending(current)&&(!cancelPending||target!==current.ack.mode))throw new Error('Предыдущее переключение ещё не завершено.');
   saveDraft();persist();const request=await api.requestStorageMode(target,profile.email);observeStorageControl({...current,request});
   clearTimeout(modeMonitor);modeMonitor=setTimeout(monitorStorageMode,1500);
@@ -3058,14 +3115,24 @@ if(!reportEditor&&linkedTask&&/^\d{4}-\d{2}-\d{2}$/.test(reportWeek||"")){
   boardBack.hidden=false;
 }
 
+// The first read and the owner check must finish before any dialog can
+// block synchronization. This covers ordinary links as well as report frames.
+if (SHEETS_ONLY) await initialSession;
+initializing = false;
 if(linkedTask){
   let attempts=0;
-  const timer=setInterval(()=>{
-    if(restoringEditor||!tasks.some(t=>t.id===linkedTask)){
-      if(++attempts>=60){clearInterval(timer);notifyReportEditor("unavailable")}
+  function openLinkedTask(){
+    if(SHEETS_ONLY && (accessMode==="view" ? !freshPublicRead : cloudEngine.lastReadAt<sessionStartedAt)){
+      notifyReportEditor("unconfirmed");
+      if(!reportEditor)toast("Свежие данные не получены. Проверьте подключение и обновите страницу.");
       return;
     }
-    clearInterval(timer);
+    if(!tasks.some(t=>t.id===linkedTask)){
+      if(!SHEETS_ONLY&&!DEMO&&++attempts<60)return setTimeout(openLinkedTask,1000);
+      notifyReportEditor("unavailable");
+      if(!reportEditor)toast("Задача недоступна в текущей доске.");
+      return;
+    }
     if(reportEditor&&linkedParams.has("quickX")&&canEdit()){
       quickMenu.open(linkedTask,Number(linkedParams.get("quickX"))||0,Number(linkedParams.get("quickY"))||0);
       notifyReportEditor("ready");
@@ -3083,7 +3150,8 @@ if(linkedTask){
       if(["play","pause"].includes(action)){field("status").value=action==="play"?"В работе":"Приостановлено";saveDraft();field("status").focus()}
     }
     notifyReportEditor("ready");
-  },1000);
+  }
+  openLinkedTask();
 }
 
 function setTaskStatus(id,status){if(!STATUSES.includes(status))return;return change(()=>{tasks=tasks.map(t=>t.id===id?{...t,status}:t)})}

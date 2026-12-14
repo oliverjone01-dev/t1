@@ -116,9 +116,11 @@ window.addEventListener('message',event=>{
   const editor=editorFrame.contentDocument?.querySelector('#editor');
   const field=editorFocus&&editor?.querySelector(`[name="${editorFocus}"]:enabled`);
   (field||editor?.querySelector('#editor-title'))?.focus();
- }else if(state==='unavailable'){
+ }else if(state==='unavailable'||state==='unconfirmed'){
   clearTimeout(editorTimer);
-  $('#report-editor-state').textContent='Задача недоступна в текущей доске.';
+  $('#report-editor-state').textContent=state==='unconfirmed'
+    ?'Не удалось сверить задачу с таблицей. Проверьте соединение и откройте карточку заново.'
+    :'Задача недоступна в текущей доске.';
  }else if(['closed','saved','queued'].includes(state)){
   editorDialog.close();
   if(state==='saved'){
@@ -173,6 +175,12 @@ function updateURL(){
  history.replaceState(null,'',url);
 }
 $('#week').onchange=e=>{selected=e.target.value;render()};for(const [id,delta] of [['prev',1],['next',-1]])$('#'+id).onclick=()=>{const options=[...$('#week').options],i=options.findIndex(o=>o.value===selected);selected=options[i+delta]?.value||selected;render()};for(const b of document.querySelectorAll('[data-tab]'))b.onclick=()=>{tab=b.dataset.tab;$('#owner').value='';$('#unit').value='';render()};for(const id of ['owner','unit','search'])$('#'+id).addEventListener(id==='search'?'input':'change',render);$('#refresh').onclick=load;$('#print').onclick=()=>window.print();installThemeToggle({button:$('#theme')});load();setInterval(()=>{if(!document.hidden)load()},60000);
+
+function refreshReportOnReturn(){
+ if(!document.hidden&&!loading&&!editorDialog.open&&!$('#report-dialog').open)load();
+}
+document.addEventListener('visibilitychange',refreshReportOnReturn);
+window.addEventListener('pageshow',event=>{if(event.persisted)refreshReportOnReturn()});
 
 const editHost={canEdit:()=>selected===weekOf(new Date()),tasks:()=>data?.tasks||[],commit:async update=>{const before=data.tasks,after=update(before),changed=after.find((t,i)=>t.importance!==before[i].importance||t.progress!==before[i].progress||t.status!==before[i].status);if(changed){const prior=before.find(t=>t.id===changed.id),field=changed.importance!==prior.importance?'setImportance':changed.progress!==prior.progress?'setProgress':'setWorkAction',value=field==='setImportance'?changed.importance:field==='setProgress'?changed.progress:changed.status==='В работе'?'play':'pause';openReportEditor('../?task='+encodeURIComponent(changed.id)+'&'+field+'='+encodeURIComponent(value),document.activeElement);}return true},toast:()=>{}};
 installQuickControls(editHost);installExecutionControls(editHost);

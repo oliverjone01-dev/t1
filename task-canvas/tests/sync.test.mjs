@@ -181,3 +181,36 @@ test('structural equality ignores map key order at every depth but keeps meaning
  assert.equal(equal([1,2],[2,1]),false);assert.equal(equal({a:null},{}),false);
  assert.equal(equal({positions:{priority:{group:'do',order:'a1V',x:24,y:96}}},{positions:{priority:{x:24,y:96,order:'a1V',group:'do'}}}),true);
 });
+
+test('new public read replaces stale editor fields before renewal and preserves pending work',async()=>{
+ const fresh={...task,title:'Декабрь',due:'2026-12-18',start:'2026-12-14',owner:'Иван Раюшкин'};
+ const h=harness(board({...task,comment:'Новая правка'}),board(fresh),{base:board(task),enabled:true,lastReadAt:10});
+ assert.equal(h.engine.refreshFromPublic(h.cloud,20),true);
+ assert.equal(h.local.tasks[0].due,fresh.due);
+ assert.equal(h.local.tasks[0].title,fresh.title);
+ assert.equal(h.local.tasks[0].comment,'Новая правка');
+ assert.equal(h.engine.pending(),1);
+ assert.equal(h.engine.connected,false);
+ assert.equal(h.engine.lastReadAt,20);
+ assert.equal(h.writes,0);
+ assert.equal(h.engine.refreshFromPublic(board(task),15),false);
+ await h.engine.connect();
+ assert.equal(h.writes,1);
+ assert.equal(h.cloud.tasks[0].comment,'Новая правка');
+ assert.equal(h.cloud.tasks[0].due,fresh.due);
+ assert.equal(h.status.status,'synced');
+});
+
+test('public refresh cannot resurrect a deleted task or auto-resolve concurrent edits',async()=>{
+ const fresh={...task,title:'Из таблицы'},deleted={...task,id:'removed'};
+ const h=harness(board({...task,title:'Моя правка'},deleted),board(fresh),{base:board(task,deleted),enabled:true});
+ h.engine.refreshFromPublic(h.cloud,20);
+ assert.equal(h.local.tasks.length,1);
+ assert.equal(h.engine.conflicts.length,1);
+ assert.equal(h.engine.conflicts[0].remote,'Из таблицы');
+ assert.equal(h.engine.conflicts[0].local,'Моя правка');
+ assert.equal(h.engine.refreshFromPublic(board(task),21),false);
+ await h.engine.connect();
+ assert.equal(h.status.status,'conflict');
+ assert.equal(h.writes,0);
+});

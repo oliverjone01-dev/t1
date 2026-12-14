@@ -121,7 +121,7 @@ test("report menu keeps edits and unrelated drafts when expanding, guards confli
 });
 
 test('both ordinary and report links wait for the first session check and refuse a stale cache',async()=>{
- const start=source.indexOf('if (SHEETS_ONLY) await initialSession;');
+ const start=source.indexOf('function reportQuickError(');
  const end=source.indexOf('function setTaskStatus(',start);
  assert.ok(start>=0&&end>start);
  const controller='(async()=>{'+source.slice(start,end)+'})()';
@@ -129,7 +129,7 @@ test('both ordinary and report links wait for the first session check and refuse
    let release,opened,notice;
    const initialSession=new Promise(resolve=>{release=resolve});
    const context=vm.createContext({
-     initialSession,reportEditor,initializing:true,linkedTask:'task',SHEETS_ONLY:true,DEMO:false,
+     initialSession,reportEditor,preview:null,initializing:true,linkedTask:'task',SHEETS_ONLY:true,DEMO:false,
      cloudEngine:{lastReadAt:1},sessionStartedAt:10,accessMode:'view',freshPublicRead:false,
      tasks:[{id:'task'}],linkedParams:new URLSearchParams('quickX=12&quickY=15'),reportBack:{},
      canEdit:()=>context.accessMode==='edit',openTask:()=>{opened='full'},quickMenu:{open:()=>{opened='quick'}},
@@ -142,5 +142,25 @@ test('both ordinary and report links wait for the first session check and refuse
    release();await done;
    assert.equal(opened,fresh?(reportEditor?'quick':'full'):undefined);
    assert.equal(notice,fresh?'ready':'unconfirmed');
+ }
+});
+
+test('a report preview never falls through to the read-only drawer or enables writes on failed verification',async()=>{
+ const start=source.indexOf('function reportQuickError(');
+ const end=source.indexOf('function setTaskStatus(',start);
+ for(const [fresh,owner,exists,expected] of [
+   [true,true,true,'verified'],[false,true,true,'blocked'],
+   [true,false,true,'login'],[true,true,false,'blocked']
+ ]){
+   const calls=[];
+   await vm.runInNewContext('(async()=>{'+source.slice(start,end)+'})()',{
+     initialSession:Promise.resolve(),initializing:true,reportEditor:true,preview:{},linkedTask:'a',
+     SHEETS_ONLY:true,DEMO:false,sessionStartedAt:10,cloudEngine:{lastReadAt:fresh?20:0},
+     accessMode:owner?'edit':'view',freshPublicRead:fresh,canEdit:()=>owner,tasks:exists?[{id:'a'}]:[],
+     linkedParams:new URLSearchParams('quickX=24&quickY=19'),
+     openTask:()=>calls.push('drawer'),notifyReportEditor:()=>calls.push('refocus'),
+     quickMenu:{verify:()=>calls.push('verified'),pending:(m,signIn)=>calls.push(signIn?'login':'blocked')},
+   });
+   assert.deepEqual(calls,[expected]);
  }
 });

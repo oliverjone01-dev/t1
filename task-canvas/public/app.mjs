@@ -5,7 +5,7 @@ import {googleStatusLabel,sheetFailureStatus,connectionAction} from './sync-indi
 import {installThemeToggle} from './appearance.mjs?rev=20261203-conflict-25';
 import {workProgress,installExecutionControls} from './work-progress.mjs?rev=20261203-conflict-25';
 import {installBoardZoom} from './board-zoom.mjs?rev=20261203-conflict-25';
-import {installQuickMenu} from './quick-menu.mjs?rev=20261214-weekly-edit-26';
+import {installQuickMenu} from './quick-menu.mjs?rev=20261214-quick-28';
 import {installEditorLayout} from './editor-layout.mjs?rev=20261203-conflict-25';
 import {installDropDock} from './drop-dock.mjs?rev=20261203-conflict-25';
 import {revertRecord,invert} from './undo-model.mjs?rev=20261203-conflict-25';
@@ -84,6 +84,45 @@ let reportEditorResult = "closed", reportEditorFlushing = false;
 function notifyReportEditor(state) {
   if (reportEditor) window.parent.postMessage({type:"gengroup:report-editor",taskId:linkedTask,state},location.origin);
 }
+const today = () => localDate(),
+  esc = (value) =>
+    String(value ?? "").replace(
+      /[&<>"']/g,
+      (c) =>
+        ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;",
+        })[c],
+    );
+let quickMenu=null;
+const frameDraft=reportEditor&&linkedParams.has('quickX')&&window.frameElement?.quickPreview;
+const preview=frameDraft?.task?.id===linkedTask?frameDraft:null;
+if(preview){
+  // A draft can open from the report before Google responds. Verification
+  // below is mandatory before it can write anything or become a full editor.
+  quickMenu=createQuickMenu();
+  quickMenu.open(linkedTask,Number(linkedParams.get('quickX'))||0,Number(linkedParams.get('quickY'))||0,preview);
+  notifyReportEditor('preview');
+}
+function createQuickMenu(){
+ return installQuickMenu({
+  esc,today,toast,canEdit:()=>canEdit(),tasks:()=>tasks,
+  signIn:()=>$("#google-connect").click(),
+  people:()=>directory.people?.map(p=>p.name).filter(Boolean)||[],
+  openTask:id=>openTask(id),
+  capture:()=>cloudEngine?.managed?cloudEngine.capture():null,
+  commit:async(update,basis)=>{
+    const ok=await change(()=>{tasks=update(tasks)},basis);
+    if(reportEditor&&ok)await flushReportEdit();
+    return ok;
+  },
+  onClose:()=>{if(reportEditor&&!$("#editor").open)notifyReportEditor(reportEditorResult)},
+  expand:reportEditor?expandReportMenu:null,
+});
+}
 const MODE_KEY='gengroup.task-canvas.storage-mode.v1';
 const sessionStartedAt=Date.now();
 const publicSheets=new PublicSheetsApi();
@@ -112,7 +151,7 @@ const canEdit = () =>
   DEMO || (accessMode === "edit" && (!!cloudEngine?.connected || SHEETS_ONLY&&googleAuth?.rememberedEmail===MODE_OWNER&&cloudEngine?.enabled) && !modePending(storageControl) && storageControl.ack.mode===STORAGE_MODE);
 const directory=new Directory();
 const personName=value=>directory.name(value),personAvatar=value=>directory.avatar(value);
-let productivity=null,calendar=null,gantt=null,groupedBoard=null,priorityEditor=null,dropDock=null,speedKeys=null,quickMenu=null;
+let productivity=null,calendar=null,gantt=null,groupedBoard=null,priorityEditor=null,dropDock=null,speedKeys=null;
 let archiveScope="",dateRange={from:"",to:""},rangePicker=null,displayControls=null,signalState=new Map();
 function setDateRange(range,syncCalendar=true){dateRange={...range};if(syncCalendar)calendar?.setRange(range);rangePicker?.render();render()}
 const effectiveTask=t=>observedTask(t,signalState.get(t.id));
@@ -175,19 +214,6 @@ function requireEditor() {
   text("#google-error", "Для изменения общей доски войдите через свой Google.");
   return false;
 }
-const today = () => localDate(),
-  esc = (value) =>
-    String(value ?? "").replace(
-      /[&<>"']/g,
-      (c) =>
-        ({
-          "&": "&amp;",
-          "<": "&lt;",
-          ">": "&gt;",
-          '"': "&quot;",
-          "'": "&#39;",
-        })[c],
-    );
 const text = (selector, value) => {
   const el = $(selector);
   if (el.textContent !== String(value)) el.textContent = value;
@@ -2647,6 +2673,7 @@ $("#google-authorize").onclick = async () => {
       },
     });
     if ($("#editor").open) openTask(editing);
+    if (reportEditor && canEdit()) quickMenu?.verify();
   } catch (error) {
     if (accessMode === "connecting") {
       if (SHEETS_ONLY && !stateLoadError && !cloudEngine.cacheInvalid && cloudEngine.base)
@@ -2689,6 +2716,7 @@ $("#google-disconnect").onclick = async () => {
   $("#cloud-dialog").close();
   if ($("#editor").open) $("#editor").close();
   startViewer();
+  if(reportEditor)quickMenu?.pending("Войдите для сохранения.",true);
 };
 $("#cloud-reset").onclick = () => {
   if (!$("#recovery-confirm").checked) {
@@ -2907,6 +2935,7 @@ async function restorePersonalSession(){
     cloudEngine.refreshFromPublic(lastPublicBoard,viewerReadAt);
   accessMode='edit';$('#view-access').hidden=true;$('#google-disconnect').hidden=false;persist();render();cloudState({...syncState,status:cloudEngine.status,conflicts:cloudEngine.conflicts,pending:cloudEngine.pending()});
   if ($("#editor").open) openTask(editing);
+  if (reportEditor && canEdit() && !initializing) quickMenu?.verify();
  }catch(error){
   await cloudEngine.disconnect();
   text('#google-error',error.message);
@@ -2964,16 +2993,7 @@ productivity=installProductivity({storage,storageKey:STORAGE,esc,toast,today,can
 });
 installExecutionControls({canEdit,tasks:()=>tasks,capture:()=>cloudEngine?.managed?cloudEngine.capture():null,commit:(update,basis)=>change(()=>{tasks=update(tasks)},basis),toast});
 installQuickControls({canEdit,tasks:()=>tasks,capture:()=>cloudEngine?.managed?cloudEngine.capture():null,commit:(update,basis)=>change(()=>{tasks=update(tasks)},basis),toast});
-quickMenu=installQuickMenu({esc,canEdit,today,toast,tasks:()=>tasks,people:()=>{try{return (Array.isArray(directory.people)?directory.people:[]).map(p=>p.name).filter(Boolean)}catch{return []}},openTask:id=>openTask(id),
- capture:()=>cloudEngine?.managed?cloudEngine.capture():null,
- commit:async(update,basis)=>{
-   const ok=await change(()=>{tasks=update(tasks)},basis);
-   if(reportEditor&&ok)await flushReportEdit();
-   return ok;
- },
- onClose:()=>{if(reportEditor&&!$("#editor").open)notifyReportEditor(reportEditorResult)},
- expand:reportEditor?expandReportMenu:null,
-});
+quickMenu ??= createQuickMenu();
 function expandReportMenu(base, next) {
   const current=tasks.find(t=>t.id===base.id);
   if(!current)throw Error("Задача уже недоступна. Обновите отчёт.");
@@ -3115,27 +3135,38 @@ if(!reportEditor&&linkedTask&&/^\d{4}-\d{2}-\d{2}$/.test(reportWeek||"")){
   boardBack.hidden=false;
 }
 
-// The first read and the owner check must finish before any dialog can
-// block synchronization. This covers ordinary links as well as report frames.
+// Only a non-committing preview may be visible before the first verified read.
+function reportQuickError(state){
+  if(preview)quickMenu.pending(state==="unconfirmed"
+    ?"Не удалось сверить данные. Проверьте подключение и откройте меню заново."
+    :"Задача недоступна. Обновите отчёт.");
+  else notifyReportEditor(state);
+}
 if (SHEETS_ONLY) await initialSession;
 initializing = false;
 if(linkedTask){
   let attempts=0;
   function openLinkedTask(){
     if(SHEETS_ONLY && (accessMode==="view" ? !freshPublicRead : cloudEngine.lastReadAt<sessionStartedAt)){
-      notifyReportEditor("unconfirmed");
+      reportQuickError("unconfirmed");
       if(!reportEditor)toast("Свежие данные не получены. Проверьте подключение и обновите страницу.");
       return;
     }
     if(!tasks.some(t=>t.id===linkedTask)){
       if(!SHEETS_ONLY&&!DEMO&&++attempts<60)return setTimeout(openLinkedTask,1000);
-      notifyReportEditor("unavailable");
+      reportQuickError("unavailable");
       if(!reportEditor)toast("Задача недоступна в текущей доске.");
       return;
     }
-    if(reportEditor&&linkedParams.has("quickX")&&canEdit()){
-      quickMenu.open(linkedTask,Number(linkedParams.get("quickX"))||0,Number(linkedParams.get("quickY"))||0);
-      notifyReportEditor("ready");
+    if(reportEditor&&linkedParams.has("quickX")){
+      if(!preview){
+        const live=tasks.find(t=>t.id===linkedTask);
+        quickMenu.open(linkedTask,Number(linkedParams.get("quickX"))||0,Number(linkedParams.get("quickY"))||0,
+          canEdit()?null:{task:live,people:[]});
+        notifyReportEditor("ready");
+      }
+      if(!canEdit())quickMenu.pending("Для сохранения нужен доступ редактора.",true);
+      else if(preview)quickMenu.verify();
       return;
     }
     openTask(linkedTask);

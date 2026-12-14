@@ -1,7 +1,7 @@
 import {icon} from './icons.mjs?rev=20261203-conflict-25';
 import {QUADRANTS,STATUSES} from './model.mjs?rev=20261203-conflict-25';
 import {statusStyle} from './status-model.mjs?rev=20261203-conflict-25';
-import {dueShortcuts,quickPatch,applyQuickEdit,QUICK_FIELDS} from './quick-menu-model.mjs?rev=20261203-conflict-25';
+import {dueShortcuts,quickPatch,applyQuickEdit,QUICK_FIELDS,reconcileQuickDraft} from './quick-menu-model.mjs?rev=20261214-quick-28';
 // Quick edit without the full card: right click, the context-menu key or a long press on any task.
 // Every view renders a [data-quick-id] control inside its card, so the card is found by walking up to it.
 const CARD='.matrix-card,.task-card,.map-task,.day-board-card,.calendar-task-wrap,tr[data-row],.gantt-row';
@@ -10,7 +10,7 @@ export function installQuickMenu(host){
  let context=null,press=null;
  const esc=host.esc;
  const taskIdFrom=target=>{const card=target.closest?.(CARD);const id=card?.querySelector('[data-quick-id]')?.dataset.quickId;return id?{card,id:decodeURIComponent(id)}:null};
- const people=()=>[...new Set([...host.tasks().map(t=>t.owner).filter(Boolean),...host.people()])].sort((a,b)=>a.localeCompare(b,'ru'));
+ const people=()=>context.preview?.people||[...new Set([...host.tasks().map(t=>t.owner).filter(Boolean),...host.people()])].sort((a,b)=>a.localeCompare(b,'ru'));
  function draw(){const t=context.base,today=host.today(),chips=dueShortcuts(today);
   dialog.innerHTML=`<form method="dialog" class="quick-menu-form">
  <header><h2 id="quick-menu-title" class="visually-hidden">Быстрая правка</h2><textarea name="title" rows="2" aria-label="Название задачи" maxlength="1000">${esc(t.title)}</textarea><button type="button" class="icon-button" data-qm-close aria-label="Закрыть">${icon('close')}</button></header>
@@ -19,17 +19,55 @@ export function installQuickMenu(host){
  <label class="qm-group">Срок<input name="due" type="date" value="${esc(t.due||'')}"></label></div>
  <div class="qm-chips" role="group" aria-label="Быстрый срок">${chips.map(([label,date])=>`<button type="button" data-qm-due="${date}" aria-pressed="${(t.due||'')===date}">${label}</button>`).join('')}</div>
  <fieldset class="qm-group"><legend>Статус</legend><div class="qm-segments qm-statuses">${STATUSES.map(s=>`<button type="button" class="task-status ${statusStyle(s).key}" data-qm-status="${esc(s)}" aria-pressed="${(t.status||'Не указан')===s}"><span class="status-icon" aria-hidden="true">${icon(statusStyle(s).icon)}</span><span>${esc(s)}</span></button>`).join('')}</div></fieldset>
+ <div data-qm-check hidden role="status"><span class="qm-hint"></span> <button type="button" class="text-button" data-qm-signin hidden>Войти через Google</button></div>
  <p class="qm-error" role="alert"></p>
  <footer><button type="button" class="text-button" data-qm-open>Открыть полностью</button><span class="qm-hint">Enter сохраняет, Esc закрывает</span><button type="submit" class="button primary">Сохранить</button></footer></form>`;
   context.form={title:t.title,priority:t.priority||'',owner:t.owner||'',due:t.due||'',status:t.status||'Не указан'}}
  function place(x,y){const w=dialog.offsetWidth,h=dialog.offsetHeight;dialog.style.margin='0';dialog.style.left=Math.max(12,Math.min(innerWidth-w-12,x))+'px';dialog.style.top=Math.max(12,Math.min(innerHeight-h-12,y))+'px'}
- function open(id,x,y){if(dialog.open)return;if(!host.canEdit()){host.toast('Быстрая правка доступна после входа редактора.');return}const base=host.tasks().find(t=>t.id===id);if(!base)return;context={base:structuredClone(base),basis:host.capture?.()};draw();dialog.showModal();if(innerWidth<768){dialog.classList.add('is-sheet');dialog.style.left='';dialog.style.top=''}else{dialog.classList.remove('is-sheet');place(x,y)}dialog.querySelector('textarea').focus({preventScroll:true});dialog.querySelector('textarea').select()}
+ function open(id,x,y,preview){if(dialog.open)return;if(!preview&&!host.canEdit()){host.toast('Быстрая правка доступна после входа редактора.');return}const base=preview?.task||host.tasks().find(t=>t.id===id);
+  if(!base||base.id!==id)return;
+  context={base:structuredClone(base),basis:preview?null:host.capture?.(),preview,x,y};
+  draw();
+  if(preview)pending('Сверяем с таблицей. Можно вводить правки.');
+  dialog.showModal();if(innerWidth<768){dialog.classList.add('is-sheet');dialog.style.left='';dialog.style.top=''}else{dialog.classList.remove('is-sheet');place(x,y)}dialog.querySelector('textarea').focus({preventScroll:true});dialog.querySelector('textarea').select()}
  const pick=(attr,value)=>{for(const b of dialog.querySelectorAll(`[${attr}]`))b.setAttribute('aria-pressed',String(b.getAttribute(attr)===value))};
  function readForm(c){
   const fields=dialog.querySelector('form').elements;
   for(const key of ['title','owner','due'])c.form[key]=fields.namedItem(key).value;
  }
- async function save(){const c=context;if(!c||c.busy)return;readForm(c);
+ function pending(message,signin=false){
+  if(!context)return;
+  context.locked=!!message;
+  if(signin&&!context.preview)context.preview={};
+  dialog.querySelector('footer .qm-hint').hidden=!!message;
+  const check=dialog.querySelector('[data-qm-check]');
+  check.hidden=!message;
+  check.querySelector('span').textContent=message||'';
+  check.querySelector('button').hidden=!signin;
+  for(const b of dialog.querySelectorAll('footer button'))b.disabled=!!message;
+  if(dialog.open&&!dialog.classList.contains('is-sheet'))place(context.x,context.y);
+ }
+ function verify(){
+  if(!dialog.open||!context?.preview||!host.canEdit())return;
+  const current=host.tasks().find(t=>t.id===context.base.id);
+  if(!current)return pending('Задача больше недоступна. Обновите отчёт.');
+  readForm(context);
+  const next=reconcileQuickDraft(context.base,context.form,current);
+  context.base=next.base;
+  context.form=next.form;
+  context.preview=null;
+  context.basis=host.capture?.();
+  const fields=dialog.querySelector('form').elements;
+  for(const key of ['title','owner','due']){
+   const input=fields.namedItem(key);
+   if(input.value!==next.form[key])input.value=next.form[key];
+  }
+  for(const key of ['status','priority','due'])pick('data-qm-'+key,next.form[key]);
+  dialog.querySelector('#qm-people').innerHTML=people().map(p=>`<option value="${esc(p)}"></option>`).join('');
+  if(next.conflicts.length)dialog.querySelector('.qm-error').textContent='Это поле уже изменили. Откройте задачу полностью, чтобы сверить версии.';
+  pending('');
+ }
+ async function save(){const c=context;if(!c||c.busy||c.locked)return;readForm(c);
   let patch;try{patch=quickPatch(c.base,c.form)}catch(e){dialog.querySelector('.qm-error').textContent=e.message;return}
   if(!patch.changed.length){dialog.close();return}
   c.busy=true;dialog.querySelectorAll('button,input,textarea').forEach(b=>b.disabled=true);
@@ -40,11 +78,12 @@ export function installQuickMenu(host){
   catch(e){dialog.querySelector('.qm-error').textContent=e.message||String(e)}
   finally{if(c===context){c.busy=false;dialog.querySelectorAll('button,input,textarea').forEach(b=>b.disabled=false)}}}
  dialog.addEventListener('click',e=>{if(context?.busy)return;if(e.target===dialog){dialog.close();return}const b=e.target.closest('button');if(!b||!context)return;const f=context.form;
+  if(b.hasAttribute('data-qm-signin')){host.signIn?.();return}
   if(b.hasAttribute('data-qm-close'))dialog.close();
   if(b.hasAttribute('data-qm-priority')){f.priority=b.dataset.qmPriority;pick('data-qm-priority',f.priority)}
   if(b.hasAttribute('data-qm-status')){f.status=b.dataset.qmStatus;pick('data-qm-status',f.status)}
   if(b.hasAttribute('data-qm-due')){f.due=b.dataset.qmDue;dialog.querySelector('[name=due]').value=f.due;pick('data-qm-due',f.due)}
-  if(b.hasAttribute('data-qm-open')){
+  if(b.hasAttribute('data-qm-open')&&!context.locked){
    const id=context.base.id;
    let expand=()=>host.openTask(id);
    if(host.expand){
@@ -67,5 +106,5 @@ export function installQuickMenu(host){
  document.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch'||e.target.closest('button,input,textarea,select,a[href],dialog,.planning-grip'))return;const hit=taskIdFrom(e.target);if(!hit)return;press={x:e.clientX,y:e.clientY,timer:setTimeout(()=>{press=null;navigator.vibrate?.(10);open(hit.id,e.clientX,e.clientY)},500)}});
  const cancel=e=>{if(!press)return;if(e.type==='pointermove'&&Math.hypot(e.clientX-press.x,e.clientY-press.y)<8)return;clearTimeout(press.timer);press=null};
  for(const type of ['pointermove','pointerup','pointercancel','scroll'])document.addEventListener(type,cancel,{passive:true,capture:true});
- return {open};
+ return {open,pending,verify};
 }

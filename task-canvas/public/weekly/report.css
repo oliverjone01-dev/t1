@@ -63,6 +63,14 @@
 #report-settings-error:empty{display:none}
 #report-editor-dialog{position:fixed;inset:0 0 0 auto;margin:0;padding:0;width:min(540px,100vw);max-width:100vw;height:100dvh;max-height:100dvh;border:0;border-radius:var(--radius-popover) 0 0 var(--radius-popover);background:var(--panel);color:var(--text);box-shadow:var(--shadow)}
 #report-editor-dialog::backdrop{background:var(--backdrop)}
+#report-editor-dialog.quick-loading{
+ inset:clamp(12px,var(--quick-y),100dvh - 200px) auto auto clamp(12px,var(--quick-x),100vw - 452px);
+ width:min(440px,100vw - 24px);height:auto;max-height:calc(100dvh - 24px);border-radius:var(--radius-popover)
+}
+#report-editor-dialog.quick-loading::backdrop{background:rgb(0 0 0 / 10%)}
+@media(max-width:767px){
+ #report-editor-dialog.quick-loading{inset:auto 0 0;width:100%;border-radius:var(--radius-popover) var(--radius-popover) 0 0}
+}
 #report-editor-dialog:has(iframe:not([hidden])){width:100vw;border-radius:0;box-shadow:none;background:transparent}
 #report-editor-dialog:has(iframe:not([hidden]))::backdrop{background:transparent}
 #report-editor-dialog iframe[hidden]{display:block!important;visibility:hidden;position:fixed;inset:0;width:100vw;height:100dvh}

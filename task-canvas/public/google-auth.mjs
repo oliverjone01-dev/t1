@@ -36,7 +36,22 @@ export class GoogleAuth {
     this.rememberedEmail=String(email||'').toLowerCase();
     try {this.env.localStorage?.setItem(this.sessionKey,JSON.stringify({version:1,clientId:this.config.clientId,token:this.token,expiresAt:this.expiresAt,identityOnly:!!this.config.identityOnly,email:this.rememberedEmail}))}catch{}
   }
-  invalidate(){this.token=null;this.expiresAt=0;this.remember()}
+  invalidate(rejected = this.token) {
+    // A late 401 from this tab must not clear a newer grant from another tab
+    // or resurrect a session that was explicitly disconnected.
+    if (this.token !== rejected) return;
+    this.token = null;
+    this.expiresAt = 0;
+    try {
+      const saved = JSON.parse(this.env.localStorage?.getItem(this.sessionKey) || 'null');
+      if (saved?.clientId !== this.config.clientId || saved.version !== 1) return;
+      if (saved.token !== rejected) {
+        if (saved.email === this.rememberedEmail) this.restore();
+        return;
+      }
+      this.remember();
+    } catch {}
+  }
   needsRefresh(margin=60000){return !this.token||Date.now()>=this.expiresAt-margin}
   getToken() {
     if(this.needsRefresh(5000))this.restore();
@@ -119,8 +134,9 @@ export class GoogleAuth {
     });
   }
   async profile(fetcher=(...args)=>fetch(...args)) {
-    const r=await fetcher('https://www.googleapis.com/oauth2/v3/userinfo',{headers:{Authorization:'Bearer '+this.getToken()},cache:'no-store',redirect:'error'});
-    const profile=await r.json();if(!r.ok){if(r.status===401)this.invalidate();throw Object.assign(new Error(r.status===401?'Разрешение Google истекло. Вход и локальные правки сохранены.':'Не удалось проверить Google-аккаунт. Локальные правки сохранены.'),{status:r.status,auth:r.status===401})}if(profile.email_verified!==true||typeof profile.email!=='string')throw Object.assign(new Error('Google не подтвердил аккаунт владельца.'),{identity:true});
+    const token = this.getToken();
+    const r=await fetcher('https://www.googleapis.com/oauth2/v3/userinfo',{headers:{Authorization:'Bearer '+token},cache:'no-store',redirect:'error',signal:AbortSignal.timeout(15000)});
+    const profile=await r.json();if(!r.ok){if(r.status===401)this.invalidate(token);throw Object.assign(new Error(r.status===401?'Разрешение Google истекло. Вход и локальные правки сохранены.':'Не удалось проверить Google-аккаунт. Локальные правки сохранены.'),{status:r.status,auth:r.status===401})}if(profile.email_verified!==true||typeof profile.email!=='string')throw Object.assign(new Error('Google не подтвердил аккаунт владельца.'),{identity:true});
     return profile;
   }
   async pickFile() {

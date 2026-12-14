@@ -22,12 +22,13 @@ export class SheetsApi {
     const controller = new AbortController(),
       timer = setTimeout(() => controller.abort(), 18000);
     try {
+      const token = this.auth.getToken();
       const response = await this.fetcher(
         `https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}${path}`,
         {
           method: body ? "POST" : "GET",
           headers: {
-            Authorization: `Bearer ${this.auth.getToken()}`,
+            Authorization: `Bearer ${token}`,
             ...(body ? { "Content-Type": "application/json" } : {}),
           },
           body: body ? JSON.stringify(body) : undefined,
@@ -48,7 +49,7 @@ export class SheetsApi {
         );
         e.status = response.status;
         e.auth = response.status === 401;
-        if(e.auth)this.auth.invalidate?.();
+        if(e.auth)this.auth.invalidate?.(token);
         throw e;
       }
       return data;

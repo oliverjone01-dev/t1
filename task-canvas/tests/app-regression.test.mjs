@@ -119,3 +119,28 @@ test("report menu keeps edits and unrelated drafts when expanding, guards confli
   assert.throws(()=>expand(task,{...task,title:"Changes"}), /черновике/);
   assert.equal(previous.values.title,"Another draft");
 });
+
+test('both ordinary and report links wait for the first session check and refuse a stale cache',async()=>{
+ const start=source.indexOf('if (SHEETS_ONLY) await initialSession;');
+ const end=source.indexOf('function setTaskStatus(',start);
+ assert.ok(start>=0&&end>start);
+ const controller='(async()=>{'+source.slice(start,end)+'})()';
+ for(const reportEditor of [false,true])for(const fresh of [false,true]){
+   let release,opened,notice;
+   const initialSession=new Promise(resolve=>{release=resolve});
+   const context=vm.createContext({
+     initialSession,reportEditor,initializing:true,linkedTask:'task',SHEETS_ONLY:true,DEMO:false,
+     cloudEngine:{lastReadAt:1},sessionStartedAt:10,accessMode:'view',freshPublicRead:false,
+     tasks:[{id:'task'}],linkedParams:new URLSearchParams('quickX=12&quickY=15'),reportBack:{},
+     canEdit:()=>context.accessMode==='edit',openTask:()=>{opened='full'},quickMenu:{open:()=>{opened='quick'}},
+     toast:()=>{},notifyReportEditor:s=>{notice=s},
+   });
+   const done=vm.runInContext(controller,context);
+   assert.equal(opened,undefined);
+   context.accessMode='edit';
+   if(fresh)context.cloudEngine.lastReadAt=20;
+   release();await done;
+   assert.equal(opened,fresh?(reportEditor?'quick':'full'):undefined);
+   assert.equal(notice,fresh?'ready':'unconfirmed');
+ }
+});

@@ -84,18 +84,18 @@ jobs:
               auth=oauth('MET')
               keep={'tests':[],'data':[]}
               res['checks']=keep
-              for timing in ('dateTime','date'):
-                  for size in (2,1):
-                      dims=['clientID',timing]+[k+t for k in ('first','lastSign')for t in ('TrafficSource','SearchEngineRoot','DirectClickOrder')[:size]]
+              for timing in ['dateTime']:
+                  for size in [('TrafficSource','DirectClickOrder'),('UTMSource','UTMMedium'),('DirectClickOrder',)]:
+                      dims=['clientID',timing]+[k+t for k in ('first','lastSign')for t in size]
                       params=dict(ids='104369223',date1='2026-02-05',date2='2026-12-15',dimensions=','.join(['ym:s:'+k for k in dims]),metrics='ym:s:visits',filters=' OR '.join('ym:s:goal'+k+'reaches>0'for k in ['487033158','487042450','487033859']),limit='10000',accuracy='full',lang='ru',include_undefined='true')
                       try:
                           data=api('https://api-metrika.yandex.net/stat/v1/data?'+up.urlencode(params),auth)
                           keep['tests'].append([timing,size,data.get('sample_share'),data.get('total_rows')])
                           if not data['data']:continue
-                          keep['dims']=dims
+                          pack=[];keep[size[0]]=pack
                           for row in data['data']:
-                              keep['data'].append([[str(v.get('id') or '')[:35],str(v.get('name')or '')[:70]]for v in row['dimensions']]+[row['metrics'][0]])
-                          return len(keep['data'])
+                              pack.append([[str(v.get('id') or '')[:35],str(v.get('name')or '')[:70]]for v in row['dimensions']]+[row['metrics'][0]])
+                          if size[0]=='UTMSource' and keep.get('TrafficSource'):return True
                       except Exception as e:keep['tests'].append([timing,size,why(e)])
           run(models)
           print(json.dumps(res,ensure_ascii=False))

@@ -12,8 +12,8 @@ jobs:
     steps:
       - name: Read attribution fields and seal for local review
         env:
-          B24: ${{ secrets.B24_WEBHOOK_URL }}
-          MET: ${{ secrets.YANDEX_METRIKA_TOKEN || secrets.YM_TOKEN }}
+          YD: ${{ secrets.YANDEX_DIRECT_TOKEN || secrets.YD_TOKEN }}
+          LOGIN: ${{ secrets.YANDEX_DIRECT_LOGIN || secrets.YD_LOGIN }}
         shell: bash
         run: |
           set -euo pipefail
@@ -81,122 +81,28 @@ jobs:
               except Exception as e:res[f.__name__]={'error':why(e)}
           res={}
           
-          import secrets
-          salt=secrets.token_bytes(20)
-          def digest(t):return hashlib.sha256(salt+str(t).encode()).hexdigest()[:32]
-          def atom(x):
-              if x is None or x is False:return ''
-              if isinstance(x,list):return atom(x[0])if x else ''
-              if isinstance(x,dict):return ''
-              return str(x).strip()
-          def clean(x):
-              return re.sub(r'[\w.+-]+@[\w.-]+|(?:\+?\d[ \-()]*){10,}', '…',str(x))[:136]
-          def tidy(k,v):
-              if k in ['clientid','ymclientid','ym_uid','_ym_uid']:
-                  return digest(v) if re.fullmatch(r'\d{16,20}',v) else ''
-              if k in ['gclientid','yclid','roistat']:return bool(v and v.lower() not in ['0','null','undefined','неизвестно'])
-              if 'заказа сайта' in k:return re.search(r'\b\d{4,7}\b',v)[0]if re.search(r'\b\d{4,7}\b',v)else ''
-              if k in ['url страницы','ссылка на источник','referrer','utm_referrer']:
-                  try:
-                      u=up.urlsplit(v if '://' in v else 'https://'+v.lstrip('/'))
-                      if not u.hostname or '.'not in u.hostname:return ''
-                      vals={a.lower():clean(b)for a,b in up.parse_qsl(u.query)if a.lower() in ['utm_source','utm_medium','utm_campaign']}
-                      return [u.hostname[:80],vals,'yclid='in u.query]
-                  except ValueError:return ''
-              return clean(v)
-          def records(kind,links=None):
-              spec=meta(kind)
-              common=['ID','DATE_CREATE','SOURCE_ID','UTM_SOURCE','UTM_MEDIUM','UTM_CAMPAIGN','UTM_CONTENT','UTM_TERM']
-              if kind=='deal':common+=['CATEGORY_ID','LEAD_ID']
-              keys=common+list(spec);rows={};cursor=92150;errors=[]
-              chunks=[links[i:i+50]for i in range(0,len(links),50)]if links is not None else [None]*100
-              for index,q in enumerate(chunks):
-                  filt={'@ID':q} if q else {'CATEGORY_ID':49,'>ID':cursor,'<=ID':105011}
-                  batch=None
-                  for attempt in range(3):
-                      try:
-                          batch=crm('crm.'+kind+'.list',{'filter':filt,'select':keys,'order':{'ID':'ASC'},'start':-1})['result']
-                          break
-                      except Exception as e:
-                          errors.append([index,attempt,why(e)])
-                          time.sleep(2+attempt)
-                  if batch is None:
-                      if len(errors)>9 or not q:break
-                      continue
-                  if not batch and not q:break
-                  for raw in batch:
-                      i=int(raw['ID'])
-                      if q and i not in q:raise Failure('invalid lead filter')
-                      if not q and (str(raw['CATEGORY_ID'])!='49' or i<=cursor or i>105011):raise Failure('invalid deal filter')
-                      cursor=i
-                      if not q and not '2026-03-06'<=raw['DATE_CREATE'][:10]<='2026-12-15':continue
-                      rec={k:clean(atom(raw.get(k)))for k in common if atom(raw.get(k))}
-                      for k,(label,*_)in spec.items():
-                          v=atom(raw.get(k))
-                          if not v:continue
-                          name=label.lower().strip()
-                          value=tidy(name,v)
-                          if value:rec[name]=value
-                      rows[i]=rec
-                  if not q and len(batch)<50:break
-              res[kind+'Summary']={'interruptions':errors,'pages':index+1 if chunks else 0,'cursor':cursor,'count':len(rows)}
-              return rows
-          def leads():
-              return records('lead',sorted({int(x['LEAD_ID'])for x in res['deals'].values()if x.get('LEAD_ID','').isdigit()and int(x['LEAD_ID'])>0}))
-          def deals():return records('deal')
-          def campaigns():
-              h={'Authorization':'Bearer '+secret('YD'),'Accept-Language':'en'}
+          def spend():
+              h={'Authorization':'Bearer '+secret('YD'),'Accept-Language':'en','processingMode':'auto','returnMoneyInMicros':'false','skipReportHeader':'true','skipReportSummary':'true','skipColumnHeader':'false'}
               if os.getenv('LOGIN'):h['Client-Login']=os.getenv('LOGIN')
-              return api('https://api.direct.yandex.com/json/v5/campaigns',h,{'method':'get','params':{'SelectionCriteria':{},'FieldNames':['Id','Name','State','Status']}})['result']['Campaigns']
-          def webmaster():
-              w='https://api.webmaster.yandex.net/v4/user'
-              h=oauth('WM')
-              uid=int(api(w,h)['user_id'])
-              return [[a.get('host_id'),a.get('verified')]for a in api(w+'/'+str(uid)+'/hosts',h)['hosts']if 'genglass.ru' in a.get('host_id','')]
-          def visits():
-              wanted=set()
-              for entity in ['deals','leads']:
-                  for x in res.get(entity,{}).values():
-                      if isinstance(x,dict):
-                          wanted.update(x[k]for k in ('clientid','ymclientid','ym_uid','_ym_uid') if k in x)
-              out={'keys':len(wanted),'requests':[],'rows':[],'examined':0}
-          
-              auth=oauth('MET')
-              expected=['clientID','visitID','dateTime','goalsID','purchaseID','lastTrafficSource','lastSearchEngineRoot','lastDirectClickOrder','lastUTMSource','lastUTMMedium','lastUTMCampaign']
-              fields=['ym:s:'+k for k in expected]
-              requests=api(base+'logrequests',auth)['requests']
-              candidates={}
-              out['prepared']=[[k.get('date1'),k.get('status'),len(k.get('fields',[])),k.get('fields',[])[:12]]for k in requests if k.get('date1')in ['2026-02-05','2026-04-06','2026-06-05','2026-08-04','2026-10-03','2026-12-02']and k.get('source')=='visits']
-              for r in requests:
-                  if r.get('source')!='visits' or r.get('status')not in ('processed','created','processing'):continue
-                  if r['date1']not in ['2026-02-05','2026-04-06','2026-06-05','2026-08-04','2026-10-03','2026-12-02']:continue
-                  if not set(fields).issubset(r.get('fields',[])):continue
-                  candidates[r['date1']]=max(int(r['request_id']),candidates.get(r['date1'],0))
-              for date,rid in sorted(candidates.items()):
-                  link=base+'logrequest/'+str(rid)
-                  try:
-                      for _ in range(2):
-                          rr=api(link,auth)['log_request']
-                          if rr['status']not in ('created','processing'):break
-                          time.sleep(5)
-                      if rr['status']!='processed':
-                          out['requests'].append([date,rr['status']]);continue
-                      for p in rr['parts']:
-                          s=api(link+'/part/'+str(int(p['part_number']))+'/download',auth,raw=True)
-                          if s[:2]==b'\x1f\x8b':s=gzip.decompress(s)
-                          data=csv.DictReader(io.StringIO(s.decode('utf-8-sig')),delimiter='\t',quoting=csv.QUOTE_NONE)
-                          if not set(fields).issubset(data.fieldnames or []):raise Failure('unexpected columns')
-                          for v in data:
-                              out['examined']+=1
-                              cid=digest(v[fields[0]])
-                              orders=re.findall(r'\b\d{4,7}\b',v[fields[4]])
-                              if cid not in wanted and not orders:continue
-                              goals=[t for t in re.findall(r'\d+',v[fields[3]]) if t in ['487033158','487033859','487034056','487042450','487042359','487043597','487042750','543272618','487043456']]
-                              out['rows'].append([cid,digest(v[fields[1]]),v[fields[2]],goals,orders]+[clean(v[k])for k in fields[5:]])
-                      out['requests'].append([date,'done'])
-                  except Exception as e:out['requests'].append([date,why(e)])
-              return out
-          for job in (deals,leads,visits):run(job)
+              cols=['Date','CampaignId','CampaignName','Impressions','Clicks','Cost']
+              end=dt.date(2026,12,15);a=dt.date(2026,3,6)
+              totals=[]
+              while a<=end:
+                  b=min(a+dt.timedelta(days=89),end)
+                  p={'SelectionCriteria':{'DateFrom':str(a),'DateTo':str(b)},'FieldNames':cols,'ReportName':'Attribution review '+str(a),'ReportType':'CUSTOM_REPORT','DateRangeType':'CUSTOM_DATE','Format':'TSV','IncludeVAT':'NO','IncludeDiscount':'NO'}
+                  for i in range(15):
+                      body=api('https://api.direct.yandex.com/json/v5/reports',h,{'params':p},raw=True)
+                      if body.strip():break
+                      time.sleep(6)
+                  tab=csv.DictReader(io.StringIO(body.decode('utf-8-sig')),delimiter='\t')
+                  if not tab.fieldnames or not set(cols).issubset(tab.fieldnames):
+                      res['partial']=totals
+                      raise Failure('report not ready')
+                  for row in tab:
+                      if re.fullmatch('[0-9]+',row.get('CampaignId','')):totals.append([row[k]for k in cols])
+                  a=b+dt.timedelta(days=1)
+              return totals
+          run(spend)
           
           print(json.dumps(res,ensure_ascii=False))
           PY

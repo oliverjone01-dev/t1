@@ -12,8 +12,7 @@ jobs:
     steps:
       - name: Read attribution fields and seal for local review
         env:
-          YD: ${{ secrets.YANDEX_DIRECT_TOKEN || secrets.YD_TOKEN }}
-          LOGIN: ${{ secrets.YANDEX_DIRECT_LOGIN || secrets.YD_LOGIN }}
+          MET: ${{ secrets.YANDEX_METRIKA_TOKEN || secrets.YM_TOKEN }}
         shell: bash
         run: |
           set -euo pipefail
@@ -81,28 +80,14 @@ jobs:
               except Exception as e:res[f.__name__]={'error':why(e)}
           res={}
           
-          def spend():
-              h={'Authorization':'Bearer '+secret('YD'),'Accept-Language':'en','processingMode':'auto','returnMoneyInMicros':'false','skipReportHeader':'true','skipReportSummary':'true','skipColumnHeader':'false'}
-              if os.getenv('LOGIN'):h['Client-Login']=os.getenv('LOGIN')
-              cols=['Date','CampaignId','CampaignName','Impressions','Clicks','Cost']
-              end=dt.date(2026,12,15);a=dt.date(2026,3,6)
-              totals=[]
-              while a<=end:
-                  b=min(a+dt.timedelta(days=89),end)
-                  p={'SelectionCriteria':{'DateFrom':str(a),'DateTo':str(b)},'FieldNames':cols,'ReportName':'Attribution review '+str(a),'ReportType':'CUSTOM_REPORT','DateRangeType':'CUSTOM_DATE','Format':'TSV','IncludeVAT':'NO','IncludeDiscount':'NO'}
-                  for i in range(15):
-                      body=api('https://api.direct.yandex.com/json/v5/reports',h,{'params':p},raw=True)
-                      if body.strip():break
-                      time.sleep(6)
-                  tab=csv.DictReader(io.StringIO(body.decode('utf-8-sig')),delimiter='\t')
-                  if not tab.fieldnames or not set(cols).issubset(tab.fieldnames):
-                      res['partial']=totals
-                      raise Failure('report not ready')
-                  for row in tab:
-                      if re.fullmatch('[0-9]+',row.get('CampaignId','')):totals.append([row[k]for k in cols])
-                  a=b+dt.timedelta(days=1)
-              return totals
-          run(spend)
+          def sources():
+              goals=['487033158','487042450','487043597','487042750','487043456','543272618']
+              params=dict(ids='104369223',date1='2026-03-06',date2='2026-12-15',dimensions='ym:s:month,ym:s:lastSignTrafficSource',metrics=','.join(['ym:s:visits']+['ym:s:goal'+i+'reaches'for i in goals]),limit='1000',accuracy='full',lang='ru')
+              data=api('https://api-metrika.yandex.net/stat/v1/data?'+up.urlencode(params),oauth('MET'))
+              return {'rate':data.get('sample_share'),'total':data['totals'],'channels':[[r['dimensions'][0]['name'],r['dimensions'][1]['name'],r['metrics']]for r in data['data']]}
+          def check():
+              return [[t['date1'],t['date2'],t['status'],t['fields'],t.get('size')]for t in api(base+'logrequests',oauth('MET'))['requests'] if t.get('date1')in ['2026-02-05','2026-04-06','2026-06-05','2026-08-04','2026-10-03','2026-12-02']and t['source']=='visits']
+          for f in [check,sources]:run(f)
           
           print(json.dumps(res,ensure_ascii=False))
           PY

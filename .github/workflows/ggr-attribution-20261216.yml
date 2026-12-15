@@ -80,14 +80,75 @@ jobs:
               except Exception as e:res[f.__name__]={'error':why(e)}
           res={}
           
-          def sources():
-              goals=['487033158','487042450','487043597','487042750','487043456','543272618']
-              params=dict(ids='104369223',date1='2026-03-06',date2='2026-12-15',dimensions='ym:s:month,ym:s:lastSignTrafficSource',metrics=','.join(['ym:s:visits']+['ym:s:goal'+i+'reaches'for i in goals]),limit='1000',accuracy='full',lang='ru')
-              data=api('https://api-metrika.yandex.net/stat/v1/data?'+up.urlencode(params),oauth('MET'))
-              return {'rate':data.get('sample_share'),'total':data['totals'],'channels':[[r['dimensions'][0]['name'],r['dimensions'][1]['name'],r['metrics']]for r in data['data']]}
-          def check():
-              return [[t['date1'],t['date2'],t['status'],t['fields'],t.get('size')]for t in api(base+'logrequests',oauth('MET'))['requests'] if t.get('date1')in ['2026-02-05','2026-04-06','2026-06-05','2026-08-04','2026-10-03','2026-12-02']and t['source']=='visits']
-          for f in [check,sources]:run(f)
+          import secrets
+          salt=secrets.token_bytes(20)
+          def digest(t):return hashlib.sha256(salt+str(t).encode()).hexdigest()[:32]
+          def atom(x):
+              if x is None or x is False:return ''
+              if isinstance(x,list):return atom(x[0])if x else ''
+              if isinstance(x,dict):return ''
+              return str(x).strip()
+          def clean(x):
+              return re.sub(r'[\w.+-]+@[\w.-]+|(?:\+?\d[ \-()]*){10,}', '…',str(x))[:136]
+          def tidy(k,v):
+              if k in ['clientid','ymclientid','ym_uid','_ym_uid']:
+                  return digest(v) if re.fullmatch(r'\d{16,20}',v) else ''
+              if k in ['gclientid','yclid','roistat']:return bool(v and v.lower() not in ['0','null','undefined','неизвестно'])
+              if 'заказа сайта' in k:return re.search(r'\b\d{4,7}\b',v)[0]if re.search(r'\b\d{4,7}\b',v)else ''
+              if k in ['url страницы','ссылка на источник','referrer','utm_referrer']:
+                  try:
+                      u=up.urlsplit(v if '://' in v else 'https://'+v.lstrip('/'))
+                      if not u.hostname or '.'not in u.hostname:return ''
+                      vals={a.lower():clean(b)for a,b in up.parse_qsl(u.query)if a.lower() in ['utm_source','utm_medium','utm_campaign']}
+                      return [u.hostname[:80],vals,'yclid='in u.query]
+                  except ValueError:return ''
+              return clean(v)
+          def visits():
+              wanted=set()
+              for entity in ['deals','leads']:
+                  for x in res.get(entity,{}).values():
+                      if isinstance(x,dict):
+                          wanted.update(x[k]for k in ('clientid','ymclientid','ym_uid','_ym_uid') if k in x)
+              out={'keys':len(wanted),'requests':[],'rows':[],'examined':0}
+          
+              auth=oauth('MET')
+              expected=['clientID','visitID','dateTime','goalsID','purchaseID','lastTrafficSource','lastSearchEngineRoot','lastDirectClickOrder','lastUTMSource','lastUTMMedium','lastUTMCampaign']
+              fields=['ym:s:'+k for k in expected]
+              requests=api(base+'logrequests',auth)['requests']
+              candidates={}
+              out['prepared']=[[k.get('date1'),k.get('status'),len(k.get('fields',[])),k.get('fields',[])[:12]]for k in requests if k.get('date1')in ['2026-02-05','2026-04-06','2026-06-05','2026-08-04','2026-10-03','2026-12-02']and k.get('source')=='visits']
+              for r in requests:
+                  if r.get('source')!='visits' or r.get('status')not in ('processed','created','processing'):continue
+                  if r['date1']not in ['2026-02-05','2026-04-06','2026-06-05','2026-08-04','2026-10-03','2026-12-02']:continue
+                  if not set(fields).issubset(r.get('fields',[])):continue
+                  candidates[r['date1']]=max(int(r['request_id']),candidates.get(r['date1'],0))
+              for date,rid in sorted(candidates.items()):
+                  link=base+'logrequest/'+str(rid)
+                  try:
+                      for _ in range(2):
+                          rr=api(link,auth)['log_request']
+                          if rr['status']not in ('created','processing'):break
+                          time.sleep(5)
+                      if rr['status']!='processed':
+                          out['requests'].append([date,rr['status']]);continue
+                      for p in rr['parts']:
+                          s=api(link+'/part/'+str(int(p['part_number']))+'/download',auth,raw=True)
+                          if s[:2]==b'\x1f\x8b':s=gzip.decompress(s)
+                          data=csv.DictReader(io.StringIO(s.decode('utf-8-sig')),delimiter='\t',quoting=csv.QUOTE_NONE)
+                          if not set(fields).issubset(data.fieldnames or []):raise Failure('unexpected columns')
+                          for v in data:
+                              out['examined']+=1
+                              cid=digest(v[fields[0]])
+                              orders=re.findall(r'\b\d{4,7}\b',v[fields[4]])
+                              
+                              goals=[t for t in re.findall(r'\d+',v[fields[3]]) if t in ['487033158','487033859','487034056','487042450','487042359','487043597','487042750','543272618','487043456']]
+                              if not goals and not orders:continue
+                              out['rows'].append([cid,digest(v[fields[1]]),v[fields[2]],goals,orders]+[clean(v[k])for k in fields[5:]])
+                      out['requests'].append([date,'done'])
+                  except Exception as e:out['requests'].append([date,why(e)])
+              return out
+          run(visits)
+          res['matchSalt']=salt.hex()
           
           print(json.dumps(res,ensure_ascii=False))
           PY

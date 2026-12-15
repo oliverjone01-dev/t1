@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-14T08:28:22.471Z",
+  "at": "2026-12-15T02:36:14.436Z",
   "dateFormatAccepted": "iso",
   "shape": {
     "items": [
@@ -23,13 +23,16 @@
         "bidFee": "number"
       }
     ],
-    "payments": [],
-    "commissions": [
+    "payments": [
       {
+        "id": "string",
+        "date": "string",
         "type": "string",
-        "actual": "number"
+        "source": "string",
+        "total": "number"
       }
     ],
+    "commissions": [],
     "currency": "string",
     "id": "number",
     "creationDate": "string",

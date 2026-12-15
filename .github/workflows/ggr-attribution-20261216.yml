@@ -8,11 +8,12 @@ jobs:
   reconcile:
     if: github.repository == 'oliverjone01-dev/t1' && github.actor == github.repository_owner && github.run_attempt == 1
     runs-on: ubuntu-24.04
-    timeout-minutes: 6
+    timeout-minutes: 7
     steps:
       - name: Read attribution fields and seal for local review
         env:
-          MET: ${{ secrets.YANDEX_METRIKA_TOKEN || secrets.YM_TOKEN }}
+          B24: ${{ secrets.B24_WEBHOOK_URL }}
+          WM: ${{ secrets.YANDEX_WEBMASTER_TOKEN || secrets.YA_WEBMASTER_TOKEN || secrets.WEBMASTER_TOKEN || secrets.YANDEX_OAUTH_TOKEN }}
         shell: bash
         run: |
           set -euo pipefail
@@ -41,7 +42,7 @@ jobs:
                   payload=json.dumps(payload).encode()
               for i in range(3):
                   try:
-                      with req.build_opener(FixedHost()).open(req.Request(url,data=payload,headers=headers),timeout=65)as f:
+                      with req.build_opener(FixedHost()).open(req.Request(url,data=payload,headers=headers),timeout=30)as f:
                           if raw:return f.read()
                           data=json.load(f)
                           if data.get('error'):
@@ -60,12 +61,28 @@ jobs:
               if not v:raise Failure('not configured')
               return v
           def oauth(key):return {'Authorization':'OAuth '+secret(key)}
+          import http.client
+          conn=None
           def crm(method,params):
+              global conn
               url=secret('B24').rstrip('/')
-              if not re.fullmatch(r'https://glassmemory\.bitrix24\.ru/rest/\d+/[\w-]+',url):raise Failure('check portal or webhook format')
-              if method not in ['batch','crm.deal.fields','crm.lead.fields','crm.deal.list','crm.lead.list']:raise Failure('method')
-              time.sleep(.52)
-              return api(url+'/'+method+'.json',{},params)
+              if not re.fullmatch(r'https://glassmemory\.bitrix24\.ru/rest/\d+/[\w-]+',url):raise Failure('portal')
+              if method not in ['crm.deal.fields','crm.lead.fields','crm.deal.list','crm.lead.list']:raise Failure('method')
+              time.sleep(.60)
+              if conn is None:conn=http.client.HTTPSConnection('glassmemory.bitrix24.ru',timeout=20)
+              route=up.urlsplit(url).path+'/'+method+'.json'
+              try:
+                  conn.request('POST',route,json.dumps(params).encode(),{'Content-Type':'application/json','Accept-Encoding':'gzip','User-Agent':'GGR attribution audit (read-only)'})
+                  reply=conn.getresponse()
+                  if reply.status!=200:raise Failure('HTTP '+str(reply.status))
+                  payload=reply.read()
+                  if payload[:2]==b'\x1f\x8b':payload=gzip.decompress(payload)
+                  data=json.loads(payload)
+                  if 'error'in data:raise Failure('CRM error')
+                  return data
+              except Exception:
+                  conn.close();conn=None
+                  raise
           base='https://api-metrika.yandex.net/management/v1/counter/104369223/'
           def meta(kind):
               result={}
@@ -80,24 +97,76 @@ jobs:
               except Exception as e:res[f.__name__]={'error':why(e)}
           res={}
           
-          def models():
-              auth=oauth('MET')
-              keep={'tests':[],'data':[]}
-              res['checks']=keep
-              for timing in ['dateTime']:
-                  for size in [('TrafficSource','DirectClickOrder'),('UTMSource','UTMMedium'),('DirectClickOrder',)]:
-                      dims=['clientID',timing]+[k+t for k in ('first','lastSign')for t in size]
-                      params=dict(ids='104369223',date1='2026-02-05',date2='2026-12-15',dimensions=','.join(['ym:s:'+k for k in dims]),metrics='ym:s:visits',filters=' OR '.join('ym:s:goal'+k+'reaches>0'for k in ['487033158','487042450','487033859']),limit='10000',accuracy='full',lang='ru',include_undefined='true')
+          import secrets
+          salt=secrets.token_bytes(20)
+          def digest(t):return hashlib.sha256(salt+str(t).encode()).hexdigest()[:32]
+          def atom(x):
+              if x is None or x is False:return ''
+              if isinstance(x,list):return atom(x[0])if x else ''
+              if isinstance(x,dict):return ''
+              return str(x).strip()
+          def clean(x):
+              return re.sub(r'[\w.+-]+@[\w.-]+|(?:\+?\d[ \-()]*){10,}', '…',str(x))[:136]
+          def tidy(k,v):
+              if k in ['clientid','ymclientid','ym_uid','_ym_uid']:
+                  return digest(v) if re.fullmatch(r'\d{16,20}',v) else ''
+              if k in ['gclientid','yclid','roistat']:return bool(v and v.lower() not in ['0','null','undefined','неизвестно'])
+              if 'заказа сайта' in k:return re.search(r'\b\d{4,7}\b',v)[0]if re.search(r'\b\d{4,7}\b',v)else ''
+              if k in ['url страницы','ссылка на источник','referrer','utm_referrer']:
+                  try:
+                      u=up.urlsplit(v if '://' in v else 'https://'+v.lstrip('/'))
+                      if not u.hostname or '.'not in u.hostname:return ''
+                      vals={a.lower():clean(b)for a,b in up.parse_qsl(u.query)if a.lower() in ['utm_source','utm_medium','utm_campaign']}
+                      return [u.hostname[:80] if re.fullmatch(r'[a-z0-9.-]+',u.hostname) and not re.search(r'\d{10,}',u.hostname) else '',vals,'yclid='in u.query]
+                  except ValueError:return ''
+              return clean(v)
+          def records(kind,links=None):
+              spec={k:x for k,x in meta(kind).items()if re.search('referrer|url страницы|ссылка на источник|utm_source|utm_medium|utm_campaign|roistat|gclientid',x[0],re.I)}
+              common=['ID','DATE_CREATE']
+              if kind=='deal':common+=['CATEGORY_ID','LEAD_ID']
+              keys=common+list(spec);rows={};cursor=105012;errors=[];start=time.monotonic()
+              chunks=[links[i:i+50]for i in range(0,len(links),50)]if links is not None else [None]*100
+              for index,q in enumerate(chunks):
+                  filt={'@ID':q} if q else {'CATEGORY_ID':49,'<ID':cursor,'>=ID':92151}
+                  if time.monotonic()-start>160:break
+                  batch=None
+                  for attempt in range(2):
                       try:
-                          data=api('https://api-metrika.yandex.net/stat/v1/data?'+up.urlencode(params),auth)
-                          keep['tests'].append([timing,size,data.get('sample_share'),data.get('total_rows')])
-                          if not data['data']:continue
-                          pack=[];keep[size[0]]=pack
-                          for row in data['data']:
-                              pack.append([[str(v.get('id') or '')[:35],str(v.get('name')or '')[:70]]for v in row['dimensions']]+[row['metrics'][0]])
-                          if size[0]=='UTMSource' and keep.get('TrafficSource'):return True
-                      except Exception as e:keep['tests'].append([timing,size,why(e)])
-          run(models)
+                          batch=crm('crm.'+kind+'.list',{'filter':filt,'select':keys,'order':{'ID':'DESC'},'start':-1})['result']
+                          break
+                      except Exception as e:
+                          errors.append([index,attempt,why(e)])
+                          time.sleep(2+attempt)
+                  if batch is None:
+                      if len(errors)>9 or not q:break
+                      continue
+                  if not batch and not q:break
+                  for raw in batch:
+                      i=int(raw['ID'])
+                      if q and i not in q:raise Failure('invalid lead filter')
+                      if not q and (str(raw['CATEGORY_ID'])!='49' or i>=cursor or i<92151):raise Failure('invalid deal filter')
+                      cursor=i
+                      if not q and not '2026-03-06'<=raw['DATE_CREATE'][:10]<='2026-12-15':continue
+                      rec={k:clean(atom(raw.get(k)))for k in common if atom(raw.get(k))}
+                      for k,(label,*_)in spec.items():
+                          v=atom(raw.get(k))
+                          if not v:continue
+                          name=label.lower().strip()
+                          value=tidy(name,v)
+                          if value:rec[name]=value
+                      rows[i]=rec
+                  if not q and len(batch)<50:break
+              res[kind+'Summary']={'interruptions':errors,'pages':index+1 if chunks else 0,'cursor':cursor,'count':len(rows)}
+              return rows
+          def leads():
+              return records('lead',sorted({int(x['LEAD_ID'])for x in res['deals'].values()if x.get('LEAD_ID','').isdigit()and int(x['LEAD_ID'])>0}))
+          def deals():return records('deal')
+          def webmaster():
+              w='https://api.webmaster.yandex.net/v4/user'
+              h=oauth('WM')
+              uid=int(api(w,h)['user_id'])
+              return [[a.get('host_id'),a.get('verified')]for a in api(w+'/'+str(uid)+'/hosts',h)['hosts']if 'genglass.ru' in a.get('host_id','')]
+          for job in (webmaster,deals,leads):run(job)
           print(json.dumps(res,ensure_ascii=False))
           PY
       - name: Upload result

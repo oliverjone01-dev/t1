@@ -13,7 +13,7 @@ import re
 from catalog_capture import catalog_capture, merge_catalogs
 from capture import atomic_json
 from import_report import read_xlsx
-from competitor_units import DECEMBER_PERCENT_FIELDS, is_december, percentage_points, UNIT_VERSION, validate_native_percent_fields
+from competitor_units import DECEMBER_PERCENT_FIELDS, is_december, percentage_points, UNIT_VERSION, validate_native_percent_fields, canonical_competitor_headers
 
 
 def competitors(run):
@@ -32,6 +32,7 @@ def competitors(run):
                 raise ValueError('Unexpected competitor sheet count')
             cells = {r['row']: {k:v['value'] for k,v in r['cells'].items()} for r in sheets[0]['rows']}
             cols = list(cells[5]); headers = ['SKU']+[' '.join(cells[5][c].split()) for c in cols]
+            headers = canonical_competitor_headers(headers)
             validate_native_percent_fields(path, dict(zip(cols, headers[1:])), is_december(headers))
             rows=[]
             for i,r in cells.items():

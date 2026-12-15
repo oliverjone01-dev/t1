@@ -21,6 +21,14 @@ def is_december(headers):
     return len(headers) == 38 and DECEMBER_PERCENT_FIELDS <= set(headers)
 
 
+def canonical_competitor_headers(headers):
+    """Normalize only the observed December volume-label punctuation variant."""
+    result = list(headers)
+    if is_december(result) and result[21] == 'Объем товара,':
+        result[21] = 'Объем товара'
+    return result
+
+
 def repair_december_units(previous, incoming):
     """Only a deterministic correction of the exact same immutable observation.
 

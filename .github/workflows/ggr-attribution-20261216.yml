@@ -80,40 +80,24 @@ jobs:
               except Exception as e:res[f.__name__]={'error':why(e)}
           res={}
           
-          def first_touch():
-              periods=json.loads('["2026-02-05","2026-04-06","2026-06-05","2026-08-04","2026-10-03","2026-12-02"]')
+          def models():
               auth=oauth('MET')
-              out={'requests':[],'rows':[]}
-              res['audit']=out
-              head=['ym:s:visitID','ym:s:dateTime','ym:s:goalsID','ym:s:purchaseID']
-              tail=['TrafficSource','SearchEngineRoot','DirectClickOrder','UTMSource','UTMMedium','UTMCampaign']
-              fields=head+['ym:s:'+p+k for p in ('cross_device_first','cross_device_last_significant')for k in tail]
-              available=api(base+'logrequests',auth)['requests']
-              for n,a in enumerate(periods):
-                  try:
-                      end=str(dt.date.fromisoformat(periods[n+1])-dt.timedelta(days=1))if n+1<len(periods)else '2026-12-15'
-                      matches=[j for j in available if j['date1']==a and j['date2']==end and set(j['fields'])==set(fields)]
-                      if not matches:
-                          out['requests'].append([a,'not_found']);continue
-                      t=max(matches,key=lambda j:(j['status']=='processed',int(j['request_id'])))
-                      url=base+'logrequest/'+str(int(t['request_id']))
-                      if 'parts'not in t or t['status']!='processed':t=api(url,auth)['log_request']
-                      if t['status']!='processed':
-                          out['requests'].append([a,t['status']]);continue
-                      for part in t['parts']:
-                          b=api(url+'/part/'+str(int(part['part_number']))+'/download',auth,raw=True)
-                          if b.startswith(b'\x1f\x8b'):b=gzip.decompress(b)
-                          rd=csv.DictReader(io.StringIO(b.decode('utf-8-sig')),delimiter='\t',quoting=csv.QUOTE_NONE)
-                          if not set(fields).issubset(rd.fieldnames or []):raise Failure('unexpected headers')
-                          for row in rd:
-                              goals=set(re.findall(r'\d+',row[head[2]]))&set('487033158 487033859 487034056 487042450 487042359 487043597 487042750 543272618 487043456'.split())
-                              if not goals and not re.findall(r'\b\d{4,7}\b',row[head[3]]):continue
-                              out['rows'].append([row[head[0]],row[head[1]]]+[re.sub(r'[\w\-+.]+@[\w.-]+|\d{10,}','…',row[k])[:110]for k in fields[4:]])
-                      out['requests'].append([a,'processed'])
-                  except Exception as e:out['requests'].append([a,why(e)])
-              return len(out['rows'])
-          run(first_touch)
-          
+              keep={'tests':[],'data':[]}
+              res['checks']=keep
+              for timing in ('dateTime','date'):
+                  for size in (2,1):
+                      dims=['clientID',timing]+[k+t for k in ('first','lastSign')for t in ('TrafficSource','SearchEngineRoot','DirectClickOrder')[:size]]
+                      params=dict(ids='104369223',date1='2026-02-05',date2='2026-12-15',dimensions=','.join(['ym:s:'+k for k in dims]),metrics='ym:s:visits',filters=' OR '.join('ym:s:goal'+k+'reaches>0'for k in ['487033158','487042450','487033859']),limit='10000',accuracy='full',lang='ru',include_undefined='true')
+                      try:
+                          data=api('https://api-metrika.yandex.net/stat/v1/data?'+up.urlencode(params),auth)
+                          keep['tests'].append([timing,size,data.get('sample_share'),data.get('total_rows')])
+                          if not data['data']:continue
+                          keep['dims']=dims
+                          for row in data['data']:
+                              keep['data'].append([[str(v.get('id') or '')[:35],str(v.get('name')or '')[:70]]for v in row['dimensions']]+[row['metrics'][0]])
+                          return len(keep['data'])
+                      except Exception as e:keep['tests'].append([timing,size,why(e)])
+          run(models)
           print(json.dumps(res,ensure_ascii=False))
           PY
       - name: Upload result

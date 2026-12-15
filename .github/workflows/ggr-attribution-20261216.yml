@@ -14,9 +14,6 @@ jobs:
         env:
           B24: ${{ secrets.B24_WEBHOOK_URL }}
           MET: ${{ secrets.YANDEX_METRIKA_TOKEN || secrets.YM_TOKEN }}
-          YD: ${{ secrets.YANDEX_DIRECT_TOKEN || secrets.YD_TOKEN }}
-          LOGIN: ${{ secrets.YANDEX_DIRECT_LOGIN || secrets.YD_LOGIN }}
-          WM: ${{ secrets.YANDEX_WEBMASTER_TOKEN || secrets.YA_WEBMASTER_TOKEN || secrets.WEBMASTER_TOKEN || secrets.YANDEX_OAUTH_TOKEN }}
         shell: bash
         run: |
           set -euo pipefail
@@ -45,7 +42,7 @@ jobs:
                   payload=json.dumps(payload).encode()
               for i in range(3):
                   try:
-                      with req.build_opener(FixedHost()).open(req.Request(url,data=payload,headers=headers),timeout=70)as f:
+                      with req.build_opener(FixedHost()).open(req.Request(url,data=payload,headers=headers),timeout=30)as f:
                           if raw:return f.read()
                           data=json.load(f)
                           if data.get('error'):
@@ -111,18 +108,28 @@ jobs:
               spec=meta(kind)
               common=['ID','DATE_CREATE','SOURCE_ID','UTM_SOURCE','UTM_MEDIUM','UTM_CAMPAIGN','UTM_CONTENT','UTM_TERM']
               if kind=='deal':common+=['CATEGORY_ID','LEAD_ID']
-              keys=common+list(spec);rows={};cursor=0
+              keys=common+list(spec);rows={};cursor=92150;errors=[]
               chunks=[links[i:i+50]for i in range(0,len(links),50)]if links is not None else [None]*100
-              allowed=set(links or [])
-              for q in chunks:
-                  filt={'@ID':q} if q else {'CATEGORY_ID':49,'>=DATE_CREATE':'2026-03-06T00:00:00+03:00','<DATE_CREATE':'2026-12-16T00:00:00+03:00','>ID':cursor}
-                  batch=crm('crm.'+kind+'.list',{'filter':filt,'select':keys,'order':{'ID':'ASC'},'start':-1})['result']
+              for index,q in enumerate(chunks):
+                  filt={'@ID':q} if q else {'CATEGORY_ID':49,'>ID':cursor,'<=ID':105011}
+                  batch=None
+                  for attempt in range(3):
+                      try:
+                          batch=crm('crm.'+kind+'.list',{'filter':filt,'select':keys,'order':{'ID':'ASC'},'start':-1})['result']
+                          break
+                      except Exception as e:
+                          errors.append([index,attempt,why(e)])
+                          time.sleep(2+attempt)
+                  if batch is None:
+                      if len(errors)>9 or not q:break
+                      continue
                   if not batch and not q:break
                   for raw in batch:
                       i=int(raw['ID'])
-                      if q and i not in allowed:raise Failure('invalid lead filter')
-                      if not q and (str(raw['CATEGORY_ID'])!='49' or i<=cursor):raise Failure('invalid deal filter')
+                      if q and i not in q:raise Failure('invalid lead filter')
+                      if not q and (str(raw['CATEGORY_ID'])!='49' or i<=cursor or i>105011):raise Failure('invalid deal filter')
                       cursor=i
+                      if not q and not '2026-03-06'<=raw['DATE_CREATE'][:10]<='2026-12-15':continue
                       rec={k:clean(atom(raw.get(k)))for k in common if atom(raw.get(k))}
                       for k,(label,*_)in spec.items():
                           v=atom(raw.get(k))
@@ -132,6 +139,7 @@ jobs:
                           if value:rec[name]=value
                       rows[i]=rec
                   if not q and len(batch)<50:break
+              res[kind+'Summary']={'interruptions':errors,'pages':index+1 if chunks else 0,'cursor':cursor,'count':len(rows)}
               return rows
           def leads():
               return records('lead',sorted({int(x['LEAD_ID'])for x in res['deals'].values()if x.get('LEAD_ID','').isdigit()and int(x['LEAD_ID'])>0}))
@@ -152,12 +160,13 @@ jobs:
                       if isinstance(x,dict):
                           wanted.update(x[k]for k in ('clientid','ymclientid','ym_uid','_ym_uid') if k in x)
               out={'keys':len(wanted),'requests':[],'rows':[],'examined':0}
-              if not wanted:return out
+          
               auth=oauth('MET')
               expected=['clientID','visitID','dateTime','goalsID','purchaseID','lastTrafficSource','lastSearchEngineRoot','lastDirectClickOrder','lastUTMSource','lastUTMMedium','lastUTMCampaign']
               fields=['ym:s:'+k for k in expected]
               requests=api(base+'logrequests',auth)['requests']
               candidates={}
+              out['prepared']=[[k.get('date1'),k.get('status'),len(k.get('fields',[])),k.get('fields',[])[:12]]for k in requests if k.get('date1')in ['2026-02-05','2026-04-06','2026-06-05','2026-08-04','2026-10-03','2026-12-02']and k.get('source')=='visits']
               for r in requests:
                   if r.get('source')!='visits' or r.get('status')not in ('processed','created','processing'):continue
                   if r['date1']not in ['2026-02-05','2026-04-06','2026-06-05','2026-08-04','2026-10-03','2026-12-02']:continue
@@ -166,7 +175,7 @@ jobs:
               for date,rid in sorted(candidates.items()):
                   link=base+'logrequest/'+str(rid)
                   try:
-                      for _ in range(8):
+                      for _ in range(2):
                           rr=api(link,auth)['log_request']
                           if rr['status']not in ('created','processing'):break
                           time.sleep(5)
@@ -187,7 +196,7 @@ jobs:
                       out['requests'].append([date,'done'])
                   except Exception as e:out['requests'].append([date,why(e)])
               return out
-          for job in (campaigns,webmaster,deals,leads,visits):run(job)
+          for job in (deals,leads,visits):run(job)
           
           print(json.dumps(res,ensure_ascii=False))
           PY

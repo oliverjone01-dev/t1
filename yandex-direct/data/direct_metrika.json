@@ -1,44 +1,44 @@
 {
- "dateFrom": "2026-11-13",
- "dateTo": "2026-12-12",
- "generated_at": "2026-12-13T21:42:47.466Z",
+ "dateFrom": "2026-11-15",
+ "dateTo": "2026-12-14",
+ "generated_at": "2026-12-15T01:51:48.062Z",
  "counter": 104369223,
  "goals": {
   "leads": 487033158,
   "contacts": 477925360
  },
  "totals": {
-  "direct_clicks_30d": 2671,
-  "ad_visits_30d": 7156,
-  "yd_visits_30d": 5356,
+  "direct_clicks_30d": 2705,
+  "ad_visits_30d": 7019,
+  "yd_visits_30d": 5220,
   "ad_leads_30d": 111
  },
  "by_engine": [
   {
    "engine": "Yandex: Direct",
-   "visits": 5239,
-   "users": 4519,
+   "visits": 5108,
+   "users": 4399,
    "leads": 106,
-   "contacts": 101
+   "contacts": 102
   },
   {
    "engine": "Other ad: identified by tags",
    "visits": 1792,
-   "users": 681,
+   "users": 691,
    "leads": 3,
    "contacts": 2
   },
   {
    "engine": "Yandex Direct: Not defined",
-   "visits": 117,
-   "users": 117,
+   "visits": 112,
+   "users": 112,
    "leads": 2,
    "contacts": 2
   },
   {
    "engine": "Instagram",
-   "visits": 8,
-   "users": 8,
+   "visits": 7,
+   "users": 7,
    "leads": 0,
    "contacts": 0
   }
@@ -46,55 +46,55 @@
  "by_utm": [
   {
    "utm": "peregorodki",
-   "visits": 3232,
-   "leads": 60,
-   "contacts": 53
+   "visits": 3096,
+   "leads": 58,
+   "contacts": 52
   },
   {
    "utm": "genglass",
-   "visits": 1754,
+   "visits": 1750,
    "leads": 3,
    "contacts": 2
   },
   {
    "utm": "peregorodki_714445486",
-   "visits": 873,
+   "visits": 869,
    "leads": 4,
    "contacts": 5
   },
   {
    "utm": "peregorodki_713589837",
-   "visits": 392,
-   "leads": 27,
-   "contacts": 26
+   "visits": 403,
+   "leads": 28,
+   "contacts": 27
   },
   {
    "utm": "peregorodki_712877525",
-   "visits": 294,
-   "leads": 8,
-   "contacts": 9
+   "visits": 297,
+   "leads": 9,
+   "contacts": 10
   },
   {
    "utm": "peregorodki_712877517",
-   "visits": 189,
+   "visits": 194,
    "leads": 4,
    "contacts": 4
   },
   {
    "utm": "peregorodki_713496953",
-   "visits": 154,
+   "visits": 159,
    "leads": 3,
    "contacts": 4
   },
   {
    "utm": "peregorodki_712877513",
-   "visits": 141,
+   "visits": 143,
    "leads": 2,
    "contacts": 1
   },
   {
    "utm": "organization",
-   "visits": 57,
+   "visits": 54,
    "leads": 1,
    "contacts": 3
   },
@@ -105,86 +105,14 @@
    "contacts": 0
   },
   {
-   "utm": "vidy_mezhkomnatnyh_peregorodok",
-   "visits": 28,
-   "leads": 0,
-   "contacts": 0
-  },
-  {
-   "utm": "keramogranit_steklo_ili_mdf",
-   "visits": 20,
-   "leads": 0,
-   "contacts": 0
-  },
-  {
-   "utm": "peregorodki_v_inter'ere",
-   "visits": 18,
-   "leads": 0,
-   "contacts": 0
-  },
-  {
-   "utm": "stacionarnye_peregorodki",
-   "visits": 16,
-   "leads": 0,
-   "contacts": 0
-  },
-  {
-   "utm": "skladnaya_peregorodka_garmoshka",
-   "visits": 13,
-   "leads": 0,
-   "contacts": 0
-  },
-  {
-   "utm": "loft_peregorodki_v_kvartire",
-   "visits": 12,
-   "leads": 0,
-   "contacts": 0
-  },
-  {
-   "utm": "zonirovanie_bez_sten",
-   "visits": 12,
-   "leads": 0,
-   "contacts": 0
-  },
-  {
-   "utm": "razdelit'_komnatu_bez_sten_i_remonta",
-   "visits": 10,
-   "leads": 0,
-   "contacts": 0
-  },
-  {
-   "utm": "zerkalo_s_podsvetkoj_v_vannoj",
-   "visits": 7,
-   "leads": 0,
-   "contacts": 0
-  },
-  {
-   "utm": "peregorodka_dlya_spalni_v_odnushke",
-   "visits": 6,
-   "leads": 0,
-   "contacts": 0
-  },
-  {
    "utm": "tm_campaign=reklama_na_transporte",
    "visits": 6,
    "leads": 0,
    "contacts": 0
   },
   {
-   "utm": "bolshoe_zerkalo_v_interere",
-   "visits": 5,
-   "leads": 0,
-   "contacts": 0
-  },
-  {
-   "utm": "raspashnye_peregorodki_i_dveri",
-   "visits": 5,
-   "leads": 0,
-   "contacts": 0
-  },
-  {
-   "utm": "steklo_i_kultura",
-   "visits": 5,
+   "utm": "peregorodka_dlya_spalni_v_odnushke",
+   "visits": 4,
    "leads": 0,
    "contacts": 0
   },
@@ -195,55 +123,19 @@
    "contacts": 0
   },
   {
-   "utm": "matovye_tonirovannye_i_cvetnye_steklyannye_peregorodki",
-   "visits": 3,
-   "leads": 0,
-   "contacts": 0
-  },
-  {
-   "utm": "populyarnye_modeli_zerkal_2026",
-   "visits": 3,
-   "leads": 0,
-   "contacts": 0
-  },
-  {
    "utm": "osen_svet_i_uyut",
    "visits": 2,
    "leads": 0,
    "contacts": 0
   },
   {
-   "utm": "osnashhenie_ofisa",
+   "utm": "zerkalo_s_podsvetkoj_v_vannoj",
    "visits": 2,
    "leads": 0,
    "contacts": 0
   },
   {
-   "utm": "pochemu_v_skandinavskom_dizajne_tak_mnogo_stekla_i_sveta",
-   "visits": 2,
-   "leads": 0,
-   "contacts": 0
-  },
-  {
-   "utm": "primerte_peregorodku_do_pokupki",
-   "visits": 2,
-   "leads": 0,
-   "contacts": 0
-  },
-  {
-   "utm": "pyat_oshibok_s_zerkalami",
-   "visits": 2,
-   "leads": 0,
-   "contacts": 0
-  },
-  {
-   "utm": "rasprodazha_noyabr",
-   "visits": 2,
-   "leads": 0,
-   "contacts": 0
-  },
-  {
-   "utm": "alyuminij_ili_stal",
+   "utm": "bolshoe_zerkalo_v_interere",
    "visits": 1,
    "leads": 0,
    "contacts": 0
@@ -255,13 +147,13 @@
    "contacts": 0
   },
   {
-   "utm": "idei_zonirovaniya_komnaty_peregorodkami",
+   "utm": "chernyj_belyj_ili_cvetnoj_profil",
    "visits": 1,
    "leads": 0,
    "contacts": 0
   },
   {
-   "utm": "kak_vybrat_zerkalo",
+   "utm": "idei_zonirovaniya_komnaty_peregorodkami",
    "visits": 1,
    "leads": 0,
    "contacts": 0
@@ -285,25 +177,31 @@
    "contacts": 0
   },
   {
+   "utm": "osnashhenie_ofisa",
+   "visits": 1,
+   "leads": 0,
+   "contacts": 0
+  },
+  {
    "utm": "peregorodka_iz_cvetnogo_stekla",
    "visits": 1,
    "leads": 0,
    "contacts": 0
   },
   {
-   "utm": "peregorodki_v_inter\\'ere",
+   "utm": "primerte_peregorodku_do_pokupki",
    "visits": 1,
    "leads": 0,
    "contacts": 0
   },
   {
-   "utm": "pochemu_prozrachnye_steny_menyayut_povedenie_lyudej",
+   "utm": "rasprodazha_noyabr",
    "visits": 1,
    "leads": 0,
    "contacts": 0
   },
   {
-   "utm": "razdelit\\'_komnatu_bez_sten_i_remonta",
+   "utm": "razdelit'_komnatu_bez_sten_i_remonta",
    "visits": 1,
    "leads": 0,
    "contacts": 0
@@ -325,54 +223,56 @@
    "visits": 1,
    "leads": 0,
    "contacts": 0
-  },
-  {
-   "utm": "trendy_zerkal_2026",
-   "visits": 1,
-   "leads": 0,
-   "contacts": 0
   }
  ],
  "by_source": [
   {
    "source": "Ad traffic",
-   "visits": 7156,
-   "users": 5274,
-   "bounce": 18.57182784,
+   "visits": 7019,
+   "users": 5161,
+   "bounce": 18.46416868,
    "leads": 111,
-   "contacts": 105
+   "contacts": 106
   },
   {
    "source": "Link traffic",
-   "visits": 5144,
-   "users": 4919,
-   "bounce": 0.66096423,
-   "leads": 29,
-   "contacts": 27
+   "visits": 5158,
+   "users": 4930,
+   "bounce": 0.56223342,
+   "leads": 31,
+   "contacts": 28
   },
   {
    "source": "Search engine traffic",
-   "visits": 3799,
-   "users": 2788,
-   "bounce": 18.662806,
-   "leads": 165,
-   "contacts": 129
+   "visits": 3806,
+   "users": 2791,
+   "bounce": 19.18024172,
+   "leads": 163,
+   "contacts": 131
   },
   {
    "source": "Direct traffic",
-   "visits": 2479,
-   "users": 2080,
-   "bounce": 42.83985478,
-   "leads": 53,
-   "contacts": 44
+   "visits": 1803,
+   "users": 1421,
+   "bounce": 23.23904603,
+   "leads": 52,
+   "contacts": 42
   },
   {
    "source": "Internal traffic",
-   "visits": 557,
-   "users": 275,
-   "bounce": 17.95332136,
-   "leads": 12,
-   "contacts": 11
+   "visits": 563,
+   "users": 274,
+   "bounce": 16.87388988,
+   "leads": 16,
+   "contacts": 13
+  },
+  {
+   "source": "Messenger traffic",
+   "visits": 48,
+   "users": 4,
+   "bounce": 4.16666667,
+   "leads": 0,
+   "contacts": 0
   },
   {
    "source": "Mailing traffic",
@@ -383,26 +283,18 @@
    "contacts": 0
   },
   {
-   "source": "Messenger traffic",
-   "visits": 47,
-   "users": 4,
-   "bounce": 4.25531915,
-   "leads": 0,
-   "contacts": 0
-  },
-  {
    "source": "Social network traffic",
-   "visits": 36,
-   "users": 23,
-   "bounce": 16.66666667,
+   "visits": 39,
+   "users": 26,
+   "bounce": 17.94871795,
    "leads": 1,
    "contacts": 0
   },
   {
    "source": "Recommendation system traffic",
-   "visits": 8,
-   "users": 8,
-   "bounce": 12.5,
+   "visits": 7,
+   "users": 7,
+   "bounce": 14.28571429,
    "leads": 0,
    "contacts": 0
   },

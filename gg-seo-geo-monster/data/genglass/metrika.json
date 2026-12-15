@@ -1,12 +1,7 @@
 {
  "counter": "104369223",
- "measured": "2026-12-14",
+ "measured": "2026-12-15",
  "visits_30d": [
-  {
-   "date": "2026-11-14",
-   "visits": 749,
-   "search_visits": 85
-  },
   {
    "date": "2026-11-15",
    "visits": 580,
@@ -151,6 +146,11 @@
    "date": "2026-12-13",
    "visits": 452,
    "search_visits": 83
+  },
+  {
+   "date": "2026-12-14",
+   "visits": 555,
+   "search_visits": 108
   }
  ],
  "top_phrases": [
@@ -159,35 +159,35 @@
    "visits": 46
   },
   {
+   "phrase": "genglass",
+   "visits": 21
+  },
+  {
    "phrase": "генгласс",
    "visits": 20
   },
   {
-   "phrase": "genglass",
-   "visits": 19
+   "phrase": "зеркало на заказ",
+   "visits": 13
   },
   {
-   "phrase": "зеркало на заказ",
-   "visits": 14
+   "phrase": "GENGLASS",
+   "visits": 8
   },
   {
    "phrase": "обеденный стол на заказ по индивидуальным размерам",
    "visits": 8
   },
   {
-   "phrase": "GENGLASS",
-   "visits": 7
-  },
-  {
-   "phrase": "генгласс зеркала",
-   "visits": 7
-  },
-  {
    "phrase": "столы на заказ",
    "visits": 7
   },
   {
-   "phrase": "gen glass",
+   "phrase": "генгласс зеркала",
+   "visits": 6
+  },
+  {
+   "phrase": "генгласс столы",
    "visits": 6
   },
   {
@@ -195,11 +195,11 @@
    "visits": 6
   },
   {
-   "phrase": "genglass официальный",
+   "phrase": "gen glass",
    "visits": 5
   },
   {
-   "phrase": "генгласс столы",
+   "phrase": "genglass официальный",
    "visits": 5
   },
   {
@@ -215,10 +215,6 @@
    "visits": 4
   },
   {
-   "phrase": "дженгласс ру",
-   "visits": 4
-  },
-  {
    "phrase": "стеклянные перегородки",
    "visits": 4
   },
@@ -227,11 +223,19 @@
    "visits": 3
   },
   {
+   "phrase": "genglass стол",
+   "visits": 3
+  },
+  {
    "phrase": "genglass столы",
    "visits": 3
   },
   {
    "phrase": "genglass.ru",
+   "visits": 3
+  },
+  {
+   "phrase": "дженгласс ру",
    "visits": 3
   },
   {
@@ -263,15 +267,11 @@
    "visits": 3
   },
   {
-   "phrase": "стол konux",
-   "visits": 3
-  },
-  {
    "phrase": "SKYSIS NF LED",
    "visits": 2
   },
   {
-   "phrase": "genglass стол",
+   "phrase": "genglas",
    "visits": 2
   },
   {
@@ -303,6 +303,14 @@
    "visits": 2
   },
   {
+   "phrase": "перегородка из реек",
+   "visits": 2
+  },
+  {
+   "phrase": "перегородка из рифленого стекла",
+   "visits": 2
+  },
+  {
    "phrase": "перегородка реечная",
    "visits": 2
   },
@@ -311,11 +319,11 @@
    "visits": 2
   },
   {
-   "phrase": "производство столов",
+   "phrase": "перегородки рейками",
    "visits": 2
   },
   {
-   "phrase": "путпдфыы",
+   "phrase": "производство столов",
    "visits": 2
   },
   {
@@ -343,50 +351,42 @@
    "visits": 2
   },
   {
-   "phrase": "реечные перегородки цена",
-   "visits": 2
-  },
-  {
-   "phrase": "стол дизайнерский carglass",
-   "visits": 2
-  },
-  {
-   "phrase": "столы обеденные на заказ",
+   "phrase": "стол konux",
    "visits": 2
   }
  ],
  "top_pages": [
   {
    "url": "/",
-   "visits": 459
+   "visits": 467
   },
   {
    "url": "/zerkala-na-zakaz/",
-   "visits": 185
+   "visits": 188
   },
   {
    "url": "/stoly-na-zakaz/",
-   "visits": 69
+   "visits": 72
   },
   {
    "url": "/stellazhi-i-polki-na-zakaz/",
-   "visits": 60
-  },
-  {
-   "url": "/mezhkomnatnye-peregorodki-na-zakaz/",
-   "visits": 59
+   "visits": 62
   },
   {
    "url": "/product-category/mezhkomnatnye-peregorodki/reechnye-peregorodki/",
-   "visits": 58
+   "visits": 61
   },
   {
    "url": "/product-category/tables/",
-   "visits": 57
+   "visits": 58
+  },
+  {
+   "url": "/mezhkomnatnye-peregorodki-na-zakaz/",
+   "visits": 54
   },
   {
    "url": "/product-category/mirrors/",
-   "visits": 52
+   "visits": 53
   },
   {
    "url": "/dushevye-ograzhdeniya-na-zakaz/dushevye-peregorodki-na-zakaz/",
@@ -394,15 +394,15 @@
   },
   {
    "url": "/blog/zerkalo-nad-rakovinoj-kak-podobrat-shirinu-i-vysotu-pod-tumbu/",
-   "visits": 42
-  },
-  {
-   "url": "/blog/peregorodka-i-natyazhnoj-potolok-chto-predusmotret-do-montazha/",
-   "visits": 38
+   "visits": 41
   },
   {
    "url": "/product-category/tables/kitchen-tables/",
    "visits": 37
+  },
+  {
+   "url": "/blog/peregorodka-i-natyazhnoj-potolok-chto-predusmotret-do-montazha/",
+   "visits": 36
   },
   {
    "url": "/blog/populyarnye-modeli-zerkal-2026-goda-i-aktualnye-interernye-resheniya/",
@@ -413,15 +413,11 @@
    "visits": 31
   },
   {
-   "url": "/mezhkomnatnye-peregorodki-na-zakaz/razdvizhnye-steklyannye-peregorodki/",
-   "visits": 31
+   "url": "/product-category/mirrors/zerkalo-na-shtange/",
+   "visits": 30
   },
   {
    "url": "/dushevye-ograzhdeniya-na-zakaz/dushevye-dveri-na-zakaz/",
-   "visits": 29
-  },
-  {
-   "url": "/mezhkomnatnye-peregorodki-na-zakaz/arochnye-peregorodki/",
    "visits": 29
   },
   {
@@ -429,23 +425,35 @@
    "visits": 28
   },
   {
-   "url": "/product-category/mirrors/zerkalo-na-shtange/",
+   "url": "/mezhkomnatnye-peregorodki-na-zakaz/arochnye-peregorodki/",
    "visits": 28
   },
   {
-   "url": "/product-category/mezhkomnatnye-peregorodki/",
-   "visits": 26
+   "url": "/mezhkomnatnye-peregorodki-na-zakaz/razdvizhnye-steklyannye-peregorodki/",
+   "visits": 28
   },
   {
    "url": "/mezhkomnatnye-peregorodki-na-zakaz/loft-peregorodki/",
    "visits": 25
   },
   {
+   "url": "/product-category/mezhkomnatnye-peregorodki/",
+   "visits": 25
+  },
+  {
    "url": "/product-category/steklyannye-doski/",
-   "visits": 23
+   "visits": 22
   },
   {
    "url": "/magnitno-markernie-doski-na-zakaz/",
+   "visits": 20
+  },
+  {
+   "url": "/product-category/mezhkomnatnye-peregorodki/peregorodki-s-riflenym-steklom/",
+   "visits": 20
+  },
+  {
+   "url": "/product/obedennyj-razdvizhnoj-stol-konux-d100-180-h-100-sm-belyj-mramor-chernyj/",
    "visits": 20
   },
   {
@@ -453,31 +461,23 @@
    "visits": 19
   },
   {
-   "url": "/product-category/mezhkomnatnye-peregorodki/peregorodki-s-riflenym-steklom/",
-   "visits": 19
-  },
-  {
-   "url": "/product/obedennyj-razdvizhnoj-stol-konux-d100-180-h-100-sm-belyj-mramor-chernyj/",
-   "visits": 19
-  },
-  {
    "url": "/product/razdvizhnaya-peregorodka-s-riflenym-steklom-chairovia-300-h-260-sm/",
-   "visits": 19
-  },
-  {
-   "url": "/mezhkomnatnye-peregorodki-na-zakaz/matovye-peregorodki/",
-   "visits": 17
-  },
-  {
-   "url": "/product/obedennyj-razdvizhnoj-stol-konux-d100-180-h-100-sm-belyj/",
-   "visits": 17
+   "visits": 18
   },
   {
    "url": "/product-category/mezhkomnatnye-peregorodki/metallicheskie-peregorodki/",
+   "visits": 17
+  },
+  {
+   "url": "/stoly-na-zakaz/steklyannye-stoly-na-zakaz/",
+   "visits": 17
+  },
+  {
+   "url": "/product-category/mirrors/floor/",
    "visits": 16
   }
  ],
  "goals": [],
- "bounce_rate": 15,
- "depth": 2.5
+ "bounce_rate": 14,
+ "depth": 2.6
 }

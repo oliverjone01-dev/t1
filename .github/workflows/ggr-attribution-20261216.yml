@@ -12,6 +12,7 @@ jobs:
     steps:
       - name: Read attribution fields and seal for local review
         env:
+          B24: ${{ secrets.B24_WEBHOOK_URL }}
           MET: ${{ secrets.YANDEX_METRIKA_TOKEN || secrets.YM_TOKEN }}
         shell: bash
         run: |
@@ -41,7 +42,7 @@ jobs:
                   payload=json.dumps(payload).encode()
               for i in range(3):
                   try:
-                      with req.build_opener(FixedHost()).open(req.Request(url,data=payload,headers=headers),timeout=30)as f:
+                      with req.build_opener(FixedHost()).open(req.Request(url,data=payload,headers=headers),timeout=65)as f:
                           if raw:return f.read()
                           data=json.load(f)
                           if data.get('error'):
@@ -63,7 +64,7 @@ jobs:
           def crm(method,params):
               url=secret('B24').rstrip('/')
               if not re.fullmatch(r'https://glassmemory\.bitrix24\.ru/rest/\d+/[\w-]+',url):raise Failure('check portal or webhook format')
-              if method not in ['crm.deal.fields','crm.lead.fields','crm.deal.list','crm.lead.list']:raise Failure('method')
+              if method not in ['batch','crm.deal.fields','crm.lead.fields','crm.deal.list','crm.lead.list']:raise Failure('method')
               time.sleep(.52)
               return api(url+'/'+method+'.json',{},params)
           base='https://api-metrika.yandex.net/management/v1/counter/104369223/'
@@ -103,6 +104,60 @@ jobs:
                       return [u.hostname[:80],vals,'yclid='in u.query]
                   except ValueError:return ''
               return clean(v)
+          def make_cmd(method,filt,keys,start):
+              assert method in ['crm.deal.list','crm.lead.list']
+              items=[('order[ID]','ASC'),('start',str(start))]
+              items+=[('select['+str(j)+']',key)for j,key in enumerate(keys)]
+              for k,v in filt.items():
+                  if isinstance(v,list):
+                      items+=[('filter['+k+']['+str(i)+']',vv)for i,vv in enumerate(v)]
+                  else:items.append(('filter['+k+']',v))
+              return method+'?'+up.urlencode(items)
+          def records(kind,links=None):
+              spec=meta(kind)
+              common=['ID','DATE_CREATE','UTM_SOURCE','UTM_MEDIUM','UTM_CAMPAIGN']
+              if kind=='deal':common+=['CATEGORY_ID','LEAD_ID']
+              keys=common+[k for k,(label,*_)in spec.items() if re.search('clientid|yclid|ym_uid|utm (source|medium|campaign)|номер заказа сайта|referrer',label,re.I)]
+              pages={};rows={};errs=[]
+              if kind=='deal':
+                  for a in range(0,4000,50):
+                      pages['p'+str(a)]=make_cmd('crm.deal.list',{'CATEGORY_ID':49,'>ID':92150,'<=ID':105011},keys,a)
+              else:
+                  for a in range(0,len(links),50):pages['p'+str(a)]=make_cmd('crm.lead.list',{'@ID':links[a:a+50]},keys,-1)
+              def scan(batch):
+                  try:
+                      result=crm('batch',{'halt':0,'cmd':batch})['result']
+                      for tag in batch:
+                          if tag not in result['result']:errs.append([tag,'batch response']);continue
+                          for raw in result['result'][tag]:
+                              i=int(raw['ID'])
+                              if kind=='lead' and i not in links:raise Failure('invalid lead filter')
+                              if kind=='deal' and (str(raw['CATEGORY_ID'])!='49' or i<=92150 or i>105011):raise Failure('invalid deal filter')
+                              if kind=='deal' and not '2026-03-06'<=raw['DATE_CREATE'][:10]<='2026-12-15':continue
+                              rec={k:clean(atom(raw.get(k)))for k in common if atom(raw.get(k))}
+                              for k,(name,*_)in spec.items():
+                                  v=atom(raw.get(k));name=name.strip().lower()
+                                  if v and (value:=tidy(name,v)):rec[name]=value
+                              rows[i]=rec
+                  except Exception as ex:errs.append([next(iter(batch)),why(ex)])
+              tags=list(pages)
+              for i in range(0,len(tags),8):
+                  scan({t:pages[t]for t in tags[i:i+8]})
+                  if i==0 and not rows:break
+              res[kind+'Summary']={'interruptions':errs,'count':len(rows)}
+              return rows
+          def leads():
+              return records('lead',sorted({int(x['LEAD_ID'])for x in res['deals'].values()if x.get('LEAD_ID','').isdigit()and int(x['LEAD_ID'])>0}))
+          def deals():return records('deal')
+          def campaigns():
+              h={'Authorization':'Bearer '+secret('YD'),'Accept-Language':'en'}
+              if os.getenv('LOGIN'):h['Client-Login']=os.getenv('LOGIN')
+              return api('https://api.direct.yandex.com/json/v5/campaigns',h,{'method':'get','params':{'SelectionCriteria':{},'FieldNames':['Id','Name','State','Status']}})['result']['Campaigns']
+          def webmaster():
+              w='https://api.webmaster.yandex.net/v4/user'
+              h=oauth('WM')
+              uid=int(api(w,h)['user_id'])
+              return [[a.get('host_id'),a.get('verified')]for a in api(w+'/'+str(uid)+'/hosts',h)['hosts']if 'genglass.ru' in a.get('host_id','')]
           def visits():
               wanted=set()
               for entity in ['deals','leads']:
@@ -140,15 +195,13 @@ jobs:
                               out['examined']+=1
                               cid=digest(v[fields[0]])
                               orders=re.findall(r'\b\d{4,7}\b',v[fields[4]])
-                              
+                              if cid not in wanted and not orders:continue
                               goals=[t for t in re.findall(r'\d+',v[fields[3]]) if t in ['487033158','487033859','487034056','487042450','487042359','487043597','487042750','543272618','487043456']]
-                              if not goals and not orders:continue
                               out['rows'].append([cid,digest(v[fields[1]]),v[fields[2]],goals,orders]+[clean(v[k])for k in fields[5:]])
                       out['requests'].append([date,'done'])
                   except Exception as e:out['requests'].append([date,why(e)])
               return out
-          run(visits)
-          res['matchSalt']=salt.hex()
+          for job in (deals,leads,visits):run(job)
           
           print(json.dumps(res,ensure_ascii=False))
           PY

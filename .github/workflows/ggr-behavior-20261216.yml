@@ -102,12 +102,14 @@ jobs:
                           if t in target and v['ym:s:lastDirectPlatformType']=='Context' and '487042450' in v['ym:s:goalsID']:
                               ids[v['ym:s:clientID']]=t
                               out[t]=[dict((k,val) for k,val in up.parse_qsl(up.urlsplit(v['ym:s:startURL']).query)if k in ['utm_campaign','utm_source','utm_medium']),[]]
-              for kind in ['lead','deal']:
+              res['matching']=out
+              for kind in ['lead']:
                   spec=[k for k,m in meta(kind).items()if re.search('client.?id|ym.?uid',m[0],re.I)]
                   res['tries'].append([kind,len(spec),len(ids)])
                   for cid,t in ids.items():
-                      date=dt.datetime.fromisoformat(t)
-                      a=crm('crm.'+kind+'.list',{'filter':{'>=DATE_CREATE':date.isoformat()+'+03:00','<DATE_CREATE':(date+dt.timedelta(hours=24)).isoformat()+'+03:00'},'order':{'ID':'ASC'},'select':['ID','DATE_CREATE','STATUS_ID'if kind=='lead'else 'STAGE_ID']+spec})['result']
+                      anchor={'10-29':55371,'12-08':57925,'12-11':58257}[t[5:10]]
+                      try:a=crm('crm.'+kind+'.list',{'filter':{'@ID':list(range(anchor-22,anchor+24))},'order':{'ID':'ASC'},'select':['ID','DATE_CREATE','STATUS_ID'if kind=='lead'else 'STAGE_ID']+spec})['result']
+                      except Exception as e:res['tries'].append(why(e));continue
                       for z in a:
                           if any(cid in str(z.get(k,''))for k in spec)and len(cid)>=16:out[t][1].append([kind,{k:v for k,v in z.items()if k in ('ID','DATE_CREATE','STATUS_ID','STAGE_ID')}])
               return out
@@ -118,10 +120,12 @@ jobs:
                   if isinstance(i,list):
                       for kind,row in i[1]:items.append((kind,str(row['ID'])))
               out={}
+              res['notes']=out
               for n in range(0,len(items),20):
                   group=items[n:n+20]
                   cmd={kind+ident:'crm.timeline.comment.list?'+up.urlencode({'filter[ENTITY_TYPE]':kind,'filter[ENTITY_ID]':ident,'order[CREATED]':'ASC','select[0]':'ID','select[1]':'CREATED','select[2]':'COMMENT'})for kind,ident in group}
-                  z=crm('batch',{'halt':0,'cmd':cmd})['result']
+                  try:z=crm('batch',{'halt':0,'cmd':cmd})['result']
+                  except Exception as e:res['tries'].append(why(e));continue
                   for key,rows in z['result'].items():
                       if key not in cmd:continue
                       if len(rows)==50:

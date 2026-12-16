@@ -14,6 +14,8 @@ jobs:
         env:
           ROISTAT_API: ${{ secrets.ROISTAT_API }}
           ROISTAT_PROJECTID: ${{ secrets.ROISTAT_PROJECTID }}
+          YD: ${{ secrets.YANDEX_DIRECT_TOKEN || secrets.YD_TOKEN }}
+          LOGIN: ${{ secrets.YANDEX_DIRECT_LOGIN || secrets.YD_LOGIN }}
           MET: ${{ secrets.YANDEX_METRIKA_TOKEN || secrets.YM_TOKEN }}
         shell: bash
         run: |
@@ -82,74 +84,47 @@ jobs:
               except Exception as e:res[f.__name__]={'error':why(e)}
           res={}
           
+          def spend():
+              h={'Authorization':'Bearer '+secret('YD'),'Accept-Language':'en','processingMode':'auto','returnMoneyInMicros':'false','skipReportHeader':'true','skipReportSummary':'true','skipColumnHeader':'false'}
+              if os.getenv('LOGIN'):h['Client-Login']=os.getenv('LOGIN')
+              cols=['CampaignId','Query','Clicks','Cost']
+              end=dt.date(2026,12,15);a=dt.date(2026,3,6)
+              totals={}
+              while a<=end:
+                  b=min(a+dt.timedelta(days=89),end)
+                  p={'SelectionCriteria':{'DateFrom':str(a),'DateTo':str(b)},'FieldNames':cols,'ReportName':'Search mix '+str(a),'ReportType':'SEARCH_QUERY_PERFORMANCE_REPORT','DateRangeType':'CUSTOM_DATE','Format':'TSV','IncludeVAT':'NO','IncludeDiscount':'NO'}
+                  for i in range(6):
+                      body=api('https://api.direct.yandex.com/json/v5/reports',h,{'params':p},raw=True)
+                      if body.strip():break
+                      time.sleep(6)
+                  tab=csv.DictReader(io.StringIO(body.decode('utf-8-sig')),delimiter='\t')
+                  if not tab.fieldnames or not set(cols).issubset(tab.fieldnames):
+                      res['partial']=totals
+                      raise Failure('report not ready')
+                  for row in tab:
+                      if re.fullmatch('[0-9]+',row.get('CampaignId','')):
+                          label='brand'if re.search('gen[ -]?glas|ген[ -]?глас|джен[ -]?глас',row['Query'].lower())else 'rest'
+                          k=row['CampaignId']+'_'+label
+                          r=totals.setdefault(k,[0,0]);r[0]+=int(row['Clicks']);r[1]+=float(row['Cost'])
+                  a=b+dt.timedelta(days=1)
+              return totals
+          res['tries']=[]
+          run(spend)
+
+
           def analytics():
               out=[]
-              for dim in [['marker_level_1'],['marker_level_1','marker_level_2','marker_level_3'],['marker_level_1','month']]:
+              for dim in [['marker_level_1','marker_level_2'],['marker_level_1','marker_level_2','marker_level_3']]:
                   try:
                       body=dict(dimensions=dim,metrics=['visits','marketing_cost','leads'],period={'from':'2026-03-06T00:00:00+0300','to':'2026-12-15T23:59:59+0300'})
                       got=api('https://cloud.roistat.com/api/v1/project/analytics/data?project='+str(int(secret('ROISTAT_PROJECTID'))),{'Api-key':secret('ROISTAT_API')},body)
-                      out.append([dim,[i for i in got['data'][0]['items'] if re.search('abdm|direct|директ|seo|поиск',str(i['dimensions']).lower())]])
+                      out.append([dim,[i for i in got['data'][0]['items'] if re.search('abdm|direct|директ|seo|поиск',str(i.get('dimensions','')).lower())]])
                   except Exception as e:out.append([dim,why(e)])
                   time.sleep(2)
               return out
           run(analytics)
 
-          import secrets,collections
-          auth=oauth('MET')
-          res['tries']=[]
-          salt=secrets.token_bytes(20)
-          def digest(s):return hashlib.sha256(salt+s.encode()).hexdigest()[:22]
-          def path(s):
-              try:
-                  u=up.urlsplit(s)
-                  if u.hostname not in ('genglass.ru','www.genglass.ru'):return ''
-                  return re.sub(r'[\w.+-]+@[\w.-]+|\d{8,}','_',up.unquote(u.path))[:220] or '/'
-              except:return ''
-          def report():
-              agg={}
-              types={'visits':'clientID,dateTime,watchIDs,startURL,lastTrafficSource,lastDirectPlatformType,lastDirectClickOrder,lastDirectClickBanner,lastDirectClickBannerName,lastDirectPhraseOrCond,goalsID,purchaseID,pageViews,visitID','hits':'clientID,watchID,dateTime,URL,referer,isPageView,goalsID'}
-              available=api(base+'logrequests',auth)['requests']
-              tasks=[]
-              start=dt.date(2026,2,5)
-              end=dt.date(2026,12,15)
-              while start<=end:
-                  until=min(end,start+dt.timedelta(days=59))
-                  for source,typestr in types.items():
-                      fields=[('ym:s:' if source=='visits'else 'ym:pv:')+x for x in typestr.split(',')]
-                      params=dict(date1=str(start),date2=str(until),source=source,fields=','.join(fields))
-                      job=next((x for x in available if x['date1']==str(start)and x['date2']==str(until) and x['status']in ['created','processing','processed'] and set(fields)==set(x['fields'])),None)
-                      if not job or source!='visits':continue
-                      tasks.append((source,str(start),fields,base+'logrequest/'+str(int(job['request_id']))))
-                  start=until+dt.timedelta(days=1)
-              csv.field_size_limit(2000000)
-              res['vis']=vis=[]
-              res['hits']=hits=[]
-              wanted=set()
-              for source,date,fields,link in sorted(tasks,key=lambda j:j[0]!='visits'):
-                  try:
-                      for _ in range(6):
-                          rr=api(link,auth)['log_request']
-                          if rr['status']not in ('created','processing'):break
-                          time.sleep(3)
-                      res['tries'].append([source,date,rr['status']])
-                      if rr['status']!='processed':continue
-                      for part in rr['parts']:
-                          s=api(link+'/part/'+str(int(part['part_number']))+'/download',auth,raw=True)
-                          if s[:2]==b'\x1f\x8b':s=gzip.decompress(s)
-                          for v in csv.DictReader(io.StringIO(s.decode('utf-8-sig')),delimiter='\t',quoting=csv.QUOTE_NONE):
-                              data=[v[k]for k in fields]
-                              cid=data[0]
-                              if not cid or cid=='0':continue
-                              if source=='visits':
-                                  _,t,ww,u,src,plat,order,banner,title,cond,g,o,pv,vid=data
-
-                                  if t<'2026-03-06' or src not in ['ad','organic']:continue
-                                  key=(t[:7],src,plat,order,banner if src=='ad'else '',bool(re.search('gen[ -]?glass|ген[ -]?глас|джен[ -]?глас|генглас|genglas',cond.lower())),path(u).rstrip('/') if src=='ad' else '')
-                                  n=agg.setdefault(key,[0,0])
-                                  n[0]+=1;n[1]+=int('487042450'in g)
-                  except Exception as e:res['tries'].append([source,date,why(e)])
-              return [list(k)+v for k,v in agg.items()]
-          run(report)
+          res["report"]=res["analytics"]
           print(json.dumps(res,ensure_ascii=False))
           PY
       - name: Upload result

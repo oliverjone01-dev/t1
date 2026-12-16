@@ -12,7 +12,6 @@ jobs:
     steps:
       - name: Read attribution fields and seal for local review
         env:
-          B24: ${{ secrets.B24_WEBHOOK_URL }}
           ROISTAT_API: ${{ secrets.ROISTAT_API }}
           ROISTAT_PROJECTID: ${{ secrets.ROISTAT_PROJECTID }}
         shell: bash
@@ -125,14 +124,20 @@ jobs:
            return dict(code=id,url=list(link.groups()) if link else [],created=safe(x.get('creation_date')),vid=digits(x.get('visit_id')),ri=digits(x.get('roistat')),visit=fields(x.get('visit')),multi=x.get('is_multichannel')==1)
 
           def visits():
-           cursor=105012;k='UF_CRM_DEAL_AMO_AETPICTBTYHOCZZK';wanted=set()
-           for n in range(85):
-            batch=crm('crm.deal.list',{'filter':{'CATEGORY_ID':49,'<ID':cursor,'>=ID':92151},'select':['ID','DATE_CREATE',k],'order':{'ID':'DESC'},'start':-1})['result']
-            if not batch:break
-            for x in batch:
-             cursor=int(x['ID'])
-             if '2026-03-06'<=x['DATE_CREATE'][:10]<='2026-12-15' and digits(x.get(k)):wanted.add(digits(x.get(k)))
-            if len(batch)<50:break
+           wanted=set()
+           offset=0
+           res['orders']=[]
+           for n in range(19):
+            if n:time.sleep(4)
+            data=roi({'limit':2000,'offset':offset,'filters':dates})
+            page=data['data']
+            res['orders'].append([offset,len(page),data.get('total')])
+            for obj in page:
+             if not short(obj):continue
+             key=digits(obj.get('visit_id')) or digits(obj.get('roistat'))
+             if key and key!='0':wanted.add(key)
+            offset+=len(page)
+            if not page or offset>=int(data['total']):break
            res['target']=len(wanted)
            res['rows']={};res['checks']=[]
            for passno in range(2):
@@ -140,7 +145,11 @@ jobs:
             for n in range(0,len(items),350):
              if res['checks']:time.sleep(4.3)
              use=items[n:n+350]
-             got=roi({'limit':400,'filters':[['id','in',use]]},'site/visit/list')
+             try:got=roi({'limit':400,'filters':[['id','in',use]]},'site/visit/list')
+             except Exception as e:
+              res['checks'].append([passno,len(use),why(e)])
+              if len(res['checks'])>2 and not res['rows']:break
+              continue
              data=got.get('data',[])
              res['checks'].append([passno,len(use),len(data),got.get('total')])
              if data and not res.get('schema'):res['schema']=shape(data[0])

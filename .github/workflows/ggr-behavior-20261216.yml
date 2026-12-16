@@ -1,0 +1,125 @@
+name: GGR landing page comparison
+on:
+  push:
+    branches: [codex/ggr-attribution-20261216]
+    paths: ['.github/workflows/ggr-behavior-20261216.yml']
+permissions: {contents: read}
+jobs:
+  reconcile:
+    if: github.repository == 'oliverjone01-dev/t1' && github.actor == github.repository_owner && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - name: Read attribution fields and seal for local review
+        env:
+          GH_TOKEN: ${{ github.token }}
+          YD: ${{ secrets.YANDEX_DIRECT_TOKEN || secrets.YD_TOKEN }}
+          LOGIN: ${{ secrets.YANDEX_DIRECT_LOGIN || secrets.YD_LOGIN }}
+          B24: ${{ secrets.B24_WEBHOOK_URL }}
+          MET: ${{ secrets.YANDEX_METRIKA_TOKEN || secrets.YM_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          cat > seal.cjs <<'NODE'
+          const c=require('node:crypto'),fs=require('node:fs'),z=require('node:zlib');
+          const pub="-----BEGIN PUBLIC KEY-----\nMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAsvMdlv6cDHKQncdowKY6\nTFxx74oJFvFXCQGrf3iCXOMhoIbblRajEwVKdj9+1H0BzNgqUnLqFJF0WqlcTQp8\nyRBmmrqPHG9oh6xi4iMCIyUHcCsMnOdQGouG1A6uTWTKp+D43oK7VvjgO2vq/UU9\nnSX0kjXPZDTl1bOt3AQ6uuM0XWJ3tliMgZdsi4+W3pMXiYXEWuDaoXnOL6fOqS2T\nkD5fP5lTe3LZCD1BF5z8F2F46mzrvWhS+LQvqXUX70k+zqmIRGF8uFw446qcFuQp\nQ6apW3xKzAR/gUc+ftOdc/0M032loFaMdHpR9/xb56jqP2o2Bt+ByGhWEq2Plxe7\nE0ubpuPQjWLPdU3B1/NqiL5u8kbp9Aqub0ppKUsEXvn3LWDp1bZol4Il23Eo0aws\n8Z88jUfW59Eo8gDONQZzCpNDL8gMufPbRbUfvsZloCHv25hmBsP/jvKy8YWavg70\njX4uDw8yDSAR7boWba+hfsqx7o0j8Imv3fVjOXkAOi5TAgMBAAE=\n-----END PUBLIC KEY-----\n";
+          const input=fs.readFileSync(0);
+          JSON.parse(input.toString());
+          const key=c.randomBytes(32),iv=c.randomBytes(12),box=c.createCipheriv('aes-256-gcm',key,iv);
+          const wrapped=c.publicEncrypt({key:pub,oaepHash:'sha256',padding:c.constants.RSA_PKCS1_OAEP_PADDING},key);
+          const payload=Buffer.concat([box.update(z.gzipSync(input)),box.final()]);
+          fs.writeFileSync('result.bin',Buffer.concat([wrapped,iv,payload,box.getAuthTag()]),{mode:0o600});
+          NODE
+          python3 - <<'PY' | env -i PATH="$PATH" node seal.cjs
+          import os,datetime as dt,json,urllib.parse as up,urllib.request as req,urllib.error as ue,re,hashlib,time,csv,gzip,io
+          from pathlib import Path
+          class FixedHost(req.HTTPRedirectHandler):
+              def redirect_request(self,*a): return None
+          class Failure(Exception):pass
+          def api(url,headers=None,payload=None,raw=False):
+              if up.urlsplit(url).hostname not in ['api.github.com','glassmemory.bitrix24.ru','api-metrika.yandex.net','api.direct.yandex.com','api.webmaster.yandex.net']:raise Failure('host')
+              headers=dict(headers or {})
+              if isinstance(payload,dict):
+                  headers['Content-Type']='application/json; charset=utf-8'
+                  payload=json.dumps(payload).encode()
+              for i in range(3):
+                  try:
+                      with req.build_opener(FixedHost()).open(req.Request(url,data=payload,headers=headers),timeout=50)as f:
+                          if raw:return f.read()
+                          data=json.load(f)
+                          if data.get('error'):
+                              code=data['error']
+                              if isinstance(code,dict):code=code.get('error_code','api')
+                              if code=='QUERY_LIMIT_EXCEEDED' and i<2:time.sleep(3);continue
+                              raise Failure('api '+str(code)[:48])
+                          return data
+                  except ue.HTTPError as e:
+                      if e.code in (429,500,502,503,504) and i<2:time.sleep(3*i+3);continue
+                      raise Failure('http '+str(e.code)) from None
+              raise Failure('retry')
+          def why(e):return str(e)[:64] if isinstance(e,Failure)else type(e).__name__
+          def secret(name):
+              v=os.environ.get(name,'').strip()
+              if not v:raise Failure('not configured')
+              return v
+          def oauth(key):return {'Authorization':'OAuth '+secret(key)}
+          def crm(method,params):
+              url=secret('B24').rstrip('/')
+              if not re.fullmatch(r'https://glassmemory\.bitrix24\.ru/rest/\d+/[\w-]+',url):raise Failure('check portal or webhook format')
+              if method not in ['batch','crm.deal.fields','crm.lead.fields','crm.deal.list','crm.lead.list']:raise Failure('method')
+              time.sleep(.52)
+              return api(url+'/'+method+'.json',{},params)
+          base='https://api-metrika.yandex.net/management/v1/counter/104369223/'
+          def meta(kind):
+              result={}
+              for k,v in crm('crm.'+kind+'.fields',{})['result'].items():
+                  if not k.startswith('UF_CRM_'):continue
+                  labels=[str(v.get(t)or '')for t in ['formLabel','listLabel','title','filterLabel']]
+                  found=next((s for s in labels if re.search('utm|client.?id|yclid|ym.?uid|roistat|referrer|реферер|url страницы|канал обращения|источник|(?:номер|id) заказа (?:с )?сайта',s,re.I)),None)
+                  if found and not re.search('ваканс|сотрудник',found,re.I):result[k]=[found[:80],v.get('type'),len(v.get('items')or [])]
+              return result
+          def run(f):
+              try:res[f.__name__]=f()
+              except Exception as e:res[f.__name__]={'error':why(e)}
+          res={}
+          
+          scope=set('be52e1cf28a052 881827ebf12f03 da3ca8ace6621d d3b8219b5b120a 3743112fdd31fb 467a8477582ec6 5a34a89fbca87c ff7024150a073a e71cd044ddca07 29d37246153cc2 2808dc5251533e fa942bc5de9826 c8b4860f9bd82d 4c20eda6f3fd80 caf42c350b9339 e67b2b2373c7d2 c674a5a675648d 37639136902015 f08f388091e178 53d62c8db9486c 25a17558bfebca 4181f2288de14f c2d2ec89c7c798 5d3a45decd57a1 34e66ae6014c2a a55384b7a1446a b15e581040add4 b194f56aa3e714 28d8589262e040 4c7286d7298ce8 e6ad40035043e8 71c23e76afd108 034a44100f4ec8 d637201830541a c0338bd1f38b11 f43e2778b3a00f 6bdfdc159bef4d 58e464aae064a2 5cbc023289bf77 56f3c4214a4b32 2095bf714c23b3 1983f724b30ddd 0bb04623498d70 04a806367d86e4 c4ee48a6ed6385 02584dd00ff851 76e32e2c97ab91 bacbb0126cebfe f935cc7ff942b7 26a6e9863148eb e88d6fdbccd0f1 a3d00fb1f6ade1 5fca72ce046636 19c06f4ea891bc af6ac72448804a 56f04b8995cd39 4e32894b0dddba 41273c96e8f0e4 1841d54aac78eb 9a439972a8c8dc 7597592e5c03b7 453803273b5d78 0852738d54cbfd ffce7d8ca7a1f6 5ecf8b78d1ce22 1ea8837f6fa1ba 5697bd7210019c 3370dc0685efe3 19e857cbc20715 f8189ceb9017ee 9e5f2063e81fd4 d639a42da5c811 843efe84d34f8c 559505b21f99d9 8d43a7d1c1f325 7273480389fec3 7c9d3c7218a08d 897b689565c973 65392b98930021 381db612040fb1 2a74ed92074578 7f930805861c4c c95e4b163c3b42 e71b0e7aa91174 b4929f5a81e62d 73d860de1103a2 41c20d6b7a87b0 01c90f21760e29 339e3e7c17e4cb 718c5528ad4f27 43deb79ada3c05 fb98de38705095 b8d1d5640272f7 f4b5c0a5d49276 02dcae8c887cec 68cbe1d1e83986 b60d264bfe9b8e fce7bdd2c069bb 7067e0e97c8f1d 1932502602b918 69219b70089afb 69721327d1b38b 7c65666350b4e4 f077ab29486d90 bd424810300472 8951bf44024c32 7044875de15945 2e414eb23f358c bc4181d79a18d3 12afbf91227a7f e65409df4fe35f 4e16afa93ee897 2489f85c048912 9b668473e6e3b7 092f70ff760ea9 39fc2954d1e70b 3c07d67a5b2007 b7813106b683b7 1e4e822b2bcf98 2f7d1a89d24baa 3eaaa3193a890d 84c1c0cabeb503 a383b459ed8e88 d07d83ed96ff90 565375198c8e64 4eae332919cb95 6c270c2e0fbdc4 fd5f56b40a79a3 4f3cd15bec0145 77edad7437b750 76985fd9732e37 a7082d5f72a28c 681895134e12d2 bfcf080703f362 da0c05b1c67495 7bd01173026d47 efe79754016ae5 5e1a37f5039e4b ba3cdd4bab440d 3f22c1eb7d2996 e25fd4b69b399e aeb6187c9611e5 a1a046d44849e6 5645d6ad8ebb34 1b2401ce5f1b19 251f6e78bb3b69 aee667d6e9dde8 6bdb9b7f3ad414 311484578c5924 5539b31c2b87f5 1efb1095e10ce2 9273c499a75ff3 b05ebe770a940b cecfdbfdbebbe9 a8dbc4b6d576c3 def580c10f2abe 73c9c3f0324234 226627f87aede6 02e3aa54f386a5 7894abf2aab805 d3d8494ed70e2c 03d414c023519e 6c1bb4142f8d9c e9b35d92d5fb53 c3ae9e3269e9cd c3b5e633104e65 c1b4d7a0b1cc90 6d645f71081789 2bddb01483b1a8 1ffbe2d926b736 81b7b56648bf36 7c3a16dcbb5af5 d593334f5d2d39 b1a97a49f86f77 6e43f5c569e548 a891b5ed6d8670 ff4384006de99e da8f83ee18a622 0071df988da976 be8900119a36a9 7e0f21a92cb553 3e6530ef43db67 b6628c99646a2c 562a5afc658b1f dd303c33b5c40b fde1ce12cbd697 1217a8dd783194 8405ddd6828015 a90d05dbe82a9d 9338a229345e9d bdcd48558c0c29 d50a3df0cadc12 dbfdc156d6ac7d 5114bb0dcbb9db 86aa703c1a892b 69172a5a8890a7 ae0188e120011c 5bb5ab6bfc4e60 134d0c01cf7701 bc990246fe2b6f 3bdb5d0d851418 d143f8de6c613d b6682ba5f81e7d d04c9addf09c6f f2ad9fb953cba5 6ef43565b367e1 14e2e98124ac34 6a931c05e0cd44 340fc3b7ca3cfa 976bddb1003539 f8e18923d1b8ee a9b551de1cdc58 f97767299ff10c 2c7a00fbd6a791 33690bd290fa53 a68c1595d09845 0afcc44cbe3633 8e1eaa9c34c594 eda46cf2c4799e d37d29f6de0919 9326adafdf2e8a 9fb1491bc8e897 34619596314126 007ffe81b8f5e1 0e4ed71707fc22 e4405008fbff11 ea7e9f403433b4 0e0d08df6565c9 ca4af7e716a80c 8b745c3e43ba87 69e89562d64713 a56cca3ac08297 012cfc36423f2c e4850b9e9dd473 fd7a804b683a25 bb28a9b5d6a2c9 d0e4aa890ca707 a2917e639ffcfb 8e860528a3eb2f f230becea53000 1c769e757591f8 ae7d941dd21b21 766eb879f3f691 63aadda6966a2c 861c9deb44feee cbf15c21b9efdc e296bbaeb7c9ac 1148ee8b6a9f17 3b25ba63930c70 a0c79e559f3c17 5b52d47d3820a0 20b5e624e249ce e848a04fdfe964 a9090c6920a25a 77f5fb86f21a08 d1f2dcceb36628 b7c77aa239cbfa 5db78b6b407c7a 6044cc0d90a678 739bc6b67e10d0 21f273a9591042 eaaa7db40c65e2 2926bd5db6b058 e1544885738993 fffb16991e7927 c0409667c47de4 701879528743e2 441b54ba074808 caf0ecae4d7d36 b947c0df7bf26c 062fe530c50b05 ba3da6c66fe501 5d4a6407461f3a 4befb83c983218 913ee05fbc7506 a5654216e31f0d 435c2d4e220cc1 2660333209d71e 04ec7669dc970a bf11a6c40446bb 552fcb706b01aa 2e0fbb9bafc9b1 6d6d948e2edc58 7a7507c65b8feb 79e8c4ded452d4 b776d07b7a37fb 54c59efe0efcbd d7d5d6bb163d94 390ec7e2fee273 ab761d65345476 c632c46f2bc1c1 1b1abe3944b9fc 4b7d6209877058 b5defd8c7f60a6 7f2d3bdee91169 217fe935bc71b3 70c2eca6d0566c f21c41276d22ae 82408ebd26a738 0f095836c44b90 df75d9c49b20be e9b7763272b21d 32247706e9d244 48c95e66e28a1e f2e1249db2145b 281428320e918a 5872bc36cce9e2 e5575f7a7acfb0 91c7c74007dc0f b704daf95086ad 94fce0f8cc17f0 1a052a5a284501 210dcd72db2654 711edeba2839ae ae880b23f0eb35 20fd94a02a6a30 efc41580cae288 decfe6c6693ff6 5a166c04360d07 8ea5675a3d1631 a614f7b1f567b2 0bf22e061c2d39 01e1cfa3587094 5c39d85ad23893 7837115c313b62 0b6543b5d68a98 6c8374b42c71f0 a45c34bbd7b021 02c3803f7c1409 6978c1f48cc23a a848fb246a2313 ea61db82e12925 f901ccaa767321 77b0de4af64e23 c922ea4a6bbb52 d93b85e7a4d043 875a4b6615e147 d03fec49fa0f7a 11f8a12bedd9fd 688748cfa07b21 67a7ed2a52b56f aba50cb25ec977 6a37b476744179 57648d5e3e16e0 2220e1d828f665 a36f2750c32e82 216cd688c87e55 59c5a3f12e9135 eae405f414b1b1 727ef0de2b4816 83a081b1d62cad db04bb45e32f51 34727ea9c37fca ce2a7dfd27a2c8 4d9bb9e59b6944 18290169d547ae ba7a1ad571a15f 56fb72e1a683f5 83873013f1dde5 2c505bb58f8c74 4d804f00d7be1f 8e0b5b4b0bc291 c88199903a99c1 f64b8215f495c5 81a77da48f8314 2deaea1bb3d645 e0ca040344090e 9348df3f506b9b 19182f5a882da2 650c10ecbc68b7 5b154df161c483 fe9eb37d5e4e93 4cab85efe9108c 4269f46ff9cb57 61abe7b7113f13 388ec3c238ba70 226626b1739968 f0139983305c32 a1f0670f80599e 5c8a7954391c77 e12f8be7c43218 6fe50c8aac207c 5e7c8ba934fad0 94b4d8ee417299 7a9c3045ba0cd1 13514113513955 a819ee7f83f27d a49886f7ff3ba3 6ceedc3681da9d 9a7dedee3299ec a33a9fd5688c95 79f05d103f47d4 07e1e8ce074825 0da5904d025d9d ee56556480d8ae 19b8179007dc67 3933bb72cf4808 cd4f79821e3a86 261b3c604e81c6 e4a351fd89b1d9 38584e467a9d9d 39188bb3036e02 6bd17701facbca d1dda63a46b813 233d05913b3516 5209682ff260d2 14281b3d661cc1 34abd5c966171b 8f4cb215c9185d 24eb33c5f8f983 b76e0025e55abc 181ee794b918db da02f3c1b7fce9 1f4c9f385afd20 98f3712f9193e8 c475928ca5fd2a 49c5e0c2835fbe 93c374369c275f 890351cb660b52 46dfc96218f705 d0412b07625e71 6a77ff34262966 622e1e7c9205c7 fc3df5dc719f6a 3a85b2c46e91eb 8b445f30e20fa3 1d803672b3fbec c84f401d458500 5a675326f40d7d be719bb5fc0a14 d99fa355faf6eb e0d109769ac417 98fc28e401c7ad ba3283662f9fa6 057eca603dc88c 0f3fbdaa36f0ac 68825ec8164266 9d6b6e4479dd33 ff832774fd69af fdd66ca3dbab7e 9acaa103a8e3c6 a3acf3a4425576 09626e5948926f e6bf6fce441640 f1e1877acb1e9a 4248ba400aa365 1b1f3fc0cc2405 4adafc4c33cdfe 9be6cdaecb7485 b0d966ecb4e273 570766ebb6b709 80761f0cc58f25 043e93ecf0af06 d47c90b924955c 12f864794d7a56 57c114d8ae48ca 1becdaef01e3ed 5d5a2b74dbcbfc bddbfcbfd10a21 1f19ba2edcb20e 3ef2a61e4f4642 a3bb07a679835f 33351548aad5f1 02e02ae057096c 17c3487db8acd8 c7f262d850b488 69926d87c15b36 10b5897dd1a5fd 093499bf317632 3e820cc00732a2 d702cac0ad3b58 1dc9e6b461f29f b2623884b0ddd4 1814921c99a58e a495f21f417cee 5b2549e258064c aadbfe75858da2 2bf646993ebff2 4dbe32b3d17670 67595608aaaa41 eeffea3af502e2 3bc9922888245f 20ed668da24777 f7580e07d8f0a7 dc377faae93bd0 367aa77dd8b50d 8801e4ce1e0fc5 f6965310030b61 cc91dc05a8ff32 b3091e3f59457e 4704a6c14733d8 f06a93b243a827 8521fb2fc7685c e968b2ac0a329d e41f4146370bcc b878c9a0ea79a3 14eb3c26f6a735 92621e7e531324 97110d93d5403e 94ba8f2fef2a58 ff3939a2907f40 1ed48636fbb118 6287ba58fa6de0 12917644a39937 33ef37b9b1b944 a461498dfd8c9c b21a2658db974b 8de1f9488009ce fa94da1c33ab13 6611313d41ecd4 3ddad69ce7cc33 1bb14589c27126 b331de14c1e58b 68c8043af16c0f 91e9b61503a8b3 e3a9f309861755 ade630f979f3dc 5a46cb402872db 035276e93080f8 3b966dafe06384 605495d4fb634b a3d3c47fcc3708 7847c5fa446d60 af52141a44063f 02eb0e7d6744a3 fccd260670590c 0b7b914ce35157 2314f7d6211098 c5c4cf3e980baf 5ac74eca745202 3a0aafa9d667b5 6996fc9086e70a 2e4dc3f30b58c7 0065d35bc5d00a e0fba69389294c a93fdb1373de78 de4a7eec5ba159 386ed9b61061d4 e59bbc1bfcc498 f27eecf2838a90 97bad30629cc96 6259105aefe949 180a8f8292442d 7011c678a91b31 7edebf880457dc a21e2b35ff3419 f6fe28200090ed e27056add160c5 13866f5541b115 17cf883f7b1433 a91b67a6fd6b5b 7ee9410967a25b 5c4c03bd67bd0f d5e728ecc8623c 0088bd2e31754c 733bab4688d89a 7765dbb94e940c d9c2fb307b7621 84a421c2b5583b 52884ab14bd958 a3bc18bdeccafd c9645a48e9628f e7e0e0e0f96b4d 7661d0934ab4d0 bfb1c1c1d4aff7 ff9832f58a9062 599b09e18e3dae 7e3b013d79fb49 0d2cac169634f0 11b602962a0cfb bc2b2eda4c6d40 167811fb83eb48 40cc1095d07786 125ff7fd46fdf9 d8b91ab514732b cedc155ad88b35 f211334e816260 75ad7785761497 cec25eecd0e14d 01f053ff17d720 1799243e31b3be 0596def6054b51 9709564170a239 3a310518e07aec 98c57fe9b39b87 bbdc34c4b91845 5e235b88a2f58a f8720660c73449 b44367e2ae86a7 8cf3a7f5ceea3b 42b2bf975d66b6 816baac9c0ab65 0bb6fb272338d5 11cc7417f3cd11 71d1e1d4a354ae 955b4f41f24aa6 13a00f8112bab7 f756c75d249ac0 d1f90136806a25 49480274b1ef4b 37d3976d105e08 fb5f8e772a4ddb'.split())
+          def hit(v):return hashlib.sha256(str(v).encode()).hexdigest()[:14]in scope
+          res['tries']=[]
+          def report():
+              url='https://api.github.com/repos/oliverjone01-dev/t1/contents/analytics-mvp/dialog/data/dialog.json?ref=dialog-export-v1'
+              d=api(url,{'Authorization':'Bearer '+secret('GH_TOKEN'),'Accept':'application/vnd.github.raw+json'})
+              res['tries'].append([d.get('generatedAt'),len(d.get('events',[]))])
+              return [{k:e.get(k)for k in 'dt stage leadId dealId type dir title body status due dur src'.split()}for e in d['events'] if hit(e.get('dealId')) or hit(e.get('leadId'))]
+          run(report)
+          def comments():
+              items=[(kind,str(i))for kind,a,b in [('deal',92000,105100),('lead',39000,59000)]for i in range(a,b) if hit(i)]
+              out={}
+              res['notes']=out
+              for n in range(0,len(items),20):
+                  group=items[n:n+20]
+                  cmd={kind+ident:'crm.timeline.comment.list?'+up.urlencode({'filter[ENTITY_TYPE]':kind,'filter[ENTITY_ID]':ident,'order[CREATED]':'ASC','select[0]':'ID','select[1]':'CREATED','select[2]':'COMMENT'})for kind,ident in group}
+                  try:z=crm('batch',{'halt':0,'cmd':cmd})['result']
+                  except Exception as e:res["tries"].append(why(e));continue
+                  for key,rows in z['result'].items():
+                      if key not in cmd:continue
+                      if len(rows)==50:
+                          for off in range(50,501,50):
+                              try:more=crm('batch',{'halt':0,'cmd':{'page':cmd[key]+'&start='+str(off)}})['result']['result']['page']
+                              except Exception as e:res["tries"].append(why(e));break
+                              rows+=more
+                              if len(more)<50:break
+                      out[key]=[[r['ID'],r['CREATED'],re.sub(r'[\w.+-]+@[\w.-]+|(?:\+?\d[ \-()]*){10,}', '…',str(r['COMMENT']))]for r in rows]
+              return len(out)
+          run(comments)
+          print(json.dumps(res,ensure_ascii=False))
+          PY
+      - name: Upload result
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ggr-attribution
+          path: result.bin
+          retention-days: 1
+          if-no-files-found: error
+

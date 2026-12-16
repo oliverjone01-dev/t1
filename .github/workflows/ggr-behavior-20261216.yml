@@ -8,7 +8,7 @@ jobs:
   reconcile:
     if: github.repository == 'oliverjone01-dev/t1' && github.actor == github.repository_owner && github.run_attempt == 1
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 7
     steps:
       - name: Read attribution fields and seal for local review
         env:
@@ -45,7 +45,7 @@ jobs:
                   payload=json.dumps(payload).encode()
               for i in range(3):
                   try:
-                      with req.build_opener(FixedHost()).open(req.Request(url,data=payload,headers=headers),timeout=55)as f:
+                      with req.build_opener(FixedHost()).open(req.Request(url,data=payload,headers=headers),timeout=30)as f:
                           if raw:return f.read()
                           data=json.load(f)
                           if data.get('error'):
@@ -84,67 +84,17 @@ jobs:
               except Exception as e:res[f.__name__]={'error':why(e)}
           res={}
           
-          import secrets,collections
-          auth=oauth('MET')
-          res['tries']=[]
-          salt=secrets.token_bytes(20)
-          def digest(s):return hashlib.sha256(salt+s.encode()).hexdigest()[:22]
-          def path(s):
-              try:
-                  u=up.urlsplit(s)
-                  if u.hostname not in ('genglass.ru','www.genglass.ru'):return ''
-                  return re.sub(r'[\w.+-]+@[\w.-]+|\d{8,}','_',up.unquote(u.path))[:220] or '/'
-              except:return ''
           def report():
-              types={'visits':'clientID,dateTime,watchIDs,startURL,lastTrafficSource,lastDirectPlatformType,lastDirectClickOrder,lastDirectClickBanner,lastDirectClickBannerName,lastDirectPhraseOrCond,goalsID,purchaseID,pageViews,visitID','hits':'clientID,watchID,dateTime,URL,referer,isPageView,goalsID'}
-              available=api(base+'logrequests',auth)['requests']
-              tasks=[]
-              start=dt.date(2026,2,5)
-              end=dt.date(2026,12,15)
-              while start<=end:
-                  until=min(end,start+dt.timedelta(days=59))
-                  for source,typestr in types.items():
-                      fields=[('ym:s:' if source=='visits'else 'ym:pv:')+x for x in typestr.split(',')]
-                      params=dict(date1=str(start),date2=str(until),source=source,fields=','.join(fields))
-                      job=next((x for x in available if x['date1']==str(start)and x['date2']==str(until) and x['status']in ['created','processing','processed'] and set(fields)==set(x['fields'])),None)
-                      if not job:
-                          try:job=api(base+'logrequests?'+up.urlencode(params),auth,b'')['log_request']
-                          except Exception as e:res['tries'].append([source,str(start),why(e)]);continue
-                      tasks.append((source,str(start),fields,base+'logrequest/'+str(int(job['request_id']))))
-                  start=until+dt.timedelta(days=1)
-              csv.field_size_limit(2000000)
-              res['vis']=vis=[]
-              res['hits']=hits=[]
-              wanted=set()
-              for source,date,fields,link in sorted(tasks,key=lambda j:j[0]!='visits'):
-                  try:
-                      for _ in range(45):
-                          rr=api(link,auth)['log_request']
-                          if rr['status']not in ('created','processing'):break
-                          time.sleep(3)
-                      res['tries'].append([source,date,rr['status']])
-                      if rr['status']!='processed':continue
-                      for part in rr['parts']:
-                          s=api(link+'/part/'+str(int(part['part_number']))+'/download',auth,raw=True)
-                          if s[:2]==b'\x1f\x8b':s=gzip.decompress(s)
-                          for v in csv.DictReader(io.StringIO(s.decode('utf-8-sig')),delimiter='\t',quoting=csv.QUOTE_NONE):
-                              data=[v[k]for k in fields]
-                              cid=data[0]
-                              if not cid or cid=='0':continue
-                              if source=='visits':
-                                  _,t,ww,u,src,plat,order,banner,title,cond,g,o,pv,vid=data
-                                  gg=re.findall(r'4870\d{5}',g)
-                                  if gg or o!='[]':wanted.add(cid)
-                                  vis.append([digest(cid),t,[digest(x)for x in re.findall(r'\d+',ww)],path(u),src,plat,order,banner,title[:120],cond[:120],gg,re.findall(r'\b\d{4,7}\b',o),pv,digest(vid)])
-                              elif cid in wanted:
-                                  _,w,t,u,ref,page,g=data
-                                  gg=re.findall(r'4870\d{5}',g)
-                                  if page=='1' or gg:hits.append([digest(cid),digest(w),t,path(u),path(ref),page,gg])
-                  except Exception as e:res['tries'].append([source,date,why(e)])
-              keep=set(map(digest,wanted))
-              res['vis']=[v for v in vis if v[0] in keep]
-              return [len(vis),len(res['vis']),len(hits)]
-          run(report)
+              ids=[712877513,712877525,712877530]
+              h={'Authorization':'Bearer '+secret('YD'),'Accept-Language':'en'}
+              if os.getenv('LOGIN'):h['Client-Login']=os.getenv('LOGIN')
+              out={}
+              for i in range(0,len(ids),300):
+                  data=api('https://api.direct.yandex.com/json/v5/ads',h,{'method':'get','params':{'SelectionCriteria':{'CampaignIds':ids[i:i+300]},'FieldNames':['Id','Type','AdGroupId'],'TextAdFieldNames':['Href']}})
+                  for ad in data['result']['Ads']:
+                      out[ad['Id']]=[ad['AdGroupId'],up.urlsplit((ad.get('TextAd')or {}).get('Href')or '').path]
+              return out
+          res['tries']=[];run(report)
           print(json.dumps(res,ensure_ascii=False))
           PY
       - name: Upload result

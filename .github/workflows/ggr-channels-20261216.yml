@@ -12,8 +12,14 @@ jobs:
     steps:
       - name: Read attribution fields and seal for local review
         env:
-          ROISTAT_API: ${{ secrets.ROISTAT_API }}
-          ROISTAT_PROJECTID: ${{ secrets.ROISTAT_PROJECTID }}
+          WAZZUP: ${{ secrets.WAZZUP_API_KEY != '' || secrets.WAZZUP_TOKEN != '' || secrets.WAZZUP_API != '' }}
+          MAXBOT: ${{ secrets.MAX_BOT_TOKEN != '' || secrets.MAX_TOKEN != '' }}
+          SALESBOT: ${{ secrets.TELEGRAM_SALES_BOT_TOKEN != '' || secrets.TG_SALES_BOT_TOKEN != '' }}
+          TASKBOT: ${{ secrets.TELEGRAM_TASK_BOT_TOKEN != '' }}
+          ROPBOT: ${{ secrets.ROPCACHE_BOT_TOKEN != '' }}
+          TGBOT: ${{ secrets.TG_BOT_TOKEN != '' }}
+          BOT: ${{ secrets.BOT_TOKEN != '' }}
+          B24: ${{ secrets.B24_WEBHOOK_URL }}
         shell: bash
         run: |
           set -euo pipefail
@@ -102,67 +108,50 @@ jobs:
            return type(d).__name__
 
 
-          def digits(x):
-           return str(x) if re.fullmatch(r'[0-9]{1,12}',str(x))else ''
-          def host(s):
-           try:
-            z=up.urlsplit(s if '://' in s else 'https://'+s.lstrip('/'))
-            return safe(z.hostname or '')
-           except:return ''
-          def fields(v):
-           if not v or not isinstance(v,dict):return {}
-           s=v.get('source')or {}
-           if not isinstance(s,dict):s={}
-           def levels(k):return [safe(x) for x in (s.get(k)or [])[:3]] if isinstance(s.get(k),list) else []
-           return dict(id=digits(v.get('id')),first=digits(v.get('first_id')),date=safe(v.get('date')),host=host(v.get('host')or v.get('landing_page')or ''),ref=host(v.get('referrer')or s.get('referrer')or ''),system=levels('system_name_by_level')or [safe(s.get('system_name'))],display=levels('display_name_by_level')or [safe(s.get('display_name'))],utm=[safe(s.get('utm_'+k))for k in ['source','medium','campaign']])
-          def short(x):
-           id=str(x.get('id')or '')
-           if not re.fullmatch(r'[a-zA-Z_]*\d{1,7}',id):return None
-           num=int(re.search(r'\d+',id)[0])
-           if not (39000<=num<=59000 or 92000<=num<=105050):return None
-           link=re.search(r'/crm/(lead|deal)/details/(\d{1,7})',str(x.get('url')or ''))
-           return dict(code=id,url=list(link.groups()) if link else [],created=safe(x.get('creation_date')),vid=digits(x.get('visit_id')),ri=digits(x.get('roistat')),visit=fields(x.get('visit')),multi=x.get('is_multichannel')==1)
-
-          def visits():
-           wanted=set()
-           offset=0
-           res['orders']=[]
-           for n in range(19):
-            if n:time.sleep(4)
-            data=roi({'limit':2000,'offset':offset,'filters':dates})
-            page=data['data']
-            res['orders'].append([offset,len(page),data.get('total')])
-            for obj in page:
-             if not short(obj):continue
-             key=digits(obj.get('visit_id')) or digits(obj.get('roistat'))
-             if key and key!='0':wanted.add(key)
-            offset+=len(page)
-            if not page or offset>=int(data['total']):break
-           res['target']=len(wanted)
-           res['rows']={};res['checks']=[]
-           for passno in range(2):
-            items=sorted(wanted-set(res['rows']))
-            for n in range(0,len(items),350):
-             if res['checks']:time.sleep(4.3)
-             use=items[n:n+350]
-             try:got=roi({'limit':400,'filters':[['id','in',use]]},'site/visit/list')
-             except Exception as e:
-              res['checks'].append([passno,len(use),why(e)])
-              if len(res['checks'])>2 and not res['rows']:break
-              continue
-             data=got.get('data',[])
-             res['checks'].append([passno,len(use),len(data),got.get('total')])
-             if data and not res.get('schema'):res['schema']=shape(data[0])
-             if any(str(x['id'])not in use for x in data):raise Failure('filter')
-             for x in data:
-              v=fields(x)
-              v['first']=digits(x.get('first_visit_id'))or v['first']
-              if v['first']and v['first']!='0':wanted.add(v['first'])
-              v['orders']=[i for i in x.get('order_ids')or []if re.fullmatch(r'(?:lead|deal)_\d{1,7}',str(i))]
-              v['paid']=bool(x.get('yclid'))
-              res['rows'][v['id']]=v
-           return len(res['rows'])
-          run(visits)
+          def block():
+           cursor=105012;deals={};res['queries']=[]
+           for _ in range(26):
+            if deals and dat<'2026-11-15':break
+            b=crm('crm.deal.list',{'filter':{'CATEGORY_ID':49,'<ID':cursor,'>=ID':92151},'select':['ID','DATE_CREATE','LEAD_ID','SOURCE_ID'],'order':{'ID':'DESC'},'start':-1})['result']
+            if not b:break
+            for q in b:
+             cursor=int(q['ID'])
+             dat=q['DATE_CREATE'][:10]
+             if '2026-03-06'<=dat<='2026-12-15' and dat>='2026-11-15':
+              deals[cursor]=str(q.get('LEAD_ID')or '')
+            if len(b)<50:break
+           items=list(dict.fromkeys([('deal',str(k))for k in deals]+[('lead',v)for v in deals.values()if v.isdigit()and int(v)]))
+           res['planned']=len(items);res['seen']=[];res['hits']=[];res['count']={};res['errors']=[]
+           start=time.monotonic()
+           for j in range(0,len(items),22):
+            if time.monotonic()-start>346:break
+            group=items[j:j+22]
+            cmd={kind+ident:'crm.timeline.comment.list?'+up.urlencode({'filter[ENTITY_TYPE]':kind,'filter[ENTITY_ID]':ident,'order[CREATED]':'ASC','select[0]':'ID','select[1]':'CREATED','select[2]':'COMMENT'})for kind,ident in group}
+            try:data=crm('batch',{'halt':0,'cmd':cmd})['result']['result']
+            except Exception as e:
+             res['errors'].append(why(e))
+             if len(res['errors'])>=3:break
+             continue
+            if not isinstance(data,dict):raise Failure('batch data')
+            for item,rows in data.items():
+             if item not in cmd:continue
+             res['seen'].append(item)
+             for x in rows:
+              if x['CREATED'][:10]>'2026-12-15':continue
+              t=x.get('COMMENT')or ''
+              m=re.search(r'wazzup24\.com/images/bitrix/(max|telegram)\.(?:png|svg|jpg)',t,re.I)
+              if not m:continue
+              ch=m[1].lower()
+              tag=item+'|'+ch
+              res['count'][tag]=res['count'].get(tag,0)+1
+              cleaned=re.sub(r'\[img\].*?\[/img\]|<[^>]+>|&nbsp;',' ',t,flags=re.I|re.S).strip()
+              words=list(set(re.findall(r'(?:yclid|utm_source|roistat|start=|/start|[?&]startapp=|метрик|яндекс|google|гугл|авито|ozon|озон|wildberries|вайлдбер|genglass\.ru|рекоменд|порекоменд|инстаграм|2гис|реклам|выставк|вконтакте|t\.me/|vk\.com)',cleaned.lower())))
+              codes=re.findall(r'(?:roistat|номер визита|визит №)[\s:=#№_-]*(\d{4,9})\b',cleaned,re.I)
+              words+=['marker-'+s.upper() for s in re.findall(r'\b(WM|WW|QR)\d{6,10}\b',cleaned,re.I)]
+              if words or codes:res['hits'].append([item,ch,x['CREATED'][:19],str(x['ID']),words,codes[:1]])
+           return len(res['seen'])
+          res['available']={k:os.getenv(k)=='true'for k in ['WAZZUP','MAXBOT','SALESBOT','TASKBOT','ROPBOT','TGBOT','BOT']}
+          run(block)
 
           print(json.dumps(res,ensure_ascii=False))
           PY

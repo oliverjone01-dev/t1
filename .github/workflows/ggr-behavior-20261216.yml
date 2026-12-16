@@ -87,9 +87,33 @@ jobs:
           scope={'c3592ec4daef69', 'a17641d5c2fa17', '0b0b0d8fcb204b', '07efceeff0bd00', 'fae7b8ab67c9ed', 'bc977bd51c6716', 'c9633661a339b0', '8a37db0b4d1812', 'a25a1b2099b7ef', 'a4cfd148d9b018', 'a278fe7f41d196', 'f22d5ed29d8fc5', 'daaf73e5dab7d8', '3eeee2f7d08a4b', '1ed40c73f86526', 'e070ea26c2a0fb', '9aef41bf4471ed', '488058117c5ff1', '2fb921472fac68', '1ff996ac18685f', 'a9b7a3be1dd753', 'e5b3f2ad1da132', 'dc2afdc9bdec61', '16c126806c609f', '3898ba5d953991', 'f8edcbdd224db3', 'e6601876681a17', '5aaaa5f57098c4', '5fd1cfa98728e8', 'daf8c5d732a327', 'a9c12d73ce042d', 'edee89cbd9e02e', 'ad0db3ac4e4523', '44b79a0c1770e6', 'f8d7d08a0f14b1', '77ce795cd4344d', 'cdcbcac39d03b2', '743b919945d67f', '9c69fc24df07e0', 'f986d6f3da3473', '264a8bc376037a', '9cd19276f6a63e', '548f388c4804e8', '1d25e4e97219d8', '9f9aa539a44fdb', '9bd902ef09e746', '1036489e29951d', '862e384e668332', '936fe3ac6ea493', '41201d02e97b29', '33b38d933d2c19', '560673a9d759c1', 'a70e2ba33bbda8', '38ba6629cf2ea7', 'f23b7c32a96041', '79c268c07aa453', '76ff2a696f792a', '683b9600a2e708', 'd910bd327673dd', '9ccfcc3c5c1f6d', 'cb828041a1a91d', '9436bf2fd5dc86', '7238145823e836', 'd6e150740d5313', '25f6ba3a2dd84a', 'f652b282b69057', '56888a0a9f9b69', 'a2d187baad6566', '3e45ab4ec8d9c3', 'c07366b8451fc8', 'de0f5b289ea727', '5a86fec6803742', 'e868ca8179b6ab', 'cf42d664ca33e9', '5896eef36b312a', 'b54e2904f6c154', '07b9b468c0d421', 'fd55c8035aa5cf', 'b6f1aab067b35e', 'f29ccbd1ee42fa', 'b3e3b08a72b742', 'da57bd61cb64d9', '71ea574e1b96f1', 'c867b36fa71d57', 'ad4502ff178058', '50537c07a76742', '897fe4e6c4c695', 'f3f58dca3342a0', '064f452014ac27', '67b71b79375099', '06c1949e3067e1', '92caa812bc45e0', '00a360ec9b027d', 'e0d1d5f4f81c7b', 'fe91ab38df3c95', '901d866ce954c4', 'a0421a5d21d36f', 'cb71654e1c580b', 'ab6989af5de9f5', 'a42b48fd363676', 'af6af705b4a5b4', 'c54dacc6b0b084', 'c5583da09c8482', '0233e7133832a0'}
           def hit(v):return hashlib.sha256(str(v).encode()).hexdigest()[:14] in scope
           target=['2026-10-29 14:54:35', '2026-12-08 14:34:06', '2026-12-11 22:05:21']
-          res["report"]={}
+          res['tries']=[]
+          def report():
+              reqs=api(base+'logrequests',oauth('MET'))['requests']
+              ids={}
+              out={}
+              for date in ['2026-09-02','2026-11-01']:
+                  match=next(x for x in reqs if x['date1']==date and 'ym:s:lastDirectPlatformType'in x['fields']and x['status']=='processed' and 'ym:s:clientID'in x['fields'])
+                  for part in match['parts']:
+                      s=api(base+'logrequest/'+str(int(match['request_id']))+'/part/'+str(int(part['part_number']))+'/download',oauth('MET'),raw=True)
+                      if s[:2]==b'\x1f\x8b':s=gzip.decompress(s)
+                      for v in csv.DictReader(io.StringIO(s.decode('utf-8-sig')),delimiter='\t',quoting=csv.QUOTE_NONE):
+                          t=v['ym:s:dateTime']
+                          if t in target and v['ym:s:lastDirectPlatformType']=='Context' and '487042450' in v['ym:s:goalsID']:
+                              ids[v['ym:s:clientID']]=t
+                              out[t]=[dict((k,val) for k,val in up.parse_qsl(up.urlsplit(v['ym:s:startURL']).query)if k in ['utm_campaign','utm_source','utm_medium']),[]]
+              for kind in ['lead','deal']:
+                  spec=[k for k,m in meta(kind).items()if re.search('client.?id|ym.?uid',m[0],re.I)]
+                  res['tries'].append([kind,len(spec),len(ids)])
+                  for cid,t in ids.items():
+                      date=dt.datetime.fromisoformat(t)
+                      a=crm('crm.'+kind+'.list',{'filter':{'>=DATE_CREATE':date.isoformat()+'+03:00','<DATE_CREATE':(date+dt.timedelta(hours=24)).isoformat()+'+03:00'},'order':{'ID':'ASC'},'select':['ID','DATE_CREATE','STATUS_ID'if kind=='lead'else 'STAGE_ID']+spec})['result']
+                      for z in a:
+                          if any(cid in str(z.get(k,''))for k in spec)and len(cid)>=16:out[t][1].append([kind,{k:v for k,v in z.items()if k in ('ID','DATE_CREATE','STATUS_ID','STAGE_ID')}])
+              return out
+          run(report)
           def comments():
-              items=[(kind,str(i))for kind,a,b in [('deal',97000,105000),('lead',48000,59000)]for i in range(a,b) if hit(i) and (i>=103700 or 56000<=i<59000)]
+              items=[(kind,str(i))for kind,a,b in [('deal',97000,105000),('lead',48000,59000)]for i in range(a,b) if hit(i) and (i<103700 and i>90000 or i<56000)]
               for i in res.get('report',{}).values():
                   if isinstance(i,list):
                       for kind,row in i[1]:items.append((kind,str(row['ID'])))
@@ -108,19 +132,6 @@ jobs:
                       out[key]=[[r['ID'],r['CREATED'],re.sub(r'[\w.+-]+@[\w.-]+|(?:\+?\d[ \-()]*){10,}', '…',str(r['COMMENT']))]for r in rows]
               return out
           run(comments)
-          res['tries']=[]
-          def report():
-              out={}
-              jobs=api(base+'logrequests',oauth('MET'))['requests']
-              for date in ['2026-10-03','2026-12-02']:
-                  match=next(x for x in jobs if x['date1']==date and 'ym:s:lastDirectClickOrder'in x['fields']and x['status']=='processed')
-                  for part in match['parts']:
-                      s=api(base+'logrequest/'+str(int(match['request_id']))+'/part/'+str(int(part['part_number']))+'/download',oauth('MET'),raw=True)
-                      if s[:2]==b'\x1f\x8b':s=gzip.decompress(s)
-                      for v in csv.DictReader(io.StringIO(s.decode('utf-8-sig')),delimiter='\t',quoting=csv.QUOTE_NONE):
-                          if v['ym:s:dateTime']in target and '487042450'in v['ym:s:goalsID']:out[v['ym:s:dateTime']]=v['ym:s:lastDirectClickOrder']
-              return out
-          run(report)
           print(json.dumps(res,ensure_ascii=False))
           PY
       - name: Upload result

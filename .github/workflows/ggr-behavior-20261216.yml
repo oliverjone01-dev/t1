@@ -87,13 +87,13 @@ jobs:
           def report():
               h={'Authorization':'Bearer '+secret('YD'),'Accept-Language':'en','processingMode':'auto','returnMoneyInMicros':'false','skipReportHeader':'true','skipReportSummary':'true','skipColumnHeader':'false'}
               if os.getenv('LOGIN'):h['Client-Login']=os.getenv('LOGIN')
-              cols=['CampaignId','AdId','AdNetworkType','Clicks','Cost']
+              cols=['Date','CampaignId','AdGroupId','Query','Clicks','Cost']
               end=dt.date(2026,12,15);a=dt.date(2026,3,6)
               totals=[]
               for m,d in [(9,30),(9,3),(8,6),(7,19)]:
                   a=dt.date(2026,m,d)
                   b=a
-                  p={'SelectionCriteria':{'DateFrom':str(a),'DateTo':str(b)},'FieldNames':cols,'ReportName':'Landing query check '+str(a),'ReportType':'SEARCH_QUERY_PERFORMANCE_REPORT','DateRangeType':'CUSTOM_DATE','Format':'TSV','IncludeVAT':'NO','IncludeDiscount':'NO'}
+                  p={'SelectionCriteria':{'DateFrom':str(a),'DateTo':str(b)},'FieldNames':cols,'ReportName':'Attribution search queries '+str(a),'ReportType':'SEARCH_QUERY_PERFORMANCE_REPORT','DateRangeType':'CUSTOM_DATE','Format':'TSV','IncludeVAT':'NO','IncludeDiscount':'NO'}
                   for i in range(6):
                       try:body=api('https://api.direct.yandex.com/json/v5/reports',h,{'params':p},raw=True)
                       except Exception as e:res['tries'].append([str(a),why(e)]);body=b'';break

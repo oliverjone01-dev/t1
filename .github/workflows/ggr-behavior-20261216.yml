@@ -67,7 +67,7 @@ jobs:
           def crm(method,params):
               url=secret('B24').rstrip('/')
               if not re.fullmatch(r'https://glassmemory\.bitrix24\.ru/rest/\d+/[\w-]+',url):raise Failure('check portal or webhook format')
-              if method not in ['batch','crm.deal.fields','crm.lead.fields','crm.deal.list','crm.lead.list']:raise Failure('method')
+              if method not in ['batch','crm.dealcategory.list','crm.deal.fields','crm.lead.fields','crm.deal.list','crm.lead.list']:raise Failure('method')
               time.sleep(.52)
               return api(url+'/'+method+'.json',{},params)
           base='https://api-metrika.yandex.net/management/v1/counter/104369223/'
@@ -86,29 +86,28 @@ jobs:
           
           res['tries']=[]
           def report():
-              h={'Authorization':'Bearer '+secret('YD'),'Accept-Language':'en'}
-              if os.getenv('LOGIN'):h['Client-Login']=os.getenv('LOGIN')
-              out={}
-              for cid in [712877525,712877513,712877517,712877530,712877541,712877535,710747853,710919957]:
-                  try:
-                      data=api('https://api.direct.yandex.com/json/v5/ads',h,{'method':'get','params':{'SelectionCriteria':{'CampaignIds':[cid]},'FieldNames':['Id','Type'],'TextAdFieldNames':['Href']}})
-                      for ad in data['result']['Ads']:
-                          out[ad['Id']]=[ad['Type'],up.urlsplit((ad.get('TextAd')or {}).get('Href')or '').path]
-                  except Exception as e:res['tries'].append([cid,why(e)])
-              return out
+              return crm('crm.dealcategory.list',{'select':['ID','NAME']})['result']
           run(report)
-          def orders():
+          def comments():
+              items=[('lead','47241'),('deal','96835')]
               out={}
-              jobs=api(base+'logrequests',oauth('MET'))['requests']
-              for date in ['2026-02-05','2026-04-06','2026-06-05','2026-08-04','2026-10-03','2026-12-02']:
-                  match=next(x for x in jobs if x['date1']==date and 'ym:s:lastDirectClickOrder'in x['fields']and x['status']=='processed')
-                  for part in match['parts']:
-                      s=api(base+'logrequest/'+str(int(match['request_id']))+'/part/'+str(int(part['part_number']))+'/download',oauth('MET'),raw=True)
-                      if s[:2]==b'\x1f\x8b':s=gzip.decompress(s)
-                      for v in csv.DictReader(io.StringIO(s.decode('utf-8-sig')),delimiter='\t',quoting=csv.QUOTE_NONE):
-                          if v['ym:s:lastTrafficSource']=='ad' and '487042450'in v['ym:s:goalsID']:out[v['ym:s:dateTime']]=v['ym:s:lastDirectClickOrder']
-              return out
-          run(orders)
+              res['notes']=out
+              for n in range(0,len(items),20):
+                  group=items[n:n+20]
+                  cmd={kind+ident:'crm.timeline.comment.list?'+up.urlencode({'filter[ENTITY_TYPE]':kind,'filter[ENTITY_ID]':ident,'order[CREATED]':'ASC','select[0]':'ID','select[1]':'CREATED','select[2]':'COMMENT'})for kind,ident in group}
+                  try:z=crm('batch',{'halt':0,'cmd':cmd})['result']
+                  except Exception as e:res["tries"].append(why(e));continue
+                  for key,rows in z['result'].items():
+                      if key not in cmd:continue
+                      if len(rows)==50:
+                          for off in range(50,501,50):
+                              try:more=crm('batch',{'halt':0,'cmd':{'page':cmd[key]+'&start='+str(off)}})['result']['result']['page']
+                              except Exception as e:res["tries"].append(why(e));break
+                              rows+=more
+                              if len(more)<50:break
+                      out[key]=[[r['ID'],r['CREATED'],re.sub(r'[\w.+-]+@[\w.-]+|(?:\+?\d[ \-()]*){10,}', '…',str(r['COMMENT']))]for r in rows]
+              return len(out)
+          run(comments)
           print(json.dumps(res,ensure_ascii=False))
           PY
       - name: Upload result

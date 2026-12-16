@@ -1,0 +1,139 @@
+name: GGR landing page comparison
+on:
+  push:
+    branches: [codex/ggr-attribution-20261216]
+    paths: ['.github/workflows/ggr-behavior-20261216.yml']
+permissions: {contents: read}
+jobs:
+  reconcile:
+    if: github.repository == 'oliverjone01-dev/t1' && github.actor == github.repository_owner && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - name: Read attribution fields and seal for local review
+        env:
+          GH_TOKEN: ${{ github.token }}
+          YD: ${{ secrets.YANDEX_DIRECT_TOKEN || secrets.YD_TOKEN }}
+          LOGIN: ${{ secrets.YANDEX_DIRECT_LOGIN || secrets.YD_LOGIN }}
+          B24: ${{ secrets.B24_WEBHOOK_URL }}
+          MET: ${{ secrets.YANDEX_METRIKA_TOKEN || secrets.YM_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          cat > seal.cjs <<'NODE'
+          const c=require('node:crypto'),fs=require('node:fs'),z=require('node:zlib');
+          const pub="-----BEGIN PUBLIC KEY-----\nMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAsvMdlv6cDHKQncdowKY6\nTFxx74oJFvFXCQGrf3iCXOMhoIbblRajEwVKdj9+1H0BzNgqUnLqFJF0WqlcTQp8\nyRBmmrqPHG9oh6xi4iMCIyUHcCsMnOdQGouG1A6uTWTKp+D43oK7VvjgO2vq/UU9\nnSX0kjXPZDTl1bOt3AQ6uuM0XWJ3tliMgZdsi4+W3pMXiYXEWuDaoXnOL6fOqS2T\nkD5fP5lTe3LZCD1BF5z8F2F46mzrvWhS+LQvqXUX70k+zqmIRGF8uFw446qcFuQp\nQ6apW3xKzAR/gUc+ftOdc/0M032loFaMdHpR9/xb56jqP2o2Bt+ByGhWEq2Plxe7\nE0ubpuPQjWLPdU3B1/NqiL5u8kbp9Aqub0ppKUsEXvn3LWDp1bZol4Il23Eo0aws\n8Z88jUfW59Eo8gDONQZzCpNDL8gMufPbRbUfvsZloCHv25hmBsP/jvKy8YWavg70\njX4uDw8yDSAR7boWba+hfsqx7o0j8Imv3fVjOXkAOi5TAgMBAAE=\n-----END PUBLIC KEY-----\n";
+          const input=fs.readFileSync(0);
+          JSON.parse(input.toString());
+          const key=c.randomBytes(32),iv=c.randomBytes(12),box=c.createCipheriv('aes-256-gcm',key,iv);
+          const wrapped=c.publicEncrypt({key:pub,oaepHash:'sha256',padding:c.constants.RSA_PKCS1_OAEP_PADDING},key);
+          const payload=Buffer.concat([box.update(z.gzipSync(input)),box.final()]);
+          fs.writeFileSync('result.bin',Buffer.concat([wrapped,iv,payload,box.getAuthTag()]),{mode:0o600});
+          NODE
+          python3 - <<'PY' | env -i PATH="$PATH" node seal.cjs
+          import os,datetime as dt,json,urllib.parse as up,urllib.request as req,urllib.error as ue,re,hashlib,time,csv,gzip,io
+          from pathlib import Path
+          class FixedHost(req.HTTPRedirectHandler):
+              def redirect_request(self,*a): return None
+          class Failure(Exception):pass
+          def api(url,headers=None,payload=None,raw=False):
+              if up.urlsplit(url).hostname not in ['api.github.com','glassmemory.bitrix24.ru','api-metrika.yandex.net','api.direct.yandex.com','api.webmaster.yandex.net']:raise Failure('host')
+              headers=dict(headers or {})
+              if isinstance(payload,dict):
+                  headers['Content-Type']='application/json; charset=utf-8'
+                  payload=json.dumps(payload).encode()
+              for i in range(3):
+                  try:
+                      with req.build_opener(FixedHost()).open(req.Request(url,data=payload,headers=headers),timeout=30)as f:
+                          if raw:return f.read()
+                          data=json.load(f)
+                          if data.get('error'):
+                              code=data['error']
+                              if isinstance(code,dict):code=code.get('error_code','api')
+                              if code=='QUERY_LIMIT_EXCEEDED' and i<2:time.sleep(3);continue
+                              raise Failure('api '+str(code)[:48])
+                          return data
+                  except ue.HTTPError as e:
+                      if e.code in (429,500,502,503,504) and i<2:time.sleep(3*i+3);continue
+                      raise Failure('http '+str(e.code)) from None
+              raise Failure('retry')
+          def why(e):return str(e)[:64] if isinstance(e,Failure)else type(e).__name__
+          def secret(name):
+              v=os.environ.get(name,'').strip()
+              if not v:raise Failure('not configured')
+              return v
+          def oauth(key):return {'Authorization':'OAuth '+secret(key)}
+          def crm(method,params):
+              url=secret('B24').rstrip('/')
+              if not re.fullmatch(r'https://glassmemory\.bitrix24\.ru/rest/\d+/[\w-]+',url):raise Failure('check portal or webhook format')
+              if method not in ['batch','crm.deal.fields','crm.lead.fields','crm.deal.list','crm.lead.list']:raise Failure('method')
+              time.sleep(.52)
+              return api(url+'/'+method+'.json',{},params)
+          base='https://api-metrika.yandex.net/management/v1/counter/104369223/'
+          def meta(kind):
+              result={}
+              for k,v in crm('crm.'+kind+'.fields',{})['result'].items():
+                  if not k.startswith('UF_CRM_'):continue
+                  labels=[str(v.get(t)or '')for t in ['formLabel','listLabel','title','filterLabel']]
+                  found=next((s for s in labels if re.search('utm|client.?id|yclid|ym.?uid|roistat|referrer|реферер|url страницы|канал обращения|источник|(?:номер|id) заказа (?:с )?сайта',s,re.I)),None)
+                  if found and not re.search('ваканс|сотрудник',found,re.I):result[k]=[found[:80],v.get('type'),len(v.get('items')or [])]
+              return result
+          def run(f):
+              try:res[f.__name__]=f()
+              except Exception as e:res[f.__name__]={'error':why(e)}
+          res={}
+          
+          scope={'c3592ec4daef69', 'a17641d5c2fa17', '0b0b0d8fcb204b', '07efceeff0bd00', 'fae7b8ab67c9ed', 'bc977bd51c6716', 'c9633661a339b0', '8a37db0b4d1812', 'a25a1b2099b7ef', 'a4cfd148d9b018', 'a278fe7f41d196', 'f22d5ed29d8fc5', 'daaf73e5dab7d8', '3eeee2f7d08a4b', '1ed40c73f86526', 'e070ea26c2a0fb', '9aef41bf4471ed', '488058117c5ff1', '2fb921472fac68', '1ff996ac18685f', 'a9b7a3be1dd753', 'e5b3f2ad1da132', 'dc2afdc9bdec61', '16c126806c609f', '3898ba5d953991', 'f8edcbdd224db3', 'e6601876681a17', '5aaaa5f57098c4', '5fd1cfa98728e8', 'daf8c5d732a327', 'a9c12d73ce042d', 'edee89cbd9e02e', 'ad0db3ac4e4523', '44b79a0c1770e6', 'f8d7d08a0f14b1', '77ce795cd4344d', 'cdcbcac39d03b2', '743b919945d67f', '9c69fc24df07e0', 'f986d6f3da3473', '264a8bc376037a', '9cd19276f6a63e', '548f388c4804e8', '1d25e4e97219d8', '9f9aa539a44fdb', '9bd902ef09e746', '1036489e29951d', '862e384e668332', '936fe3ac6ea493', '41201d02e97b29', '33b38d933d2c19', '560673a9d759c1', 'a70e2ba33bbda8', '38ba6629cf2ea7', 'f23b7c32a96041', '79c268c07aa453', '76ff2a696f792a', '683b9600a2e708', 'd910bd327673dd', '9ccfcc3c5c1f6d', 'cb828041a1a91d', '9436bf2fd5dc86', '7238145823e836', 'd6e150740d5313', '25f6ba3a2dd84a', 'f652b282b69057', '56888a0a9f9b69', 'a2d187baad6566', '3e45ab4ec8d9c3', 'c07366b8451fc8', 'de0f5b289ea727', '5a86fec6803742', 'e868ca8179b6ab', 'cf42d664ca33e9', '5896eef36b312a', 'b54e2904f6c154', '07b9b468c0d421', 'fd55c8035aa5cf', 'b6f1aab067b35e', 'f29ccbd1ee42fa', 'b3e3b08a72b742', 'da57bd61cb64d9', '71ea574e1b96f1', 'c867b36fa71d57', 'ad4502ff178058', '50537c07a76742', '897fe4e6c4c695', 'f3f58dca3342a0', '064f452014ac27', '67b71b79375099', '06c1949e3067e1', '92caa812bc45e0', '00a360ec9b027d', 'e0d1d5f4f81c7b', 'fe91ab38df3c95', '901d866ce954c4', 'a0421a5d21d36f', 'cb71654e1c580b', 'ab6989af5de9f5', 'a42b48fd363676', 'af6af705b4a5b4', 'c54dacc6b0b084', 'c5583da09c8482', '0233e7133832a0'}
+          def hit(v):return hashlib.sha256(str(v).encode()).hexdigest()[:14] in scope
+          def spend():
+              h={'Authorization':'Bearer '+secret('YD'),'Accept-Language':'en','processingMode':'auto','returnMoneyInMicros':'false','skipReportHeader':'true','skipReportSummary':'true','skipColumnHeader':'false'}
+              if os.getenv('LOGIN'):h['Client-Login']=os.getenv('LOGIN')
+              cols=['CampaignId','AdId','AdNetworkType','Clicks','Cost']
+              end=dt.date(2026,12,15);a=dt.date(2026,3,6)
+              totals=[]
+              while a<=end:
+                  b=min(a+dt.timedelta(days=89),end)
+                  p={'SelectionCriteria':{'DateFrom':str(a),'DateTo':str(b)},'FieldNames':cols,'ReportName':'Attribution review '+str(a),'ReportType':'CUSTOM_REPORT','DateRangeType':'CUSTOM_DATE','Format':'TSV','IncludeVAT':'NO','IncludeDiscount':'NO'}
+                  for i in range(6):
+                      body=api('https://api.direct.yandex.com/json/v5/reports',h,{'params':p},raw=True)
+                      if body.strip():break
+                      time.sleep(6)
+                  tab=csv.DictReader(io.StringIO(body.decode('utf-8-sig')),delimiter='\t')
+                  if not tab.fieldnames or not set(cols).issubset(tab.fieldnames):
+                      res['partial']=totals
+                      raise Failure('report not ready')
+                  for row in tab:
+                      if re.fullmatch('[0-9]+',row.get('CampaignId','')):totals.append([row[k]for k in cols])
+                  a=b+dt.timedelta(days=1)
+              return totals
+          run(spend)
+
+          res['tries']=[]
+          def report():
+              url='https://api.github.com/repos/oliverjone01-dev/t1/contents/analytics-mvp/dialog/data/dialog.json?ref=dialog-export-v1'
+              d=api(url,{'Authorization':'Bearer '+secret('GH_TOKEN'),'Accept':'application/vnd.github.raw+json'})
+              res['tries'].append([d.get('generatedAt'),len(d.get('events',[]))])
+              return [{k:e.get(k)for k in 'dt stage leadId dealId type dir title body status due dur src'.split()}for e in d['events'] if hit(e.get('dealId')) or hit(e.get('leadId'))]
+          run(report)
+          def ads():
+              ids=list({int(r[1]) for r in res['spend'] if r[1].isdigit()and r[2]=='AD_NETWORK'})
+              h={'Authorization':'Bearer '+secret('YD'),'Accept-Language':'en'}
+              if os.getenv('LOGIN'):h['Client-Login']=os.getenv('LOGIN')
+              out={}
+              for i in range(0,len(ids),300):
+                  data=api('https://api.direct.yandex.com/json/v5/ads',h,{'method':'get','params':{'SelectionCriteria':{'Ids':ids[i:i+300]},'FieldNames':['Id','Type'],'TextAdFieldNames':['Href']}})
+                  for ad in data['result']['Ads']:
+                      out[ad['Id']]=[ad['Type'],up.urlsplit((ad.get('TextAd')or {}).get('Href')or '').path]
+              return out
+          run(ads)
+          print(json.dumps(res,ensure_ascii=False))
+          PY
+      - name: Upload result
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ggr-attribution
+          path: result.bin
+          retention-days: 1
+          if-no-files-found: error
+

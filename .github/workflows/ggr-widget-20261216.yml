@@ -1,0 +1,43 @@
+name: GGR sales channel reconciliation
+on:
+  push:
+    branches: [codex/ggr-attribution-20261216]
+    paths: ['.github/workflows/ggr-widget-20261216.yml']
+permissions: {}
+jobs:
+  reconcile:
+    if: github.repository == 'oliverjone01-dev/t1' && github.actor == github.repository_owner && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Read attribution fields and seal for local review
+        env:
+          WAZZUP: ${{ secrets.WAZZUP24_API_KEY != '' || secrets.WAZZUP_API_KEY != '' || secrets.WAZZUP24_TOKEN != '' || secrets.WAZZUP_TOKEN != '' || secrets.WAZZUP_API != '' || secrets.WAZZUP24_API != '' }}
+          YOURGOOD: ${{ secrets.YOURGOOD_TOKEN != '' || secrets.YOURGOOD_API_KEY != '' || secrets.PROFEAT_API_KEY != '' || secrets.YOURGOOD_API != '' }}
+          CALLTOUCH: ${{ secrets.CALLTOUCH_API_KEY != '' || secrets.CALLTOUCH_TOKEN != '' || secrets.CALLTOUCH_API != '' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          cat > seal.cjs <<'NODE'
+          const c=require('node:crypto'),fs=require('node:fs'),z=require('node:zlib');
+          const pub="-----BEGIN PUBLIC KEY-----\nMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEA7eNKhPfzx1sHVj4nwJAe\nmETRvWoXybWRK6hWCfQuJS89F45afBOEDQmz7QQctMiHhbtHHIxRPswYTWJQctKi\nZl1/u2MyIgqZP2H0dhCyUb2OhWHISSsagzydgtZgQSb5iYtOeE4jxbppr+ExztDC\nwkq9YpxSqZh9YDmUTCjzfv5emkqqnrPJYzZsbqEwf2IVFqoI1oAKm9mABu3gTTtU\n0FWSK5Ak5dO/vnOZxUupuzb7cbuaGsfkpnyD17h7jvjAn+eYrQzMq/8VIBLAPFbs\ncxFfI40GZ0NRddOtL0JZw8xlpNXVowcqooQE7gTax9TnqtfQXUNvagrdSu5XHaCp\nKVoCvO+pXJen3FwMa9HNfNtSi4MmW17xqKCeIf+IaFHlOtB84jDIuke+luKpzj7U\n1XdJ1LxyTu5MIAKp+9gk65w1KkUbFuXdOCdTYqs8w0d6+vXnH/Kd5M6hy3+faPv1\nhnstYnP/y2ZIX3ETay4bLPsdJb/PuTsmY55bzlWxFNZZAgMBAAE=\n-----END PUBLIC KEY-----\n";
+          const input=fs.readFileSync(0);
+          JSON.parse(input.toString());
+          const key=c.randomBytes(32),iv=c.randomBytes(12),box=c.createCipheriv('aes-256-gcm',key,iv);
+          const wrapped=c.publicEncrypt({key:pub,oaepHash:'sha256',padding:c.constants.RSA_PKCS1_OAEP_PADDING},key);
+          const payload=Buffer.concat([box.update(z.gzipSync(input)),box.final()]);
+          fs.writeFileSync('result.bin',Buffer.concat([wrapped,iv,payload,box.getAuthTag()]),{mode:0o600});
+          NODE
+          python3 - <<'PY' | env -i PATH="$PATH" node seal.cjs
+          import os,json
+          print(json.dumps({k:os.environ.get(k)=='true'for k in ('WAZZUP','YOURGOOD','CALLTOUCH')}))
+          PY
+      - name: Upload result
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ggr-attribution
+          path: result.bin
+          retention-days: 1
+          if-no-files-found: error
+

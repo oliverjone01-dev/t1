@@ -88,11 +88,11 @@ jobs:
               h={'Authorization':'Bearer '+secret('YD'),'Accept-Language':'en','processingMode':'auto','returnMoneyInMicros':'false','skipReportHeader':'true','skipReportSummary':'true','skipColumnHeader':'false'}
               if os.getenv('LOGIN'):h['Client-Login']=os.getenv('LOGIN')
               cols=['Date','CampaignId','AdGroupId','Query','Clicks','Cost']
-              end=dt.date(2026,12,15);a=dt.date(2026,3,6)
+              end=dt.date(2026,12,15);a=dt.date(2026,6,22)
               totals={}
               while a<=end:
-                  b=min(a+dt.timedelta(days=6),end)
-                  p={'SelectionCriteria':{'DateFrom':str(a),'DateTo':str(b)},'FieldNames':cols,'ReportName':'Weekly mix '+str(a),'ReportType':'SEARCH_QUERY_PERFORMANCE_REPORT','DateRangeType':'CUSTOM_DATE','Format':'TSV','IncludeVAT':'NO','IncludeDiscount':'NO'}
+                  b=min(a+dt.timedelta(days=27),end)
+                  p={'SelectionCriteria':{'DateFrom':str(a),'DateTo':str(b)},'FieldNames':cols,'ReportName':'Monthly mix '+str(a),'ReportType':'SEARCH_QUERY_PERFORMANCE_REPORT','DateRangeType':'CUSTOM_DATE','Format':'TSV','IncludeVAT':'NO','IncludeDiscount':'NO'}
                   for i in range(6):
                       body=api('https://api.direct.yandex.com/json/v5/reports',h,{'params':p},raw=True)
                       if body.strip():break

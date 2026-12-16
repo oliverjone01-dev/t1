@@ -84,17 +84,29 @@ jobs:
               except Exception as e:res[f.__name__]={'error':why(e)}
           res={}
           
-          def report():
-              ids=[712877513,712877525,712877530]
-              h={'Authorization':'Bearer '+secret('YD'),'Accept-Language':'en'}
-              if os.getenv('LOGIN'):h['Client-Login']=os.getenv('LOGIN')
+          scope=set('c84736eb9e9537 0189782e2d72a4 168dded3fff109 1a3b27e06b3e35 ce1ad655a930bc f54664d815da22 919ef5a1610759 f4669b5848b665 e1ea34e3bc9380 c2432e975868dd e73760d4f9010a 9bf776cf9b19e0 be85ce0ff53476 b11b89260c2e78 500c8953a6f4e0 93626c5b2dd561 48f43b126ff9ae a85c0ad3e6b266 d8a2bc6a54add5 97e8695cd9c769 198d30015f5abe a4252767b2273c eb42e53c4a1ce1 e35ce8bab41c7a 52b66ea7e5d74a fb9ecf098e7889 b7542d2c29aed0 8a0911fdc8cf09 1105be149b397c 22419886826324 1fb850854aef51 1224002e412c6b 313883ad09b481 f36d4e29820fc7 14a246eb4854f4 ebd536697a3da7 9bf03798323d05 05ade308eb3dd2 eea2df1d36ad25 df6d34af55c9e4 8a2cc457117a0a f045aa69935832 f817f92747ece6 08392f7b2606b0 33843b0e25b8bb cbe647dadc182f 1ff29edcc1dadc 8a4c2639203593 fb9dd1c9863eb0 f82ca0478e9af1 b1a2ad72695d84 23f940d8103d80'.split())
+          def hit(v):return hashlib.sha256(str(v).encode()).hexdigest()[:14]in scope
+          res.update(report=[],tries=[])
+          def comments():
+              items=[(kind,str(i))for kind,a,b in [('deal',92000,105100),('lead',39000,59000)]for i in range(a,b) if hit(i)]
               out={}
-              for i in range(0,len(ids),300):
-                  data=api('https://api.direct.yandex.com/json/v5/ads',h,{'method':'get','params':{'SelectionCriteria':{'CampaignIds':ids[i:i+300]},'FieldNames':['Id','Type','AdGroupId'],'TextAdFieldNames':['Href']}})
-                  for ad in data['result']['Ads']:
-                      out[ad['Id']]=[ad['AdGroupId'],up.urlsplit((ad.get('TextAd')or {}).get('Href')or '').path]
-              return out
-          res['tries']=[];run(report)
+              res['notes']=out
+              for n in range(0,len(items),20):
+                  group=items[n:n+20]
+                  cmd={kind+ident:'crm.timeline.comment.list?'+up.urlencode({'filter[ENTITY_TYPE]':kind,'filter[ENTITY_ID]':ident,'order[CREATED]':'ASC','select[0]':'ID','select[1]':'CREATED','select[2]':'COMMENT'})for kind,ident in group}
+                  try:z=crm('batch',{'halt':0,'cmd':cmd})['result']
+                  except Exception as e:res["tries"].append(why(e));continue
+                  for key,rows in z['result'].items():
+                      if key not in cmd:continue
+                      if len(rows)==50:
+                          for off in range(50,501,50):
+                              try:more=crm('batch',{'halt':0,'cmd':{'page':cmd[key]+'&start='+str(off)}})['result']['result']['page']
+                              except Exception as e:res["tries"].append(why(e));break
+                              rows+=more
+                              if len(more)<50:break
+                      out[key]=[[r['ID'],r['CREATED'],re.sub(r'[\w.+-]+@[\w.-]+|(?:\+?\d[ \-()]*){10,}', '…',str(r['COMMENT']))]for r in rows]
+              return len(out)
+          run(comments)
           print(json.dumps(res,ensure_ascii=False))
           PY
       - name: Upload result

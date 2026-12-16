@@ -84,18 +84,9 @@ jobs:
               except Exception as e:res[f.__name__]={'error':why(e)}
           res={}
           
-          leads=[55375,57921,58255]
-          res['tries']=[]
-          def report():
-              out={}
-              for lid in leads:
-                  try:z=crm('crm.deal.list',{'filter':{'LEAD_ID':lid},'select':['ID','LEAD_ID','DATE_CREATE','CATEGORY_ID','STAGE_ID','STAGE_SEMANTIC_ID','OPPORTUNITY','ASSIGNED_BY_ID','CLOSEDATE']})['result']
-                  except Exception as e:res["tries"].append(why(e));continue
-                  out[lid]=[['deal',a]for a in z if str(a.get('LEAD_ID'))==str(lid)]
-              return out
-          run(report)
+          res.update(tries=[],report={})
           def comments():
-              items=[("deal","102751")]
+              items=[("deal","102751"),("deal","105015")]
               for i in res.get('report',{}).values():
                   if isinstance(i,list):
                       for kind,row in i[1]:items.append((kind,str(row['ID'])))
@@ -114,6 +105,9 @@ jobs:
                       out[key]=[[r['ID'],r['CREATED'],re.sub(r'[\w.+-]+@[\w.-]+|(?:\+?\d[ \-()]*){10,}', '…',str(r['COMMENT']))]for r in rows]
               return out
           run(comments)
+          def report():
+              return crm('crm.lead.list',{'filter':{'@ID':[57921,58255,55375]},'select':['ID','STATUS_ID','ASSIGNED_BY_ID','DATE_CREATE','DATE_CLOSED']})['result']
+          run(report)
           print(json.dumps(res,ensure_ascii=False))
           PY
       - name: Upload result

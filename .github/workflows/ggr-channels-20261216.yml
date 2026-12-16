@@ -1,0 +1,134 @@
+name: GGR sales channel reconciliation
+on:
+  push:
+    branches: [codex/ggr-attribution-20261216]
+    paths: ['.github/workflows/ggr-channels-20261216.yml']
+permissions: {}
+jobs:
+  reconcile:
+    if: github.repository == 'oliverjone01-dev/t1' && github.actor == github.repository_owner && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 13
+    steps:
+      - name: Read attribution fields and seal for local review
+        env:
+          B24: ${{ secrets.B24_WEBHOOK_URL }}
+          ROISTAT_API: ${{ secrets.ROISTAT_API }}
+          ROISTAT_PROJECTID: ${{ secrets.ROISTAT_PROJECTID }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          cat > seal.cjs <<'NODE'
+          const c=require('node:crypto'),fs=require('node:fs'),z=require('node:zlib');
+          const pub="-----BEGIN PUBLIC KEY-----\nMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEA3WS41DQFafi1MyZWToKB\ngD1fPHnEGBgPWrvprIgw7iQFgpOp+yCI/3RDb38KslZTFzrVg7u7Cxj4uWpXvetU\nFOhYHQH8C+FOz4l+F3t5bhPhBaVSz7+0Xfaimhszrz4RJIRk9rKO6UbwdWuzRdSh\n4O2dsTHugw7btbf8dHLbAoBoizToL1dyxhd87QGyGiA3aypUR3nbgiZOLt6jW805\nRGjE+B84YJkfe2zssrZbKxNzRBPAMTSRo3opL82FCcstDy//cBK1IBR6vDksvg1c\n9bCWQ3y+BPJDmvmUgYyq7zzTq+ATAE0Xzp8C/j7eAFQgKQwrogCJv0wjnfc6Lqsb\nbsqbvhHOPYP+FHG/FI3ZR1/3YmpZEXnFn+5T9eaJw6Uqa5i7z9GlS52hY8yMYjXu\nuwIf7ZJIWrFjm8oyBq4yClVJS92aDWBvk2qLrqMcEkp73p5rxhaHgSibJ9OrHGop\nM5YXNHb9RJpitVguYcwbIvh4ZF2gVCIC6GmfQoEbqPwfAgMBAAE=\n-----END PUBLIC KEY-----\n";
+          const input=fs.readFileSync(0);
+          JSON.parse(input.toString());
+          const key=c.randomBytes(32),iv=c.randomBytes(12),box=c.createCipheriv('aes-256-gcm',key,iv);
+          const wrapped=c.publicEncrypt({key:pub,oaepHash:'sha256',padding:c.constants.RSA_PKCS1_OAEP_PADDING},key);
+          const payload=Buffer.concat([box.update(z.gzipSync(input)),box.final()]);
+          fs.writeFileSync('result.bin',Buffer.concat([wrapped,iv,payload,box.getAuthTag()]),{mode:0o600});
+          NODE
+          python3 - <<'PY' | env -i PATH="$PATH" node seal.cjs
+          import os,datetime as dt,json,urllib.parse as up,urllib.request as req,urllib.error as ue,re,hashlib,time,csv,gzip,io
+          from pathlib import Path
+          class FixedHost(req.HTTPRedirectHandler):
+              def redirect_request(self,*a): return None
+          class Failure(Exception):pass
+          def api(url,headers=None,payload=None,raw=False):
+              if up.urlsplit(url).hostname not in ['glassmemory.bitrix24.ru','cloud.roistat.com']:raise Failure('host')
+              headers=dict(headers or {})
+              if isinstance(payload,dict):
+                  headers['Content-Type']='application/json; charset=utf-8'
+                  payload=json.dumps(payload).encode()
+              for i in range(3):
+                  try:
+                      with req.build_opener(FixedHost()).open(req.Request(url,data=payload,headers=headers),timeout=30)as f:
+                          if raw:return f.read()
+                          data=json.load(f)
+                          if data.get('error'):
+                              code=data['error']
+                              if isinstance(code,dict):code=code.get('error_code','api')
+                              if code=='QUERY_LIMIT_EXCEEDED' and i<2:time.sleep(3);continue
+                              raise Failure('api '+str(code)[:48])
+                          return data
+                  except ue.HTTPError as e:
+                      if e.code in (429,500,502,503,504) and i<2:time.sleep(3*i+3);continue
+                      raise Failure('http '+str(e.code)) from None
+              raise Failure('retry')
+          def why(e):return str(e)[:64] if isinstance(e,Failure)else type(e).__name__
+          def secret(name):
+              v=os.environ.get(name,'').strip()
+              if not v:raise Failure('not configured')
+              return v
+          def oauth(key):return {'Authorization':'OAuth '+secret(key)}
+          import http.client
+          conn=None
+          def crm(method,params):
+              global conn
+              url=secret('B24').rstrip('/')
+              if not re.fullmatch(r'https://glassmemory\.bitrix24\.ru/rest/\d+/[\w-]+',url):raise Failure('portal')
+              if method not in ['crm.deal.fields','crm.lead.fields','crm.deal.list','crm.lead.list','crm.activity.list','crm.activity.fields','crm.status.list','crm.tracking.trace.list','imopenlines.crm.chat.get','imopenlines.session.history.get','crm.timeline.comment.list','crm.tracking.source.list','batch']:raise Failure('method')
+              time.sleep(.57)
+              if conn is None:conn=http.client.HTTPSConnection('glassmemory.bitrix24.ru',timeout=20)
+              route=up.urlsplit(url).path+'/'+method+'.json'
+              try:
+                  conn.request('POST',route,json.dumps(params).encode(),{'Content-Type':'application/json','Accept-Encoding':'gzip','User-Agent':'GGR attribution audit (read-only)'})
+                  reply=conn.getresponse()
+                  if reply.status!=200:raise Failure('HTTP '+str(reply.status))
+                  payload=reply.read()
+                  if payload[:2]==b'\x1f\x8b':payload=gzip.decompress(payload)
+                  data=json.loads(payload)
+                  if 'error'in data:raise Failure('CRM error')
+                  return data
+              except Exception:
+                  conn.close();conn=None
+                  raise
+          def run(f):
+              try:res[f.__name__]=f()
+              except Exception as e:res[f.__name__]={'error':why(e)}
+          res={}
+          def roi(body,path='integration/order/list'):
+           project=secret('ROISTAT_PROJECTID')
+           if not project.isdigit():raise Failure('project id')
+           assert path in ['integration/order/list','site/visit/list','visit/list','analytics/data','integration/lead/list','integration/call/list']
+           return api('https://cloud.roistat.com/api/v1/project/'+path+'?project='+project,{'Api-key':secret('ROISTAT_API')},body)
+          dates={'and':[['creation_date','>','2026-03-05T20:59:59+0000'],['creation_date','<','2026-12-15T21:00:00+0000']]}
+          def safe(v):
+           return re.sub(r'[\w.+-]+@[\w.-]+|(?:\+?\d[ \-()]*){10,}', '…',str(v or ''))[:124]
+          def shape(d,n=0):
+           if n>4:return type(d).__name__
+           if isinstance(d,dict):return {safe(k):shape(v,n+1)for k,v in list(d.items())[:55]}
+           if isinstance(d,list):return [len(d),shape(d[0],n+1)if d else None]
+           return type(d).__name__
+
+
+          def orderlist():
+           d=roi({'limit':12,'filters':dates,'extend':['visit']})
+           return [shape(d),[str(x.get('id'))[:12]for x in d.get('orders',d.get('data',[]))[:8] if isinstance(x,dict) and re.fullmatch(r'[a-zA-Z_]*\d{1,7}',str(x.get('id')))],next((shape(x['visit']) for x in d.get('orders',d.get('data',[])) if isinstance(x,dict) and x.get('visit')),None)]
+          def fields():
+           return {kind:{k:safe(s) for k,v in crm('crm.'+kind+'.fields',{})['result'].items() for s in [v.get('formLabel')or v.get('listLabel')or v.get('title')or ''] if re.search(r'roistat|чат|мессендж|кнопк|бот|канал|wazzup|tgapi|telegram|телегр|whats|visit|рефер|переход|tracking|сквозн|маркер|источник|MAX|макс|url|сайт|линия',s,re.I)}for kind in ['deal','lead']}
+          def providers():
+           out=[]
+           for kind in (2,1):
+            z=crm('crm.activity.list',{'filter':{'OWNER_TYPE_ID':kind,'>=CREATED':'2026-12-01'},'select':['PROVIDER_ID','PROVIDER_TYPE_ID','TYPE_ID','SETTINGS','ORIGIN_ID','ASSOCIATED_ENTITY_ID'],'order':{'ID':'DESC'}})['result']
+            out.append({safe(x.get('PROVIDER_ID')):[safe(x.get('PROVIDER_TYPE_ID')),shape(x.get('SETTINGS'))]for x in z})
+           return out
+          def trace():
+           return shape(crm('crm.tracking.trace.list',{'filter':{'ENTITY_TYPE_ID':2}}))
+          def sample():
+           return [safe(r[k])for r in crm('crm.deal.list',{'filter':{'CATEGORY_ID':49,'!'+k:''},'select':[k],'order':{'ID':'DESC'}})['result'] if k in r][:15]
+          k='UF_CRM_DEAL_AMO_AETPICTBTYHOCZZK'
+          for fn in [orderlist,fields,providers,trace,sample]:run(fn)
+
+
+          print(json.dumps(res,ensure_ascii=False))
+          PY
+      - name: Upload result
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ggr-attribution
+          path: result.bin
+          retention-days: 1
+          if-no-files-found: error
+

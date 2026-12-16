@@ -3,7 +3,7 @@ on:
   push:
     branches: [codex/ggr-attribution-20261216]
     paths: ['.github/workflows/ggr-behavior-20261216.yml']
-permissions: {contents: read}
+permissions: {}
 jobs:
   reconcile:
     if: github.repository == 'oliverjone01-dev/t1' && github.actor == github.repository_owner && github.run_attempt == 1
@@ -12,7 +12,9 @@ jobs:
     steps:
       - name: Read attribution fields and seal for local review
         env:
-          GH_TOKEN: ${{ github.token }}
+          YD: ${{ secrets.YANDEX_DIRECT_TOKEN || secrets.YD_TOKEN }}
+          LOGIN: ${{ secrets.YANDEX_DIRECT_LOGIN || secrets.YD_LOGIN }}
+        shell: bash
         run: |
           set -euo pipefail
           umask 077
@@ -33,7 +35,7 @@ jobs:
               def redirect_request(self,*a): return None
           class Failure(Exception):pass
           def api(url,headers=None,payload=None,raw=False):
-              if up.urlsplit(url).hostname not in ['api.github.com']:raise Failure('host')
+              if up.urlsplit(url).hostname not in ['glassmemory.bitrix24.ru','cloud.roistat.com','api-metrika.yandex.net','api.direct.yandex.com','api.webmaster.yandex.net']:raise Failure('host')
               headers=dict(headers or {})
               if isinstance(payload,dict):
                   headers['Content-Type']='application/json; charset=utf-8'
@@ -79,14 +81,38 @@ jobs:
               except Exception as e:res[f.__name__]={'error':why(e)}
           res={}
           
-          scope=set('7c65666350b4e4 311484578c5924 59c5a3f12e9135 0bb6fb272338d5 226627f87aede6 48c95e66e28a1e ba3283662f9fa6 caf42c350b9339 15847157d12d14 8e0b5b4b0bc291 de4a7eec5ba159 e2f1bccb8a3685 875a4b6615e147 ae7d941dd21b21 86d226c786eec0 e4a351fd89b1d9 bbdc34c4b91845 7837115c313b62 6bdfdc159bef4d 9f2004e55a0039 8cf3a7f5ceea3b 8f66c543e2cc21 f7580e07d8f0a7 0f095836c44b90 5ea399d6628a85 9d6b6e4479dd33 8cca838dcaa94e 2bddb01483b1a8 3e6530ef43db67 d0e4aa890ca707 c95e4b163c3b42 1148ee8b6a9f17 ea7e9f403433b4 a5654216e31f0d 7edebf880457dc aba50cb25ec977 1becdaef01e3ed 913ee05fbc7506 4f3cd15bec0145 73a055a202aadc 67595608aaaa41 6044cc0d90a678 49a8dd33ce512e 20ed668da24777 af6ac72448804a f64b5990bf0667 210dcd72db2654 34fd68ed0ed07c 4357462595e2dc 8ea5675a3d1631 367aa77dd8b50d 650c10ecbc68b7 217fe935bc71b3 bbb88fd2ad5d99 9709564170a239 63f1625019a732 b878c9a0ea79a3 76e32e2c97ab91 2a74ed92074578 ee56556480d8ae aeb6187c9611e5 69926d87c15b36 57e024b6ccbdf8 b194f56aa3e714 e6014e3a46c696 9a73858eb4435e 80761f0cc58f25 2c505bb58f8c74 a848fb246a2313 a0380cc454ba31 9436bf2fd5dc86 c632c46f2bc1c1 5524eb5ead8a79 5209682ff260d2 4eae332919cb95 04ec7669dc970a 766eb879f3f691 a0f929eb633b9e 2808dc5251533e 1dc9e6b461f29f ae880b23f0eb35 897b689565c973 02e02ae057096c 56f04b8995cd39 91e9b61503a8b3 0afcc44cbe3633 890351cb660b52 c3b5e633104e65 a49886f7ff3ba3 c88199903a99c1 1ffbe2d926b736 ffce7d8ca7a1f6 26a6e9863148eb ae7491dcfc9ff6 77b0de4af64e23 da02f3c1b7fce9 1f4c9f385afd20 0b5bbf6b4d655e 6ef43565b367e1 19c06f4ea891bc 6eda52ff8350e2 fa942bc5de9826 37639136902015 3a0aafa9d667b5 3a53f2dfe2aefb 6978c1f48cc23a a1a046d44849e6 07e1e8ce074825 ce2a7dfd27a2c8 208ef87679937e d07d83ed96ff90 447c5ea3aeebab 6c270c2e0fbdc4 97bad30629cc96 a1f0670f80599e 3743112fdd31fb 4e16afa93ee897 3f22c1eb7d2996 f08f388091e178 5a675326f40d7d 701879528743e2 2489f85c048912 98c57fe9b39b87 125ff7fd46fdf9 092f70ff760ea9 e0fba69389294c edf1dbd4fe8499 81a77da48f8314 53d62c8db9486c e848a04fdfe964 ca207d485b041d d637201830541a ac66f57dd8f131 de0f5b289ea727 b83cc9fed4fe28 583505ce290ac5 2e16af048ce6b6 27a10e15b66b4f ae0188e120011c 5e7c8ba934fad0 9f0e932755890b b76e0025e55abc 14281b3d661cc1 da0c05b1c67495 a55384b7a1446a 7bd01173026d47 7044875de15945 9348df3f506b9b 8951bf44024c32 3bdb5d0d851418 8765a379acffa0 7ee9410967a25b 5620abf0ed6570 ff4384006de99e e7e0e0e0f96b4d d7d136ba8b36ea 01e1cfa3587094 b7813106b683b7 fccd260670590c f43e2778b3a00f 565375198c8e64'.split())
-          def hit(v):return hashlib.sha256(str(v).encode()).hexdigest()[:14]in scope
           res['tries']=[]
+          ids=[712877517,712877525]
+          h={'Authorization':'Bearer '+secret('YD'),'Accept-Language':'en'}
+          if os.getenv('LOGIN'):h['Client-Login']=os.getenv('LOGIN')
           def report():
-              url='https://api.github.com/repos/oliverjone01-dev/t1/contents/analytics-mvp/dialog/data/dialog.json?ref=dialog-export-v1'
-              d=api(url,{'Authorization':'Bearer '+secret('GH_TOKEN'),'Accept':'application/vnd.github.raw+json'})
-              res['tries'].append([d.get('generatedAt'),len(d.get('events',[]))])
-              return [{k:e.get(k)for k in 'dt stage leadId dealId type dir title body status due dur src'.split()}for e in d['events'] if (hit(e.get('dealId')) or hit(e.get('leadId'))) and str(e.get('dt'))[:10]<='2026-12-15']
+              out={}
+              hdr=dict(h,processingMode='auto',returnMoneyInMicros='false',skipReportHeader='true',skipReportSummary='true',skipColumnHeader='false')
+              for typ,extras in [('SEARCH_QUERY_PERFORMANCE_REPORT',['Query','CriterionId','Criterion','CriterionType','Device','Slot','AdId']),('SEARCH_QUERY_PERFORMANCE_REPORT',['Query','CriterionId','Criterion','CriterionType','Device','Slot']),('SEARCH_QUERY_PERFORMANCE_REPORT',['Query','CriterionId','Criterion','CriterionType','Device'])]:
+                  if typ in out:continue
+                  cols=['Date','CampaignId','AdGroupId','Clicks','Cost']+extras
+                  data=[]
+                  try:
+                      a=dt.date(2026,7,19)
+                      while a<=dt.date(2026,12,15):
+                          b=min(a+dt.timedelta(days=29),dt.date(2026,12,15))
+                          p={'SelectionCriteria':{'DateFrom':str(a),'DateTo':str(b),'Filter':[{'Field':'CampaignId','Operator':'IN','Values':list(map(str,ids))}]},'FieldNames':cols,'ReportName':'Devices '+str(a)+str(len(cols))+typ[:2],'ReportType':typ,'DateRangeType':'CUSTOM_DATE','Format':'TSV','IncludeVAT':'NO','IncludeDiscount':'NO'}
+                          for j in range(9):
+                              body=api('https://api.direct.yandex.com/json/v5/reports',hdr,{'params':p},raw=True)
+                              if body.strip():break
+                              time.sleep(5)
+                          tab=csv.DictReader(io.StringIO(body.decode('utf-8-sig')),delimiter='\t')
+                          if not set(cols).issubset(tab.fieldnames or []):raise Failure('timeout')
+                          for row in tab:
+                              if row['CampaignId']in list(map(str,ids))and (int(row['Clicks'])or float(row['Cost'])):
+                                  if 'Query'in row:row['Query']=re.sub(r'[\w.+-]+@[\w.-]+|(?:\+?\d[ \-()]*){10,}','…',row['Query'])
+                                  data.append([row[k]for k in cols])
+                          a=b+dt.timedelta(days=1)
+                          time.sleep(.7)
+                      out[typ]=data
+                      res['tries'].append([typ,len(cols),len(data)])
+                  except Exception as e:res['tries'].append([typ,len(cols),why(e)])
+              return out
           run(report)
           print(json.dumps(res,ensure_ascii=False))
           PY

@@ -1,0 +1,112 @@
+name: GGR landing page comparison
+on:
+  push:
+    branches: [codex/ggr-attribution-20261216]
+    paths: ['.github/workflows/ggr-behavior-20261216.yml']
+permissions: {}
+jobs:
+  reconcile:
+    if: github.repository == 'oliverjone01-dev/t1' && github.actor == github.repository_owner && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - name: Read attribution fields and seal for local review
+        env:
+          MET: ${{ secrets.YANDEX_METRIKA_TOKEN || secrets.YM_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          cat > seal.cjs <<'NODE'
+          const c=require('node:crypto'),fs=require('node:fs'),z=require('node:zlib');
+          const pub="-----BEGIN PUBLIC KEY-----\nMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAsvMdlv6cDHKQncdowKY6\nTFxx74oJFvFXCQGrf3iCXOMhoIbblRajEwVKdj9+1H0BzNgqUnLqFJF0WqlcTQp8\nyRBmmrqPHG9oh6xi4iMCIyUHcCsMnOdQGouG1A6uTWTKp+D43oK7VvjgO2vq/UU9\nnSX0kjXPZDTl1bOt3AQ6uuM0XWJ3tliMgZdsi4+W3pMXiYXEWuDaoXnOL6fOqS2T\nkD5fP5lTe3LZCD1BF5z8F2F46mzrvWhS+LQvqXUX70k+zqmIRGF8uFw446qcFuQp\nQ6apW3xKzAR/gUc+ftOdc/0M032loFaMdHpR9/xb56jqP2o2Bt+ByGhWEq2Plxe7\nE0ubpuPQjWLPdU3B1/NqiL5u8kbp9Aqub0ppKUsEXvn3LWDp1bZol4Il23Eo0aws\n8Z88jUfW59Eo8gDONQZzCpNDL8gMufPbRbUfvsZloCHv25hmBsP/jvKy8YWavg70\njX4uDw8yDSAR7boWba+hfsqx7o0j8Imv3fVjOXkAOi5TAgMBAAE=\n-----END PUBLIC KEY-----\n";
+          const input=fs.readFileSync(0);
+          JSON.parse(input.toString());
+          const key=c.randomBytes(32),iv=c.randomBytes(12),box=c.createCipheriv('aes-256-gcm',key,iv);
+          const wrapped=c.publicEncrypt({key:pub,oaepHash:'sha256',padding:c.constants.RSA_PKCS1_OAEP_PADDING},key);
+          const payload=Buffer.concat([box.update(z.gzipSync(input)),box.final()]);
+          fs.writeFileSync('result.bin',Buffer.concat([wrapped,iv,payload,box.getAuthTag()]),{mode:0o600});
+          NODE
+          python3 - <<'PY' | env -i PATH="$PATH" node seal.cjs
+          import os,datetime as dt,json,urllib.parse as up,urllib.request as req,urllib.error as ue,re,hashlib,time,csv,gzip,io
+          from pathlib import Path
+          class FixedHost(req.HTTPRedirectHandler):
+              def redirect_request(self,*a): return None
+          class Failure(Exception):pass
+          def api(url,headers=None,payload=None,raw=False):
+              if up.urlsplit(url).hostname not in ['glassmemory.bitrix24.ru','api-metrika.yandex.net','api.direct.yandex.com','api.webmaster.yandex.net']:raise Failure('host')
+              headers=dict(headers or {})
+              if isinstance(payload,dict):
+                  headers['Content-Type']='application/json; charset=utf-8'
+                  payload=json.dumps(payload).encode()
+              for i in range(3):
+                  try:
+                      with req.build_opener(FixedHost()).open(req.Request(url,data=payload,headers=headers),timeout=30)as f:
+                          if raw:return f.read()
+                          data=json.load(f)
+                          if data.get('error'):
+                              code=data['error']
+                              if isinstance(code,dict):code=code.get('error_code','api')
+                              if code=='QUERY_LIMIT_EXCEEDED' and i<2:time.sleep(3);continue
+                              raise Failure('api '+str(code)[:48])
+                          return data
+                  except ue.HTTPError as e:
+                      if e.code in (429,500,502,503,504) and i<2:time.sleep(3*i+3);continue
+                      raise Failure('http '+str(e.code)) from None
+              raise Failure('retry')
+          def why(e):return str(e)[:64] if isinstance(e,Failure)else type(e).__name__
+          def secret(name):
+              v=os.environ.get(name,'').strip()
+              if not v:raise Failure('not configured')
+              return v
+          def oauth(key):return {'Authorization':'OAuth '+secret(key)}
+          def crm(method,params):
+              url=secret('B24').rstrip('/')
+              if not re.fullmatch(r'https://glassmemory\.bitrix24\.ru/rest/\d+/[\w-]+',url):raise Failure('check portal or webhook format')
+              if method not in ['crm.deal.fields','crm.lead.fields','crm.deal.list','crm.lead.list']:raise Failure('method')
+              time.sleep(.52)
+              return api(url+'/'+method+'.json',{},params)
+          base='https://api-metrika.yandex.net/management/v1/counter/104369223/'
+          def meta(kind):
+              result={}
+              for k,v in crm('crm.'+kind+'.fields',{})['result'].items():
+                  if not k.startswith('UF_CRM_'):continue
+                  labels=[str(v.get(t)or '')for t in ['formLabel','listLabel','title','filterLabel']]
+                  found=next((s for s in labels if re.search('utm|client.?id|yclid|ym.?uid|roistat|referrer|реферер|url страницы|канал обращения|источник|(?:номер|id) заказа (?:с )?сайта',s,re.I)),None)
+                  if found and not re.search('ваканс|сотрудник',found,re.I):result[k]=[found[:80],v.get('type'),len(v.get('items')or [])]
+              return result
+          def run(f):
+              try:res[f.__name__]=f()
+              except Exception as e:res[f.__name__]={'error':why(e)}
+          res={}
+          
+          def report():
+              res['tries']=[]
+              for fields in ['lastTrafficSource,lastSourceEngine,lastDirectPlatformType','lastTrafficSource,lastAdvEngine,lastSearchEngineRoot','lastTrafficSource,lastSourceEngine']:
+                  rows=[]
+                  try:
+                      dims='month,deviceCategory,'+fields+',startURL'
+                      for offset in range(1,140000,30000):
+                          params=dict(ids='104369223',date1='2026-03-06',date2='2026-12-15',dimensions=','.join('ym:s:'+x for x in dims.split(',')),metrics='ym:s:visits,ym:s:bounceRate,ym:s:pageDepth,ym:s:avgVisitDurationSeconds,ym:s:goal487033158visits,ym:s:goal487042450visits',filters="ym:s:lastTrafficSource IN ('organic','ad')",limit=30000,offset=offset,accuracy='full',lang='ru',include_undefined='true')
+                          data=api('https://api-metrika.yandex.net/stat/v1/data?'+up.urlencode(params),oauth('MET'))
+                          res['tries'].append([dims,data.get('sample_share'),data.get('total_rows'),data.get('totals')])
+                          for row in data['data']:
+                              d=row['dimensions']
+                              url=up.urlsplit(d[-1].get('name')or '')
+                              path=re.sub(r'[\w.+-]+@[\w.-]+|\d{9,}','_',up.unquote(url.path))[:230]
+                              rows.append([[str(v.get('name')or '')[:80]for v in d[:-1]],url.hostname,path,sorted(set(k for k,v in up.parse_qsl(url.query)if k in ['p','s','product','page_id','filter','add-to-cart','variation_id'])),row['metrics']])
+                          if len(rows)>=data['total_rows'] or not data['data']:break
+                      if rows:return rows
+                  except Exception as e:res['tries'].append([fields,why(e)])
+              return []
+          run(report)
+          print(json.dumps(res,ensure_ascii=False))
+          PY
+      - name: Upload result
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ggr-attribution
+          path: result.bin
+          retention-days: 1
+          if-no-files-found: error
+

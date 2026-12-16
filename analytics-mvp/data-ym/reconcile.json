@@ -1,6 +1,6 @@
 {
   "platform": "ym",
-  "generated_at": "2026-12-16T02:48:42.719Z",
+  "generated_at": "2026-12-16T17:42:03.724Z",
   "today": "2026-12-16",
   "periods": [
     {
@@ -542,12 +542,12 @@
     "fee_source": {
       "orders_from_netting": 1932,
       "orders_from_commissions": 396,
-      "accruals_from_netting": 84843339,
-      "accruals_from_commissions": 0,
+      "accruals_from_netting": 85448847,
+      "accruals_from_commissions": 26093,
       "fees_from_netting": 46972762.67,
-      "fees_from_commissions": 0,
-      "rate_netting": 55.4,
-      "rate_order": null,
+      "fees_from_commissions": 1000.12,
+      "rate_netting": 55,
+      "rate_order": 3.8,
       "by_month": {
         "2026-01": {
           "orders_netting": 59,
@@ -662,19 +662,28 @@
         "2026-12": {
           "orders_netting": 103,
           "orders_order": 37,
-          "accruals_netting": 3340073,
-          "accruals_order": 0,
+          "accruals_netting": 3945581,
+          "accruals_order": 26093,
           "fees_netting": 1917726.18,
-          "fees_order": 0,
-          "rate_netting": 57.4,
-          "rate_order": null
+          "fees_order": 1000.12,
+          "rate_netting": 48.6,
+          "rate_order": 3.8
         }
       },
-      "gaps": [],
-      "accruals_total": 84843339,
+      "gaps": [
+        {
+          "business": "74986385",
+          "ym": "2026-12",
+          "accruals": 26093,
+          "orders": 1
+        }
+      ],
+      "accruals_total": 85474940,
       "pct_accruals_from_commissions": 0,
       "months_mostly_commissions": [],
-      "gaps_named": [],
+      "gaps_named": [
+        "кабинет мебели (74986385) за 2026-12 (26093 ₽, 1 зак.)"
+      ],
       "note": "все сборы из взаиморасчётов кабинета"
     },
     "account_fees": {
@@ -701,8 +710,8 @@
         "orders": 1822,
         "rows": 2955,
         "revenue": 115626227,
-        "delivered": 1243,
-        "payout": 32946137,
+        "delivered": 1252,
+        "payout": 33576738,
         "skus": 359
       }
     },
@@ -1006,6 +1015,7 @@
   },
   "verdict": "return",
   "blockers": [
+    "сборы у 0% оборота взяты из комиссий заказа, а не из взаиморасчётов (ставка 3.8% против 55% там, где ledger есть) - маржа и «к выплате» по этой части завышены. Не собран реестр: кабинет мебели (74986385) за 2026-12 (26093 ₽, 1 зак.)",
     "отчёт о реализации за 2026-11 добран частично: 2/4 магазинов с продажами, не хватает 148992469, 149000600 - штуки и выручка закрытого месяца не сверены",
     "СС покрывает 79.9% оборота (<90%)",
     "кампания 21985942 (кабинет 1023124) не отдаёт данные: API кампании отключён Маркетом из-за неактивности",

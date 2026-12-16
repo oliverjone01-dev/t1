@@ -101,7 +101,7 @@ jobs:
               ro={}
               for i in range(0,len(roi_ids),350):
                   if i:time.sleep(4.1)
-                  data=api('https://cloud.roistat.com/api/v1/project/'+secret('ROISTAT_PROJECTID')+'/site/visit/list',{'Api-key':secret('ROISTAT_API')},{'limit':400,'filters':[['id','in',roi_ids[i:i+350]]]})
+                  data=api('https://cloud.roistat.com/api/v1/project/site/visit/list?project='+str(int(secret('ROISTAT_PROJECTID'))),{'Api-key':secret('ROISTAT_API')},{'limit':400,'filters':[['id','in',roi_ids[i:i+350]]]})
                   for z in data['data']:
                       if str(z['id']) in roi_ids and z.get('metrika_client_id'):ro[str(z['id'])]=digest(str(z['metrika_client_id']))
               res['roi']=ro

@@ -12,8 +12,7 @@ jobs:
     steps:
       - name: Read attribution fields and seal for local review
         env:
-          ROISTAT_API: ${{ secrets.ROISTAT_API }}
-          ROISTAT_PROJECTID: ${{ secrets.ROISTAT_PROJECTID }}
+          B24: ${{ secrets.B24_WEBHOOK_URL }}
         shell: bash
         run: |
           set -euo pipefail
@@ -102,44 +101,70 @@ jobs:
            return type(d).__name__
 
 
-          def digits(x):
-           return str(x) if re.fullmatch(r'[0-9]{1,12}',str(x))else ''
-          def host(s):
-           try:
-            z=up.urlsplit(s if '://' in s else 'https://'+s.lstrip('/'))
-            return safe(z.hostname or '')
-           except:return ''
-          def fields(v):
-           if not v or not isinstance(v,dict):return {}
-           s=v.get('source')or {}
-           if not isinstance(s,dict):s={}
-           def levels(k):return [safe(x) for x in (s.get(k)or [])[:3]] if isinstance(s.get(k),list) else []
-           return dict(id=digits(v.get('id')),first=digits(v.get('first_id')),date=safe(v.get('date')),host=host(v.get('host')or v.get('landing_page')or ''),ref=host(v.get('referrer')or s.get('referrer')or ''),system=levels('system_name_by_level')or [safe(s.get('system_name'))],display=levels('display_name_by_level')or [safe(s.get('display_name'))],utm=[safe(s.get('utm_'+k))for k in ['source','medium','campaign']])
-          def short(x):
-           id=str(x.get('id')or '')
-           if not re.fullmatch(r'[a-zA-Z_]*\d{1,7}',id):return None
-           num=int(re.search(r'\d+',id)[0])
-           if not (39000<=num<=59000 or 92000<=num<=105050):return None
-           link=re.search(r'/crm/(lead|deal)/details/(\d{1,7})',str(x.get('url')or ''))
-           return dict(code=id,url=list(link.groups()) if link else [],created=safe(x.get('creation_date')),vid=digits(x.get('visit_id')),ri=digits(x.get('roistat')),visit=fields(x.get('visit')),multi=x.get('is_multichannel')==1)
+          import secrets
+          seed=secrets.token_bytes(24)
+          def digest(s):return hashlib.sha256(seed+str(s).encode()).hexdigest()[:28]
+          def attr(rec,raw,n,v):
+           if n in ('roistat','Roistat'):
+            if v.isdigit() and len(v)<=9:rec['visit']=v
+            elif re.fullmatch('[a-zA-Z_:-]{1,36}',v):rec['mark']=v
+            else:rec['rawflag']='non-numeric'
+           elif n in ('TelegramId_WZ','MaxId_WZ','TelegramUsername_WZ','Telegram Group Id'):
+            if v.lower() not in ('0','undefined','null','false','unknown','неизвестно','-'):rec[n]=digest(n+v.lower().strip('@ '))
+           elif n=='Канал обращения':rec['mgo']=safe(v)
+           elif n=='HAS_IMOL':rec['open']=v
+           elif n in ['SOURCE_DESCRIPTION','ORIGIN_ID','ORIGINATOR_ID','URL объявления','Ссылка на источник','GG Источник','---ДКТ: Канал---']:
+            tokens=[k.lower()for k in re.findall(r'\b(?:google|ya\.ru|yandex|site|avito|ozon|chatgpt|telegram|wazzup|яндекс|гугл|max|tgapi|whatsapp|вконтакте|vk|авито|озон|wildberries|2gis|utm_source|yclid|refer|start)\b',v,re.I)]
+            if tokens:rec[n]=list(dict.fromkeys(tokens))[:8]
+            if 'utm_'in v:
+             params={k.lower():safe(s) for k,s in up.parse_qsl(up.urlsplit(v).query) if k.lower()in ('utm_source','utm_medium','utm_campaign')}
+             if params:rec['param']=params
 
-          def collect():
-           res['rows']=[];res['checks']=[]
-           start=time.monotonic();offset=0;seen=set()
-           for n in range(41):
-            if n:time.sleep(12.5)
-            if time.monotonic()-start>580:break
-            data=roi({'limit':1000,'offset':offset,'filters':dates,'extend':['visit']})
-            rows=data['data'];total=int(data['total'])
-            res['checks'].append([offset,len(rows),total])
-            if not rows:break
-            if rows[0]['id']in seen:raise Failure('offset')
-            seen.update(x['id']for x in rows)
-            res['rows'].extend(v for x in rows if (v:=short(x)))
-            offset+=len(rows)
-            if offset>=total:break
-           return [offset,len(seen)]
-          run(collect)
+          def atom(v):
+           if isinstance(v,list):v=v[0]if v else ''
+           return str(v or '').strip()
+          def records(kind,links=None):
+              spec={k:[n] for k,x in crm('crm.'+kind+'.fields',{})['result'].items() for n in [x.get('formLabel')or x.get('listLabel')or x.get('title')or ''] if n in ('roistat','Roistat','TelegramId_WZ','MaxId_WZ','TelegramUsername_WZ','Telegram Group Id','Канал обращения','URL объявления','Ссылка на источник','GG Источник','---ДКТ: Канал---')}
+              spec.update({n:[n] for n in ['SOURCE_DESCRIPTION','ORIGIN_ID','ORIGINATOR_ID']+(['HAS_IMOL']if kind=='lead'else [])})
+              common=['ID','DATE_CREATE']
+              if kind=='deal':common+=['CATEGORY_ID','LEAD_ID']
+              keys=common+list(spec);rows={};cursor=105012;errors=[];start=time.monotonic()
+              chunks=[links[i:i+50]for i in range(0,len(links),50)]if links is not None else [None]*100
+              for index,q in enumerate(chunks):
+                  filt={'@ID':q} if q else {'CATEGORY_ID':49,'<ID':cursor,'>=ID':92151}
+                  if time.monotonic()-start>290:break
+                  batch=None
+                  for attempt in range(2):
+                      try:
+                          batch=crm('crm.'+kind+'.list',{'filter':filt,'select':keys,'order':{'ID':'DESC'},'start':-1})['result']
+                          break
+                      except Exception as e:
+                          errors.append([index,attempt,why(e)])
+                          time.sleep(2+attempt)
+                  if batch is None:
+                      if len(errors)>9 or not q:break
+                      continue
+                  if not batch and not q:break
+                  for raw in batch:
+                      i=int(raw['ID'])
+                      if q and i not in q:raise Failure('invalid lead filter')
+                      if not q and (str(raw['CATEGORY_ID'])!='49' or i>=cursor or i<92151):raise Failure('invalid deal filter')
+                      cursor=i
+                      if not q and not '2026-03-06'<=raw['DATE_CREATE'][:10]<='2026-12-15':continue
+                      rec={k:safe(atom(raw.get(k)))for k in common if atom(raw.get(k))}
+                      for k,(label,*_)in spec.items():
+                          v=atom(raw.get(k))
+                          if not v:continue
+                          attr(rec,raw,label,v)
+                      rows[i]=rec
+                  if not q and len(batch)<50:break
+              res[kind+'Summary']={'interruptions':errors,'pages':index+1 if chunks else 0,'cursor':cursor,'count':len(rows)}
+              return rows
+          def leads():
+              return records('lead',sorted({int(x['LEAD_ID'])for x in res['deals'].values()if x.get('LEAD_ID','').isdigit()and int(x['LEAD_ID'])>0}))
+          def deals():return records('deal')
+
+          for fn in (deals,leads):run(fn)
 
           print(json.dumps(res,ensure_ascii=False))
           PY

@@ -1,0 +1,162 @@
+name: GGR landing page comparison
+on:
+  push:
+    branches: [codex/ggr-attribution-20261216]
+    paths: ['.github/workflows/ggr-behavior-20261216.yml']
+permissions: {}
+jobs:
+  reconcile:
+    if: github.repository == 'oliverjone01-dev/t1' && github.actor == github.repository_owner && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Read attribution fields and seal for local review
+        env:
+          ROISTAT_API: ${{ secrets.ROISTAT_API }}
+          ROISTAT_PROJECTID: ${{ secrets.ROISTAT_PROJECTID }}
+          MET: ${{ secrets.YANDEX_METRIKA_TOKEN || secrets.YM_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          cat > seal.cjs <<'NODE'
+          const c=require('node:crypto'),fs=require('node:fs'),z=require('node:zlib');
+          const pub="-----BEGIN PUBLIC KEY-----\nMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAsvMdlv6cDHKQncdowKY6\nTFxx74oJFvFXCQGrf3iCXOMhoIbblRajEwVKdj9+1H0BzNgqUnLqFJF0WqlcTQp8\nyRBmmrqPHG9oh6xi4iMCIyUHcCsMnOdQGouG1A6uTWTKp+D43oK7VvjgO2vq/UU9\nnSX0kjXPZDTl1bOt3AQ6uuM0XWJ3tliMgZdsi4+W3pMXiYXEWuDaoXnOL6fOqS2T\nkD5fP5lTe3LZCD1BF5z8F2F46mzrvWhS+LQvqXUX70k+zqmIRGF8uFw446qcFuQp\nQ6apW3xKzAR/gUc+ftOdc/0M032loFaMdHpR9/xb56jqP2o2Bt+ByGhWEq2Plxe7\nE0ubpuPQjWLPdU3B1/NqiL5u8kbp9Aqub0ppKUsEXvn3LWDp1bZol4Il23Eo0aws\n8Z88jUfW59Eo8gDONQZzCpNDL8gMufPbRbUfvsZloCHv25hmBsP/jvKy8YWavg70\njX4uDw8yDSAR7boWba+hfsqx7o0j8Imv3fVjOXkAOi5TAgMBAAE=\n-----END PUBLIC KEY-----\n";
+          const input=fs.readFileSync(0);
+          JSON.parse(input.toString());
+          const key=c.randomBytes(32),iv=c.randomBytes(12),box=c.createCipheriv('aes-256-gcm',key,iv);
+          const wrapped=c.publicEncrypt({key:pub,oaepHash:'sha256',padding:c.constants.RSA_PKCS1_OAEP_PADDING},key);
+          const payload=Buffer.concat([box.update(z.gzipSync(input)),box.final()]);
+          fs.writeFileSync('result.bin',Buffer.concat([wrapped,iv,payload,box.getAuthTag()]),{mode:0o600});
+          NODE
+          python3 - <<'PY' | env -i PATH="$PATH" node seal.cjs
+          import os,datetime as dt,json,urllib.parse as up,urllib.request as req,urllib.error as ue,re,hashlib,time,csv,gzip,io
+          from pathlib import Path
+          class FixedHost(req.HTTPRedirectHandler):
+              def redirect_request(self,*a): return None
+          class Failure(Exception):pass
+          def api(url,headers=None,payload=None,raw=False):
+              if up.urlsplit(url).hostname not in ['glassmemory.bitrix24.ru','cloud.roistat.com','api-metrika.yandex.net','api.direct.yandex.com','api.webmaster.yandex.net']:raise Failure('host')
+              headers=dict(headers or {})
+              if isinstance(payload,dict):
+                  headers['Content-Type']='application/json; charset=utf-8'
+                  payload=json.dumps(payload).encode()
+              for i in range(3):
+                  try:
+                      with req.build_opener(FixedHost()).open(req.Request(url,data=payload,headers=headers),timeout=30)as f:
+                          if raw:return f.read()
+                          data=json.load(f)
+                          if data.get('error'):
+                              code=data['error']
+                              if isinstance(code,dict):code=code.get('error_code','api')
+                              if code=='QUERY_LIMIT_EXCEEDED' and i<2:time.sleep(3);continue
+                              raise Failure('api '+str(code)[:48])
+                          return data
+                  except ue.HTTPError as e:
+                      if e.code in (429,500,502,503,504) and i<2:time.sleep(3*i+3);continue
+                      raise Failure('http '+str(e.code)) from None
+              raise Failure('retry')
+          def why(e):return str(e)[:64] if isinstance(e,Failure)else type(e).__name__
+          def secret(name):
+              v=os.environ.get(name,'').strip()
+              if not v:raise Failure('not configured')
+              return v
+          def oauth(key):return {'Authorization':'OAuth '+secret(key)}
+          def crm(method,params):
+              url=secret('B24').rstrip('/')
+              if not re.fullmatch(r'https://glassmemory\.bitrix24\.ru/rest/\d+/[\w-]+',url):raise Failure('check portal or webhook format')
+              if method not in ['crm.deal.fields','crm.lead.fields','crm.deal.list','crm.lead.list']:raise Failure('method')
+              time.sleep(.52)
+              return api(url+'/'+method+'.json',{},params)
+          base='https://api-metrika.yandex.net/management/v1/counter/104369223/'
+          def meta(kind):
+              result={}
+              for k,v in crm('crm.'+kind+'.fields',{})['result'].items():
+                  if not k.startswith('UF_CRM_'):continue
+                  labels=[str(v.get(t)or '')for t in ['formLabel','listLabel','title','filterLabel']]
+                  found=next((s for s in labels if re.search('utm|client.?id|yclid|ym.?uid|roistat|referrer|реферер|url страницы|канал обращения|источник|(?:номер|id) заказа (?:с )?сайта',s,re.I)),None)
+                  if found and not re.search('ваканс|сотрудник',found,re.I):result[k]=[found[:80],v.get('type'),len(v.get('items')or [])]
+              return result
+          def run(f):
+              try:res[f.__name__]=f()
+              except Exception as e:res[f.__name__]={'error':why(e)}
+          res={}
+          
+          def analytics():
+              out=[]
+              for dim in [['marker_level_1'],['marker_level_1','marker_level_2','marker_level_3'],['marker_level_1','month']]:
+                  try:
+                      body=dict(dimensions=dim,metrics=['visits','marketing_cost','leads'],period={'from':'2026-03-06T00:00:00+0300','to':'2026-12-15T23:59:59+0300'})
+                      got=api('https://cloud.roistat.com/api/v1/project/analytics/data?project='+str(int(secret('ROISTAT_PROJECTID'))),{'Api-key':secret('ROISTAT_API')},body)
+                      out.append([dim,[i for i in got['data'][0]['items'] if re.search('abdm|direct|директ|seo|поиск',str(i['dimensions']).lower())]])
+                  except Exception as e:out.append([dim,why(e)])
+                  time.sleep(2)
+              return out
+          run(analytics)
+
+          import secrets,collections
+          auth=oauth('MET')
+          res['tries']=[]
+          salt=secrets.token_bytes(20)
+          def digest(s):return hashlib.sha256(salt+s.encode()).hexdigest()[:22]
+          def path(s):
+              try:
+                  u=up.urlsplit(s)
+                  if u.hostname not in ('genglass.ru','www.genglass.ru'):return ''
+                  return re.sub(r'[\w.+-]+@[\w.-]+|\d{8,}','_',up.unquote(u.path))[:220] or '/'
+              except:return ''
+          def report():
+              agg={}
+              types={'visits':'clientID,dateTime,watchIDs,startURL,lastTrafficSource,lastDirectPlatformType,lastDirectClickOrder,lastDirectClickBanner,lastDirectClickBannerName,lastDirectPhraseOrCond,goalsID,purchaseID,pageViews,visitID','hits':'clientID,watchID,dateTime,URL,referer,isPageView,goalsID'}
+              available=api(base+'logrequests',auth)['requests']
+              tasks=[]
+              start=dt.date(2026,2,5)
+              end=dt.date(2026,12,15)
+              while start<=end:
+                  until=min(end,start+dt.timedelta(days=59))
+                  for source,typestr in types.items():
+                      fields=[('ym:s:' if source=='visits'else 'ym:pv:')+x for x in typestr.split(',')]
+                      params=dict(date1=str(start),date2=str(until),source=source,fields=','.join(fields))
+                      job=next((x for x in available if x['date1']==str(start)and x['date2']==str(until) and x['status']in ['created','processing','processed'] and set(fields)==set(x['fields'])),None)
+                      if not job or source!='visits':continue
+                      tasks.append((source,str(start),fields,base+'logrequest/'+str(int(job['request_id']))))
+                  start=until+dt.timedelta(days=1)
+              csv.field_size_limit(2000000)
+              res['vis']=vis=[]
+              res['hits']=hits=[]
+              wanted=set()
+              for source,date,fields,link in sorted(tasks,key=lambda j:j[0]!='visits'):
+                  try:
+                      for _ in range(6):
+                          rr=api(link,auth)['log_request']
+                          if rr['status']not in ('created','processing'):break
+                          time.sleep(3)
+                      res['tries'].append([source,date,rr['status']])
+                      if rr['status']!='processed':continue
+                      for part in rr['parts']:
+                          s=api(link+'/part/'+str(int(part['part_number']))+'/download',auth,raw=True)
+                          if s[:2]==b'\x1f\x8b':s=gzip.decompress(s)
+                          for v in csv.DictReader(io.StringIO(s.decode('utf-8-sig')),delimiter='\t',quoting=csv.QUOTE_NONE):
+                              data=[v[k]for k in fields]
+                              cid=data[0]
+                              if not cid or cid=='0':continue
+                              if source=='visits':
+                                  _,t,ww,u,src,plat,order,banner,title,cond,g,o,pv,vid=data
+
+                                  if t<'2026-03-06' or src not in ['ad','organic']:continue
+                                  key=(t[:7],src,plat,order,banner if src=='ad'else '',bool(re.search('gen[ -]?glass|ген[ -]?глас|джен[ -]?глас|генглас|genglas',cond.lower())),path(u).rstrip('/') if src=='ad' else '')
+                                  n=agg.setdefault(key,[0,0])
+                                  n[0]+=1;n[1]+=int('487042450'in g)
+                  except Exception as e:res['tries'].append([source,date,why(e)])
+              return [list(k)+v for k,v in agg.items()]
+          run(report)
+          print(json.dumps(res,ensure_ascii=False))
+          PY
+      - name: Upload result
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ggr-attribution
+          path: result.bin
+          retention-days: 1
+          if-no-files-found: error
+

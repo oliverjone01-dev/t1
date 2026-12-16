@@ -1,12 +1,7 @@
 {
  "counter": "104369223",
- "measured": "2026-12-15",
+ "measured": "2026-12-16",
  "visits_30d": [
-  {
-   "date": "2026-11-15",
-   "visits": 580,
-   "search_visits": 102
-  },
   {
    "date": "2026-11-16",
    "visits": 675,
@@ -151,20 +146,25 @@
    "date": "2026-12-14",
    "visits": 555,
    "search_visits": 108
+  },
+  {
+   "date": "2026-12-15",
+   "visits": 544,
+   "search_visits": 84
   }
  ],
  "top_phrases": [
   {
    "phrase": "genglass официальный сайт",
-   "visits": 46
+   "visits": 47
+  },
+  {
+   "phrase": "генгласс",
+   "visits": 22
   },
   {
    "phrase": "genglass",
    "visits": 21
-  },
-  {
-   "phrase": "генгласс",
-   "visits": 20
   },
   {
    "phrase": "зеркало на заказ",
@@ -172,7 +172,7 @@
   },
   {
    "phrase": "GENGLASS",
-   "visits": 8
+   "visits": 10
   },
   {
    "phrase": "обеденный стол на заказ по индивидуальным размерам",
@@ -183,27 +183,27 @@
    "visits": 7
   },
   {
+   "phrase": "gen glass",
+   "visits": 6
+  },
+  {
    "phrase": "генгласс зеркала",
    "visits": 6
   },
   {
-   "phrase": "генгласс столы",
+   "phrase": "дженгласс",
    "visits": 6
-  },
-  {
-   "phrase": "реечные перегородки для зонирования купить в москве",
-   "visits": 6
-  },
-  {
-   "phrase": "gen glass",
-   "visits": 5
   },
   {
    "phrase": "genglass официальный",
    "visits": 5
   },
   {
-   "phrase": "зеркала на заказ",
+   "phrase": "генгласс столы",
+   "visits": 5
+  },
+  {
+   "phrase": "реечные перегородки для зонирования купить в москве",
    "visits": 5
   },
   {
@@ -211,7 +211,11 @@
    "visits": 4
   },
   {
-   "phrase": "дженгласс",
+   "phrase": "дженгласс ру",
+   "visits": 4
+  },
+  {
+   "phrase": "зеркала на заказ",
    "visits": 4
   },
   {
@@ -235,10 +239,6 @@
    "visits": 3
   },
   {
-   "phrase": "дженгласс ру",
-   "visits": 3
-  },
-  {
    "phrase": "зеркала на заказ в москве",
    "visits": 3
   },
@@ -251,7 +251,11 @@
    "visits": 3
   },
   {
-   "phrase": "перегородка из реек стоимость",
+   "phrase": "перегородка реечная",
+   "visits": 3
+  },
+  {
+   "phrase": "перегородки рейками",
    "visits": 3
   },
   {
@@ -283,10 +287,6 @@
    "visits": 2
   },
   {
-   "phrase": "декоративная панель для столешницы 140×80",
-   "visits": 2
-  },
-  {
    "phrase": "заказать зеркало по индивидуальным размерам в москве",
    "visits": 2
   },
@@ -307,19 +307,15 @@
    "visits": 2
   },
   {
+   "phrase": "перегородка из реек стоимость",
+   "visits": 2
+  },
+  {
    "phrase": "перегородка из рифленого стекла",
    "visits": 2
   },
   {
-   "phrase": "перегородка реечная",
-   "visits": 2
-  },
-  {
    "phrase": "перегородки",
-   "visits": 2
-  },
-  {
-   "phrase": "перегородки рейками",
    "visits": 2
   },
   {
@@ -351,6 +347,10 @@
    "visits": 2
   },
   {
+   "phrase": "стеклянные столы на заказ",
+   "visits": 2
+  },
+  {
    "phrase": "стол konux",
    "visits": 2
   }
@@ -358,27 +358,27 @@
  "top_pages": [
   {
    "url": "/",
-   "visits": 467
+   "visits": 480
   },
   {
    "url": "/zerkala-na-zakaz/",
-   "visits": 188
+   "visits": 183
   },
   {
    "url": "/stoly-na-zakaz/",
-   "visits": 72
-  },
-  {
-   "url": "/stellazhi-i-polki-na-zakaz/",
-   "visits": 62
+   "visits": 71
   },
   {
    "url": "/product-category/mezhkomnatnye-peregorodki/reechnye-peregorodki/",
    "visits": 61
   },
   {
+   "url": "/stellazhi-i-polki-na-zakaz/",
+   "visits": 60
+  },
+  {
    "url": "/product-category/tables/",
-   "visits": 58
+   "visits": 59
   },
   {
    "url": "/mezhkomnatnye-peregorodki-na-zakaz/",
@@ -386,11 +386,11 @@
   },
   {
    "url": "/product-category/mirrors/",
-   "visits": 53
+   "visits": 52
   },
   {
    "url": "/dushevye-ograzhdeniya-na-zakaz/dushevye-peregorodki-na-zakaz/",
-   "visits": 47
+   "visits": 48
   },
   {
    "url": "/blog/zerkalo-nad-rakovinoj-kak-podobrat-shirinu-i-vysotu-pod-tumbu/",
@@ -405,23 +405,19 @@
    "visits": 36
   },
   {
-   "url": "/blog/populyarnye-modeli-zerkal-2026-goda-i-aktualnye-interernye-resheniya/",
-   "visits": 34
-  },
-  {
    "url": "/blog/idei-zonirovaniya-komnaty-peregorodkami/",
-   "visits": 31
+   "visits": 32
   },
   {
-   "url": "/product-category/mirrors/zerkalo-na-shtange/",
-   "visits": 30
-  },
-  {
-   "url": "/dushevye-ograzhdeniya-na-zakaz/dushevye-dveri-na-zakaz/",
-   "visits": 29
+   "url": "/blog/populyarnye-modeli-zerkal-2026-goda-i-aktualnye-interernye-resheniya/",
+   "visits": 32
   },
   {
    "url": "/blog/led-podsvetka-u-zerkala-sovremennoe-reshenie-dlya-komfortnogo-osveshheniya-i-stilnogo-interera/",
+   "visits": 28
+  },
+  {
+   "url": "/dushevye-ograzhdeniya-na-zakaz/dushevye-dveri-na-zakaz/",
    "visits": 28
   },
   {
@@ -433,12 +429,16 @@
    "visits": 28
   },
   {
-   "url": "/mezhkomnatnye-peregorodki-na-zakaz/loft-peregorodki/",
+   "url": "/product-category/mezhkomnatnye-peregorodki/",
    "visits": 25
   },
   {
-   "url": "/product-category/mezhkomnatnye-peregorodki/",
+   "url": "/product-category/mirrors/zerkalo-na-shtange/",
    "visits": 25
+  },
+  {
+   "url": "/mezhkomnatnye-peregorodki-na-zakaz/loft-peregorodki/",
+   "visits": 23
   },
   {
    "url": "/product-category/steklyannye-doski/",
@@ -446,7 +446,7 @@
   },
   {
    "url": "/magnitno-markernie-doski-na-zakaz/",
-   "visits": 20
+   "visits": 21
   },
   {
    "url": "/product-category/mezhkomnatnye-peregorodki/peregorodki-s-riflenym-steklom/",
@@ -454,22 +454,22 @@
   },
   {
    "url": "/product/obedennyj-razdvizhnoj-stol-konux-d100-180-h-100-sm-belyj-mramor-chernyj/",
-   "visits": 20
-  },
-  {
-   "url": "/mezhkomnatnye-peregorodki-na-zakaz/peregorodki-garmoshka/",
    "visits": 19
   },
   {
    "url": "/product/razdvizhnaya-peregorodka-s-riflenym-steklom-chairovia-300-h-260-sm/",
+   "visits": 19
+  },
+  {
+   "url": "/mezhkomnatnye-peregorodki-na-zakaz/peregorodki-garmoshka/",
+   "visits": 18
+  },
+  {
+   "url": "/stoly-na-zakaz/steklyannye-stoly-na-zakaz/",
    "visits": 18
   },
   {
    "url": "/product-category/mezhkomnatnye-peregorodki/metallicheskie-peregorodki/",
-   "visits": 17
-  },
-  {
-   "url": "/stoly-na-zakaz/steklyannye-stoly-na-zakaz/",
    "visits": 17
   },
   {
@@ -478,6 +478,6 @@
   }
  ],
  "goals": [],
- "bounce_rate": 14,
+ "bounce_rate": 13.9,
  "depth": 2.6
 }

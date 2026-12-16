@@ -1,70 +1,58 @@
 {
  "domain": "glass-memory.ru",
- "measured": "2026-12-10",
+ "measured": "2026-12-16",
  "visibility": 2,
- "ai_answers": 25,
- "keywords_total": 621,
+ "ai_answers": 30,
+ "keywords_total": 617,
  "top1": 5,
- "top3": 16,
- "top10": 62,
- "top50": 621,
+ "top3": 13,
+ "top10": 61,
+ "top50": 617,
  "top_pages": [
   {
-   "url": "/products/loft-mebel/mebel-loft-iz-profilnoj-trubyi-i-dereva",
-   "keywords_top50": 57
+   "url": "/",
+   "keywords_top50": 54
   },
   {
-   "url": "/",
-   "keywords_top50": 46
+   "url": "/products/loft-mebel/mebel-loft-iz-profilnoj-trubyi-i-dereva",
+   "keywords_top50": 53
   },
   {
    "url": "/products/ritual-products/foto-iz-stekla",
    "keywords_top50": 35
   },
   {
-   "url": "/products/loft-mebel/peregorodki-iz-metalla",
-   "keywords_top50": 21
-  },
-  {
    "url": "/products/ritual-products/pamyatniki-iz-stekla",
-   "keywords_top50": 20
+   "keywords_top50": 24
   },
   {
-   "url": "/products/art/polki-iz-stekla",
-   "keywords_top50": 18
-  },
-  {
-   "url": "/products/loft-mebel/polki-loft-iz-trub",
-   "keywords_top50": 16
-  },
-  {
-   "url": "/products/loft-mebel/sadovaya-mebel-v-stile-loft",
-   "keywords_top50": 15
-  },
-  {
-   "url": "/news/jeanne-friske-monument",
-   "keywords_top50": 15
+   "url": "/products/loft-mebel/peregorodki-iz-metalla",
+   "keywords_top50": 22
   },
   {
    "url": "/products/loft-mebel/ograzhdeniya-v-stile-loft",
-   "keywords_top50": 15
-  }
- ],
- "ad_keywords": [
+   "keywords_top50": 17
+  },
   {
-   "phrase": "стеклянные памятники",
-   "pos": 0,
-   "freq": 2762,
-   "url": ""
+   "url": "/products/art/polki-iz-stekla/steklyannyie-polki-v-vannyie-na-zakaz",
+   "keywords_top50": 16
+  },
+  {
+   "url": "/products/loft-mebel/opora-dlya-stola-loft",
+   "keywords_top50": 15
+  },
+  {
+   "url": "/products/loft-mebel/ramka-dlya-kruglogo-zerkala",
+   "keywords_top50": 15
+  },
+  {
+   "url": "/products/loft-mebel/polki-loft-iz-trub",
+   "keywords_top50": 14
   }
  ],
+ "ad_keywords": [],
  "ad_competitors": [],
  "history": [
-  {
-   "date": "2026-07-13",
-   "visibility": 2,
-   "top10": 37
-  },
   {
    "date": "2026-07-14",
    "visibility": 2,
@@ -359,705 +347,719 @@
    "date": "2026-12-10",
    "visibility": 2,
    "top10": 62
+  },
+  {
+   "date": "2026-12-16",
+   "visibility": 2,
+   "top10": 61
   }
  ],
  "keywords": [
   {
-   "phrase": "илики",
+   "phrase": "полки из стекла на заказ",
    "pos": null,
-   "freq": 2642,
+   "freq": 121,
    "url": ""
   },
   {
-   "phrase": "профиль для зеркала алюминиевый",
+   "phrase": "рамка под зеркало",
    "pos": null,
-   "freq": 740,
+   "freq": 490,
    "url": ""
   },
   {
-   "phrase": "зеркала оптом",
+   "phrase": "полка стеклянная",
    "pos": null,
-   "freq": 616,
+   "freq": 35472,
    "url": ""
   },
   {
-   "phrase": "как установить памятник на могилу самостоятельно",
+   "phrase": "мемориальный",
    "pos": null,
-   "freq": 92,
+   "freq": 133093,
    "url": ""
   },
   {
-   "phrase": "сверло по мрамору",
-   "pos": null,
-   "freq": 406,
-   "url": ""
-  },
-  {
-   "phrase": "кладбище памяти жертв 9 января",
-   "pos": null,
-   "freq": 513,
-   "url": ""
-  },
-  {
-   "phrase": "киновеевское кладбище",
-   "pos": null,
-   "freq": 864,
-   "url": ""
-  },
-  {
-   "phrase": "смоленское кладбище часы работы",
-   "pos": null,
-   "freq": 472,
-   "url": ""
-  },
-  {
-   "phrase": "гранит петрозаводск",
-   "pos": null,
-   "freq": 814,
-   "url": ""
-  },
-  {
-   "phrase": "ножки для табурета",
-   "pos": null,
-   "freq": 1394,
-   "url": ""
-  },
-  {
-   "phrase": "зеркало лофт",
-   "pos": null,
-   "freq": 1662,
-   "url": ""
-  },
-  {
-   "phrase": "glass furniture",
-   "pos": null,
-   "freq": 64,
-   "url": ""
-  },
-  {
-   "phrase": "как правильно установить памятник на могилу",
-   "pos": null,
-   "freq": 99,
-   "url": ""
-  },
-  {
-   "phrase": "кладбище мурино",
-   "pos": null,
-   "freq": 257,
-   "url": ""
-  },
-  {
-   "phrase": "смоленское кладбище метро",
-   "pos": null,
-   "freq": 1641,
-   "url": ""
-  },
-  {
-   "phrase": "как сделать дырку в камне",
-   "pos": null,
-   "freq": 110,
-   "url": ""
-  },
-  {
-   "phrase": "мастерская по резке стекла",
-   "pos": null,
-   "freq": 533,
-   "url": ""
-  },
-  {
-   "phrase": "комаровский некрополь",
-   "pos": null,
-   "freq": 89,
-   "url": ""
-  },
-  {
-   "phrase": "кладбище памяти жертв 9 го января",
-   "pos": null,
-   "freq": 323,
-   "url": ""
-  },
-  {
-   "phrase": "что дороже гранит или мрамор",
-   "pos": null,
-   "freq": 917,
-   "url": ""
-  },
-  {
-   "phrase": "сертолово кладбище",
-   "pos": null,
-   "freq": 139,
-   "url": ""
-  },
-  {
-   "phrase": "что такое брусчатка",
-   "pos": null,
-   "freq": 967,
-   "url": ""
-  },
-  {
-   "phrase": "установка надгробий",
-   "pos": null,
-   "freq": 822,
-   "url": ""
-  },
-  {
-   "phrase": "кладбище илики",
-   "pos": null,
-   "freq": 210,
-   "url": ""
-  },
-  {
-   "phrase": "что крепче гранит или мрамор",
-   "pos": null,
-   "freq": 106,
-   "url": ""
-  },
-  {
-   "phrase": "лофт дизайн мебель",
-   "pos": null,
-   "freq": 687,
-   "url": ""
-  },
-  {
-   "phrase": "тротуарная плитка на могилу",
-   "pos": null,
-   "freq": 1320,
-   "url": ""
-  },
-  {
-   "phrase": "могила жанны фриске",
-   "pos": null,
-   "freq": 651,
-   "url": ""
-  },
-  {
-   "phrase": "укладка тротуарной плитки на могиле",
-   "pos": null,
-   "freq": 278,
-   "url": ""
-  },
-  {
-   "phrase": "комаровское кладбище",
-   "pos": null,
-   "freq": 1123,
-   "url": ""
-  },
-  {
-   "phrase": "пороховское кладбище спб",
-   "pos": null,
-   "freq": 53,
-   "url": ""
-  },
-  {
-   "phrase": "как установить памятник на могилу",
-   "pos": null,
-   "freq": 2829,
-   "url": ""
-  },
-  {
-   "phrase": "мебель из стекла воронеж",
-   "pos": null,
-   "freq": 35,
-   "url": ""
-  },
-  {
-   "phrase": "как установить памятник",
-   "pos": null,
-   "freq": 8100,
-   "url": ""
-  },
-  {
-   "phrase": "благовещенское кладбище",
-   "pos": null,
-   "freq": 655,
-   "url": ""
-  },
-  {
-   "phrase": "ковалевское кладбище",
-   "pos": null,
-   "freq": 2101,
-   "url": ""
-  },
-  {
-   "phrase": "кладбище остров декабристов",
-   "pos": null,
-   "freq": 127,
-   "url": ""
-  },
-  {
-   "phrase": "столешница из лиственницы для кухни",
-   "pos": null,
-   "freq": 133,
-   "url": ""
-  },
-  {
-   "phrase": "когда можно устанавливать памятник на могилу",
-   "pos": null,
-   "freq": 96,
-   "url": ""
-  },
-  {
-   "phrase": "каркас для табурета купить",
-   "pos": null,
-   "freq": 30,
-   "url": ""
-  },
-  {
-   "phrase": "казанское кладбище официальный сайт",
-   "pos": null,
-   "freq": 75,
-   "url": ""
-  },
-  {
-   "phrase": "когда лучше ставить памятник на могилу",
-   "pos": null,
-   "freq": 157,
-   "url": ""
-  },
-  {
-   "phrase": "какой памятник лучше поставить на могилу",
-   "pos": null,
-   "freq": 107,
-   "url": ""
-  },
-  {
-   "phrase": "кладбище красная горка всеволожский район",
-   "pos": null,
-   "freq": 166,
-   "url": ""
-  },
-  {
-   "phrase": "что написать на памятнике",
-   "pos": null,
-   "freq": 4045,
-   "url": ""
-  },
-  {
-   "phrase": "заказать памятник в спб",
-   "pos": null,
-   "freq": 469,
-   "url": ""
-  },
-  {
-   "phrase": "красненькое кладбище",
-   "pos": null,
-   "freq": 1615,
-   "url": ""
-  },
-  {
-   "phrase": "гранитех",
-   "pos": null,
-   "freq": 193,
-   "url": ""
-  },
-  {
-   "phrase": "ножки для табурета металлические купить",
-   "pos": null,
-   "freq": 37,
-   "url": ""
-  },
-  {
-   "phrase": "надпись на могиле",
-   "pos": null,
-   "freq": 3842,
-   "url": ""
-  },
-  {
-   "phrase": "карельский габбро диабаз",
-   "pos": null,
-   "freq": 405,
-   "url": ""
-  },
-  {
-   "phrase": "стеклянные полки под заказ",
+   "phrase": "мебель из профильной трубы фото",
    "pos": null,
    "freq": 94,
    "url": ""
   },
   {
-   "phrase": "как сделать отверстие в камне",
+   "phrase": "изготовление памятников на могилу в спб цены",
    "pos": null,
-   "freq": 419,
+   "freq": 14,
    "url": ""
   },
   {
-   "phrase": "установка памятника своими руками",
+   "phrase": "что такое брусчатка фото",
    "pos": null,
-   "freq": 1608,
+   "freq": 126,
    "url": ""
   },
   {
-   "phrase": "песочинское кладбище",
+   "phrase": "памятник купить в спб",
    "pos": null,
-   "freq": 71,
+   "freq": 353,
    "url": ""
   },
   {
-   "phrase": "сверление мрамора",
+   "phrase": "памятник жанны фриске фото",
    "pos": null,
-   "freq": 78,
+   "freq": 87,
    "url": ""
   },
   {
-   "phrase": "шокша камень",
+   "phrase": "когда ставить памятник после похорон",
    "pos": null,
-   "freq": 56,
+   "freq": 548,
    "url": ""
   },
   {
-   "phrase": "виды надгробных памятников",
+   "phrase": "киновеевское кладбище адрес",
+   "pos": null,
+   "freq": 18,
+   "url": ""
+  },
+  {
+   "phrase": "лахтинское кладбище",
+   "pos": null,
+   "freq": 90,
+   "url": ""
+  },
+  {
+   "phrase": "сверление гранита",
+   "pos": null,
+   "freq": 242,
+   "url": ""
+  },
+  {
+   "phrase": "чем сверлить мрамор",
+   "pos": null,
+   "freq": 196,
+   "url": ""
+  },
+  {
+   "phrase": "зачем кладут камень на могилу",
+   "pos": null,
+   "freq": 164,
+   "url": ""
+  },
+  {
+   "phrase": "большеохтинское кладбище как доехать",
+   "pos": null,
+   "freq": 86,
+   "url": ""
+  },
+  {
+   "phrase": "как сделать дырку в ракушке",
+   "pos": null,
+   "freq": 270,
+   "url": ""
+  },
+  {
+   "phrase": "blue pearl гранит",
+   "pos": null,
+   "freq": 99,
+   "url": ""
+  },
+  {
+   "phrase": "укладка гранитной плитки",
+   "pos": null,
+   "freq": 1138,
+   "url": ""
+  },
+  {
+   "phrase": "комаровское поселковое кладбище",
+   "pos": null,
+   "freq": 251,
+   "url": ""
+  },
+  {
+   "phrase": "виды гранита для памятников",
+   "pos": null,
+   "freq": 362,
+   "url": ""
+  },
+  {
+   "phrase": "еврейское кладбище санкт петербург",
+   "pos": null,
+   "freq": 680,
+   "url": ""
+  },
+  {
+   "phrase": "лютеранское кладбище",
+   "pos": null,
+   "freq": 3407,
+   "url": ""
+  },
+  {
+   "phrase": "установка памятника на могилу своими руками",
+   "pos": null,
+   "freq": 985,
+   "url": ""
+  },
+  {
+   "phrase": "изготовление полок из стекла на заказ",
+   "pos": null,
+   "freq": 258,
+   "url": ""
+  },
+  {
+   "phrase": "сестрорецкое кладбище официальный сайт",
+   "pos": null,
+   "freq": 27,
+   "url": ""
+  },
+  {
+   "phrase": "как поставить памятник на кладбище",
+   "pos": null,
+   "freq": 160,
+   "url": ""
+  },
+  {
+   "phrase": "мягкая перегородка гармошка",
    "pos": null,
    "freq": 127,
    "url": ""
   },
   {
-   "phrase": "гравировка портрета",
+   "phrase": "для чего нужны памятники",
    "pos": null,
-   "freq": 1160,
+   "freq": 397,
    "url": ""
   },
   {
-   "phrase": "инструкция по установке памятника",
+   "phrase": "краска для ограды на кладбище",
    "pos": null,
-   "freq": 31,
+   "freq": 1129,
    "url": ""
   },
   {
-   "phrase": "как выбрать памятник",
+   "phrase": "сколько весит гранит",
    "pos": null,
-   "freq": 458,
+   "freq": 1042,
    "url": ""
   },
   {
-   "phrase": "как правильно выбрать памятник на могилу",
+   "phrase": "лестница в стиле лофт",
    "pos": null,
-   "freq": 16,
+   "freq": 616,
    "url": ""
   },
   {
-   "phrase": "как установить памятник на кладбище",
+   "phrase": "монтаж гранитной плитки",
    "pos": null,
-   "freq": 197,
+   "freq": 99,
    "url": ""
   },
   {
-   "phrase": "лестница лофт",
+   "phrase": "пороховское кладбище",
    "pos": null,
-   "freq": 1831,
+   "freq": 981,
    "url": ""
   },
   {
-   "phrase": "материалы для изготовления памятников",
+   "phrase": "богословское кладбище как добраться",
    "pos": null,
-   "freq": 66,
+   "freq": 132,
    "url": ""
   },
   {
-   "phrase": "месторождение габбро",
+   "phrase": "сестрорецкое кладбище",
    "pos": null,
-   "freq": 289,
+   "freq": 377,
    "url": ""
   },
   {
-   "phrase": "полки из закаленного стекла",
+   "phrase": "ножки для табурета купить",
    "pos": null,
-   "freq": 2507,
+   "freq": 288,
    "url": ""
   },
   {
-   "phrase": "разрешение на установку памятника",
-   "pos": null,
-   "freq": 2365,
-   "url": ""
-  },
-  {
-   "phrase": "стеклянные памятники",
-   "pos": null,
-   "freq": 2762,
-   "url": ""
-  },
-  {
-   "phrase": "фундамент под памятник",
-   "pos": null,
-   "freq": 917,
-   "url": ""
-  },
-  {
-   "phrase": "чем приклеить гранит к граниту",
-   "pos": null,
-   "freq": 425,
-   "url": ""
-  },
-  {
-   "phrase": "дизайнерская мебель из металла",
-   "pos": null,
-   "freq": 55,
-   "url": ""
-  },
-  {
-   "phrase": "установка памятника на могилу своими руками пошагово",
-   "pos": null,
-   "freq": 79,
-   "url": ""
-  },
-  {
-   "phrase": "лазерная гравировка на памятниках",
-   "pos": null,
-   "freq": 316,
-   "url": ""
-  },
-  {
-   "phrase": "стол из профильной трубы",
-   "pos": null,
-   "freq": 9568,
-   "url": ""
-  },
-  {
-   "phrase": "памятник из бетона своими руками",
-   "pos": null,
-   "freq": 85,
-   "url": ""
-  },
-  {
-   "phrase": "как правильно установить памятник",
-   "pos": null,
-   "freq": 1639,
-   "url": ""
-  },
-  {
-   "phrase": "кладбище в пушкине спб",
-   "pos": null,
-   "freq": 125,
-   "url": ""
-  },
-  {
-   "phrase": "кладбище в девяткино",
-   "pos": null,
-   "freq": 44,
-   "url": ""
-  },
-  {
-   "phrase": "ковалевское кладбище отзывы",
-   "pos": null,
-   "freq": 129,
-   "url": ""
-  },
-  {
-   "phrase": "кладбище арбузово ленинградская область",
-   "pos": null,
-   "freq": 66,
-   "url": ""
-  },
-  {
-   "phrase": "портрет на стекле",
-   "pos": null,
-   "freq": 1087,
-   "url": ""
-  },
-  {
-   "phrase": "обязательно ли ставить памятник на могилу",
+   "phrase": "ковалевское кладбище адрес",
    "pos": null,
    "freq": 38,
    "url": ""
   },
   {
-   "phrase": "иликовское кладбище",
+   "phrase": "памятник девушке",
    "pos": null,
-   "freq": 147,
+   "freq": 5369,
    "url": ""
   },
   {
-   "phrase": "памяти жертв 9 января",
+   "phrase": "франшиза мебельного производства",
    "pos": null,
-   "freq": 632,
+   "freq": 13,
    "url": ""
   },
   {
-   "phrase": "стоимость гравировки на памятниках",
+   "phrase": "всеволожское кладбище 1",
    "pos": null,
-   "freq": 105,
+   "freq": 69,
    "url": ""
   },
   {
-   "phrase": "из какого камня делают памятники",
+   "phrase": "скульптуры на кладбище",
    "pos": null,
-   "freq": 159,
+   "freq": 605,
    "url": ""
   },
   {
-   "phrase": "плотность габбро диабаза",
+   "phrase": "поставить памятник на могилу",
    "pos": null,
-   "freq": 156,
+   "freq": 2157,
    "url": ""
   },
   {
-   "phrase": "гранит карелии архангельск",
+   "phrase": "франшиза ритуальных услуг",
    "pos": null,
-   "freq": 67,
+   "freq": 37,
    "url": ""
   },
   {
-   "phrase": "памятник волна",
+   "phrase": "что пишут на памятниках",
    "pos": null,
-   "freq": 962,
+   "freq": 833,
    "url": ""
   },
   {
-   "phrase": "репино кладбище",
+   "phrase": "плотность габбро",
    "pos": null,
-   "freq": 44,
+   "freq": 258,
    "url": ""
   },
   {
-   "phrase": "рамка круглая для зеркала",
+   "phrase": "крепление швеллера к бетону",
    "pos": null,
-   "freq": 221,
+   "freq": 9,
    "url": ""
   },
   {
-   "phrase": "гранит вес",
+   "phrase": "плитка на кладбище",
    "pos": null,
-   "freq": 3398,
+   "freq": 14555,
    "url": ""
   },
   {
-   "phrase": "чем просверлить мрамор",
+   "phrase": "шушарское кладбище",
+   "pos": null,
+   "freq": 162,
+   "url": ""
+  },
+  {
+   "phrase": "красный гранит фото",
+   "pos": null,
+   "freq": 233,
+   "url": ""
+  },
+  {
+   "phrase": "сертоловское кладбище официальный сайт",
+   "pos": null,
+   "freq": 24,
+   "url": ""
+  },
+  {
+   "phrase": "южное кладбище санкт петербург",
+   "pos": null,
+   "freq": 2339,
+   "url": ""
+  },
+  {
+   "phrase": "отделка могил плиткой",
+   "pos": null,
+   "freq": 155,
+   "url": ""
+  },
+  {
+   "phrase": "оформление могилы на кладбище плиткой",
+   "pos": null,
+   "freq": 108,
+   "url": ""
+  },
+  {
+   "phrase": "чем сверлить гранит",
+   "pos": null,
+   "freq": 223,
+   "url": ""
+  },
+  {
+   "phrase": "покраска ограды на кладбище",
+   "pos": null,
+   "freq": 791,
+   "url": ""
+  },
+  {
+   "phrase": "павловское кладбище",
+   "pos": null,
+   "freq": 911,
+   "url": ""
+  },
+  {
+   "phrase": "богословское кладбище санкт петербург как доехать",
+   "pos": null,
+   "freq": 39,
+   "url": ""
+  },
+  {
+   "phrase": "шуваловское кладбище санкт петербург",
+   "pos": null,
+   "freq": 215,
+   "url": ""
+  },
+  {
+   "phrase": "как доехать до богословского кладбища",
+   "pos": null,
+   "freq": 53,
+   "url": ""
+  },
+  {
+   "phrase": "где заказать фото на памятник",
+   "pos": null,
+   "freq": 553,
+   "url": ""
+  },
+  {
+   "phrase": "краска для затирки гравировки",
+   "pos": null,
+   "freq": 24,
+   "url": ""
+  },
+  {
+   "phrase": "надгробная надпись как называется",
+   "pos": null,
+   "freq": 87,
+   "url": ""
+  },
+  {
+   "phrase": "памятники из цветного гранита",
+   "pos": null,
+   "freq": 725,
+   "url": ""
+  },
+  {
+   "phrase": "положить плитку на кладбище",
+   "pos": null,
+   "freq": 1362,
+   "url": ""
+  },
+  {
+   "phrase": "сверление отверстий в граните",
+   "pos": null,
+   "freq": 49,
+   "url": ""
+  },
+  {
+   "phrase": "смоленское кладбище время работы",
+   "pos": null,
+   "freq": 62,
+   "url": ""
+  },
+  {
+   "phrase": "укладка гранита на улице",
+   "pos": null,
+   "freq": 97,
+   "url": ""
+  },
+  {
+   "phrase": "glass store",
+   "pos": null,
+   "freq": 288,
+   "url": ""
+  },
+  {
+   "phrase": "изготовление душевых кабин из стекла на заказ",
+   "pos": null,
+   "freq": 77,
+   "url": ""
+  },
+  {
+   "phrase": "кладбище во всеволожске",
+   "pos": null,
+   "freq": 163,
+   "url": ""
+  },
+  {
+   "phrase": "ооо гласс групп",
+   "pos": null,
+   "freq": 33,
+   "url": ""
+  },
+  {
+   "phrase": "лофт 28",
+   "pos": null,
+   "freq": 351,
+   "url": ""
+  },
+  {
+   "phrase": "как быстро покрасить ограду на кладбище",
+   "pos": null,
+   "freq": 15,
+   "url": ""
+  },
+  {
+   "phrase": "гранитные заготовки для памятников",
+   "pos": null,
+   "freq": 8,
+   "url": ""
+  },
+  {
+   "phrase": "из чего делается брусчатка",
+   "pos": null,
+   "freq": 38,
+   "url": ""
+  },
+  {
+   "phrase": "ковалевское кладбище телефон",
+   "pos": null,
+   "freq": 90,
+   "url": ""
+  },
+  {
+   "phrase": "мебель из профтрубы",
+   "pos": null,
+   "freq": 473,
+   "url": ""
+  },
+  {
+   "phrase": "камни на кладбище",
+   "pos": null,
+   "freq": 3887,
+   "url": ""
+  },
+  {
+   "phrase": "волковское православное кладбище",
+   "pos": null,
+   "freq": 431,
+   "url": ""
+  },
+  {
+   "phrase": "каркас для табурета металлический купить",
+   "pos": null,
+   "freq": 16,
+   "url": ""
+  },
+  {
+   "phrase": "как очистить мрамор от пятен",
+   "pos": null,
+   "freq": 11,
+   "url": ""
+  },
+  {
+   "phrase": "какой памятник лучше",
+   "pos": null,
+   "freq": 4481,
+   "url": ""
+  },
+  {
+   "phrase": "кладбище в сестрорецке",
+   "pos": null,
+   "freq": 91,
+   "url": ""
+  },
+  {
+   "phrase": "купить памятник на могилу в спб",
+   "pos": null,
+   "freq": 50,
+   "url": ""
+  },
+  {
+   "phrase": "семейная могила",
+   "pos": null,
+   "freq": 1352,
+   "url": ""
+  },
+  {
+   "phrase": "home glass",
+   "pos": null,
+   "freq": 551,
+   "url": ""
+  },
+  {
+   "phrase": "где находится северное кладбище в спб",
+   "pos": null,
+   "freq": 6,
+   "url": ""
+  },
+  {
+   "phrase": "из чего делают памятники в городе",
+   "pos": null,
+   "freq": 18,
+   "url": ""
+  },
+  {
+   "phrase": "гореловское кладбище",
+   "pos": null,
+   "freq": 20,
+   "url": ""
+  },
+  {
+   "phrase": "как правильно положить плитку на кладбище",
+   "pos": null,
+   "freq": 14,
+   "url": ""
+  },
+  {
+   "phrase": "можно ли могилу закладывать плиткой",
+   "pos": null,
+   "freq": 46,
+   "url": ""
+  },
+  {
+   "phrase": "карьер габбро",
    "pos": null,
    "freq": 103,
    "url": ""
   },
   {
-   "phrase": "что прочнее гранит или мрамор для памятника",
+   "phrase": "рама для зеркала из металла",
    "pos": null,
-   "freq": 19,
+   "freq": 63,
    "url": ""
   },
   {
-   "phrase": "гранитный поребрик на могилу",
+   "phrase": "можно ли класть плитку на кладбище",
    "pos": null,
-   "freq": 136,
+   "freq": 51,
    "url": ""
   },
   {
-   "phrase": "через сколько после похорон можно ставить памятник",
+   "phrase": "гранитная мастерская спб",
    "pos": null,
-   "freq": 75,
+   "freq": 53,
    "url": ""
   },
   {
-   "phrase": "склейка мрамора",
+   "phrase": "надпись на памятник бабушке",
    "pos": null,
-   "freq": 64,
+   "freq": 452,
    "url": ""
   },
   {
-   "phrase": "ооо премьер лазер",
+   "phrase": "постамент под памятник",
    "pos": null,
-   "freq": 21,
+   "freq": 3056,
    "url": ""
   },
   {
-   "phrase": "шрифт на памятник",
+   "phrase": "барная перегородка",
    "pos": null,
-   "freq": 1242,
+   "freq": 236,
+   "url": ""
+  },
+  {
+   "phrase": "как прикрепить фотографию к памятнику",
+   "pos": null,
+   "freq": 2,
    "url": ""
   }
  ],
  "competitors": [
   {
-   "domain": "m.avito.ru",
-   "visibility": 2528949,
-   "common_keywords": 466,
-   "delta_visibility": 0.1
-  },
-  {
-   "domain": "market.yandex.ru",
-   "visibility": 1345946,
-   "common_keywords": 321,
-   "delta_visibility": 1
-  },
-  {
-   "domain": "ozon.ru",
-   "visibility": 3587019,
-   "common_keywords": 317,
-   "delta_visibility": 0
+   "domain": "dzen.ru",
+   "visibility": 4870812,
+   "common_keywords": 222,
+   "delta_visibility": 0.6
   },
   {
    "domain": "lemanapro.ru",
-   "visibility": 376313,
-   "common_keywords": 229,
-   "delta_visibility": -0.5
-  },
-  {
-   "domain": "dzen.ru",
-   "visibility": 4840335,
-   "common_keywords": 16,
-   "delta_visibility": 0
-  },
-  {
-   "domain": "nisp.ru",
-   "visibility": 695,
-   "common_keywords": 15,
-   "delta_visibility": 1
-  },
-  {
-   "domain": "yandex.ru",
-   "visibility": 9807797,
-   "common_keywords": 14,
-   "delta_visibility": -0.1
-  },
-  {
-   "domain": "postament.ru",
-   "visibility": 1700,
-   "common_keywords": 14,
-   "delta_visibility": -0.4
+   "visibility": 364912,
+   "common_keywords": 218,
+   "delta_visibility": -3
   },
   {
    "domain": "ru.pinterest.com",
-   "visibility": 873189,
+   "visibility": 903320,
+   "common_keywords": 172,
+   "delta_visibility": 3.5
+  },
+  {
+   "domain": "m.avito.ru",
+   "visibility": 2518333,
+   "common_keywords": 23,
+   "delta_visibility": -0.4
+  },
+  {
+   "domain": "yandex.ru",
+   "visibility": 9329965,
+   "common_keywords": 14,
+   "delta_visibility": -4.9
+  },
+  {
+   "domain": "vk.ru",
+   "visibility": 5837506,
    "common_keywords": 10,
-   "delta_visibility": 0.5
+   "delta_visibility": 0
   },
   {
    "domain": "glassphoto.ru",
-   "visibility": 2,
+   "visibility": 3,
    "common_keywords": 9,
-   "delta_visibility": 0
+   "delta_visibility": 50
   },
   {
    "domain": "livemaster.ru",
-   "visibility": 76578,
+   "visibility": 70803,
    "common_keywords": 9,
-   "delta_visibility": -0.9
+   "delta_visibility": -7.5
   },
   {
    "domain": "grad-ex.ru",
-   "visibility": 48,
-   "common_keywords": 9,
-   "delta_visibility": 0
-  },
-  {
-   "domain": "uslugi.yandex.ru",
-   "visibility": 505956,
+   "visibility": 49,
    "common_keywords": 8,
-   "delta_visibility": -0.1
+   "delta_visibility": 2.1
   },
   {
-   "domain": "talkingstone.ru",
-   "visibility": 349,
+   "domain": "granitreal.ru",
+   "visibility": 64,
    "common_keywords": 7,
    "delta_visibility": 0
   },
   {
-   "domain": "organizator24-granit.ru",
-   "visibility": 0,
+   "domain": "market.yandex.ru",
+   "visibility": 1417184,
    "common_keywords": 7,
+   "delta_visibility": 5.3
+  },
+  {
+   "domain": "easyloft.net",
+   "visibility": 93,
+   "common_keywords": 7,
+   "delta_visibility": 0
+  },
+  {
+   "domain": "kp.ru",
+   "visibility": 408874,
+   "common_keywords": 7,
+   "delta_visibility": 0
+  },
+  {
+   "domain": "igranit.ru",
+   "visibility": 932,
+   "common_keywords": 6,
+   "delta_visibility": 0
+  },
+  {
+   "domain": "cherdak-masterskaya.ru",
+   "visibility": 255,
+   "common_keywords": 6,
    "delta_visibility": 0
   }
  ],
  "deltas": {
   "dropped_top10": [],
   "entered_top10": [],
-  "competitor_up": []
+  "competitor_up": [
+   {
+    "domain": "glassphoto.ru",
+    "delta": 50
+   },
+   {
+    "domain": "market.yandex.ru",
+    "delta": 5.3
+   }
+  ]
  }
 }

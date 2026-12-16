@@ -8,15 +8,12 @@ jobs:
   reconcile:
     if: github.repository == 'oliverjone01-dev/t1' && github.actor == github.repository_owner && github.run_attempt == 1
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 12
     steps:
       - name: Read attribution fields and seal for local review
         env:
-          GH_TOKEN: ${{ github.token }}
-          YD: ${{ secrets.YANDEX_DIRECT_TOKEN || secrets.YD_TOKEN }}
-          LOGIN: ${{ secrets.YANDEX_DIRECT_LOGIN || secrets.YD_LOGIN }}
-          B24: ${{ secrets.B24_WEBHOOK_URL }}
-          MET: ${{ secrets.YANDEX_METRIKA_TOKEN || secrets.YM_TOKEN }}
+          ROISTAT_API: ${{ secrets.ROISTAT_API }}
+          ROISTAT_PROJECTID: ${{ secrets.ROISTAT_PROJECTID }}
         shell: bash
         run: |
           set -euo pipefail
@@ -38,14 +35,14 @@ jobs:
               def redirect_request(self,*a): return None
           class Failure(Exception):pass
           def api(url,headers=None,payload=None,raw=False):
-              if up.urlsplit(url).hostname not in ['api.github.com','glassmemory.bitrix24.ru','api-metrika.yandex.net','api.direct.yandex.com','api.webmaster.yandex.net']:raise Failure('host')
+              if up.urlsplit(url).hostname not in ['glassmemory.bitrix24.ru','cloud.roistat.com','api.direct.yandex.com','api.webmaster.yandex.net']:raise Failure('host')
               headers=dict(headers or {})
               if isinstance(payload,dict):
                   headers['Content-Type']='application/json; charset=utf-8'
                   payload=json.dumps(payload).encode()
               for i in range(3):
                   try:
-                      with req.build_opener(FixedHost()).open(req.Request(url,data=payload,headers=headers),timeout=55)as f:
+                      with req.build_opener(FixedHost()).open(req.Request(url,data=payload,headers=headers),timeout=30)as f:
                           if raw:return f.read()
                           data=json.load(f)
                           if data.get('error'):
@@ -67,7 +64,7 @@ jobs:
           def crm(method,params):
               url=secret('B24').rstrip('/')
               if not re.fullmatch(r'https://glassmemory\.bitrix24\.ru/rest/\d+/[\w-]+',url):raise Failure('check portal or webhook format')
-              if method not in ['batch','crm.deal.fields','crm.lead.fields','crm.deal.list','crm.lead.list']:raise Failure('method')
+              if method not in ['crm.deal.fields','crm.lead.fields','crm.deal.list','crm.lead.list']:raise Failure('method')
               time.sleep(.52)
               return api(url+'/'+method+'.json',{},params)
           base='https://api-metrika.yandex.net/management/v1/counter/104369223/'
@@ -84,67 +81,86 @@ jobs:
               except Exception as e:res[f.__name__]={'error':why(e)}
           res={}
           
-          import secrets,collections
-          auth=oauth('MET')
+          def roi(body,path='integration/order/list'):
+           project=secret('ROISTAT_PROJECTID')
+           if not project.isdigit():raise Failure('project id')
+           assert path in ['integration/order/list','site/visit/list','visit/list','analytics/data','integration/lead/list','integration/call/list']
+           return api('https://cloud.roistat.com/api/v1/project/'+path+'?project='+project,{'Api-key':secret('ROISTAT_API')},body)
+          dates={'and':[['creation_date','>','2026-03-05T20:59:59+0000'],['creation_date','<','2026-12-15T21:00:00+0000']]}
+          def safe(v):
+           return re.sub(r'[\w.+-]+@[\w.-]+|(?:\+?\d[ \-()]*){10,}', '…',str(v or ''))[:124]
+          import secrets
+          salt=secrets.token_bytes(18)
+          def digest(x):return hashlib.sha256(salt+str(x).encode()).hexdigest()[:22]
+          def shape(x):return True
+          def digits(x):
+           return str(x) if re.fullmatch(r'[0-9]{1,12}',str(x))else ''
+          def host(s):
+           try:
+            z=up.urlsplit(s if '://' in s else 'https://'+s.lstrip('/'))
+            return safe(z.hostname or '')
+           except:return ''
+          def fields(v):
+           if not v or not isinstance(v,dict):return {}
+           s=v.get('source')or {}
+           if not isinstance(s,dict):s={}
+           def levels(k):return [safe(x) for x in (s.get(k)or [])[:3]] if isinstance(s.get(k),list) else []
+           return dict(id=digits(v.get('id')),first=digits(v.get('first_id')),date=safe(v.get('date')),host=host(v.get('host')or v.get('landing_page')or ''),ref=host(v.get('referrer')or s.get('referrer')or ''),system=levels('system_name_by_level')or [safe(s.get('system_name'))],display=levels('display_name_by_level')or [safe(s.get('display_name'))],utm=[safe(s.get('utm_'+k))for k in ['source','medium','campaign']])
+          def short(x):
+           id=str(x.get('id')or '')
+           if not re.fullmatch(r'[a-zA-Z_]*\d{1,7}',id):return None
+           num=int(re.search(r'\d+',id)[0])
+           if not (39000<=num<=59000 or 92000<=num<=105050):return None
+           link=re.search(r'/crm/(lead|deal)/details/(\d{1,7})',str(x.get('url')or ''))
+           return dict(code=id,url=list(link.groups()) if link else [],created=safe(x.get('creation_date')),vid=digits(x.get('visit_id')),ri=digits(x.get('roistat')),visit=fields(x.get('visit')),multi=x.get('is_multichannel')==1)
+
+          def visits():
+           wanted=set()
+           offset=0
+           res['orders']=[]
+           for n in range(19):
+            if n:time.sleep(4)
+            data=roi({'limit':2000,'offset':offset,'filters':dates})
+            page=data['data']
+            res['orders'].append([offset,len(page),data.get('total')])
+            for obj in page:
+             if not short(obj):continue
+             key=digits(obj.get('visit_id')) or digits(obj.get('roistat'))
+             if key and key!='0':wanted.add(key)
+            offset+=len(page)
+            if not page or offset>=int(data['total']):break
+           res['target']=len(wanted)
+           res['rows']={};res['checks']=[]
+           for passno in range(2):
+            items=sorted(wanted-set(res['rows']))
+            for n in range(0,len(items),350):
+             if res['checks']:time.sleep(4.3)
+             use=items[n:n+350]
+             try:got=roi({'limit':400,'filters':[['id','in',use]]},'site/visit/list')
+             except Exception as e:
+              res['checks'].append([passno,len(use),why(e)])
+              if len(res['checks'])>2 and not res['rows']:break
+              continue
+             data=got.get('data',[])
+             res['checks'].append([passno,len(use),len(data),got.get('total')])
+             if data and not res.get('schema'):res['schema']=shape(data[0])
+             if any(str(x['id'])not in use for x in data):raise Failure('filter')
+             for x in data:
+              v=fields(x)
+              v['first']=digits(x.get('first_visit_id'))or v['first']
+              if v['first']and v['first']!='0':wanted.add(v['first'])
+              v['orders']=[i for i in x.get('order_ids')or []if re.fullmatch(r'(?:lead|deal)_\d{1,7}',str(i))]
+              p=up.urlsplit(str(x.get('landing_page')or ''))
+              v['path']=safe(up.unquote(p.path)) if not p.hostname or p.hostname.endswith('genglass.ru') else ''
+              v['tags']={k:safe(a) for k,a in up.parse_qsl(p.query) if k in ('utm_source','utm_campaign','utm_medium','utm_term','utm_content')}
+              v['has_click']='yclid='in p.query
+              v['cost']=safe(x.get('cost'))
+              v['cid']=digest(x['metrika_client_id']) if x.get('metrika_client_id') else ''
+              res['rows'][v['id']]=v
+           return len(res['rows'])
           res['tries']=[]
-          salt=secrets.token_bytes(20)
-          def digest(s):return hashlib.sha256(salt+s.encode()).hexdigest()[:22]
-          def path(s):
-              try:
-                  u=up.urlsplit(s)
-                  if u.hostname not in ('genglass.ru','www.genglass.ru'):return ''
-                  return re.sub(r'[\w.+-]+@[\w.-]+|\d{8,}','_',up.unquote(u.path))[:220] or '/'
-              except:return ''
-          def report():
-              types={'visits':'clientID,dateTime,watchIDs,startURL,lastTrafficSource,lastDirectPlatformType,lastDirectClickOrder,lastDirectClickBanner,lastDirectClickBannerName,lastDirectPhraseOrCond,goalsID,purchaseID,pageViews,visitID','hits':'clientID,watchID,dateTime,URL,referer,isPageView,goalsID'}
-              available=api(base+'logrequests',auth)['requests']
-              tasks=[]
-              start=dt.date(2026,2,5)
-              end=dt.date(2026,12,15)
-              while start<=end:
-                  until=min(end,start+dt.timedelta(days=59))
-                  for source,typestr in types.items():
-                      fields=[('ym:s:' if source=='visits'else 'ym:pv:')+x for x in typestr.split(',')]
-                      params=dict(date1=str(start),date2=str(until),source=source,fields=','.join(fields))
-                      job=next((x for x in available if x['date1']==str(start)and x['date2']==str(until) and x['status']in ['created','processing','processed'] and set(fields)==set(x['fields'])),None)
-                      if not job:
-                          try:job=api(base+'logrequests?'+up.urlencode(params),auth,b'')['log_request']
-                          except Exception as e:res['tries'].append([source,str(start),why(e)]);continue
-                      tasks.append((source,str(start),fields,base+'logrequest/'+str(int(job['request_id']))))
-                  start=until+dt.timedelta(days=1)
-              csv.field_size_limit(2000000)
-              res['vis']=vis=[]
-              res['hits']=hits=[]
-              wanted=set()
-              for source,date,fields,link in sorted(tasks,key=lambda j:j[0]!='visits'):
-                  try:
-                      for _ in range(6):
-                          rr=api(link,auth)['log_request']
-                          if rr['status']not in ('created','processing'):break
-                          time.sleep(3)
-                      res['tries'].append([source,date,rr['status']])
-                      if rr['status']!='processed':continue
-                      for part in rr['parts']:
-                          s=api(link+'/part/'+str(int(part['part_number']))+'/download',auth,raw=True)
-                          if s[:2]==b'\x1f\x8b':s=gzip.decompress(s)
-                          for v in csv.DictReader(io.StringIO(s.decode('utf-8-sig')),delimiter='\t',quoting=csv.QUOTE_NONE):
-                              data=[v[k]for k in fields]
-                              cid=data[0]
-                              if not cid or cid=='0':continue
-                              if source=='visits':
-                                  _,t,ww,u,src,plat,order,banner,title,cond,g,o,pv,vid=data
-                                  gg=re.findall(r'4870\d{5}',g)
-                                  if gg or o!='[]':wanted.add(cid)
-                                  vis.append([digest(cid),t,[digest(x)for x in re.findall(r'\d+',ww)],path(u),src,plat,order,banner,title[:120],cond[:120],gg,re.findall(r'\b\d{4,7}\b',o),pv,digest(vid)])
-                              elif cid in wanted:
-                                  _,w,t,u,ref,page,g=data
-                                  gg=re.findall(r'4870\d{5}',g)
-                                  if page=='1' or gg:hits.append([digest(cid),digest(w),t,path(u),path(ref),page,gg])
-                  except Exception as e:res['tries'].append([source,date,why(e)])
-              keep=set(map(digest,wanted))
-              res['vis']=[v for v in vis if v[0] in keep]
-              return [len(vis),len(res['vis']),len(hits)]
-          run(report)
+          run(visits)
+          res['report']=res.get('checks',[])
           print(json.dumps(res,ensure_ascii=False))
           PY
       - name: Upload result

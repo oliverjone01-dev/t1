@@ -1,12 +1,12 @@
 {
  "dateFrom": "2026-11-16",
  "dateTo": "2026-12-15",
- "generated_at": "2026-12-16T02:22:34.839Z",
+ "generated_at": "2026-12-16T17:16:47.793Z",
  "totals": {
   "campaigns": 35,
   "active": 6,
   "moderation": 29,
-  "spend": 195160.35,
+  "spend": 195306.75,
   "clicks": 2752,
   "impressions": 216447,
   "conversions": 1900
@@ -603,8 +603,8 @@
    "imp": 73022,
    "clicks": 1158,
    "ctr": 1.59,
-   "cpc": 25.28,
-   "spend": 29280,
+   "cpc": 25.41,
+   "spend": 29426.4,
    "conv": 853
   }
  ]

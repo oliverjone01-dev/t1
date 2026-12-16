@@ -1,7 +1,7 @@
 {
  "dateFrom": "2026-11-16",
  "dateTo": "2026-12-15",
- "generated_at": "2026-12-16T02:22:34.839Z",
+ "generated_at": "2026-12-16T17:16:47.793Z",
  "counter": 104369223,
  "goals": {
   "leads": 487033158,
@@ -247,7 +247,7 @@
   {
    "source": "Direct traffic",
    "visits": 1822,
-   "users": 1441,
+   "users": 1440,
    "bounce": 23.21624588,
    "leads": 53,
    "contacts": 44
@@ -255,7 +255,7 @@
   {
    "source": "Internal traffic",
    "visits": 566,
-   "users": 270,
+   "users": 269,
    "bounce": 16.60777385,
    "leads": 15,
    "contacts": 12

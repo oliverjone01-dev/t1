@@ -84,64 +84,31 @@ jobs:
               except Exception as e:res[f.__name__]={'error':why(e)}
           res={}
           
-          target={'51213f7e1701ec67': 48187, '5bccef628d9729bf': 48865, '37d304875d2e358b': 48887, '9d4fb71cadafd00d': 48915, 'b65b7343cc40438b': 49131, 'a7e4a2f1a334c527': 49943, '23ecfbda13801653': 50231, '731f1cb573cf866f': 50231, 'c71d614c47360bde': 50655, 'e179a3d3ad64ae8c': 50851, 'aa7bf51837d555b5': 51603, 'fe57afbde17e5d89': 52617, '4470dcb135089f7b': 52781, '245116be38ae9ea2': 53329, 'cb720d7acd7500c9': 54041, 'b50ba577d875a0bd': 54307, '0df3170b315439e0': 54343, '7868498beff3728c': 54909, '41571470cd28184c': 55693, '4984b8fbb32f6a7e': 57595, 'c7edd33246075d47': 44797, '60d5fdc55f0a7f0e': 46771, '735e19e588728290': 46917, '69cd03ed94bb3ebe': 46949, '984b7abb8756ed24': 50439, '9c87919130509e26': 54619}
           res['tries']=[]
           def report():
-              reqs=api(base+'logrequests',oauth('MET'))['requests']
-              ids={}
+              h={'Authorization':'Bearer '+secret('YD'),'Accept-Language':'en'}
+              if os.getenv('LOGIN'):h['Client-Login']=os.getenv('LOGIN')
               out={}
-              for date in ['2026-03-06','2026-05-05','2026-07-04','2026-09-02','2026-11-01']:
-                  match=next(x for x in reqs if x['date1']==date and 'ym:s:lastDirectPlatformType'in x['fields']and x['status']=='processed' and 'ym:s:clientID'in x['fields'])
+              for cid in [712877525,712877513,712877517,712877530,712877541,712877535,710747853,710919957]:
+                  try:
+                      data=api('https://api.direct.yandex.com/json/v5/ads',h,{'method':'get','params':{'SelectionCriteria':{'CampaignIds':[cid]},'FieldNames':['Id','Type'],'TextAdFieldNames':['Href']}})
+                      for ad in data['result']['Ads']:
+                          out[ad['Id']]=[ad['Type'],up.urlsplit((ad.get('TextAd')or {}).get('Href')or '').path]
+                  except Exception as e:res['tries'].append([cid,why(e)])
+              return out
+          run(report)
+          def orders():
+              out={}
+              jobs=api(base+'logrequests',oauth('MET'))['requests']
+              for date in ['2026-02-05','2026-04-06','2026-06-05','2026-08-04','2026-10-03','2026-12-02']:
+                  match=next(x for x in jobs if x['date1']==date and 'ym:s:lastDirectClickOrder'in x['fields']and x['status']=='processed')
                   for part in match['parts']:
                       s=api(base+'logrequest/'+str(int(match['request_id']))+'/part/'+str(int(part['part_number']))+'/download',oauth('MET'),raw=True)
                       if s[:2]==b'\x1f\x8b':s=gzip.decompress(s)
                       for v in csv.DictReader(io.StringIO(s.decode('utf-8-sig')),delimiter='\t',quoting=csv.QUOTE_NONE):
-                          t=hashlib.sha256(v['ym:s:dateTime'].encode()).hexdigest()[:16]
-                          if t in target and (v['ym:s:lastDirectPlatformType']=='Search'or v['ym:s:lastTrafficSource']=='organic') and '487042450' in v['ym:s:goalsID']:
-                              ids[v['ym:s:clientID']]=t
-                              out[t]=[]
-              spec=[k for k,m in meta('lead').items()if re.search('client.?id|ym.?uid',m[0],re.I)]
-              res['tries'].append(len(ids))
-              res['hits']=out
-              for cid,t in ids.items():
-                  anchor=target[t]
-                  try:
-                      a=crm('crm.lead.list',{'filter':{'@ID':list(range(anchor-30,anchor+19))},'select':['ID','DATE_CREATE','STATUS_ID','ASSIGNED_BY_ID']+spec})['result']
-                      for z in a:
-                          if len(cid)>=16 and any(cid in str(z.get(k,''))for k in spec):out[t].append({k:z[k]for k in ['ID','DATE_CREATE','STATUS_ID','ASSIGNED_BY_ID']})
-                  except Exception as e:res['tries'].append([t,why(e)])
-              return list(out)
-          run(report)
-          def extra():
-              leads=list(set(x['ID']for a in res['hits'].values() for x in a))
-              deals=[]
-              res['deals']=deals
-              for i in range(0,len(leads),10):
-                  try:
-                      deals+=crm('crm.deal.list',{'filter':{'@LEAD_ID':leads[i:i+10]},'select':['ID','LEAD_ID','DATE_CREATE','CATEGORY_ID','STAGE_ID','STAGE_SEMANTIC_ID','OPPORTUNITY','ASSIGNED_BY_ID']})['result']
-                  except Exception as e:res['tries'].append(why(e))
-              return [('lead',str(i)) for i in leads]+[('deal',str(x['ID'])) for x in deals if x['LEAD_ID']in leads]
-          run(extra)
-          def comments():
-              items=res['extra']
-              out={}
-              res['notes']=out
-              for n in range(0,len(items),20):
-                  group=items[n:n+20]
-                  cmd={kind+ident:'crm.timeline.comment.list?'+up.urlencode({'filter[ENTITY_TYPE]':kind,'filter[ENTITY_ID]':ident,'order[CREATED]':'ASC','select[0]':'ID','select[1]':'CREATED','select[2]':'COMMENT'})for kind,ident in group}
-                  try:z=crm('batch',{'halt':0,'cmd':cmd})['result']
-                  except Exception as e:res["tries"].append(why(e));continue
-                  for key,rows in z['result'].items():
-                      if key not in cmd:continue
-                      if len(rows)==50:
-                          for off in range(50,501,50):
-                              try:more=crm('batch',{'halt':0,'cmd':{'page':cmd[key]+'&start='+str(off)}})['result']['result']['page']
-                              except Exception as e:res["tries"].append(why(e));break
-                              rows+=more
-                              if len(more)<50:break
-                      out[key]=[[r['ID'],r['CREATED'],re.sub(r'[\w.+-]+@[\w.-]+|(?:\+?\d[ \-()]*){10,}', '…',str(r['COMMENT']))]for r in rows]
-              return len(out)
-          run(comments)
+                          if v['ym:s:lastTrafficSource']=='ad' and '487042450'in v['ym:s:goalsID']:out[v['ym:s:dateTime']]=v['ym:s:lastDirectClickOrder']
+              return out
+          run(orders)
           print(json.dumps(res,ensure_ascii=False))
           PY
       - name: Upload result

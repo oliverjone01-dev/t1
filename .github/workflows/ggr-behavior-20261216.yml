@@ -89,12 +89,13 @@ jobs:
           def report():
               out={}
               for lid in leads:
-                  z=crm('crm.deal.list',{'filter':{'LEAD_ID':lid},'select':['ID','LEAD_ID','DATE_CREATE','CATEGORY_ID','STAGE_ID','STAGE_SEMANTIC_ID','OPPORTUNITY','ASSIGNED_BY_ID','CLOSEDATE']})['result']
-                  out[lid]=[['deal',a]for a in z if str(a.get('LEAD_ID'))==lid]
+                  try:z=crm('crm.deal.list',{'filter':{'LEAD_ID':lid},'select':['ID','LEAD_ID','DATE_CREATE','CATEGORY_ID','STAGE_ID','STAGE_SEMANTIC_ID','OPPORTUNITY','ASSIGNED_BY_ID','CLOSEDATE']})['result']
+                  except Exception as e:res["tries"].append(why(e));continue
+                  out[lid]=[['deal',a]for a in z if str(a.get('LEAD_ID'))==str(lid)]
               return out
           run(report)
           def comments():
-              items=[]
+              items=[("deal","102751")]
               for i in res.get('report',{}).values():
                   if isinstance(i,list):
                       for kind,row in i[1]:items.append((kind,str(row['ID'])))

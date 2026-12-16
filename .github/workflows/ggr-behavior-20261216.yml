@@ -85,20 +85,22 @@ jobs:
               for fields in ['lastTrafficSource,lastSourceEngine,lastDirectPlatformType','lastTrafficSource,lastAdvEngine,lastSearchEngineRoot','lastTrafficSource,lastSourceEngine']:
                   rows=[]
                   try:
-                      dims='month,deviceCategory,'+fields+',startURL'
+                      dims='month,deviceCategory,'+fields+',startURLPath'
                       for offset in range(1,140000,30000):
-                          params=dict(ids='104369223',date1='2026-03-06',date2='2026-12-15',dimensions=','.join('ym:s:'+x for x in dims.split(',')),metrics='ym:s:visits,ym:s:bounceRate,ym:s:pageDepth,ym:s:avgVisitDurationSeconds,ym:s:goal487033158visits,ym:s:goal487042450visits',filters="ym:s:lastTrafficSource IN ('organic','ad')",limit=30000,offset=offset,accuracy='full',lang='ru',include_undefined='true')
+                          params=dict(ids='104369223',date1='2026-03-06',date2='2026-12-15',dimensions=','.join('ym:s:'+x for x in dims.split(',')),metrics='ym:s:visits,ym:s:bounceRate,ym:s:pageDepth,ym:s:avgVisitDurationSeconds,ym:s:goal487033158visits,ym:s:goal487042450visits',filters="ym:s:lastTrafficSource IN ('organic','ad') AND ym:s:startURLDomain=='genglass.ru'",limit=30000,offset=offset,accuracy='full',lang='ru',include_undefined='true')
                           data=api('https://api-metrika.yandex.net/stat/v1/data?'+up.urlencode(params),oauth('MET'))
                           res['tries'].append([dims,data.get('sample_share'),data.get('total_rows'),data.get('totals')])
                           for row in data['data']:
                               d=row['dimensions']
                               url=up.urlsplit(d[-1].get('name')or '')
                               path=re.sub(r'[\w.+-]+@[\w.-]+|\d{9,}','_',up.unquote(url.path))[:230]
-                              rows.append([[str(v.get('name')or '')[:80]for v in d[:-1]],url.hostname,path,sorted(set(k for k,v in up.parse_qsl(url.query)if k in ['p','s','product','page_id','filter','add-to-cart','variation_id'])),row['metrics']])
+                              rows.append([[str(v.get('name')or '')[:80]for v in d[:-1]],"genglass.ru",path,sorted(set(k for k,v in up.parse_qsl(url.query)if k in ['p','s','product','page_id','filter','add-to-cart','variation_id'])),row['metrics']])
                           if len(rows)>=data['total_rows'] or not data['data']:break
-                      if rows:return rows
+                      if rows:
+                          res[fields]=rows
+                          if sum(r[-1][0] for r in rows)>=data['totals'][0]*0.999:return rows
                   except Exception as e:res['tries'].append([fields,why(e)])
-              return []
+              return res.get("lastTrafficSource,lastSourceEngine,lastDirectPlatformType",[])
           run(report)
           print(json.dumps(res,ensure_ascii=False))
           PY

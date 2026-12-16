@@ -12,13 +12,6 @@ jobs:
     steps:
       - name: Read attribution fields and seal for local review
         env:
-          WAZZUP: ${{ secrets.WAZZUP_API_KEY != '' || secrets.WAZZUP_TOKEN != '' || secrets.WAZZUP_API != '' }}
-          MAXBOT: ${{ secrets.MAX_BOT_TOKEN != '' || secrets.MAX_TOKEN != '' }}
-          SALESBOT: ${{ secrets.TELEGRAM_SALES_BOT_TOKEN != '' || secrets.TG_SALES_BOT_TOKEN != '' }}
-          TASKBOT: ${{ secrets.TELEGRAM_TASK_BOT_TOKEN != '' }}
-          ROPBOT: ${{ secrets.ROPCACHE_BOT_TOKEN != '' }}
-          TGBOT: ${{ secrets.TG_BOT_TOKEN != '' }}
-          BOT: ${{ secrets.BOT_TOKEN != '' }}
           B24: ${{ secrets.B24_WEBHOOK_URL }}
         shell: bash
         run: |
@@ -112,7 +105,13 @@ jobs:
            cursor=105012;deals={};res['queries']=[]
            for _ in range(26):
             if deals and dat<'2026-11-15':break
-            b=crm('crm.deal.list',{'filter':{'CATEGORY_ID':49,'<ID':cursor,'>=ID':92151},'select':['ID','DATE_CREATE','LEAD_ID','SOURCE_ID'],'order':{'ID':'DESC'},'start':-1})['result']
+            for attempt in range(3):
+             try:
+              b=crm('crm.deal.list',{'filter':{'CATEGORY_ID':49,'<ID':cursor,'>=ID':92151},'select':['ID','DATE_CREATE','LEAD_ID','SOURCE_ID'],'order':{'ID':'DESC'},'start':-1})['result']
+              break
+             except Exception:
+              if attempt==2:raise
+              time.sleep(2)
             if not b:break
             for q in b:
              cursor=int(q['ID'])
@@ -150,7 +149,6 @@ jobs:
               words+=['marker-'+s.upper() for s in re.findall(r'\b(WM|WW|QR)\d{6,10}\b',cleaned,re.I)]
               if words or codes:res['hits'].append([item,ch,x['CREATED'][:19],str(x['ID']),words,codes[:1]])
            return len(res['seen'])
-          res['available']={k:os.getenv(k)=='true'for k in ['WAZZUP','MAXBOT','SALESBOT','TASKBOT','ROPBOT','TGBOT','BOT']}
           run(block)
 
           print(json.dumps(res,ensure_ascii=False))

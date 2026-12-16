@@ -12,7 +12,6 @@ jobs:
     steps:
       - name: Read attribution fields and seal for local review
         env:
-          B24: ${{ secrets.B24_WEBHOOK_URL }}
           ROISTAT_API: ${{ secrets.ROISTAT_API }}
           ROISTAT_PROJECTID: ${{ secrets.ROISTAT_PROJECTID }}
         shell: bash
@@ -103,24 +102,44 @@ jobs:
            return type(d).__name__
 
 
-          def orderlist():
-           d=roi({'limit':12,'filters':dates,'extend':['visit']})
-           return [shape(d),[str(x.get('id'))[:12]for x in d.get('orders',d.get('data',[]))[:8] if isinstance(x,dict) and re.fullmatch(r'[a-zA-Z_]*\d{1,7}',str(x.get('id')))],next((shape(x['visit']) for x in d.get('orders',d.get('data',[])) if isinstance(x,dict) and x.get('visit')),None)]
-          def fields():
-           return {kind:{k:safe(s) for k,v in crm('crm.'+kind+'.fields',{})['result'].items() for s in [v.get('formLabel')or v.get('listLabel')or v.get('title')or ''] if re.search(r'roistat|чат|мессендж|кнопк|бот|канал|wazzup|tgapi|telegram|телегр|whats|visit|рефер|переход|tracking|сквозн|маркер|источник|MAX|макс|url|сайт|линия',s,re.I)}for kind in ['deal','lead']}
-          def providers():
-           out=[]
-           for kind in (2,1):
-            z=crm('crm.activity.list',{'filter':{'OWNER_TYPE_ID':kind,'>=CREATED':'2026-12-01'},'select':['PROVIDER_ID','PROVIDER_TYPE_ID','TYPE_ID','SETTINGS','ORIGIN_ID','ASSOCIATED_ENTITY_ID'],'order':{'ID':'DESC'}})['result']
-            out.append({safe(x.get('PROVIDER_ID')):[safe(x.get('PROVIDER_TYPE_ID')),shape(x.get('SETTINGS'))]for x in z})
-           return out
-          def trace():
-           return shape(crm('crm.tracking.trace.list',{'filter':{'ENTITY_TYPE_ID':2}}))
-          def sample():
-           return [safe(r[k])for r in crm('crm.deal.list',{'filter':{'CATEGORY_ID':49,'!'+k:''},'select':[k],'order':{'ID':'DESC'}})['result'] if k in r][:15]
-          k='UF_CRM_DEAL_AMO_AETPICTBTYHOCZZK'
-          for fn in [orderlist,fields,providers,trace,sample]:run(fn)
+          def digits(x):
+           return str(x) if re.fullmatch(r'[0-9]{1,12}',str(x))else ''
+          def host(s):
+           try:
+            z=up.urlsplit(s if '://' in s else 'https://'+s.lstrip('/'))
+            return safe(z.hostname or '')
+           except:return ''
+          def fields(v):
+           if not v or not isinstance(v,dict):return {}
+           s=v.get('source')or {}
+           if not isinstance(s,dict):s={}
+           def levels(k):return [safe(x) for x in (s.get(k)or [])[:3]] if isinstance(s.get(k),list) else []
+           return dict(id=digits(v.get('id')),first=digits(v.get('first_id')),date=safe(v.get('date')),host=host(v.get('host')or v.get('landing_page')or ''),ref=host(v.get('referrer')or s.get('referrer')or ''),system=levels('system_name_by_level')or [safe(s.get('system_name'))],display=levels('display_name_by_level')or [safe(s.get('display_name'))],utm=[safe(s.get('utm_'+k))for k in ['source','medium','campaign']])
+          def short(x):
+           id=str(x.get('id')or '')
+           if not re.fullmatch(r'[a-zA-Z_]*\d{1,7}',id):return None
+           num=int(re.search(r'\d+',id)[0])
+           if not (39000<=num<=59000 or 92000<=num<=105050):return None
+           link=re.search(r'/crm/(lead|deal)/details/(\d{1,7})',str(x.get('url')or ''))
+           return dict(code=id,url=list(link.groups()) if link else [],created=safe(x.get('creation_date')),vid=digits(x.get('visit_id')),ri=digits(x.get('roistat')),visit=fields(x.get('visit')),multi=x.get('is_multichannel')==1)
 
+          def collect():
+           res['rows']=[];res['checks']=[]
+           start=time.monotonic();offset=0;seen=set()
+           for n in range(41):
+            if n:time.sleep(12.5)
+            if time.monotonic()-start>580:break
+            data=roi({'limit':1000,'offset':offset,'filters':dates,'extend':['visit']})
+            rows=data['data'];total=int(data['total'])
+            res['checks'].append([offset,len(rows),total])
+            if not rows:break
+            if rows[0]['id']in seen:raise Failure('offset')
+            seen.update(x['id']for x in rows)
+            res['rows'].extend(v for x in rows if (v:=short(x)))
+            offset+=len(rows)
+            if offset>=total:break
+           return [offset,len(seen)]
+          run(collect)
 
           print(json.dumps(res,ensure_ascii=False))
           PY

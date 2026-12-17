@@ -1,7 +1,7 @@
 {
   "dateFrom": "2026-11-16",
   "dateTo": "2026-12-15",
-  "generated_at": "2026-12-16T15:45:55.103Z",
+  "generated_at": "2026-12-16T23:32:37.367Z",
   "totals": {
     "rev": 37833823,
     "units": 545,
@@ -9,7 +9,7 @@
     "canc": 76,
     "views": 4758522,
     "sk": 167,
-    "oos": 21,
+    "oos": 22,
     "ad_spend": 2509281,
     "ad_drr": 25.6
   },
@@ -228,9 +228,9 @@
       "aov": 109643,
       "offer": "GGT-03-5-1-O-20090",
       "stock": 13,
-      "pidx": 0.44,
+      "pidx": 0.47,
       "pcol": "SUPER",
-      "price": 105275,
+      "price": 109900,
       "oos": 0
     },
     {
@@ -249,10 +249,10 @@
       "retp": 0,
       "aov": 60989,
       "offer": "GGM-16-1-3",
-      "stock": 85,
+      "stock": 84,
       "pidx": 0.8,
       "pcol": "SUPER",
-      "price": 60061,
+      "price": 59900,
       "oos": 0
     },
     {
@@ -293,7 +293,7 @@
       "retp": 0,
       "aov": 92596,
       "offer": "GGT-03-2-1-E-16080/MDF",
-      "stock": 20,
+      "stock": 19,
       "pidx": 0,
       "pcol": "WITHOUT_INDEX",
       "price": 96900,
@@ -362,7 +362,7 @@
       "stock": 185,
       "pidx": 0,
       "pcol": "WITHOUT_INDEX",
-      "price": 108801,
+      "price": 109900,
       "oos": 0
     },
     {
@@ -404,9 +404,9 @@
       "aov": 96514,
       "offer": "GGT-03-5-1-E-16080",
       "stock": 23,
-      "pidx": 0.44,
+      "pidx": 0.45,
       "pcol": "SUPER",
-      "price": 94971,
+      "price": 96900,
       "oos": 0
     },
     {
@@ -426,9 +426,9 @@
       "aov": 92242,
       "offer": "GGT-03-5-1-E-14080",
       "stock": 24,
-      "pidx": 0.47,
+      "pidx": 0.49,
       "pcol": "SUPER",
-      "price": 91051,
+      "price": 92900,
       "oos": 0
     },
     {
@@ -448,7 +448,7 @@
       "aov": 47337,
       "offer": "GGK-02-2-2-80",
       "stock": 321,
-      "pidx": 0.79,
+      "pidx": 0.81,
       "pcol": "SUPER",
       "price": 46863,
       "oos": 0
@@ -470,9 +470,9 @@
       "aov": 60116,
       "offer": "GGM-18-2-2",
       "stock": 63,
-      "pidx": 0.82,
+      "pidx": 0.88,
       "pcol": "SUPER",
-      "price": 59087,
+      "price": 61900,
       "oos": 0
     },
     {
@@ -491,10 +491,10 @@
       "retp": 0,
       "aov": 79392,
       "offer": "GGT-03-2-1-L-100/MDF",
-      "stock": 23,
-      "pidx": 0.85,
+      "stock": 22,
+      "pidx": 0.86,
       "pcol": "SUPER",
-      "price": 78907,
+      "price": 79705,
       "oos": 0
     },
     {
@@ -536,9 +536,9 @@
       "aov": 94247,
       "offer": "GGT-03-2-2-E-16080",
       "stock": 165,
-      "pidx": 1.01,
-      "pcol": "GREEN",
-      "price": 91134,
+      "pidx": 1.07,
+      "pcol": "YELLOW",
+      "price": 96900,
       "oos": 0
     },
     {
@@ -580,9 +580,9 @@
       "aov": 51170,
       "offer": "GGM-16-1-2",
       "stock": 123,
-      "pidx": 0.97,
+      "pidx": 1.01,
       "pcol": "GREEN",
-      "price": 50471,
+      "price": 50900,
       "oos": 0
     },
     {
@@ -626,7 +626,7 @@
       "stock": 151,
       "pidx": 0,
       "pcol": "WITHOUT_INDEX",
-      "price": 91134,
+      "price": 96900,
       "oos": 0
     },
     {
@@ -690,9 +690,9 @@
       "aov": 109696,
       "offer": "GGT-03-3-3-O-20090",
       "stock": 188,
-      "pidx": 0.97,
-      "pcol": "GREEN",
-      "price": 103360,
+      "pidx": 1.06,
+      "pcol": "YELLOW",
+      "price": 109900,
       "oos": 0
     },
     {
@@ -758,7 +758,7 @@
       "stock": 185,
       "pidx": 0,
       "pcol": "WITHOUT_INDEX",
-      "price": 99598,
+      "price": 105900,
       "oos": 0
     },
     {
@@ -800,9 +800,9 @@
       "aov": 50703,
       "offer": "GGM-18-1-1",
       "stock": 131,
-      "pidx": 0.75,
+      "pidx": 0.76,
       "pcol": "SUPER",
-      "price": 49693,
+      "price": 50358,
       "oos": 0
     },
     {
@@ -846,7 +846,7 @@
       "stock": 17,
       "pidx": 0.64,
       "pcol": "SUPER",
-      "price": 58707,
+      "price": 59301,
       "oos": 0
     },
     {
@@ -934,7 +934,7 @@
       "stock": 22,
       "pidx": 0.55,
       "pcol": "SUPER",
-      "price": 62628,
+      "price": 63261,
       "oos": 0
     },
     {
@@ -953,11 +953,11 @@
       "retp": 7.7,
       "aov": 20785,
       "offer": "GGM-02-1-1",
-      "stock": 1,
-      "pidx": 0.65,
+      "stock": 0,
+      "pidx": 0.64,
       "pcol": "SUPER",
       "price": 18900,
-      "oos": 0
+      "oos": 1
     },
     {
       "sku": "4865595144",
@@ -976,9 +976,9 @@
       "aov": 62247,
       "offer": "GGT-47-3-3-90",
       "stock": 24,
-      "pidx": 0.91,
-      "pcol": "SUPER",
-      "price": 60097,
+      "pidx": 0.97,
+      "pcol": "GREEN",
+      "price": 63900,
       "oos": 0
     },
     {
@@ -1000,7 +1000,7 @@
       "stock": 27,
       "pidx": 0,
       "pcol": "WITHOUT_INDEX",
-      "price": 76326,
+      "price": 78980,
       "oos": 0
     },
     {
@@ -1020,9 +1020,9 @@
       "aov": 61281,
       "offer": "GGM-16-2-3",
       "stock": 89,
-      "pidx": 0.75,
+      "pidx": 0.74,
       "pcol": "SUPER",
-      "price": 60061,
+      "price": 59900,
       "oos": 0
     },
     {
@@ -1066,7 +1066,7 @@
       "stock": 28,
       "pidx": 0,
       "pcol": "WITHOUT_INDEX",
-      "price": 52453,
+      "price": 58866,
       "oos": 0
     },
     {
@@ -1088,7 +1088,7 @@
       "stock": 22,
       "pidx": 0,
       "pcol": "WITHOUT_INDEX",
-      "price": 54454,
+      "price": 56980,
       "oos": 0
     },
     {
@@ -1132,7 +1132,7 @@
       "stock": 27,
       "pidx": 0,
       "pcol": "WITHOUT_INDEX",
-      "price": 56674,
+      "price": 62670,
       "oos": 0
     },
     {
@@ -1152,9 +1152,9 @@
       "aov": 98296,
       "offer": "GGT-03-2-2-O-18090",
       "stock": 119,
-      "pidx": 0.96,
-      "pcol": "GREEN",
-      "price": 98296,
+      "pidx": 1.07,
+      "pcol": "RED",
+      "price": 105900,
       "oos": 0
     },
     {
@@ -1176,7 +1176,7 @@
       "stock": 343,
       "pidx": 0,
       "pcol": "WITHOUT_INDEX",
-      "price": 91134,
+      "price": 96900,
       "oos": 0
     },
     {
@@ -1196,9 +1196,9 @@
       "aov": 62900,
       "offer": "GGT-47-2-2-90",
       "stock": 23,
-      "pidx": 0.91,
-      "pcol": "SUPER",
-      "price": 60097,
+      "pidx": 0.97,
+      "pcol": "GREEN",
+      "price": 63900,
       "oos": 0
     },
     {
@@ -1262,9 +1262,9 @@
       "aov": 60641,
       "offer": "GGM-18-1-2",
       "stock": 130,
-      "pidx": 0.87,
+      "pidx": 0.88,
       "pcol": "SUPER",
-      "price": 60668,
+      "price": 61281,
       "oos": 0
     },
     {
@@ -1284,7 +1284,7 @@
       "aov": 43028,
       "offer": "GGM-02-2-2",
       "stock": 107,
-      "pidx": 0.79,
+      "pidx": 0.8,
       "pcol": "SUPER",
       "price": 43026,
       "oos": 0
@@ -1308,7 +1308,7 @@
       "stock": 20,
       "pidx": 0.57,
       "pcol": "SUPER",
-      "price": 58707,
+      "price": 59301,
       "oos": 0
     },
     {
@@ -1330,7 +1330,7 @@
       "stock": 176,
       "pidx": 0,
       "pcol": "WITHOUT_INDEX",
-      "price": 82669,
+      "price": 87900,
       "oos": 0
     },
     {
@@ -1350,9 +1350,9 @@
       "aov": 83900,
       "offer": "GGT-03-3-5-L-100",
       "stock": 88,
-      "pidx": 1.01,
-      "pcol": "GREEN",
-      "price": 78907,
+      "pidx": 1.07,
+      "pcol": "YELLOW",
+      "price": 83900,
       "oos": 0
     },
     {
@@ -1394,9 +1394,9 @@
       "aov": 82983,
       "offer": "GGT-03-5-1-L-120",
       "stock": 26,
-      "pidx": 0.39,
+      "pidx": 0.41,
       "pcol": "SUPER",
-      "price": 82983,
+      "price": 87900,
       "oos": 0
     },
     {
@@ -1415,10 +1415,10 @@
       "retp": 0,
       "aov": 55233,
       "offer": "GGT-47-3-3-80",
-      "stock": 20,
+      "stock": 19,
       "pidx": 0.64,
       "pcol": "SUPER",
-      "price": 58707,
+      "price": 59301,
       "oos": 0
     },
     {
@@ -1482,9 +1482,9 @@
       "aov": 79915,
       "offer": "GGT-20-1-3-18090",
       "stock": 242,
-      "pidx": 0.98,
-      "pcol": "GREEN",
-      "price": 75173,
+      "pidx": 1.06,
+      "pcol": "YELLOW",
+      "price": 78980,
       "oos": 0
     },
     {
@@ -1504,9 +1504,9 @@
       "aov": 51654,
       "offer": "GGM-18-2-1",
       "stock": 112,
-      "pidx": 0.82,
+      "pidx": 0.81,
       "pcol": "SUPER",
-      "price": 51306,
+      "price": 52160,
       "oos": 0
     },
     {
@@ -1614,9 +1614,9 @@
       "aov": 50391,
       "offer": "GGM-16-2-2",
       "stock": 137,
-      "pidx": 0.83,
+      "pidx": 0.88,
       "pcol": "SUPER",
-      "price": 49388,
+      "price": 50900,
       "oos": 0
     },
     {
@@ -1658,9 +1658,9 @@
       "aov": 72053,
       "offer": "GGT-20-1-5-14080",
       "stock": 247,
-      "pidx": 1.02,
+      "pidx": 1.04,
       "pcol": "GREEN",
-      "price": 69502,
+      "price": 70900,
       "oos": 0
     },
     {
@@ -1702,9 +1702,9 @@
       "aov": 70481,
       "offer": "GGT-03-3-5-L-90",
       "stock": 27,
-      "pidx": 1.02,
-      "pcol": "GREEN",
-      "price": 75145,
+      "pidx": 1.06,
+      "pcol": "YELLOW",
+      "price": 78980,
       "oos": 0
     },
     {
@@ -1836,7 +1836,7 @@
       "stock": 6,
       "pidx": 0,
       "pcol": "WITHOUT_INDEX",
-      "price": 20484,
+      "price": 20900,
       "oos": 0
     },
     {
@@ -2010,9 +2010,9 @@
       "aov": 109900,
       "offer": "GGT-03-3-1-O-20090",
       "stock": 186,
-      "pidx": 0.61,
+      "pidx": 0.62,
       "pcol": "SUPER",
-      "price": 108801,
+      "price": 109900,
       "oos": 0
     },
     {
@@ -2076,9 +2076,9 @@
       "aov": 104843,
       "offer": "GGT-03-5-1-O-18090",
       "stock": 29,
-      "pidx": 0.46,
+      "pidx": 0.49,
       "pcol": "SUPER",
-      "price": 103792,
+      "price": 105900,
       "oos": 0
     },
     {
@@ -2274,9 +2274,9 @@
       "aov": 30900,
       "offer": "GGR-11-1",
       "stock": 107,
-      "pidx": 1.07,
+      "pidx": 1.15,
       "pcol": "RED",
-      "price": 30285,
+      "price": 33232,
       "oos": 0
     },
     {
@@ -2318,9 +2318,9 @@
       "aov": 30694,
       "offer": "GGR-11-2",
       "stock": 118,
-      "pidx": 0.76,
+      "pidx": 0.84,
       "pcol": "SUPER",
-      "price": 30285,
+      "price": 33606,
       "oos": 0
     },
     {
@@ -2364,7 +2364,7 @@
       "stock": 249,
       "pidx": 0,
       "pcol": "WITHOUT_INDEX",
-      "price": 80929,
+      "price": 83900,
       "oos": 0
     },
     {
@@ -2406,9 +2406,9 @@
       "aov": 83900,
       "offer": "GGT-03-2-2-L-100",
       "stock": 92,
-      "pidx": 1.02,
+      "pidx": 1.03,
       "pcol": "YELLOW",
-      "price": 78907,
+      "price": 79705,
       "oos": 0
     },
     {
@@ -2428,9 +2428,9 @@
       "aov": 83095,
       "offer": "GGT-03-3-3-L-100",
       "stock": 86,
-      "pidx": 0.81,
+      "pidx": 0.79,
       "pcol": "SUPER",
-      "price": 83095,
+      "price": 81255,
       "oos": 0
     },
     {
@@ -2494,9 +2494,9 @@
       "aov": 81538,
       "offer": "GGT-03-1-3-E-12080",
       "stock": 188,
-      "pidx": 0.81,
-      "pcol": "SUPER",
-      "price": 76686,
+      "pidx": 0.96,
+      "pcol": "GREEN",
+      "price": 87900,
       "oos": 0
     },
     {
@@ -2518,7 +2518,7 @@
       "stock": 26,
       "pidx": 0.39,
       "pcol": "SUPER",
-      "price": 79588,
+      "price": 79285,
       "oos": 0
     },
     {
@@ -2540,7 +2540,7 @@
       "stock": 28,
       "pidx": 0,
       "pcol": "WITHOUT_INDEX",
-      "price": 72643,
+      "price": 74900,
       "oos": 0
     },
     {
@@ -2584,7 +2584,7 @@
       "stock": 244,
       "pidx": 0,
       "pcol": "WITHOUT_INDEX",
-      "price": 71786,
+      "price": 74900,
       "oos": 0
     },
     {
@@ -2670,9 +2670,9 @@
       "aov": 75145,
       "offer": "GGT-03-3-3-L-90",
       "stock": 27,
-      "pidx": 1.05,
-      "pcol": "YELLOW",
-      "price": 75145,
+      "pidx": 1.1,
+      "pcol": "RED",
+      "price": 78980,
       "oos": 0
     },
     {
@@ -2714,9 +2714,9 @@
       "aov": 74758,
       "offer": "GGT-03-2-2-L-80",
       "stock": 26,
-      "pidx": 0.79,
+      "pidx": 0.8,
       "pcol": "SUPER",
-      "price": 73269,
+      "price": 74010,
       "oos": 0
     },
     {
@@ -2736,9 +2736,9 @@
       "aov": 74500,
       "offer": "GGT-03-3-3-L-120",
       "stock": 216,
-      "pidx": 0.79,
+      "pidx": 0.81,
       "pcol": "SUPER",
-      "price": 86014,
+      "price": 87433,
       "oos": 0
     },
     {
@@ -2758,9 +2758,9 @@
       "aov": 74453,
       "offer": "GGT-03-2-3-E-14080",
       "stock": 187,
-      "pidx": 0.64,
+      "pidx": 0.7,
       "pcol": "SUPER",
-      "price": 87372,
+      "price": 92900,
       "oos": 0
     },
     {
@@ -2782,7 +2782,7 @@
       "stock": 180,
       "pidx": 0,
       "pcol": "WITHOUT_INDEX",
-      "price": 76735,
+      "price": 81229,
       "oos": 0
     },
     {
@@ -2846,9 +2846,9 @@
       "aov": 70871,
       "offer": "GGT-03-2-1-E-12080",
       "stock": 194,
-      "pidx": 0.82,
+      "pidx": 0.95,
       "pcol": "SUPER",
-      "price": 69460,
+      "price": 77900,
       "oos": 0
     },
     {
@@ -2868,9 +2868,9 @@
       "aov": 70191,
       "offer": "GGT-03-2-4-E-12080",
       "stock": 30,
-      "pidx": 0.81,
+      "pidx": 0.95,
       "pcol": "SUPER",
-      "price": 68794,
+      "price": 77900,
       "oos": 0
     },
     {
@@ -2890,9 +2890,9 @@
       "aov": 33900,
       "offer": "GGT-12-2",
       "stock": 54,
-      "pidx": 1,
+      "pidx": 1.22,
       "pcol": "RED",
-      "price": 33225,
+      "price": 43900,
       "oos": 0
     },
     {
@@ -2958,7 +2958,7 @@
       "stock": 29,
       "pidx": 0,
       "pcol": "WITHOUT_INDEX",
-      "price": 74900,
+      "price": 71155,
       "oos": 0
     },
     {
@@ -3198,9 +3198,9 @@
       "aov": 51900,
       "offer": "GGT-47-3-5-80",
       "stock": 23,
-      "pidx": 0.92,
-      "pcol": "SUPER",
-      "price": 56335,
+      "pidx": 0.98,
+      "pcol": "GREEN",
+      "price": 59900,
       "oos": 0
     },
     {
@@ -3242,9 +3242,9 @@
       "aov": 49900,
       "offer": "GGM-17-1-2",
       "stock": 143,
-      "pidx": 0.97,
-      "pcol": "GREEN",
-      "price": 49401,
+      "pidx": 1.04,
+      "pcol": "YELLOW",
+      "price": 50898,
       "oos": 0
     },
     {
@@ -3264,9 +3264,9 @@
       "aov": 49900,
       "offer": "GGM-17-2-2",
       "stock": 112,
-      "pidx": 1.02,
-      "pcol": "YELLOW",
-      "price": 49900,
+      "pidx": 1.11,
+      "pcol": "RED",
+      "price": 54900,
       "oos": 0
     },
     {
@@ -3462,7 +3462,7 @@
       "aov": 40900,
       "offer": "GGK-02-2-4-80",
       "stock": 195,
-      "pidx": 0.76,
+      "pidx": 0.77,
       "pcol": "SUPER",
       "price": 40491,
       "oos": 0
@@ -3528,9 +3528,9 @@
       "aov": 37293,
       "offer": "GGT-12-3",
       "stock": 125,
-      "pidx": 1,
-      "pcol": "GREEN",
-      "price": 36256,
+      "pidx": 1.08,
+      "pcol": "RED",
+      "price": 43400,
       "oos": 0
     },
     {

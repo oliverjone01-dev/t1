@@ -1,0 +1,109 @@
+name: Retail category reconciliation
+on:
+  push:
+    branches: [codex/ggr-attribution-20261216]
+    paths: ['.github/workflows/ggr-rf-20261217.yml']
+permissions: {}
+jobs:
+  reconcile:
+    if: github.repository == 'oliverjone01-dev/t1' && github.actor == github.repository_owner && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 19
+    steps:
+      - name: Read attribution fields and seal for local review
+        env:
+          B24: ${{ secrets.B24_WEBHOOK_URL }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          cat > seal.cjs <<'NODE'
+          const c=require('node:crypto'),fs=require('node:fs'),z=require('node:zlib');
+          const pub="-----BEGIN PUBLIC KEY-----\nMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEArqXvyj7RkaZH+KmcBiR+\ncvi8AP/poxdwUHXYKeOOWwmyK9500qirtVY+wRZJnf9FCU07FA3a1YocJwctZSXH\nnaIUYcENwLIPHlPnMBmdSZzqSyQnazsthYQnpS75sWhtDKHObYewW09MlMPKLXkc\nHD1uNCWum7yHXoHRsuyj3a5jxFZWgpvOS0Yba2U+uMZk4bWDVRPArMoUhqEMmgC7\nx/OYI94rj7qwZEW+A70AW0ZTLGwAu0fzOkeZEOoWPKj0sZDtyemP6aiO4dC2n4l3\nQIRp/ne1NWHocFJwesKhEn2dl+zJq4qZ+GqzmVnon54pXE30AMIsekJn+YG+LiRE\nlXLp0UqocfqE4D1Mydbv6t7n8PUYEJqmzv2JvgDJ0TGh04kjP3SVEQWEK0d2AL8z\no9yGCk7UtHp9icJwIgwRl3YmIjovWHvkjL+YSt0MWMbk+glzzXA2X6AneKVE/65e\n+9C4cEDBffae5ezwSq0G7xg9vV4VpkDatMI+v2152NwDAgMBAAE=\n-----END PUBLIC KEY-----\n";
+          const input=fs.readFileSync(0);
+          JSON.parse(input.toString());
+          const key=c.randomBytes(32),iv=c.randomBytes(12),box=c.createCipheriv('aes-256-gcm',key,iv);
+          const wrapped=c.publicEncrypt({key:pub,oaepHash:'sha256',padding:c.constants.RSA_PKCS1_OAEP_PADDING},key);
+          const payload=Buffer.concat([box.update(z.gzipSync(input)),box.final()]);
+          fs.writeFileSync('result.bin',Buffer.concat([wrapped,iv,payload,box.getAuthTag()]),{mode:0o600});
+          NODE
+          python3 - <<'PY' | env -i PATH="$PATH" node seal.cjs
+          import os,re,json,time,urllib.request,urllib.error,hashlib,hmac,sys
+          url=os.environ['B24'].strip().rstrip('/')
+          assert re.fullmatch(r'https://glassmemory\.bitrix24\.ru/rest/\d+/[\w-]+',url)
+          seed=os.urandom(32)
+          res={'stats':{},'issues':[],'deals':{},'leads':{},'meta':{}}
+          def code(v):return hmac.new(seed,str(v).encode(),hashlib.sha256).hexdigest()[:24] if v and v!='0' else ''
+          class Redirect(urllib.request.HTTPRedirectHandler):
+           def redirect_request(self,*a):raise RuntimeError('redirect')
+          op=urllib.request.build_opener(Redirect())
+          def call(method,body):
+           assert method in ('crm.category.list','crm.deal.fields','crm.deal.list','crm.lead.list','crm.lead.fields')
+           for attempt in range(3):
+            time.sleep(3 if not attempt else 45*attempt)
+            res['stats'][method]=res['stats'].get(method,0)+1
+            try:
+             with op.open(urllib.request.Request(url+'/'+method+'.json',data=json.dumps(body).encode(),headers={'Content-Type':'application/json'}),timeout=35) as f:
+              data=json.load(f)
+             if 'result'in data:return data['result']
+             err=str(data.get('error','unknown'))
+             if not re.fullmatch('[a-zA-Z0-9_]{1,55}',err):err='unknown'
+            except urllib.error.HTTPError as ex:err=str(ex.code)
+            except Exception as ex:err=type(ex).__name__
+            res['issues'].append([method,err])
+            if err not in ['429','500','502','503','504','TimeoutError','URLError','QUERY_LIMIT_EXCEEDED','OPERATION_TIME_LIMIT']:break
+           raise RuntimeError('read')
+          def desc(kind):
+           fields=call('crm.'+kind+'.fields',{})
+           names={k:str(v.get('formLabel') or v.get('listLabel') or v.get('title') or '') for k,v in fields.items() if k.startswith('UF_CRM')}
+           names={k:v for k,v in names.items() if re.search('бренд|направлен|источник|домен|канал|проект|подраздел|маркетплейс|магазин|площадк|сайт|1с|сегмент|организац|завод|собственн|компани|brand|order|заказ.*номер|номер.*заказ|филиал|партнер|отдел|валонти|валенти|салон',v,re.I) or k in ['UF_CRM_69A7F70A18816','UF_CRM_1772609158']}
+           spec={}
+           for k,n in names.items():
+            v=fields[k]
+            isdir=k in ['UF_CRM_69A7F70A18816','UF_CRM_1772609158'] or re.search('направлен|бренд|подраздел|филиал|отдел продаж|канал продаж|маркетплейс',n,re.I)
+            spec[k]=[n,v['type'],{str(i['ID']):str(i['VALUE']) for i in v.get('items') or []} if isdir else {}]
+           res['meta'][kind]=spec
+           return [k for k,(n,t,vs) in spec.items() if vs or re.search('направлен|бренд|сайт|домен|подраздел|филиал|отдел продаж|канал продаж|маркетплейс|номер.*(заказ|1с)',n,re.I) or k in ['UF_CRM_69A7F70A18816','UF_CRM_1772609158']]
+          def clean(kind,r):
+           out={}
+           for k,v in r.items():
+            if not v or v=='0':continue
+            if k in ['COMPANY_ID','CONTACT_ID']:out[k]=code(v)
+            elif k in ['ID','LEAD_ID','CATEGORY_ID','STAGE_ID','DATE_CREATE','DATE_MODIFY','SOURCE_ID','OPPORTUNITY','CREATED_BY_ID','ASSIGNED_BY_ID','BEGINDATE','MOVED_TIME']:out[k]=v
+            elif k in res['meta'][kind] and res['meta'][kind][k][2]:out[k]=v
+            else:
+             if k in res['meta'][kind] and re.search('номер.*(заказ|1с)',res['meta'][kind][k][0],re.I):
+              out[k]=re.findall(r'(?<!\d)\d{3,10}(?!\d)',str(v))[:3]
+             else:
+              toks=re.findall(r'gen[ _.-]?(?:glass?|gr(?:oup|up))|ген[ _.-]?(?:гласс?|групп?)|дженгласс?|valonti|валонти|gentero|джентеро|metal[ _.-]?gm|glass[ _.-]?memory|озон|ozon|wildberries|яндекс маркет|market\.yandex|dsk[ _.-]?loft|ггр|ггв|ггс|розниц[аы]?|опт(?:овый)?|дилер|шоурум|декори[яи]|decoriy?a|[а-яa-z0-9.-]+\.ru\b',str(v).lower())
+              if toks:out[k]=list(dict.fromkeys(toks))[:10]
+           return out
+          try:
+           try:res['category']=[(c['id'],c['name'])for c in call('crm.category.list',{'entityTypeId':2})['categories'] if str(c['id'])=='49']
+           except Exception:pass
+           fields=desc('deal')+['ID','LEAD_ID','STAGE_ID','DATE_CREATE','DATE_MODIFY','SOURCE_ID','OPPORTUNITY','CREATED_BY_ID','ASSIGNED_BY_ID','CONTACT_ID','COMPANY_ID','TITLE','UTM_SOURCE','SOURCE_DESCRIPTION']
+           last=92150
+           for j in range(86):
+            rows=call('crm.deal.list',{'filter':{'CATEGORY_ID':49,'>ID':last,'<=ID':105011,'>OPPORTUNITY':0},'select':fields,'order':{'ID':'ASC'},'start':-1})
+            if not rows:break
+            assert int(rows[0]['ID'])>last
+            for r in rows:res['deals'][r['ID']]=clean('deal',r)
+            last=int(rows[-1]['ID'])
+            if len(rows)<50:break
+           leads=sorted(set(int(r['LEAD_ID'])for r in res['deals'].values() if r.get('LEAD_ID') and not r.get('UF_CRM_69A7F70A18816')))
+           lf=desc('lead')+['ID','SOURCE_ID','TITLE','UTM_SOURCE','SOURCE_DESCRIPTION','DATE_CREATE']
+           for j in range(0,len(leads),50):
+            rows=call('crm.lead.list',{'filter':{'@ID':leads[j:j+50]},'select':lf,'start':-1})
+            for r in rows:res['leads'][r['ID']]=clean('lead',r)
+           res['done']=True
+          except Exception as ex:res['stop']=type(ex).__name__
+          print(json.dumps(res,ensure_ascii=False))
+          PY
+      - name: Upload result
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: retail-review
+          path: result.bin
+          retention-days: 1
+          if-no-files-found: error
+

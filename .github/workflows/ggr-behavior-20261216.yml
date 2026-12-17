@@ -1,0 +1,117 @@
+name: GGR order scope review
+on:
+  push:
+    branches: [codex/ggr-attribution-20261216]
+    paths: ['.github/workflows/ggr-behavior-20261216.yml']
+permissions: {}
+jobs:
+  reconcile:
+    if: github.repository == 'oliverjone01-dev/t1' && github.actor == github.repository_owner && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Read attribution fields and seal for local review
+        env:
+          B24: ${{ secrets.B24_WEBHOOK_URL }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          cat > seal.cjs <<'NODE'
+          const c=require('node:crypto'),fs=require('node:fs'),z=require('node:zlib');
+          const pub="-----BEGIN PUBLIC KEY-----\nMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAsvMdlv6cDHKQncdowKY6\nTFxx74oJFvFXCQGrf3iCXOMhoIbblRajEwVKdj9+1H0BzNgqUnLqFJF0WqlcTQp8\nyRBmmrqPHG9oh6xi4iMCIyUHcCsMnOdQGouG1A6uTWTKp+D43oK7VvjgO2vq/UU9\nnSX0kjXPZDTl1bOt3AQ6uuM0XWJ3tliMgZdsi4+W3pMXiYXEWuDaoXnOL6fOqS2T\nkD5fP5lTe3LZCD1BF5z8F2F46mzrvWhS+LQvqXUX70k+zqmIRGF8uFw446qcFuQp\nQ6apW3xKzAR/gUc+ftOdc/0M032loFaMdHpR9/xb56jqP2o2Bt+ByGhWEq2Plxe7\nE0ubpuPQjWLPdU3B1/NqiL5u8kbp9Aqub0ppKUsEXvn3LWDp1bZol4Il23Eo0aws\n8Z88jUfW59Eo8gDONQZzCpNDL8gMufPbRbUfvsZloCHv25hmBsP/jvKy8YWavg70\njX4uDw8yDSAR7boWba+hfsqx7o0j8Imv3fVjOXkAOi5TAgMBAAE=\n-----END PUBLIC KEY-----\n";
+          const input=fs.readFileSync(0);
+          JSON.parse(input.toString());
+          const key=c.randomBytes(32),iv=c.randomBytes(12),box=c.createCipheriv('aes-256-gcm',key,iv);
+          const wrapped=c.publicEncrypt({key:pub,oaepHash:'sha256',padding:c.constants.RSA_PKCS1_OAEP_PADDING},key);
+          const payload=Buffer.concat([box.update(z.gzipSync(input)),box.final()]);
+          fs.writeFileSync('result.bin',Buffer.concat([wrapped,iv,payload,box.getAuthTag()]),{mode:0o600});
+          NODE
+          python3 - <<'PY' | env -i PATH="$PATH" node seal.cjs
+          import os,datetime as dt,json,urllib.parse as up,urllib.request as req,urllib.error as ue,re,hashlib,time,csv,gzip,io
+          from pathlib import Path
+          class FixedHost(req.HTTPRedirectHandler):
+              def redirect_request(self,*a): return None
+          class Failure(Exception):pass
+          def api(url,headers=None,payload=None,raw=False):
+              if up.urlsplit(url).hostname not in ['glassmemory.bitrix24.ru','cloud.roistat.com','api-metrika.yandex.net','api.direct.yandex.com','api.webmaster.yandex.net']:raise Failure('host')
+              headers=dict(headers or {})
+              if isinstance(payload,dict):
+                  headers['Content-Type']='application/json; charset=utf-8'
+                  payload=json.dumps(payload).encode()
+              for i in range(3):
+                  try:
+                      with req.build_opener(FixedHost()).open(req.Request(url,data=payload,headers=headers),timeout=30)as f:
+                          if raw:return f.read()
+                          data=json.load(f)
+                          if data.get('error'):
+                              code=data['error']
+                              if isinstance(code,dict):code=code.get('error_code','api')
+                              if code=='QUERY_LIMIT_EXCEEDED' and i<2:time.sleep(3);continue
+                              raise Failure('api '+str(code)[:48])
+                          return data
+                  except ue.HTTPError as e:
+                      if e.code in (429,500,502,503,504) and i<2:time.sleep(3*i+3);continue
+                      raise Failure('http '+str(e.code)) from None
+              raise Failure('retry')
+          def why(e):return str(e)[:64] if isinstance(e,Failure)else type(e).__name__
+          def secret(name):
+              v=os.environ.get(name,'').strip()
+              if not v:raise Failure('not configured')
+              return v
+          def oauth(key):return {'Authorization':'OAuth '+secret(key)}
+          def crm(method,params):
+              url=secret('B24').rstrip('/')
+              if not re.fullmatch(r'https://glassmemory\.bitrix24\.ru/rest/\d+/[\w-]+',url):raise Failure('check portal or webhook format')
+              if method not in ['batch','crm.deal.fields','crm.lead.fields','crm.deal.list','crm.lead.list']:raise Failure('method')
+              time.sleep(.52)
+              return api(url+'/'+method+'.json',{},params)
+          base='https://api-metrika.yandex.net/management/v1/counter/104369223/'
+          def meta(kind):
+              result={}
+              for k,v in crm('crm.'+kind+'.fields',{})['result'].items():
+                  if not k.startswith('UF_CRM_'):continue
+                  labels=[str(v.get(t)or '')for t in ['formLabel','listLabel','title','filterLabel']]
+                  found=next((s for s in labels if re.search('utm|client.?id|yclid|ym.?uid|roistat|referrer|реферер|url страницы|канал обращения|источник|(?:номер|id) заказа (?:с )?сайта',s,re.I)),None)
+                  if found and not re.search('ваканс|сотрудник',found,re.I):result[k]=[found[:80],v.get('type'),len(v.get('items')or [])]
+              return result
+          def run(f):
+              try:res[f.__name__]=f()
+              except Exception as e:res[f.__name__]={'error':why(e)}
+          res={}
+          
+          scope=set('f81336cfbcfa10 e79147c58f7fe2 ef4aae6d882928 8a4c2639203593 c1e6f851af3cb5 0a6878cfeaeaa6 f0ad37c86844af 0a9f8da9eb8fd2 e86eb0553a73e8 8405ddd6828015 dc7808ee50e72b f093d142939b8e 3db90b61af68bc bac48a3c5e0b6f 9d310a007ecda9 9712c3d9381346 ffe6acc8aec8fe 4622f03adf2703 df697c0fc1779a dd3589cea5a1c1 7363407c119566 f935cc7ff942b7 2ff1f43082c38a 7a9f594bca8e76 1f19a0a4202dd9 f7befe8a7474ee b715e6f08d8c78 7830face603d78 1086c7127760b9 94fce0f8cc17f0 fe0b7052546067 4beda390e3399f fd94f84bd1ed99 fbc75f41ef8692 e6be069f9b0046 5b4e59e765d9b3 bd6334156bce78 378c284b6dbc2d f84cd9af5224d0 eb57fa40fee870 876866c1b85c16 e144a55f64fe73 c75828241c276f 1743769034e493 f217eb4a6134da 70c3c61e9d2652 71e46c28878c9c 5f53016db62f8a d4d9482c38068d 3fc57c23dcacda 852d7d66d4298b c61f3140ca5f52 aa2c7dd07f39f0 e86e8e6aa71b08 259b2db409ddf8 96c63f952b08ae 7ea72ccca488eb f60999b3865f3e ec6e36774fd47b cb54a9904a2d76 4485b4039ebf8a 841b46bf138a50 ebba4a4723d7ec 5b5e6ce702693c 23bc1f8f27d320 affea1893c3059 12676d97bfa811 6a95391ed7da7e 6167b7ea34b192 5797fad9dfe025 50532dbc73b1e2 7bac83f6a92c6b 726f289ef2c958 18a9a5ff325a9c d2215459fa1421 41a49e770e60d3 9436fd21b89be0 86aa703c1a892b e93973e1de5ac4 f45d5709d37378 39fc2954d1e70b b7c77aa239cbfa 66976b1929d30a ca369dabc10faa a64e7770be8fa1 879499e0800cd9 f2aba3837e8a01 fba9a8ac364dc5 8d05c86b80a2c9 4cdfc9e03c6a45 fdeb18e7f3f27d fbedded6ce2b5c 9af0b0eacde43b 008b0620d3ba00 300a2280d66685 453803273b5d78 2b266d6506353e 03f707d4b6dbf2 8f027e77a83d75 4615d2777b71f2 0f095836c44b90 dd7e4060186bd9 61d358107f4c5d e614b1481ac97d 2274a2f6a1e25c e73760d4f9010a a748bd738d17ed c23cd7e899c4d2 a17641d5c2fa17 a04d2b2f1764fb 80593b72becc7d 134ddf1e4af303 3ef569fee274b4 581e68397e9dff 1d51a1cae8af8f da8142e7f4687c bbbbe5a23a2906 1105be149b397c c9b8f25453913a 011fb3665bc84a 769ed582ade687 e828d3bf9cd9ac e7e7d1197b41e9 8882767ce24767 863e56baea70fe 2cadde669de3d9 2ed17beba445c3 ed709537489169 1efb1095e10ce2 ca358cbdaddb39 918306f166336d b385566ecb8be9 445736fe8bcb94 cf47c13685732c 3318afaae989f3 57ce5a0351eaaf 54ab79734877cf 53c81a724a4327 63506c6ead20a4 efbee0c4a51262 d52d3f0633c40e 333dbf6a3bda4f dfce657b637883 708569af76d414 0af7899dd3993a 52c2ee97778117 b1de721c41734f 78c76708a7347f f2ad9fb953cba5 a461498dfd8c9c e35ce8bab41c7a 6c5be840269787 9a5a17c984aef8 04a03468f68e83 545aa6bb2022ab 13382871067572 12f864794d7a56 b3c5c913fecafa cfa7e42b316b0f 42380319ad5b23 f6cfafec504dca b17007b6745f7f cf2d28cf95ec00 a1e38f07b65e36 1d25e4e97219d8 d123f9ecbb2bce 40147b61d4aa18 d68f8fc2da4c77 9737ad85bd9345 8b96c5cb86eb92 4bbc0963174aac eef849bcb0a53c edc43cf0bf5d36 cac86f22dbeff1 bc83fe6d57212e 52e7df7b5609d8 ce09bd2fd81f0a eaa34bccb6fdc2 dcf3984fe5bb2e 47f6d694828418 c5a94cb0981fd9 612005d36be936 7f6ef52a4643bf b3d425ce2cf36b f5fe97ede3748a 8d98d9b6b257da 14d44f66226b86 718c00632f46b8 320b8a0df23bfd 9d2c7befa415fa da35605cb16e5a 47b8d952f89716 fc1a34a62ff8d4 97baf63cdb13de 4b8657c16a521e 8801e4ce1e0fc5 9b53f4e0e43154 1ff710769100ae fc49e403af19c4 caef1e3b822347 3d880030179e56 6daaae5d5b9b8c 6041f55a9c9adc 579d80268a22d8 ea89e8b3bb83d2 b6a793f38789e1 c2c2a1b0e35e68 84e551f7991f39 7e4920347c9237 a7a0b03e644077 104f1ff9bd010e e0c8ed73e7d7a0 74748ac880a7ef 05cc5d5d1db584 1cbe56f90cf225 b10b67988844e6 3b6f6d6bef8d3b 299e8421a8bed3 b201f1f9d8c4ac d4dd4abab2a09f 33a6fac7833138 3e6530ef43db67 be9ae04b2d3c07 0bb6fb272338d5 3952d2065c2b7a eae405f414b1b1 a85c0ad3e6b266 579da8bf63e4c8 d7d2c35ff85016 9bf03798323d05 45778ebf1dd4c0 751be01e4bb64b d12fe4eec799f7 ccf7ddbe2b32fd a9c12d73ce042d 7f0fae32d1e945 ac3377081a3c69 943d6e180f9398 c07366b8451fc8 059280c222a379 7f6f38087bee17 d22cd914b6037c de611c81fea137 23930caad12344 9b6416ace3eded 75b3f2b308b954 70dc9b55df6c23 31ad3e8ce18a6e 21b79476980839 47dc3bab1d6ffb 6df13cd719a063 dde2f2aea0a4e8 0e5588b041e206 d987be5e6525d7 a6179c513c5d4f 4966ad2d08e3e1 a4a0a56208d247 a63c0df22ec4a0 0fa1ddf5cd5378 c9d41e7a06bd65 b4a06456d54ad8 8a302493a798f0 ba5233664b0023 fd9c13386bfe70 b54e2904f6c154 03dbdab994c83b 9219ef50079f59 01e800482fd2c7 257c5572b0f641 21e6e3d258c8a9 5b45c0fb097522 f6fe28200090ed 3e48cff8afa5af b8e6402ee3484f 8848110eebbd27 06c1bf2e7531ad ac4276df947111 8882470d31bfeb 4afcef2a40a655 e8a6196aa64a6f c385df28469b2b 4269f46ff9cb57 22cc3aa056d5dd 7d4c95031ea31a 9278ef7e8ac2b6 605495d4fb634b ecdf5c8efff3bf 16b6649f546631 9ebfd55cdf6b41 b458ab7cffe9ca edd1f4d99007c2 7a639b75115137 ced85f985d729a 23ba7b8c6d2657 df75d9c49b20be b058980a30d415 8482a049ebe89f 0a262017e73b71 8562bdd4e905bd b1a2ad72695d84 f1ee3331d28726 a51755413aa94a 6b9807644147f5 951a42db7693e3 5886e0518ce7bd d985f01dc7a05e f8189ceb9017ee 00e865b013fd0b c08df3cc6b7c33 19c19c785c14bb 48edabf2ddbaa3 578793a5f4a6f6 efd2ce66efee5b f7459be1428632 30f357bf571522 5b7f6554cbcec7 bacbb0126cebfe 31c39a3338015f 3c639119ed885d 5b8c43d750cadf 687d76789d5440 e2ef7c27a25a88 4b389469e3777a 5a3ca4a4dff128 6f260023c1830c 8710745f5c11b0 31b0b4ddb4141f 05e42cdf0f3f50 91627a846ef81e c74a24028dcd00 2261ac3c90ef27 9129f03fc14958 df17e037de56bd 02e02ae057096c ca13f487385d06 0ae42549a3b01b 08f1fd167b4c23 e968b2ac0a329d f077ab29486d90 8de6749d79a440 ca5fd4afd353a3 db7d8a9c2ce16a 68e0438f3d07d8 441760e22b974c c57cfae34ea842 08392f7b2606b0 86e19cfe7fcc4e 0f4b08ce84532f abe3df16c24a25 417c14223d73ec 9abaab1e29dbfe 174f07bf9b855c e6ad40035043e8 0da5904d025d9d 8f7addd18e44ed 4c3ea27f921881 80be0dd8521460 a848fb246a2313 3dfaf14d63bd68 055cb57f37b98e aaf9c5cfddc28f ec5d47689ed6c2 2e8f3de2868177 14eaa93e703a41 9df3967663bd38 9fa7ab40dafd60 e5f2528722f66a a4a404e9ab3a6c 1acbb3962a15a2 bb2f919585ff9d 778d7ac66e4f29 7831672ab91e14 a9822e0f56e9bc 940d2e4e37eef0 71e227f1d6f786 6114a9f5691af3 467a8477582ec6 44ee77878559f6 70f44a95a8c476 48f43b126ff9ae 0349f0014792c6 dec855de7dc809 a3bca63ab21545 bcb3200eff0764 56bc31973ce001 43fbff30fddb0e e493febba16a92 b11b89260c2e78 2e75eafaeb6eae cf16e7ec940915 e5b3f2ad1da132 d91fc95c5ff3b7 caf0ecae4d7d36 52d81bb9cd5a16 9bf776cf9b19e0 bc93cfe653b6cf ae115d300cd8a0 adcda4ebea4b11 8d43a7d1c1f325 66d756692c554b a43d4bc88d9ca2 796fc59d98e354 56f3c4214a4b32 e9b7763272b21d 5d4a6407461f3a f99faded37871f e76e9adbd62185 8cd7afae54ee2f 9fb1491bc8e897 dd5897b5f7f0b1 4c6e3cb95df0fc 3495485c36233f dde13d7b20bb46 478b5ccf6b41de 02e3aa54f386a5 73f06349c50d5c d00785a79dece3 264a8bc376037a d47c90b924955c ddbb2f55350fce bbb3c553608fd6 a25064fdd2f292 bdf678b9196dc6 3f86404c3bc644 fb93e7b102911b c8376d9a5b7114 e650d8567ce5ef 3c122be9aeeabf 1c2988525c873a f2fdcccf95009b c51d33a9e820fb 2660333209d71e 76985fd9732e37 f6ffaabfc7257b 09c9fcbd49eac4 5befeaef7bcba1 6435f324a882ee aab0f767558aee c441142b17c52f 9c2adbf19b3e48 d8a2bc6a54add5 cbffec61ee607b 72634f235d85a1 fe9eb37d5e4e93 d05bd6c7105ccc b83770d60ba541 e2127c3f54b464 f89fef421abc65 e5a05b6e342895 06882aaa1fe939 a3956751841c65 6a023c195898ff 93626c5b2dd561 27a4630e9141d7 cb52051896b613 bb951f0a85884b be719bb5fc0a14 27a5c2bf9232c0 8f2c297626f342 e1ea34e3bc9380 34aa110857946e 436a172d3af396 555bb34b712fc5 ae00f382db594b 4575ea68659452 01d5469396033d 6a1968468f51a2 2ae224ef539bd3 3df543d79eeab2 df6d34af55c9e4 9ad62005b2af64 9f2790e2dffd4c d667fd139d9c4b a7eddd05730a64 0c2209e7827643 7e3ae5cba3c246 469526eec43504 579ada34ab5327 fb1ff28229d08e 8a0911fdc8cf09 4d5fc24314c8a7 36f20ba7a3475e db04bb45e32f51 6363b598d93066 f2f622ddb2419d 9fa36746211710 f82ca0478e9af1 5d15b4c18169a9 bfacb0cb3d112b 8a325f78c8627e 01dcbc9c4c5082 704fce36c73755 a817360f756a69 66c281838ab8f8 31a8ed8a642176 d325c8dc34c566 897b689565c973 66be4353c76c65 198d30015f5abe a33ed5277da1b0 75e0b042c7dd44 73872eb4ee252e d04fc77d1fb1e1 abb1aa94b78b5b b52c450d704b86 043e93ecf0af06 146e41ea09ae01 dd950ef1b5f030 be85ce0ff53476 3038e86c765bd4 2396aa0550cd0a 671db694c01a0d 1a3b27e06b3e35 2411a982f427f1 038ff0ca5d7e5a 153d23f58f82a0 cb2d6b9bec3970 0cd0f1c2b1bbe4 94916752ce3d0b 4cd630653deb7d f64f81132648fd 13d12fb521d8ce 99e7cac6d12c42 992c45bdce13d5 a5f2c0214daca5 7507a9c6cd651f e27a7a01c58bb2 7304b40818b140 eda7edd5da9ed2 54d15fff4d3302 59e5b2375a2a5d 22419886826324 c1b4d7a0b1cc90 525ed655ce81e0 e6f3f8037d0211 5b7af339dbfaf5 d7d5d6bb163d94 6bedb14141c9f2 a8f5c143473392 b8f937b29cc914 f560db02d3bc58 8ac249e8be1d8d ec9d75876c2cd8 4d4db37b28299e e017025ce7c0a2 1e176a1ceef082 ce1cf7d2bcaac4 d93c313f51012f 736624fc7ff29a 8409c4fc0ce693 9fdf2408f9ab51 313883ad09b481 a33a9fd5688c95 7ada6f9bb13261 888400de403187 7005e698c1fa7d 6559d8caefe3d3 7b4d15a9e0bdbf e1000e430a754c e6b9e42d88ac22 af2818373cd059 75717faf5ba0c8 95ec25c3037159 b13f7d89819645 12a6c803893b89 f846ccb2626ba4 e030c1a561477f b366dbe775c62f 1a6508f101ebf3 42895f7d577fc1 ce2a7dfd27a2c8 ec438e96fa73fb 0890a49cb8461c 84a421c2b5583b 5a0ecbf381e6c7 7a7e771f3b2092 28d1555eec4a22 96a570d4afc0f3 70cce019b34816 ebee654b9386ac 0721f33b361908 390ec7e2fee273 f06a93b243a827 9c4d16b0df52f8 d3e1b095939c82 168dded3fff109 ab9505d82fd433 89f173201531b7 088cb6ec971680 42303002fc914a d9ff0672b3223b 68098fffc333b4 e0ee33e3de7047 fbee7c76e2a031 839168defbd8f9 1ed7fcfd99cc04 f04f625aa47f3e 31308b5f3af77b f47bbe359a7d15 18c28e999fdef6 84de28bfcad029 0088bd2e31754c 1f25e2b5ab64fb 2f2f2fa8e84e32 6685d60b8d6107 10a8ed2881ec5b 1754ac7295e456 79198e6109ad5c ed371df7d9dd85 423bfa81708454 ff21c49c1712eb a91b67a6fd6b5b 9c123b09e69cce 94caecc93e76ca 44ef016e0348e1 60da11eb70ea93 8221c259f80a60 f21c41276d22ae d4cbf801e35c04 2be08e54698cd2 7adb41851ef806 717a5eb5575d5a d5807f090e038f f817f92747ece6 453c5bbe1110ad 2bd765932785bc 53ed3820fdcefe fc6e9b0ab80955 1224002e412c6b 025fe3c7b5af91 e1544885738993 19e8e0ca29e9c4 ebc571aeb61d5e c525f55fb8fa0b 984a7c4b141d13 0b021ba9b7c4a5 5beb5a7f88b282 af6af705b4a5b4 e14be2666cd88c e69dbf2894c75a ed055fb965285e b18cd4ed9e70b5 81c562b4448a1e 13b40d361371b8 bf100e5378c414 c7911bbf9b7a38 eb0b71e5d2720b b8e693eeb5b616 e1ad22fee36b3a 94b4d8ee417299 195cf30c2ca64d dfc73c95570564 d49429b67f5d63 2f002563e9cdff 5abe9458463c37 7e6e19beb588a9 9273a42d77112b 5b5971a0783fcd fea7b1aa707e5f 2da49c84178fa4 c7f262d850b488 ef98fe04e44ac1 33fe25f6d6a085 d37a8da5130970 19f30384edf1ad 3a310518e07aec c100bd4e595fac a94f4a9fb4ce43 d197b81f6ac024 d37406bd397eb3 255d829ffef41b 91a955a2c4842b dc88a22b35aab8 984f87d00e3f47 d7ae8028894128 5a8ea953ac7bea ae1e51d21352ba abeb5f9eaaba50 b47a994d9d5a76 774e90e41a8c05 57340f9f1abd26 5ebc9d0c94c128 028d1d98ddabc2 d8f62d85f467a8 bd8f994314a41e 7d5249be99d2b8 3a51063b26a2a9 a3a44f471c0e14 9e2cf76a7cd3bb da5d1b848e2849 18ff63fe529fc9 82e5a2674de687 d05005ed1a7046 f3e15c7fdf22e7 32247706e9d244 46d85a035c9613 91798ce29b30e1 d07d83ed96ff90 b3f98bf6659c53 4b10bd84b6b581 1a345ccfe0b0b5 3af12d1130d972 c1ad4341a7c9dd 95ec9fe02ff303 c69c8f30d1fe6b 8abaf130ad92f2 5d9aee823b1ce1 f169610a59f76e 87b21c7517f0c7 3933bb72cf4808 d3c09990070a1b 5b154df161c483 5b6240c472c433 b7542d2c29aed0 938253962fb74e 7a9c3045ba0cd1 934f6353e08807 4dd5780af7c807 b60d264bfe9b8e d7621df8d05fff 8521fb2fc7685c f1aac3a0dc1012 7797d798846098 e3d2dab3585a00 26d25b5e450e41 1fb850854aef51 659c95ef4003bb f16e556d3918b4 44e7c3fc2ac070 37639136902015 2a251c77bfa5a3 32cfb66fad69eb 4848ec88015dd6 028030dfe51115 a4aed5aac44ffd 8beef73df6ba72 62d4b428d3bc3d 6f48f750a82065 bdef3bb1fcc70f a05bfde22d9a92 85a27b3cb9ffa4 3302fbd632d536 8f21dfd5aac4be 476b0e6af520d8 94a4e3f8a9f136 8fc99e87928d9a 7f62f5293b026e 7a82fa0b634ebf 72b0992857ef8b 417d8e36970ae0 4b7d6209877058 f750d3a74a0650 04b47f3fbee83d da539b66e53a8a 5f21cc832579ca 2f28087a91dca8 b8bd88ec624b15 5dc0ef0d8dd784 f266a4622ab563 6e2749b4d5b847 9ffd3c682e4dd5 e848a04fdfe964 05ade308eb3dd2 bb04016d7ce87a db3627a4e9f104 3d5d25a0b40438 7f2ca080ad068d f21b7a3ead02f9 fd01183a35a240 549230f1e7069f 6e5456d866da7c 2fae0360addc54 dad23522523ee2 af16f26f7d27a9 fcf35318865857 3370dc0685efe3 983e2e73facd2a 0bbc4fa9e82b63 1bfd33dd8c67a8 7b614d0b0c777c 094eb55bb20542 9eea1c197739e6 35552641ae066d eb288eb10e753b 994321dcb982c3 b15a96bf334832 1ff29edcc1dadc e12f8be7c43218 05f356cd97e50a 2c6ca8ca507167 99d0010069f891 30bf17bf859a1f 33793a83faa465 d369351adbf38e 8c1703a9b68167 bf79c0d8807d38 33de95abd18337 117e0d92470663 d351bdbe7063c0 814c654b786f3a e787fe6e815af2 1aa574bfb5fa9e c28d6d04342468 1dadd39a77c1ec 56876f5dad3fc1 7851a3a98a2790 1c17ca4a61e5fe 19553e7f9ac943 a3985b437e87bd d63b5f20af51b4 81b68010ebcfd5 4b3873123458e0 a3bc18bdeccafd 99b2949acd35d1 34295063104620 11b7f9f05b277e b50f3f4a51e5c1 91c7c74007dc0f 116b0f50f18df2 024c5f34b1557b ba9928a89ccc3a d9d30209dfcd77 41255266c15b84 b9121088c43422 ea759936ed4ceb 1a0990a2a6a0cd a495f21f417cee 87d6259c49b327 06b2c65f129dc0 ffb4b4ba021869 f1e79867a2097e f5352a5d95e6d9 bbdc34c4b91845 aaf658cbc95653 df020dc709b6ab 33843b0e25b8bb f736fb03eb5900 d667c2a4e1ce61 3dbc5dbf3e7ad7 fa00bd7090ae9a 19c91104c3409e afe34689719734 6164fafa11ef71 c0cd972151b94f 87bf89ebb69590 14a246eb4854f4 6fe3a4d4ab5e4d 7c51d1e8e62032 25b5c2e4b25309 c23669b9f9220c 6aa4ce3943bad4 63aef54941661a cbb49881077100 8a2cc457117a0a 1ccdb4b938fe28 90e97cf08d3f24 f48560313c31d9 18651d0e3cce3b f37ee84bb3ec1a 6cbacd9ae98d4b 8152c5c37ec2d9 1904813b171743 debfec056d2c8c 4be4e257004d46 5a64be1ff4a501 78116cd281ac19 0287a41136a071 091babece5233f 5fca72ce046636 eea2df1d36ad25 ffb55a104d4564 40a77d8de1b9f8 9091059b774c90 bacb18ad79507d 777c9a2e3d63c9 f0f2adeb2339a0 bb9d8f46163449 34e66ae6014c2a a79e801475743a eba4c66f900e5b 49ff7049c93936 c5376ca6619ade 4ec41742202658 6c93224f95ab2a 167811fb83eb48 803e82ae74832a 1a7367dcc6bf08 11edd97b2fad7d eff3b3b66abf5e 919ef5a1610759 1b9bce657b2992 48de1b04225945 13420b63584bd6 5b2f208cc638d2 db0aa839604bb8 557b2cb4211836 a2917e639ffcfb e92d5404bc9eba 26bc2c3e24f0ba 86bfe6de6ff238 2347cc7ef2c932 94a5f30a035f47 40d312eed69fcd 0afcc44cbe3633 847f812fff0fa3 a4252767b2273c 2ee2f42f98a290 7e563f2a1426d0 140f39a09cea93 b9bd2c00901def 622e1e7c9205c7 21b075ece71498 6f0c71542cfad7 11089d77b49dfe 48a535af8ddd39 026d6eef1a5bfd cf2f5e3d8aa496 f9c7df093a65b1 ce685c96a293b5 096d74ce9cec29 4e43eeab544106 2ff841b5d3fd1e fce7bdd2c069bb d5547bbd4dc703 c1ef6566207796 fd5cf29efdf0d6 c258d433962366 50a67e4f3021ae 69172a5a8890a7 c5c4cf3e980baf 2a63434b700e04 d37d29f6de0919 5a6903838df2f5 91ebcf68e80ce9 f27eecf2838a90 f54664d815da22 60cec7cfdb3be6 59330a401606aa b305e88232c640 ad9b0a2f5a569e d53f4f4d277f3d 333263fb5d69e5 1f9250e325a7d6 96d61ef7df702a 61948e2592e849 106e2d24c1ea8a b2b306055780e4 97e8695cd9c769 2ed641e0acc959 808858df4f09e8 8327395d84f0ef e014184ae3756d b21a2658db974b d86a3821c9ab3e 52b66ea7e5d74a 057a8d49488a92'.split())
+          def hit(v):return hashlib.sha256(str(v).encode()).hexdigest()[:14]in scope
+          res['tries']=[]
+          res['report']={}
+          def comments():
+              items=[(kind,str(i))for kind,a,b in [('deal',92000,106000),('lead',25000,61000)]for i in range(a,b) if hit(i)]
+              for i in res.get('report',{}).values():
+                  if isinstance(i,list):
+                      for kind,row in i[1]:items.append((kind,str(row['ID'])))
+              out={}
+              for n in range(0,len(items),35):
+                  group=items[n:n+35]
+                  cmd={kind+ident:'crm.timeline.comment.list?'+up.urlencode({'filter[ENTITY_TYPE]':kind,'filter[ENTITY_ID]':ident,'order[CREATED]':'ASC','select[0]':'ID','select[1]':'CREATED','select[2]':'COMMENT'})for kind,ident in group}
+                  z=crm('batch',{'halt':0,'cmd':cmd})['result']
+                  if z.get('result_error'):res['tries'].append([n,len(z['result_error'])])
+                  for key,rows in z['result'].items():
+                      if key not in cmd:continue
+                      if len(rows)==50:
+                          for off in range(50,501,50):
+                              more=crm('batch',{'halt':0,'cmd':{'page':cmd[key]+'&start='+str(off)}})['result']['result']['page']
+                              rows+=more
+                              if len(more)<50:break
+                      out[key]=[[r['ID'],r['CREATED'],re.sub(r'[\w.+-]+@[\w.-]+|(?:\+?\d[ \-()]*){10,}', '…',str(r['COMMENT']))]for r in rows if r['CREATED'][:10]<='2026-12-15']
+              return out
+          run(comments)
+          print(json.dumps(res,ensure_ascii=False))
+          PY
+      - name: Upload result
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ggr-attribution
+          path: result.bin
+          retention-days: 1
+          if-no-files-found: error
+

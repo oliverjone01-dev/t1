@@ -12,7 +12,6 @@ jobs:
     steps:
       - name: Read attribution fields and seal for local review
         env:
-          B24: ${{ secrets.B24_WEBHOOK_URL }}
           YD: ${{ secrets.YANDEX_DIRECT_TOKEN || secrets.YD_TOKEN }}
           LOGIN: ${{ secrets.YANDEX_DIRECT_LOGIN || secrets.YD_LOGIN }}
         shell: bash
@@ -82,32 +81,24 @@ jobs:
               except Exception as e:res[f.__name__]={'error':why(e)}
           res={}
           
-          scope=set('264a8bc376037a 1148ee8b6a9f17 ff832774fd69af d37d29f6de0919 a4252767b2273c ade630f979f3dc 9436bf2fd5dc86 da3ca8ace6621d ff4384006de99e 7661d0934ab4d0 676d50066ab6b1 1d25e4e97219d8 c9645a48e9628f 8cca838dcaa94e f935cc7ff942b7 af6af705b4a5b4 718c5528ad4f27 be85ce0ff53476 06c1949e3067e1 3898ba5d953991 562a5afc658b1f b1a2ad72695d84 b60d264bfe9b8e 9fb1491bc8e897 1ea8837f6fa1ba 560673a9d759c1 e27056add160c5 53c14c7de045cc e0ca040344090e 5e235b88a2f58a 2220e1d828f665 e5b3f2ad1da132 de0f5b289ea727 862e384e668332 168dded3fff109 14e2e98124ac34 d03fec49fa0f7a d47c90b924955c 622e1e7c9205c7 881827ebf12f03 f0139983305c32 e6014e3a46c696'.split())
-          def hit(v):return hashlib.sha256(str(v).encode()).hexdigest()[:14]in scope
           res['tries']=[]
           ids=[712877513,714445486]
           h={'Authorization':'Bearer '+secret('YD'),'Accept-Language':'en'}
           if os.getenv('LOGIN'):h['Client-Login']=os.getenv('LOGIN')
-          def groups():
-              return api('https://api.direct.yandex.com/json/v5/adgroups',h,{'method':'get','params':{'SelectionCriteria':{'CampaignIds':ids},'FieldNames':['Id','Name','CampaignId','Status','ServingStatus']}})['result']['AdGroups']
-          run(groups)
-          def keys():
-              return api('https://api.direct.yandex.com/json/v5/keywords',h,{'method':'get','params':{'SelectionCriteria':{'CampaignIds':ids},'FieldNames':['Id','Keyword','AdGroupId','State','Status']}})['result']['Keywords']
-          run(keys)
           def report():
               out={}
               hdr=dict(h,processingMode='auto',returnMoneyInMicros='false',skipReportHeader='true',skipReportSummary='true',skipColumnHeader='false')
-              for typ,extras in [('CUSTOM_REPORT',['Placement','AdId','Device','Impressions']),('CUSTOM_REPORT',['Placement','AdId','Impressions']),('CUSTOM_REPORT',['Placement']),('CUSTOM_REPORT',['AdId','CriterionId','Criterion','CriterionType']),('SEARCH_QUERY_PERFORMANCE_REPORT',['Query','CriterionId','Criterion','CriterionType']),('SEARCH_QUERY_PERFORMANCE_REPORT',['Query'])]:
-                  label='sites' if 'Placement'in extras else typ
+              for label,typ,extras in [('sites','CUSTOM_REPORT',['Placement','AdId','Device','Impressions']),('focus','CUSTOM_REPORT',['AdId','CriterionId','Placement','Device','Slot','AvgClickPosition']),('focus','CUSTOM_REPORT',['AdId','CriterionId','Placement','Device','Slot']),('focus','CUSTOM_REPORT',['AdId','CriterionId','Placement','Device']),('pos','SEARCH_QUERY_PERFORMANCE_REPORT',['Query','AvgClickPosition','CriterionId'])]:
                   if label in out:continue
                   use=[714445486] if label=='sites'else [712877513]
                   cols=['Date','CampaignId','AdGroupId','Clicks','Cost']+extras
                   data=[]
                   try:
-                      a=dt.date(2026,10,2)if label=='sites'else dt.date(2026,7,19)
-                      while a<=dt.date(2026,12,15):
-                          b=min(a+dt.timedelta(days=29),dt.date(2026,12,15))
-                          p={'SelectionCriteria':{'DateFrom':str(a),'DateTo':str(b),'Filter':[{'Field':'CampaignId','Operator':'IN','Values':list(map(str,use))}]},'FieldNames':cols,'ReportName':'GGR high intent '+str(a)+str(len(cols))+label[:2],'ReportType':typ,'DateRangeType':'CUSTOM_DATE','Format':'TSV','IncludeVAT':'NO','IncludeDiscount':'NO'}
+                      a=dt.date(2026,9,16)if label=='sites'else dt.date(2026,8,14)
+                      end=dt.date(2026,10,1)if label=='sites'else a
+                      while a<=end:
+                          b=min(a+dt.timedelta(days=29),end)
+                          p={'SelectionCriteria':{'DateFrom':str(a),'DateTo':str(b),'Filter':[{'Field':'CampaignId','Operator':'IN','Values':list(map(str,use))}]},'FieldNames':cols,'ReportName':'Verify device '+str(a)+str(len(cols))+label[:3],'ReportType':typ,'DateRangeType':'CUSTOM_DATE','Format':'TSV','IncludeVAT':'NO','IncludeDiscount':'NO'}
                           for j in range(9):
                               body=api('https://api.direct.yandex.com/json/v5/reports',hdr,{'params':p},raw=True)
                               if body.strip():break
@@ -125,38 +116,6 @@ jobs:
                   except Exception as e:res['tries'].append([label,len(cols),why(e)])
               return out
           run(report)
-          def tags():
-              out={}
-              for kind,a,b in [('deal',96000,106000),('lead',46000,60000)]:
-                  kk=[str(i)for i in range(a,b)if hit(i)]
-                  for j in range(0,len(kk),45):
-                      rows=crm('crm.'+kind+'.list',{'filter':{'@ID':kk[j:j+45]},'select':['ID','UTM_CAMPAIGN','UTM_CONTENT','UTM_TERM']})['result']
-                      for r in rows:
-                          if str(r['ID'])in kk:out[kind+str(r['ID'])]=[re.sub(r'[\w.+-]+@[\w.-]+|(?:\+?\d[ \-()]*){11,}(?!\d)','…',str(r.get(k)or ''))if k=='UTM_TERM'else str(r.get(k)or '')[:500]for k in ['UTM_CONTENT','UTM_TERM','UTM_CAMPAIGN']]
-              return out
-          run(tags)
-
-          def comments():
-              items=[(kind,str(i))for kind,a,b in [('deal',97000,106000),('lead',48000,59000)]for i in range(a,b) if hit(i)]
-              for i in []:
-                  if isinstance(i,list):
-                      for kind,row in i[1]:items.append((kind,str(row['ID'])))
-              out={}
-              for n in range(0,len(items),20):
-                  group=items[n:n+20]
-                  cmd={kind+ident:'crm.timeline.comment.list?'+up.urlencode({'filter[ENTITY_TYPE]':kind,'filter[ENTITY_ID]':ident,'order[CREATED]':'ASC','select[0]':'ID','select[1]':'CREATED','select[2]':'COMMENT'})for kind,ident in group}
-                  z=crm('batch',{'halt':0,'cmd':cmd})['result']
-                  for key,rows in z['result'].items():
-                      if key not in cmd:continue
-                      if len(rows)==50:
-                          for off in range(50,501,50):
-                              more=crm('batch',{'halt':0,'cmd':{'page':cmd[key]+'&start='+str(off)}})['result']['result']['page']
-                              rows+=more
-                              if len(more)<50:break
-                      out[key]=[[r['ID'],r['CREATED'],re.sub(r'[\w.+-]+@[\w.-]+|(?:\+?\d[ \-()]*){10,}', '…',str(r['COMMENT']))]for r in rows]
-              return out
-          run(comments)
-
           print(json.dumps(res,ensure_ascii=False))
           PY
       - name: Upload result

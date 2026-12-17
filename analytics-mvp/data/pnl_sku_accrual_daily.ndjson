@@ -3324,6 +3324,7 @@
 {"d":"2026-11-26","sku":"3492803806","accruals":141800,"commission":-73736,"delivery":-2057,"acquiring":0,"storage":0,"otherSvc":-2403,"amount":63604}
 {"d":"2026-11-26","sku":"6170292686","accruals":85620,"commission":-43666,"delivery":0,"acquiring":0,"storage":0,"otherSvc":-557,"amount":41397}
 {"d":"2026-11-26","sku":"3734276712","accruals":243800,"commission":-124338,"delivery":0,"acquiring":0,"storage":0,"otherSvc":-3169,"amount":116293}
+{"d":"2026-11-26","sku":"3564822409","accruals":106998,"commission":-54569,"delivery":0,"acquiring":0,"storage":0,"otherSvc":-1391,"amount":51038}
 {"d":"2026-11-26","sku":"3555672541","accruals":59900,"commission":-31148,"delivery":0,"acquiring":0,"storage":0,"otherSvc":-779,"amount":27973}
 {"d":"2026-11-26","sku":"3492811903","accruals":107700,"commission":-56004,"delivery":-2922,"acquiring":0,"storage":0,"otherSvc":-1400,"amount":47374}
 {"d":"2026-11-26","sku":"3492813785","accruals":18900,"commission":-9828,"delivery":-297,"acquiring":0,"storage":0,"otherSvc":-246,"amount":8529}
@@ -3433,6 +3434,7 @@
 {"d":"2026-12-06","sku":"3492814812","accruals":61281,"commission":-31866,"delivery":-4597,"acquiring":0,"storage":0,"otherSvc":-797,"amount":24021}
 {"d":"2026-12-06","sku":"3564829384","accruals":40900,"commission":-20859,"delivery":-913,"acquiring":0,"storage":0,"otherSvc":-812,"amount":18317}
 {"d":"2026-12-06","sku":"3564825493","accruals":30900,"commission":-15759,"delivery":-4600,"acquiring":0,"storage":0,"otherSvc":-682,"amount":9859}
+{"d":"2026-12-06","sku":"6170300823","accruals":82435,"commission":-42042,"delivery":0,"acquiring":0,"storage":0,"otherSvc":0,"amount":40393}
 {"d":"2026-12-06","sku":"3492799566","accruals":43461,"commission":-22600,"delivery":-2099,"acquiring":0,"storage":0,"otherSvc":-565,"amount":18197}
 {"d":"2026-12-07","sku":"3492811273","accruals":30900,"commission":-16068,"delivery":-257,"acquiring":0,"storage":0,"otherSvc":-402,"amount":14173}
 {"d":"2026-12-07","sku":"3492799566","accruals":43461,"commission":-22600,"delivery":-869,"acquiring":0,"storage":0,"otherSvc":-565,"amount":19427}

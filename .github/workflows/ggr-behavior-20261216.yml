@@ -88,17 +88,17 @@ jobs:
           def report():
               out={}
               hdr=dict(h,processingMode='auto',returnMoneyInMicros='false',skipReportHeader='true',skipReportSummary='true',skipColumnHeader='false')
-              for label,typ,extras in [('sites','CUSTOM_REPORT',['Placement','AdId','Device','Impressions']),('focus','CUSTOM_REPORT',['AdId','CriterionId','Placement','Device','Slot','AvgClickPosition']),('focus','CUSTOM_REPORT',['AdId','CriterionId','Placement','Device','Slot']),('focus','CUSTOM_REPORT',['AdId','CriterionId','Placement','Device']),('pos','SEARCH_QUERY_PERFORMANCE_REPORT',['Query','AvgClickPosition','CriterionId'])]:
+              for label,typ,extras in [('focus','CUSTOM_REPORT',['AdId','CriterionId','Placement','Device','Slot','AvgClickPosition']),('focus','CUSTOM_REPORT',['AdId','CriterionId','Placement','Device','Slot']),('focus','CUSTOM_REPORT',['AdId','CriterionId','Placement','Device']),('pos','SEARCH_QUERY_PERFORMANCE_REPORT',['Query','AvgClickPosition','CriterionId'])]:
                   if label in out:continue
                   use=[714445486] if label=='sites'else [712877513]
                   cols=['Date','CampaignId','AdGroupId','Clicks','Cost']+extras
                   data=[]
                   try:
-                      a=dt.date(2026,9,16)if label=='sites'else dt.date(2026,8,14)
-                      end=dt.date(2026,10,1)if label=='sites'else a
+                      a=dt.date(2026,9,16)if label=='sites'else dt.date(2026,7,19)
+                      end=dt.date(2026,10,1)if label=='sites'else dt.date(2026,12,15)
                       while a<=end:
                           b=min(a+dt.timedelta(days=29),end)
-                          p={'SelectionCriteria':{'DateFrom':str(a),'DateTo':str(b),'Filter':[{'Field':'CampaignId','Operator':'IN','Values':list(map(str,use))}]},'FieldNames':cols,'ReportName':'Verify device '+str(a)+str(len(cols))+label[:3],'ReportType':typ,'DateRangeType':'CUSTOM_DATE','Format':'TSV','IncludeVAT':'NO','IncludeDiscount':'NO'}
+                          p={'SelectionCriteria':{'DateFrom':str(a),'DateTo':str(b),'Filter':[{'Field':'CampaignId','Operator':'IN','Values':list(map(str,use))}]},'FieldNames':cols,'ReportName':'Verify search slot '+str(a)+str(len(cols))+label[:3],'ReportType':typ,'DateRangeType':'CUSTOM_DATE','Format':'TSV','IncludeVAT':'NO','IncludeDiscount':'NO'}
                           for j in range(9):
                               body=api('https://api.direct.yandex.com/json/v5/reports',hdr,{'params':p},raw=True)
                               if body.strip():break

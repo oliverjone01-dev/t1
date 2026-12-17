@@ -23,7 +23,26 @@ export function installCmoShell(){
  installSlidingPill(triage.querySelector('#triage-chips'),'[aria-pressed="true"]','pill-action');
  const blocks=[period,view,filters],trigger=b=>b.firstElementChild,panel=b=>b.lastElementChild;
  function close(b,returnFocus=false){if(panel(b).hidden)return;panel(b).hidden=true;trigger(b).setAttribute('aria-expanded','false');if(returnFocus)trigger(b).focus()}
- function open(b){for(const other of blocks)if(other!==b)close(other);panel(b).hidden=false;trigger(b).setAttribute('aria-expanded','true')}
+ function alignPanel(){
+  const current=blocks.find(b=>!panel(b).hidden);
+  if(!current)return;
+  const el=panel(current), anchor=trigger(current).getBoundingClientRect();
+  const origin=matchMedia('(max-width:767px)').matches
+   ? toolbar.getBoundingClientRect().left+el.offsetLeft : anchor.left;
+  const gap=12;
+  const left=Math.max(gap,Math.min(origin,document.documentElement.clientWidth-el.offsetWidth-gap));
+  el.style.setProperty('--panel-shift',Math.round(left-origin)+'px');
+  el.style.setProperty('--panel-room',Math.max(156,innerHeight-el.getBoundingClientRect().top-gap)+'px');
+ }
+ function open(b){
+  for(const other of blocks)if(other!==b)close(other);
+  panel(b).hidden=false;
+  trigger(b).setAttribute('aria-expanded','true');
+  alignPanel();
+ }
+ window.addEventListener('resize',alignPanel);
+ new ResizeObserver(alignPanel).observe(toolbar);
+ toolbar.closest('.workspace')?.addEventListener('scroll',alignPanel,{passive:true});
  for(const b of blocks)trigger(b).onclick=()=>panel(b).hidden?open(b):close(b);
  document.addEventListener('pointerdown',e=>{if(e.target.closest('dialog'))return;for(const b of blocks)if(!b.contains(e.target))close(b)});
  document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;for(const b of blocks)if(!panel(b).hidden&&!e.target.closest('dialog'))close(b,true)});

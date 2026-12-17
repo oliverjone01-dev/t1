@@ -19,17 +19,27 @@ export function installQuickMenu(host){
  <label class="qm-group">Срок<input name="due" type="date" value="${esc(t.due||'')}"></label></div>
  <div class="qm-chips" role="group" aria-label="Быстрый срок">${chips.map(([label,date])=>`<button type="button" data-qm-due="${date}" aria-pressed="${(t.due||'')===date}">${label}</button>`).join('')}</div>
  <fieldset class="qm-group"><legend>Статус</legend><div class="qm-segments qm-statuses">${STATUSES.map(s=>`<button type="button" class="task-status ${statusStyle(s).key}" data-qm-status="${esc(s)}" aria-pressed="${(t.status||'Не указан')===s}"><span class="status-icon" aria-hidden="true">${icon(statusStyle(s).icon)}</span><span>${esc(s)}</span></button>`).join('')}</div></fieldset>
- <div data-qm-check hidden role="status"><span class="qm-hint"></span> <button type="button" class="text-button" data-qm-signin hidden>Войти через Google</button></div>
+ <div data-qm-check hidden role="status"><span class="qm-verification"></span> <button type="button" class="text-button" data-qm-signin hidden>Войти через Google</button></div>
  <p class="qm-error" role="alert"></p>
  <footer><button type="button" class="text-button" data-qm-open>Открыть полностью</button><span class="qm-hint">Enter сохраняет, Esc закрывает</span><button type="submit" class="button primary">Сохранить</button></footer></form>`;
   context.form={title:t.title,priority:t.priority||'',owner:t.owner||'',due:t.due||'',status:t.status||'Не указан'}}
  function place(x,y){const w=dialog.offsetWidth,h=dialog.offsetHeight;dialog.style.margin='0';dialog.style.left=Math.max(12,Math.min(innerWidth-w-12,x))+'px';dialog.style.top=Math.max(12,Math.min(innerHeight-h-12,y))+'px'}
+ function positionMenu(){
+  if(!dialog.open||!context)return;
+  const sheet=innerWidth<768;
+  dialog.classList.toggle('is-sheet',sheet);
+  if(sheet){dialog.style.left='';dialog.style.top=''}
+  else place(context.x,context.y);
+ }
+ window.addEventListener('resize',positionMenu);
+ // Changes to the access notice and validation errors also resize the form.
+ new ResizeObserver(positionMenu).observe(dialog);
  function open(id,x,y,preview){if(dialog.open)return;if(!preview&&!host.canEdit()){host.toast('Быстрая правка доступна после входа редактора.');return}const base=preview?.task||host.tasks().find(t=>t.id===id);
   if(!base||base.id!==id)return;
   context={base:structuredClone(base),basis:preview?null:host.capture?.(),preview,x,y};
   draw();
-  if(preview)pending('Сверяем с таблицей. Можно вводить правки.');
-  dialog.showModal();if(innerWidth<768){dialog.classList.add('is-sheet');dialog.style.left='';dialog.style.top=''}else{dialog.classList.remove('is-sheet');place(x,y)}dialog.querySelector('textarea').focus({preventScroll:true});dialog.querySelector('textarea').select()}
+  if(preview)pending('Сверяем задачу с таблицей. Уже можно вводить правки.');
+  dialog.showModal();positionMenu();dialog.querySelector('textarea').focus({preventScroll:true});dialog.querySelector('textarea').select()}
  const pick=(attr,value)=>{for(const b of dialog.querySelectorAll(`[${attr}]`))b.setAttribute('aria-pressed',String(b.getAttribute(attr)===value))};
  function readForm(c){
   const fields=dialog.querySelector('form').elements;
@@ -45,7 +55,7 @@ export function installQuickMenu(host){
   check.querySelector('span').textContent=message||'';
   check.querySelector('button').hidden=!signin;
   for(const b of dialog.querySelectorAll('footer button'))b.disabled=!!message;
-  if(dialog.open&&!dialog.classList.contains('is-sheet'))place(context.x,context.y);
+  positionMenu();
  }
  function verify(){
   if(!dialog.open||!context?.preview||!host.canEdit())return;
@@ -97,7 +107,7 @@ export function installQuickMenu(host){
   }});
  dialog.addEventListener('input',e=>{if(e.target.name==='due')pick('data-qm-due',e.target.value)});
  dialog.addEventListener('submit',e=>{e.preventDefault();save()});
- dialog.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&e.target.tagName==='TEXTAREA'){e.preventDefault();save()}});
+ dialog.addEventListener('keydown',e=>{if(!e.isComposing&&e.key==='Enter'&&!e.shiftKey&&e.target.tagName==='TEXTAREA'){e.preventDefault();save()}});
  dialog.addEventListener('cancel',e=>{if(context?.busy)e.preventDefault()});
  dialog.addEventListener('close',()=>{const id=context?.base.id;context=null;host.onClose?.();if(id)document.querySelector(`[data-quick-id="${CSS.escape(encodeURIComponent(id))}"]`)?.focus({preventScroll:true})});
  document.addEventListener('contextmenu',e=>{if(e.target.closest('input,textarea,select,a[href],dialog'))return;const hit=taskIdFrom(e.target);if(!hit)return;e.preventDefault();open(hit.id,e.clientX,e.clientY)});

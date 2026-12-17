@@ -24,7 +24,7 @@ export function installCalendar(host){
  function fitDay(){cancelAnimationFrame(fitFrame);fitFrame=requestAnimationFrame(()=>{if(root.hidden||!isDayBoard())return;const grid=root.querySelector('.calendar-grid>.calendar-day>.calendar-day-tasks');if(!grid)return;applyTileGrid(root,grid,{settings:host.settings(),context:'calendar:day',report:host.report,applyFit:host.applyFit});const more=root.querySelector('[data-calendar-room]');if(more)more.hidden=true;});}
  new ResizeObserver(fitDay).observe(root);
  new MutationObserver(fitDay).observe(document.documentElement,{attributes:true,attributeFilter:['data-card-view']});
- function day(date,full=false){const items=host.order(host.visible().filter(t=>overlapsRange(t,date,date))),today=date===host.today(),outside=view==='month'&&date.slice(0,7)!==anchor.slice(0,7)||!!host.range?.().from&&!overlapsRange({start:date,due:date},host.range().from,host.range().to);return `<section data-drop-date="${date}" class="calendar-day ${today?'is-today':''} ${outside?'outside-month':''}" aria-label="${esc(dateText(date,{day:'numeric',month:'long',year:'numeric'}))}"><header><button class="calendar-date" data-calendar-day="${date}" aria-label="Открыть день ${date}">${full?esc(dateText(date,{weekday:'short',day:'numeric',month:'short'})):Number(date.slice(8))}${today?'<span>Сегодня</span>':''}</button>${host.canEdit()?`<button class="icon-button calendar-add" data-calendar-add="${date}" aria-label="Новая задача на ${date}">${icon('plus')}</button>`:''}</header><div class="calendar-day-tasks ${host.group()!=='none'?'is-grouped':''}">${items.length?`<button class="calendar-day-count" data-calendar-peek="${date}" aria-label="Задачи на ${date}: ${items.length}">${items.length} ${taskWord(items.length)}</button>`:""}${renderSections(full?items:items.slice(0,3),items)}${!items.length&&full?'<p class="calendar-empty-day">Задач на этот день нет</p>':''}${!full&&items.length>3?`<button class="text-button calendar-more" data-calendar-day="${date}">Ещё ${items.length-3}</button>`:''}</div></section>`}
+ function day(date,full=false){const items=host.order(host.visible().filter(t=>overlapsRange(t,date,date))),today=date===host.today(),outside=view==='month'&&date.slice(0,7)!==anchor.slice(0,7)||!!host.range?.().from&&!overlapsRange({start:date,due:date},host.range().from,host.range().to);return `<section data-drop-date="${date}" class="calendar-day ${today?'is-today':''} ${outside?'outside-month':''}" aria-label="${esc(dateText(date,{day:'numeric',month:'long',year:'numeric'}))}"><header><button class="calendar-date" data-calendar-day="${date}" aria-label="Открыть день ${date}">${full?esc(dateText(date,{weekday:'short',day:'numeric',month:'short'})):Number(date.slice(8))}${today?'<span>Сегодня</span>':''}</button>${host.canEdit()?`<button class="icon-button calendar-add" data-calendar-add="${date}" aria-label="Новая задача на ${date}">${icon('plus')}</button>`:''}</header><div class="calendar-day-tasks ${host.group()!=='none'?'is-grouped':''}">${items.length?`<button class="calendar-day-count" data-calendar-peek="${date}" aria-label="Задачи на ${date}: ${items.length}"><span>${items.length}</span><span class="count-unit"> ${taskWord(items.length)}</span></button>`:""}${renderSections(full?items:items.slice(0,3),items)}${!items.length&&full?'<p class="calendar-empty-day">Задач на этот день нет</p>':''}${!full&&items.length>3?`<button class="text-button calendar-more" data-calendar-day="${date}">Ещё ${items.length-3}</button>`:''}</div></section>`}
  function render(){
   root.hidden=host.mode()!=='calendar';if(root.hidden)return;host.presentationChanged?.();
   root.dataset.dayBoard=String(isDayBoard());const range=host.range?.()||{},tasks=host.visible(),unscheduled=(host.unfiltered?.()||tasks).filter(t=>!t.due&&!t.start),count=range.from?Math.round((Date.parse(range.to+'T12:00:00Z')-Date.parse(range.from+'T12:00:00Z'))/86400000)+1:0,rangeWindow=pageForRange(range,rangePage),days=view==='range'?rangeWindow.days:calendarDays(anchor,view),title=view==='range'?`${dateText(range.from||anchor,{day:'numeric',month:'short'})} — ${dateText(range.to||anchor,{day:'numeric',month:'short',year:'numeric'})}`:view==='months'?anchor.slice(0,4):view==='day'?dateText(anchor,{day:'numeric',month:'long',year:'numeric'}):view==='week'?`${dateText(days[0],{day:'numeric',month:'short'})} — ${dateText(days[6],{day:'numeric',month:'short',year:'numeric'})}`:dateText(anchor,{month:'long',year:'numeric'});
@@ -41,6 +41,7 @@ export function installCalendar(host){
   if(d.calendarPage)rangePage=pageForRange(host.range(),rangePage+Number(d.calendarPage)).page;
   if(d.calendarMonth){anchor=d.calendarMonth;view='month'}
   if(d.calendarDay){anchor=d.calendarDay;view='day'}
+  const previousPeek=peek;
   if(d.calendarPeek)peek=d.calendarPeek;
   if('calendarClosePeek'in d)peek=null;
   if('calendarUndated'in d)undated=!undated;
@@ -50,6 +51,11 @@ export function installCalendar(host){
   if(selector)root.querySelector(selector)?.focus({preventScroll:true});
   else if(d.calendarDay||d.calendarMonth)root.querySelector('h3')?.focus({preventScroll:true});
   if(d.calendarDay||d.calendarMonth||d.calendarStep||d.calendarView||d.calendarPeek||'calendarToday'in d)root.scrollTop=0;
+  if(d.calendarPeek||('calendarClosePeek'in d&&previousPeek)){
+   const control=root.querySelector(d.calendarPeek?'[data-calendar-close-peek]':`[data-calendar-peek="${previousPeek}"]`);
+   control?.focus({preventScroll:true});
+   control?.scrollIntoView({block:'nearest'});
+  }
  };
  root.addEventListener('change',e=>{if(e.target.dataset.calendarStatus)host.setStatus(e.target.dataset.calendarStatus,e.target.value)});
  root.addEventListener('scroll',fitDay,{passive:true});

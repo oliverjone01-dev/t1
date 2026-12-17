@@ -3,15 +3,15 @@
   "type_id": 69,
   "name": "SaleCommission",
   "bucket": "commission",
-  "sum": -104127957,
-  "n": 4048
+  "sum": -104297315,
+  "n": 4056
  },
  {
   "type_id": 32,
   "name": "Logistic",
   "bucket": "delivery",
-  "sum": -3207095,
-  "n": 1976
+  "sum": -3218128,
+  "n": 1983
  },
  {
   "type_id": 3,
@@ -38,15 +38,15 @@
   "type_id": 95,
   "name": "CustomerReviews",
   "bucket": "other",
-  "sum": -684417,
-  "n": 2382
+  "sum": -689078,
+  "n": 2389
  },
  {
   "type_id": 59,
   "name": "ReturnFlowLogistic",
   "bucket": "delivery",
-  "sum": -345310,
-  "n": 250
+  "sum": -346467,
+  "n": 251
  },
  {
   "type_id": 74,
@@ -87,15 +87,15 @@
   "type_id": 101,
   "name": "OversizedExtraHandling",
   "bucket": "other",
-  "sum": -82320,
-  "n": 296
+  "sum": -82880,
+  "n": 298
  },
  {
   "type_id": 68,
   "name": "RfbsServiceFee",
   "bucket": "other",
-  "sum": -40020,
-  "n": 2001
+  "sum": -40040,
+  "n": 2002
  },
  {
   "type_id": 10,
@@ -108,15 +108,22 @@
   "type_id": 16,
   "name": "Drop-Off",
   "bucket": "delivery",
-  "sum": -23670,
-  "n": 1614
+  "sum": -23740,
+  "n": 1621
  },
  {
   "type_id": 29,
   "name": "LastMileCourier",
   "bucket": "delivery",
-  "sum": -9100,
-  "n": 1011
+  "sum": -9131,
+  "n": 1015
+ },
+ {
+  "type_id": 139,
+  "name": "PenaltyFeeShipmentTimeExceeded",
+  "bucket": "delivery",
+  "sum": -7396,
+  "n": 5
  },
  {
   "type_id": 14,
@@ -131,13 +138,6 @@
   "bucket": "other",
   "sum": -6122,
   "n": 3
- },
- {
-  "type_id": 139,
-  "name": "PenaltyFeeShipmentTimeExceeded",
-  "bucket": "delivery",
-  "sum": -6019,
-  "n": 4
  },
  {
   "type_id": 63,

@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="robots" content="noindex,nofollow,noarchive" />
-    <meta name="application-version" content="20261214-quick-28" />
+    <meta name="application-version" content="20261218-polish-29" />
     <meta
       name="viewport"
       content="width=device-width,initial-scale=1,viewport-fit=cover"
@@ -44,12 +44,12 @@
       :root[data-report-editor], [data-report-editor] body{background:transparent}
       [data-report-editor] #editor :is(.task-tools,.review-nav,#save-next,#delete-task,#recreate-task){display:none}
     </style>
-  </head>
+  <link rel="stylesheet" href="./interaction.css?rev=20261218-polish-29"></head>
   <body>
     <script>document.documentElement.dataset.boardLoading=String(new URLSearchParams(location.search).get("demo")!=="1")</script>
     <div id="bootstrap-status" role="status" class="bootstrap-status"><strong>Загружаем рабочую доску</strong><span>Проверяем источник задач и доступ к сохранению…</span></div>
     <div class="board-skeleton" aria-hidden="true"><i class="sk-row"></i><i class="sk-chips"></i><div class="sk-grid"><i></i><i></i><i></i><i></i></div></div>
-    <a class="skip-link" href="#workspace-main">Перейти к задачам</a>
+    <a class="skip-link" href="#workspace-main">Перейти к&nbsp;задачам</a>
     <header class="topbar">
       <a class="brand" href="./" aria-label="Рабочая доска GENGROUP"
         ><span class="brand-asset" aria-hidden="true"></span></a
@@ -87,7 +87,7 @@
           <span data-icon="sun"></span>
         </button>
         <button id="settings-open" class="icon-button" aria-label="Настройки доски" title="Настройки доски"><span data-icon="settings"></span></button>
-        <button id="add" class="button primary">
+        <button id="add" class="button primary" aria-label="Создать задачу">
           <span data-icon="plus"></span><span>Задача</span>
         </button>
       </div>
@@ -155,8 +155,7 @@
       <section class="workspace" aria-label="Доска задач" aria-busy="true">
         <div id="demo-banner" class="notice" hidden>
           <span
-            >Демонстрация. Эти карточки не связаны с вашей Google
-            Таблицей.</span
+            >Демо. Изменения остаются в&nbsp;браузере.</span
           ><a id="exit-demo" href="./">Рабочая доска</a>
         </div>
         <div id="workspace-summary" class="workspace-summary-rail" hidden><strong data-shell-view></strong><span data-shell-period></span><span data-shell-count></span><button type="button" class="text-button" data-shell-search>Поиск</button><button type="button" class="text-button" data-shell-filters>Фильтры</button><div class="summary-presentation" data-shell-controls></div><button type="button" class="text-button" data-shell-drafts hidden>Черновики</button></div>
@@ -808,7 +807,7 @@
     <script src="https://accounts.google.com/gsi/client" async defer></script>
     <script src="https://apis.google.com/js/api.js" async defer></script>
     <script type="module" src="./workspace-start.mjs?rev=20261203-conflict-25"></script>
-    <script type="module" src="./app.mjs?rev=20261214-quick-28"></script>
+    <script type="module" src="./app.mjs?rev=20261218-polish-29"></script>
     <dialog id="access-dialog" aria-labelledby="access-title">
       <div class="dialog-head"><h2 id="access-title">Доступ к доске</h2><button class="icon-button" data-close="access-dialog" aria-label="Закрыть">×</button></div>
       <p class="access-intro">Просмотр актуальной доски открыт всем по ссылке. Редактировать могут только Google-аккаунты из списка команды. Списком управляет владелец.</p>

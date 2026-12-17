@@ -1,4 +1,4 @@
-import {installReport} from './report.mjs?rev=20261214-weekly-edit-26';
+import {installReport} from './report.mjs?rev=20261218-polish-29';
 import {filterWeeklyRows,weeklyMetrics,weeklyError} from '../weekly-scope.mjs?rev=20261203-conflict-25';
 import {installThemeToggle} from '../appearance.mjs?rev=20261203-conflict-25';
 import {workProgress,installExecutionControls} from '../work-progress.mjs?rev=20261203-conflict-25';
@@ -22,7 +22,14 @@ const stamp=d=>new Intl.DateTimeFormat('ru-RU',{dateStyle:'short',timeStyle:'sho
 const range=w=>`${fmt(w)} — ${fmt(weekEnd(w))} ${w.slice(0,4)}`;
 const editorDialog=$('#report-editor-dialog'), editorFrame=$('#report-editor-frame'),
   editorLoading=$('#report-editor-loading'), editorFallback=$('#report-editor-fallback');
-let editorTask, editorTimer, editorTrigger, editorFocus;
+let editorTask, editorTimer, editorTrigger, editorFocus, noticeTimer;
+function editorNotice(message, state='pending'){
+ const notice=$('#report-editor-notice');
+ clearTimeout(noticeTimer);
+ notice.dataset.state=state;
+ notice.textContent=message;
+ if(message)noticeTimer=setTimeout(()=>{notice.textContent=''},state==='saved'?3200:10000);
+}
 function openReportEditor(url, trigger, point) {
  const src=new URL(url, location.href);
  if(editorDialog.open||src.origin!==location.origin||src.pathname!==new URL('../',location.href).pathname)return;
@@ -45,7 +52,7 @@ function openReportEditor(url, trigger, point) {
  editorLoading.hidden=false;
  editorFallback.href=src.href;
  $('#report-editor-state').textContent='Загружаем задачу…';
- $('#report-editor-notice').textContent='';
+ editorNotice('');
  src.searchParams.set('reportEditor','1');
  if(point){
   src.searchParams.set('quickX', Math.round(point.x));
@@ -136,10 +143,10 @@ window.addEventListener('message',event=>{
  }else if(['closed','saved','queued'].includes(state)){
   editorDialog.close();
   if(state==='saved'){
-   $('#report-editor-notice').textContent='Задача сохранена. Обновляем отчёт…';
+   editorNotice('Задача сохранена. Обновляем отчёт…','saved');
    const previousTrigger=editorTrigger?.getAttribute('href')||reportTarget(editorTrigger)?.link.getAttribute('href');
    load().then(ok=>{
-    $('#report-editor-notice').textContent=ok?'Задача сохранена.':'Задача сохранена. Отчёт пока не получил свежие данные.';
+    editorNotice(ok?'Задача сохранена.':'Задача сохранена. Отчёт пока не получил свежие данные.',ok?'saved':'pending');
     if(!editorDialog.open&&document.activeElement===document.body){
      const matchingLink=[...document.querySelectorAll('a[data-report-edit],#table a[href^="../?task="]')]
       .find(link=>link.getAttribute('href')===previousTrigger);
@@ -147,13 +154,13 @@ window.addEventListener('message',event=>{
     }
    });
   }else if(state==='queued'){
-   $('#report-editor-notice').textContent='Изменения сохранены на устройстве. Доска пока не подтвердила синхронизацию.';
+   editorNotice('Изменения сохранены на устройстве. Доска пока не подтвердила синхронизацию.');
   }
  }
 });
 async function csv(id,header){const c=new AbortController(),timer=setTimeout(()=>c.abort(),20000);try{const r=await fetch(`https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=${id}&range=A1:G30000&_=${Date.now()}`,{credentials:'omit',cache:'no-store',signal:c.signal});if(!r.ok)throw Error('Архив недели пока недоступен.');const rows=parseDelimited(await r.text(),',');if(rows[0]?.[0]!==header||rows.length>=30000)throw Error('Архив повреждён или превышает размер чтения. Данные не усечены.');return rows}finally{clearTimeout(timer)}}
 async function load(){if(loading){await loading;return load()}
- let finish;loading=new Promise(resolve=>{finish=resolve});$('#refresh').disabled=true;try{const [live,snaps,events,state]=await Promise.all([new PublicSheetsApi().read(),csv(SNAPSHOT_TAB,'Неделя'),csv(EVENT_TAB,'Обнаружено'),csv(1909260103,'Проверено')]);const observed=new Map(state.slice(2).filter(r=>r[2]).map(r=>[r[2],JSON.parse(r[3])]));data={liveTasks:live.records.map(r=>r.task),tasks:live.records.map(r=>normalize({...r,task:observedTask(r.task,observed.get(r.id))})),snapshots:parseSnapshots(snaps),events:parseEvents(events),at:new Date().toISOString(),sourceAt:state[1]?.[0]||''};$('#error').hidden=true;render();return true;}catch(e){$('#error').hidden=false;$('#error').textContent=(data?'Обновление не удалось. Ниже последняя загруженная версия. ':'')+weeklyError(e);$('#fresh').textContent=data?'Последняя загрузка: '+stamp(data.at)+' МСК':'Свежие данные не загружены';if(!data)$('#report-count').textContent='Данные не загружены';return false;}finally{loading=false;finish();$('#refresh').disabled=false}}
+ let finish;loading=new Promise(resolve=>{finish=resolve});$('#refresh').disabled=true;$('#retry-load').disabled=true;try{const [live,snaps,events,state]=await Promise.all([new PublicSheetsApi().read(),csv(SNAPSHOT_TAB,'Неделя'),csv(EVENT_TAB,'Обнаружено'),csv(1909260103,'Проверено')]);const observed=new Map(state.slice(2).filter(r=>r[2]).map(r=>[r[2],JSON.parse(r[3])]));data={liveTasks:live.records.map(r=>r.task),tasks:live.records.map(r=>normalize({...r,task:observedTask(r.task,observed.get(r.id))})),snapshots:parseSnapshots(snaps),events:parseEvents(events),at:new Date().toISOString(),sourceAt:state[1]?.[0]||''};$('#error').hidden=true;render();$('#retry-load').hidden=true;return true;}catch(e){$('#error').hidden=false;$('#retry-load').hidden=false;$('#error').textContent=(data?'Обновление не удалось. Ниже последняя загруженная версия. ':'')+weeklyError(e);$('#fresh').textContent=data?'Последняя загрузка: '+stamp(data.at)+' МСК':'Свежие данные не загружены';if(!data)$('#report-count').textContent='Данные не загружены';return false;}finally{loading=false;finish();$('#refresh').disabled=false;$('#retry-load').disabled=false}}
 function render(){if(!data)return;
  const overview=tab==='report';
  $('#summary').hidden=overview;$('#table').hidden=overview;$('#report').hidden=!overview;$('.rules').hidden=overview;
@@ -161,13 +168,13 @@ function render(){if(!data)return;
  const baseline=data.snapshots.find(s=>s.week===selected&&s.kind==='plan'),end=data.snapshots.find(s=>s.week===selected&&s.kind==='fact'),restored=data.snapshots.find(s=>s.week===selected&&s.kind==='reconstructed');
  const ended=selected<cw,historical=!baseline||ended&&!end||end?.quality==='gap';const result=account(selected,baseline?.tasks||[],ended?(end?.tasks||restored?.tasks||[]):data.tasks,data.events,{historical,quality:baseline?.quality||'unknown'});
  const today=new Date(Date.now()+10800000).toISOString().slice(0,10),issues=data.tasks.filter(t=>active(t)&&(!t.owner||!t.due||t.due<today)).map(t=>({...t,outcome:!t.owner?'no-owner':!t.due?'no-due':'overdue'}));$('#decision-count').textContent=issues.length||'';
- const notices=[];if(!data.sourceAt||Date.now()-Date.parse(data.sourceAt)>900000)notices.push('Сборщик давно не обновлял историю. Данные текущей доски доступны, но факт может быть неполным.');if(!overview&&historical)notices.push('Исторический план или закрывающий снимок не подтверждён. Ниже — доступное состояние задач; выполнение за неделю и процент плана не вычисляются.');if(!overview&&baseline?.quality==='late')notices.push(`Первый план зафиксирован позднее начала недели: ${stamp(baseline.at)} МСК. Изменения до этой точки неизвестны.`);if(!overview&&end?.quality==='gap')notices.push('В сборе был перерыв на границе недели; итог требует подтверждения.');$('#quality').hidden=!notices.length;$('#quality').textContent=notices.join(' ');
+ const notices=[];if(!data.sourceAt||Date.now()-Date.parse(data.sourceAt)>900000)notices.push('История давно не\u00a0обновлялась. Часть результатов за\u00a0неделю может отсутствовать.');if(!overview&&historical)notices.push('Исторический план или закрывающий снимок не подтверждён. Ниже — доступное состояние задач; выполнение за неделю и процент плана не вычисляются.');if(!overview&&baseline?.quality==='late')notices.push(`Первый план зафиксирован позднее начала недели: ${stamp(baseline.at)} МСК. Изменения до этой точки неизвестны.`);if(!overview&&end?.quality==='gap')notices.push('В сборе был перерыв на границе недели; итог требует подтверждения.');$('#quality').hidden=!notices.length;$('#quality').textContent=notices.join(' ');
  $('#fresh').textContent=`Загружено ${stamp(data.at)} МСК · история: ${data.sourceAt?stamp(data.sourceAt)+' МСК':'нет данных'}`;document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===tab)));
  let rows=overview?[...data.tasks,...data.snapshots.filter(s=>s.week===shift(selected,-7)||s.week===selected).flatMap(s=>s.tasks)]:tab==='decisions'?issues:tab==='plan'?(baseline?.tasks||(ended?[]:data.tasks)).filter(t=>planned(t,selected)).map(t=>({...t,outcome:baseline?'planned':'draft'})):result.rows;
  for(const [id,list,label] of [['owner',[...new Set(rows.map(ownerName).filter(Boolean))].sort(),'Вся команда'],['unit',[...new Set(rows.map(t=>t.unit).filter(Boolean))].sort(),'Все юниты']]){const el=$('#'+id),v=el.value;el.innerHTML=`<option value="">${label}</option>`+list.map(x=>`<option>${esc(x)}</option>`).join('');if(list.includes(v))el.value=v}
  const scope={owner:$('#owner').value,unit:$('#unit').value,query:$('#search').value};
  if(overview){
-  $('#section-title').textContent='Факт и план по юнитам';
+  $('#section-title').textContent='Факт и\u00a0план по\u00a0юнитам';
   $('#decision-count').textContent=filterWeeklyRows(issues,scope,ownerName).length||'';
   reportUI.render(data,{week:selected,currentWeek:cw,filter:tasks=>filterWeeklyRows(tasks,scope,ownerName)});
   updateURL();
@@ -176,9 +183,9 @@ function render(){if(!data)return;
  rows=filterWeeklyRows(rows,scope,ownerName);
  $('#decision-count').textContent=filterWeeklyRows(issues,scope,ownerName).length||'';
  const metrics=weeklyMetrics(tab,rows,{historical,baseline:!!baseline,today:tab==='plan'?selected:today,ownerName});
- $('#summary').innerHTML=metrics.map(([v,l,n,c=''])=>`<div class="metric ${c}"><p>${l}</p><strong>${v}</strong><small>${n}</small></div>`).join('');$('#section-title').textContent=tab==='fact'?'Результаты · '+range(selected):tab==='plan'?'План · '+range(selected):'Что мешает двигаться';$('#section-note').textContent=tab==='fact'?(end?'Закрытый снимок. Изменения доски не переписывают эту неделю.':'Открытая неделя или восстановленное состояние.'):tab==='plan'?(baseline?'Зафиксировано '+stamp(baseline.at)+' МСК. Текущие сроки не меняют исходный план.':ended?'План этой недели не был зафиксирован. Текущие задачи не подставляются вместо истории.':'План ещё не зафиксирован. Показана предварительная выборка по срокам.'):'Текущие задачи без срока, назначения или с просрочкой.';
- const labels={done:'Выполнено',cancelled:'Отменено',removed:'Удалена / в архиве',moved:'Перенесена',open:ended?'Не завершена':'В работе недели',unknown:'Не подтверждено',planned:'В плане',draft:'Предварительно','no-owner':'Нужен ответственный','no-due':'Нужен срок',overdue:'Просрочена'};
- $('#table').innerHTML=rows.length?`<table><thead><tr><th scope="col">Задача / результат</th><th scope="col">Ответственный</th><th scope="col">Поставлена</th><th scope="col">Срок</th><th scope="col">${tab==='fact'?'Факт':'Состояние'}</th></tr></thead><tbody>${rows.map(t=>`<tr><td>${workProgress(t,!ended)}${temperature(t,!ended)}<a href="../?task=${encodeURIComponent(t.id)}">${esc(t.title)} ↗</a><div class="task-meta">${esc(t.unit||'Без направления')} · #${esc(t.sourceId||t.id)} ${tab==='fact'&&!historical?(t.extra?'· Вне плана':'· Из первоначального плана'):''}</div>${t.description?`<span class="subnote">Ожидаемый результат: ${esc(t.description)}</span>`:''}${t.comment?`<details><summary>Комментарий / результат</summary>${esc(t.comment)}</details>`:''}</td><td>${esc(ownerName(t)||'Не назначен')}${!t.owner&&t.ownerNote?`<span class="subnote">${esc(t.ownerNote)}</span>`:''}${t.originalOwner&&t.originalOwner!==t.owner?`<span class="subnote">В плане: ${esc(directory.name(t.originalOwner))}</span>`:''}</td><td>${t.createdAt?fmt(createdDay(t.createdAt)):"—"}</td><td>${fmt(t.due)}${t.originalDue&&t.originalDue!==t.due?`<span class="subnote">В плане: ${fmt(t.originalDue)}</span>`:''}</td><td><span class="status ${esc(t.outcome)}">${labels[t.outcome]}</span>${!ended?`<span class="subnote"><a href="../?task=${encodeURIComponent(t.id)}&setStatus=${encodeURIComponent("Готово")}">Готово…</a> · <a href="../?task=${encodeURIComponent(t.id)}&setStatus=${encodeURIComponent("Отменено")}">Отменено…</a></span>`:""}${tab==='fact'?`<span class="subnote">Статус: ${esc(t.status)}</span>`:''}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">Нет задач для этого раздела и выбранных фильтров.</div>';
+ $('#summary').innerHTML=metrics.map(([v,l,n,c=''])=>`<div class="metric ${c}"><p>${l}</p><strong>${v}</strong><small>${n}</small></div>`).join('');$('#section-title').textContent=tab==='fact'?'Результаты · '+range(selected):tab==='plan'?'План · '+range(selected):'Что мешает двигаться';$('#section-note').textContent=tab==='fact'?(end?'Итоги недели зафиксированы. Правки на доске их не меняют.':'Открытая неделя или восстановленное состояние.'):tab==='plan'?(baseline?'Зафиксировано '+stamp(baseline.at)+' МСК. Текущие сроки не меняют исходный план.':ended?'План этой недели не был зафиксирован. Текущие задачи не подставляются вместо истории.':'План ещё не зафиксирован. Показана предварительная выборка по срокам.'):'Текущие задачи без срока, назначения или с просрочкой.';
+ const labels={done:'Выполнено',cancelled:'Отменено',removed:'Удалена / в архиве',moved:'Перенесена',open:'Не завершена',unknown:'Не подтверждено',planned:'В плане',draft:'Предварительно','no-owner':'Нужен ответственный','no-due':'Нужен срок',overdue:'Просрочена'};
+ $('#table').innerHTML=rows.length?`<table><thead><tr><th scope="col">Задача / результат</th><th scope="col">Ответственный</th><th scope="col">Поставлена</th><th scope="col">Срок</th><th scope="col">${tab==='fact'?'Факт':'Состояние'}</th></tr></thead><tbody>${rows.map(t=>`<tr><td>${workProgress(t,!ended)}${temperature(t,!ended)}<a href="../?task=${encodeURIComponent(t.id)}">${esc(t.title)} ↗</a><div class="task-meta">${esc(t.unit||'Без направления')} · #${esc(t.sourceId||t.id)} ${tab==='fact'&&!historical?(t.extra?'· Вне плана':'· Из первоначального плана'):''}</div>${t.description?.length>220?'<details><summary>Ожидаемый результат</summary>'+esc(t.description)+'</details>':t.description?'<span class="subnote">Ожидаемый результат: '+esc(t.description)+'</span>':''}${t.comment?`<details><summary>Комментарий / результат</summary>${esc(t.comment)}</details>`:''}</td><td data-label="Ответственный">${esc(ownerName(t)||'Не назначен')}${!t.owner&&t.ownerNote?`<span class="subnote">${esc(t.ownerNote)}</span>`:''}${t.originalOwner&&t.originalOwner!==t.owner?`<span class="subnote">В плане: ${esc(directory.name(t.originalOwner))}</span>`:''}</td><td data-label="Поставлена">${t.createdAt?fmt(createdDay(t.createdAt)):"—"}</td><td data-label="Срок">${fmt(t.due)}${t.originalDue&&t.originalDue!==t.due?`<span class="subnote">В плане: ${fmt(t.originalDue)}</span>`:''}</td><td data-label="${tab==='fact'?'Факт':'Состояние'}"><span class="status ${esc(t.outcome)}">${labels[t.outcome]}</span>${!ended?`<span class="subnote"><a href="../?task=${encodeURIComponent(t.id)}&setStatus=${encodeURIComponent("Готово")}">Готово…</a> · <a href="../?task=${encodeURIComponent(t.id)}&setStatus=${encodeURIComponent("Отменено")}">Отменено…</a></span>`:""}${tab==='fact'?`<span class="subnote">Статус: ${esc(t.status)}</span>`:''}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">Нет задач для этого раздела и выбранных фильтров.</div>';
  updateURL();
 }
 function updateURL(){
@@ -186,7 +193,8 @@ function updateURL(){
  if(tab==='report')url.searchParams.delete('view');else url.searchParams.set('view',tab);
  history.replaceState(null,'',url);
 }
-$('#week').onchange=e=>{selected=e.target.value;render()};for(const [id,delta] of [['prev',1],['next',-1]])$('#'+id).onclick=()=>{const options=[...$('#week').options],i=options.findIndex(o=>o.value===selected);selected=options[i+delta]?.value||selected;render()};for(const b of document.querySelectorAll('[data-tab]'))b.onclick=()=>{tab=b.dataset.tab;$('#owner').value='';$('#unit').value='';render()};for(const id of ['owner','unit','search'])$('#'+id).addEventListener(id==='search'?'input':'change',render);$('#refresh').onclick=load;$('#print').onclick=()=>window.print();installThemeToggle({button:$('#theme')});load();setInterval(()=>{if(!document.hidden)load()},60000);
+$('#retry-load').onclick=()=>load();
+$('#week').onchange=e=>{selected=e.target.value;render()};for(const [id,delta] of [['prev',1],['next',-1]])$('#'+id).onclick=()=>{const options=[...$('#week').options],i=options.findIndex(o=>o.value===selected);selected=options[i+delta]?.value||selected;render()};for(const b of document.querySelectorAll('[data-tab]'))b.onclick=()=>{tab=b.dataset.tab;$('#owner').value='';$('#unit').value='';render()};for(const id of ['owner','unit','search'])$('#'+id).addEventListener(id==='search'?'input':'change',render);$('#refresh').onclick=load;$('#print').onclick=()=>window.print();installThemeToggle({button:$('#theme')});load();setInterval(refreshReportOnReturn,60000);
 
 function refreshReportOnReturn(){
  if(!document.hidden&&!loading&&!editorDialog.open&&!$('#report-dialog').open)load();

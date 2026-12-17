@@ -34,8 +34,8 @@ export function installReport({$, esc, ownerName, range, stamp, fmt, redraw}) {
     return '../?' + params.toString();
   }
   function dateLabel({start, due}) {
-    if (start && due && start !== due) return fmt(start) + ' – ' + fmt(due);
-    return due ? 'до ' + fmt(due) : start ? 'с ' + fmt(start) : 'Без рабочих дат';
+    if (start && due && start !== due) return fmt(start) + '\u202f–\u202f' + fmt(due);
+    return due ? 'до\u00a0' + fmt(due) : start ? 'с\u00a0' + fmt(start) : 'Без рабочих дат';
   }
   function tile(task, section) {
     const isFact = section === 'fact';
@@ -46,7 +46,7 @@ export function installReport({$, esc, ownerName, range, stamp, fmt, redraw}) {
       : statusBadge({status:task.liveStatus});
     const badgeControl = task.canOpen
       ? `<a class="report-status-link" data-report-edit href="${esc(taskLink(task,'status'))}" aria-haspopup="dialog" aria-label="Изменить статус: ${esc(task.title)}. Сейчас: ${esc(task.liveStatus)}">${badge}${icon('edit')}</a>` : badge;
-    const title = task.canOpen ? `<a data-report-edit aria-haspopup="dialog" href="${esc(taskLink(task))}">${esc(task.title)}</a>` : esc(task.title);
+    const title = task.canOpen ? `<a title="${esc(task.title)}" data-report-edit aria-haspopup="dialog" href="${esc(taskLink(task))}">${esc(task.title)}</a>` : esc(task.title);
     const date = dateLabel(task);
     const liveDate = task.liveSchedule && dateLabel(task.liveSchedule);
     const showReportDate = task.liveSchedule && (
@@ -63,7 +63,7 @@ export function installReport({$, esc, ownerName, range, stamp, fmt, redraw}) {
       <div class="report-task-copy"><div class="report-task-title">${title}</div>
         <div class="report-task-meta">${esc(ownerName(task) || 'Не назначен')}${!liveDate ? ' · ' + esc(date) : ''}${task.manual ? ' · Добавлена вручную' : ''}</div>
         ${isFact ? `<div class="report-task-meta">Итог недели · ${esc(FACT_OUTCOMES[task.outcome] || 'Итог не подтверждён')}</div>` : ''}
-        ${showReportDate ? `<div class="report-task-meta report-snapshot-date">Даты в отчёте · ${esc(date)}</div>` : ''}
+        ${showReportDate ? `<div class="report-task-meta report-snapshot-date">Даты в&nbsp;отчёте · ${esc(date)}</div>` : ''}
         ${shortcuts}
       </div>
       <div class="report-task-actions">${badgeControl}${task.canOpen ? `<button type="button" class="icon-button report-quick" data-report-quick aria-haspopup="dialog" title="Быстрая правка" aria-label="Быстрая правка: ${esc(task.title)}">${icon('more')}</button>` : ''}<button type="button" class="icon-button report-hide-task" data-report-hide="${esc(task.id)}" data-report-section="${section}" aria-label="Исключить из отчёта: ${esc(task.title)}" title="Исключить из отчёта">${icon('close')}</button></div>
@@ -88,12 +88,12 @@ export function installReport({$, esc, ownerName, range, stamp, fmt, redraw}) {
       : `${fact.filter(t=>t.outcome==='done').length} выполнено · ${fact.filter(t=>t.planned&&t.outcome==='done').length} из ${fact.filter(t=>t.planned).length} по плану`;
     const planNote = week === currentWeek ? 'Текущая доска' : report.planSnapshot ? 'Снимок на ' + stamp(report.planSnapshot.at) + ' МСК' : 'Снимок плана отсутствует';
     $('#report-grid').innerHTML = `<div class="report-headings">
-      <header><h3>Факт</h3><p>${esc(range(report.factWeek))} · ${fact.length} шт.</p><p>${esc(factNote)}</p></header>
-      <header><h3>План</h3><p>${esc(range(week))} · ${plan.length} шт.</p><p>${esc(planNote)}</p></header>
+      <header><h3>Факт</h3><p>${esc(range(report.factWeek))} · ${fact.length}&nbsp;шт.</p><p>${esc(factNote)}</p></header>
+      <header><h3>План</h3><p>${esc(range(week))} · ${plan.length}&nbsp;шт.</p><p>${esc(planNote)}</p></header>
       </div>${units.map(unit => `<section class="report-unit"><h4>${esc(unit)}</h4><div class="report-pair">${[['fact',fact,'Факт'],['plan',plan,'План']].map(([section,rows,label]) => {
         const items = rows.filter(t => unitOf(t) === unit);
         return `<div class="report-side" role="group" aria-label="${label}: ${esc(unit)}"><p class="report-side-count">${label} · ${items.length}</p><div class="report-tiles">${items.map(t=>tile(t,section)).join('')}</div></div>`;
-      }).join('')}</div></section>`).join('') || '<p class="empty">По текущим настройкам задач нет.</p>'}`;
+      }).join('')}</div></section>`).join('') || '<p class="empty">Задач за&nbsp;эту неделю нет. Проверьте фильтры и&nbsp;настройки отчёта.</p>'}`;
     $('#report-count').textContent = `Факт: ${fact.length} · План: ${plan.length}`;
     $('#section-note').textContent = '';
     if (!report.fact.historical && report.fact.baseline?.quality === 'late') {

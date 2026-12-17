@@ -10,6 +10,7 @@
 
 import { writeFileSync, mkdirSync, readFileSync, existsSync } from "node:fs";
 import { maskDeep } from "../../lib/mask-contacts.mjs";
+import { createBitrixRequester } from "../../lib/b24-retry.mjs";
 // Контакты клиентов (телефоны, почты, карты) в снимок не попадают (ЯДИ 29.09). «source» не
 // маскируем: там НАШИ номера и почты, по ним считаются каналы; фото менеджеров - ссылки.
 const MASK_SKIP = new Set(["source", "managerPhotos"]);
@@ -30,8 +31,6 @@ const DATE_FROM = process.env.ROP_DATE_FROM || "";
 const DEAL_CATEGORY = process.env.ROP_DEAL_CATEGORY || "49";
 const EXCLUDE_LEAD_DIRS = (process.env.ROP_EXCLUDE_LEAD_DIRS || "glass-memory")
   .split(",").map((s) => s.trim()).filter(Boolean);
-
-const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 // Глобальный лимит одновременных запросов к Bitrix. Снимок ускоряем параллелизмом
 // (несколько потоков пагинации сразу), но не заваливаем вебхук: CONC воркеров тянут
@@ -60,34 +59,11 @@ const UF = {
 };
 const UF_LEAD_DIR = "UF_CRM_1772609158";           // бренд/направление лида
 
+const requestBitrix = createBitrixRequester({ baseUrl: BASE });
 async function call(method: string, params: any = {}): Promise<any> {
-  let lastErr: any;
   await acquire();
-  try {
-    for (let attempt = 0; attempt < 6; attempt++) {
-      try {
-        const res = await fetch(`${BASE}/${method}.json`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(params),
-          signal: AbortSignal.timeout(30000),
-        });
-        const j: any = await res.json();
-        if (j.error) {
-          // rate limit Bitrix (2 req/s) -> подождать и повторить
-          if (/QUERY_LIMIT|OPERATION_TIME_LIMIT/i.test(String(j.error))) { await sleep(1200); continue; }
-          throw new Error(`${method}: ${j.error_description || j.error}`);
-        }
-        return j;
-      } catch (e) {
-        lastErr = e;
-        await sleep(600 * (attempt + 1));
-      }
-    }
-    throw lastErr;
-  } finally {
-    release();
-  }
+  try { return await requestBitrix(method, params); }
+  finally { release(); }
 }
 
 // Быстрая пагинация по ID (start=-1): не считает total, не тормозит на больших объёмах.

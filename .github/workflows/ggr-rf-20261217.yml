@@ -3,7 +3,7 @@ on:
   push:
     branches: [codex/ggr-attribution-20261216]
     paths: ['.github/workflows/ggr-rf-20261217.yml']
-permissions: {}
+permissions: {contents: read}
 jobs:
   reconcile:
     if: github.repository == 'oliverjone01-dev/t1' && github.actor == github.repository_owner && github.run_attempt == 1
@@ -12,6 +12,7 @@ jobs:
     steps:
       - name: Read attribution fields and seal for local review
         env:
+          GH_TOKEN: ${{ github.token }}
           B24: ${{ secrets.B24_WEBHOOK_URL }}
         shell: bash
         run: |
@@ -39,11 +40,11 @@ jobs:
           op=urllib.request.build_opener(Redirect())
           def call(method,body):
            assert method in ('crm.category.list','crm.deal.fields','crm.deal.list','crm.lead.list','crm.lead.fields')
-           for attempt in range(3):
-            time.sleep(3 if not attempt else 45*attempt)
+           for attempt in range(2):
+            time.sleep(8 if not attempt else 95)
             res['stats'][method]=res['stats'].get(method,0)+1
             try:
-             with op.open(urllib.request.Request(url+'/'+method+'.json',data=json.dumps(body).encode(),headers={'Content-Type':'application/json'}),timeout=35) as f:
+             with op.open(urllib.request.Request(url+'/'+method+'.json',data=json.dumps(body).encode(),headers={'Content-Type':'application/json'}),timeout=55) as f:
               data=json.load(f)
              if 'result'in data:return data['result']
              err=str(data.get('error','unknown'))
@@ -72,24 +73,27 @@ jobs:
             elif k in ['ID','LEAD_ID','CATEGORY_ID','STAGE_ID','DATE_CREATE','DATE_MODIFY','SOURCE_ID','OPPORTUNITY','CREATED_BY_ID','ASSIGNED_BY_ID','BEGINDATE','MOVED_TIME']:out[k]=v
             elif k in res['meta'][kind] and res['meta'][kind][k][2]:out[k]=v
             else:
-             if k in res['meta'][kind] and re.search('номер.*(заказ|1с)',res['meta'][kind][k][0],re.I):
+             if k=="UF_CRM_1767959323260":
+              out[k]=re.findall(r"[0-9А-Яа-я]{2,6}-[0-9]{3,10}",str(v))[:6]
+              continue
+             if k in res['meta'][kind] and re.search('номер.*(заказ|1с)|заказ по 1с',res['meta'][kind][k][0],re.I):
               out[k]=re.findall(r'(?<!\d)\d{3,10}(?!\d)',str(v))[:3]
              else:
               toks=re.findall(r'gen[ _.-]?(?:glass?|gr(?:oup|up))|ген[ _.-]?(?:гласс?|групп?)|дженгласс?|valonti|валонти|gentero|джентеро|metal[ _.-]?gm|glass[ _.-]?memory|озон|ozon|wildberries|яндекс маркет|market\.yandex|dsk[ _.-]?loft|ггр|ггв|ггс|розниц[аы]?|опт(?:овый)?|дилер|шоурум|декори[яи]|decoriy?a|[а-яa-z0-9.-]+\.ru\b',str(v).lower())
               if toks:out[k]=list(dict.fromkeys(toks))[:10]
            return out
           try:
-           try:res['category']=[(c['id'],c['name'])for c in call('crm.category.list',{'entityTypeId':2})['categories'] if str(c['id'])=='49']
-           except Exception:pass
-           fields=desc('deal')+['ID','LEAD_ID','STAGE_ID','DATE_CREATE','DATE_MODIFY','SOURCE_ID','OPPORTUNITY','CREATED_BY_ID','ASSIGNED_BY_ID','CONTACT_ID','COMPANY_ID','TITLE','UTM_SOURCE','SOURCE_DESCRIPTION']
-           last=92150
-           for j in range(86):
-            rows=call('crm.deal.list',{'filter':{'CATEGORY_ID':49,'>ID':last,'<=ID':105011,'>OPPORTUNITY':0},'select':fields,'order':{'ID':'ASC'},'start':-1})
-            if not rows:break
-            assert int(rows[0]['ID'])>last
+           import datetime
+           source='https://api.github.com/repos/oliverjone01-dev/t1/contents/analytics-mvp/rop/data/rop.json?ref=d1eacf93be1fa6bd13a85938b5622efb652c1201'
+           with op.open(urllib.request.Request(source,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github.raw+json'}),timeout=65)as f:
+            rop=json.load(f)
+           sel=sorted(int(x['id']) for x in rop['deals'] if 92151<=int(x['id'])<=105011 and str(x['category'])=='49' and x['dir'] in ('не указано','gen-group') and x['budget']>0 and x['created']<='2026-11-30' and (not x['lost'] or x['prepayAmt']))
+           res['pool']=len(sel)
+           assert 0<len(sel)<=600
+           fields=desc('deal')+['ID','LEAD_ID','STAGE_ID','DATE_CREATE','DATE_MODIFY','SOURCE_ID','OPPORTUNITY','CREATED_BY_ID','ASSIGNED_BY_ID','CONTACT_ID','COMPANY_ID','TITLE','UTM_SOURCE','SOURCE_DESCRIPTION','UF_CRM_1650979417141','UF_CRM_1767959323260','UF_CRM_DEAL_AMO_PYJAXXFIQEGYHXOW']
+           for j in range(0,len(sel),48):
+            rows=call('crm.deal.list',{'filter':{'@ID':sel[j:j+48]},'select':fields,'start':-1})
             for r in rows:res['deals'][r['ID']]=clean('deal',r)
-            last=int(rows[-1]['ID'])
-            if len(rows)<50:break
            leads=sorted(set(int(r['LEAD_ID'])for r in res['deals'].values() if r.get('LEAD_ID') and not r.get('UF_CRM_69A7F70A18816')))
            lf=desc('lead')+['ID','SOURCE_ID','TITLE','UTM_SOURCE','SOURCE_DESCRIPTION','DATE_CREATE']
            for j in range(0,len(leads),50):

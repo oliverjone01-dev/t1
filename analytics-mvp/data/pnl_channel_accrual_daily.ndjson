@@ -289,7 +289,7 @@
 {"d":"2026-11-21","accruals":619967,"commission":-314222,"delivery":-4145,"fees":-348041,"payout":271926,"ops":8}
 {"d":"2026-11-22","accruals":715058,"commission":-360622,"delivery":-9128,"fees":-389017,"payout":326041,"ops":11}
 {"d":"2026-11-23","accruals":1000408,"commission":-474502,"delivery":-11283,"fees":-500293,"payout":500115,"ops":13}
-{"d":"2026-11-24","accruals":1127707,"commission":-429561,"delivery":-11158,"fees":-458361,"payout":669346,"ops":14}
+{"d":"2026-11-24","accruals":1173607,"commission":-452511,"delivery":-12549,"fees":-483280,"payout":690327,"ops":15}
 {"d":"2026-11-25","accruals":1185393,"commission":-598368,"delivery":-20740,"fees":-637296,"payout":548097,"ops":17}
 {"d":"2026-11-26","accruals":1839257,"commission":-920649,"delivery":-25230,"fees":-986223,"payout":853034,"ops":29}
 {"d":"2026-11-27","accruals":929740,"commission":-452287,"delivery":-5019,"fees":-477496,"payout":452244,"ops":15}
@@ -309,8 +309,8 @@
 {"d":"2026-12-11","accruals":192752,"commission":-75359,"delivery":-2951,"fees":-85003,"payout":107749,"ops":4}
 {"d":"2026-12-12","accruals":215559,"commission":-84887,"delivery":-1451,"fees":-99497,"payout":116062,"ops":4}
 {"d":"2026-12-13","accruals":144727,"commission":-59351,"delivery":-3231,"fees":-73310,"payout":71417,"ops":3}
-{"d":"2026-12-14","accruals":307034,"commission":-158945,"delivery":-8021,"fees":-179937,"payout":127097,"ops":7}
+{"d":"2026-12-14","accruals":366453,"commission":-189843,"delivery":-9326,"fees":-212913,"payout":153540,"ops":8}
 {"d":"2026-12-15","accruals":0,"commission":0,"delivery":0,"fees":-10531,"payout":-10531,"ops":0}
-{"d":"2026-12-16","accruals":0,"commission":0,"delivery":0,"fees":-13967,"payout":-13967,"ops":0}
+{"d":"2026-12-16","accruals":38900,"commission":-20228,"delivery":-1093,"fees":-35794,"payout":3106,"ops":1}
 {"d":"2026-12-17","accruals":0,"commission":0,"delivery":0,"fees":-10993,"payout":-10993,"ops":0}
 {"d":"2026-12-18","accruals":0,"commission":0,"delivery":0,"fees":-5767,"payout":-5767,"ops":0}

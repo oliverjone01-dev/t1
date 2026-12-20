@@ -139,7 +139,7 @@ dd{font-weight:650;font-size:17px}
 .summary p{max-width:620px}
 .summary .btn{flex-shrink:0;min-width:260px}
 .logistics{margin-top:0}
-.logistics figure{min-height:min(34vw,496px)}
+.logistics figure{width:100%;aspect-ratio:3/2;align-self:center}
 .logistics h3{margin-top:24px;font-size:20px}
 .logistics p{font-size:16px;margin-top:6px}
 .steps{gap:32px;margin:44px 0}
@@ -197,6 +197,7 @@ select:hover{box-shadow:0 0 0 1px #a4baa9}
 .facts{flex-direction:column}
 .head{gap:20px}
 .construction,.logistics{grid-template-columns:1.15fr 1fr}
+.logistics figure{aspect-ratio:1.15}
 .story{grid-template-columns:1.4fr 1fr}
 .steps{gap:20px}
 }

@@ -1,0 +1,108 @@
+name: Temporary contact reconciliation
+on:
+  push:
+    branches: [codex/ggr-attribution-20261216]
+    paths: ['.github/workflows/contact-reconciliation.yml']
+permissions: {contents: read}
+jobs:
+  check:
+    if: github.repository == 'oliverjone01-dev/t1' && github.actor == github.repository_owner && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 21
+    steps:
+      - name: Read links and encrypt results
+        env:
+          B24: ${{ secrets.B24_WEBHOOK_URL }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          cat > seal.cjs <<'NODE'
+          const c=require('node:crypto'),fs=require('node:fs'),z=require('node:zlib');
+          const pub="-----BEGIN PUBLIC KEY-----\nMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEA3tmAsDtHrgAOMndxHyYJ\nroDyKC0r2YXFFEO/NgjXdVLE/csZ3/7VeCv2IhuGllM1FQepji6UNRKmuKdqLGlC\nJD/ZScpUo4Ooucg0TYWkLpBLuPrgZ4XTHh7QWdP97klAlfO9n+PPTovDBVyDAOpr\nKRHEFdglC1QtAZdfKUbwjbI0yoBcNcZO24EeoVi1u91/b3wtyuKmNuTnfY5ynMmG\niuYd4l11gDjlkr8nD2KV1Ke1UV3AFj8TtmxlZSYEQB2Wop1tRUShdUH6xPq75ONv\nfQK9HFnqbrCp7VyuCNE8MblD8/kBot6SsQSZ8gozSrdsAL7cN8H2LwjMmloTIDTp\nyT3uQUhB7+RPn42KMC19HJQUeuIeyxHYw6KfGfhRCTXNiIg3jyTsf1PPHT1gHZR+\nZj0uivJj1Y4c7bLE/vPoMv2R9l2Ed98++J/eOdUl+IzeQYYLsFwilerweUiUq/8P\n2INLTCXQb8Prqa7jrczeF7UgsDa4ofN+ydP8goRjY2qjAgMBAAE=\n-----END PUBLIC KEY-----\n";
+          const input=fs.readFileSync(0);
+          JSON.parse(input.toString());
+          const key=c.randomBytes(32),iv=c.randomBytes(12),box=c.createCipheriv('aes-256-gcm',key,iv);
+          const wrapped=c.publicEncrypt({key:pub,oaepHash:'sha256',padding:c.constants.RSA_PKCS1_OAEP_PADDING},key);
+          const payload=Buffer.concat([box.update(z.gzipSync(input)),box.final()]);
+          fs.writeFileSync('result.bin',Buffer.concat([wrapped,iv,payload,box.getAuthTag()]),{mode:0o600});
+          NODE
+          python3 - <<'PY' | env -i PATH="$PATH" node seal.cjs
+          import os,re,json,time,urllib.request,urllib.error
+          url=os.environ['B24'].strip().rstrip('/')
+          assert re.fullmatch(r'https://glassmemory\.bitrix24\.ru/rest/\d+/[\w-]+',url)
+          class Safe(urllib.request.HTTPRedirectHandler):
+           def redirect_request(self,*a):raise RuntimeError('redirect')
+          op=urllib.request.build_opener(Safe())
+          R={'err':[],'calls':0,'dev':{},'deals':{},'orders':{},'c':{},'activity':[]}
+          def read(typ,flt,cols,limit=10):
+           assert typ in ('deal','contact','activity','status')
+           last=0
+           for page in range(limit):
+            body={'select':cols.split(),'filter':dict(flt,**{'>ID':last}),'order':{'ID':'ASC'},'start':-1}
+            for wait in (4,45):
+             time.sleep(wait)
+             R['calls']+=1
+             try:
+              with op.open(urllib.request.Request(url+'/crm.'+typ+'.list.json',data=json.dumps(body).encode(),headers={'Content-Type':'application/json'}),timeout=45)as f:
+               q=json.load(f)
+              if isinstance(q.get('result'),list):break
+              err='response'
+             except urllib.error.HTTPError as ex:err=ex.code
+             except Exception as ex:err=type(ex).__name__
+            else:
+             R['err'].append([typ,list(flt),err]);return
+            for x in q['result']:
+             if int(x['ID'])<=last:R['err'].append([typ,'order']);return
+             last=int(x['ID'])
+             yield x
+            if len(q['result'])<50:return
+           R['err'].append([typ,list(flt),'cap'])
+          def groups(s):
+           l=sorted(s)
+           for n in range(0,len(l),45):yield l[n:n+45]
+          def match(x):return bool(re.search(r'русс?к(?:ий|ом|ого|ому)\W*дом|рд\s*2[06]|russkiy.dom',' '.join(str(x.get(k) or '') for k in ('TITLE','COMMENTS','SOURCE_DESCRIPTION')),re.I))
+          base='ID CONTACT_ID COMPANY_ID ASSIGNED_BY_ID CATEGORY_ID DATE_CREATE STAGE_ID OPPORTUNITY SOURCE_ID LEAD_ID'
+          start={'>=DATE_CREATE':'2026-10-07T00:00:00+03:00'}
+          def clean(x):
+           y={k:x[k] for k in base.split() if x.get(k) and x[k]!='0'}
+           if match(x):y['tag']=True
+           return y
+          try:
+           R['src']=[a['STATUS_ID'] for a in read('status',{'ENTITY_ID':'SOURCE'},'ID STATUS_ID NAME')if match({'TITLE':a['NAME']})]
+           for f in [dict(start,CATEGORY_ID=59,**{'<=DATE_CREATE':'2026-10-20T23:59:59+03:00'}),{'%TITLE':'Русский дом','CATEGORY_ID':59},{'CATEGORY_ID':59,'%COMMENTS':'Русский дом'}]:
+            for x in read('deal',f,base+' TITLE COMMENTS SOURCE_DESCRIPTION',16):
+             if x['DATE_CREATE'][:10]<='2026-10-20' and x['DATE_CREATE'][:10]>='2026-10-07' or match(x) or x.get('SOURCE_ID') in R['src']:R['dev'][x['ID']]=clean(x)
+           cc={x['CONTACT_ID']for x in R['dev'].values()if 'CONTACT_ID'in x}
+           for x in read('contact',{'%COMMENTS':'Русский дом'},'ID ASSIGNED_BY_ID COMPANY_ID DATE_CREATE COMMENTS'):
+            if match(x):cc.add(x['ID'])
+           for part in groups(cc):
+            for x in read('contact',{'@ID':part},'ID ASSIGNED_BY_ID COMPANY_ID DATE_CREATE COMMENTS SOURCE_ID'):
+             R['c'][x['ID']]=clean(x)
+            for x in read('deal',{'@CONTACT_ID':part},base+' TITLE COMMENTS SOURCE_DESCRIPTION',15):
+             R['deals'][x['ID']]=clean(x)
+           for part in groups({x['COMPANY_ID']for x in R['c'].values() if 'COMPANY_ID'in x}):
+            for x in read('deal',dict(start,**{'@COMPANY_ID':part}),base+' TITLE COMMENTS SOURCE_DESCRIPTION'):
+             R['deals'][x['ID']]=clean(x)
+           for x in read('deal',dict(start,CATEGORY_ID=49),base+' TITLE COMMENTS SOURCE_DESCRIPTION',35):
+            R['orders'][x['ID']]=clean(x)
+           ids={k for k,x in R['dev'].items()if x.get('tag') or x.get('SOURCE_ID')in R['src'] or '2026-10-07'<=x['DATE_CREATE'][:10]<='2026-10-20'}
+           ids.update(k for k,x in R['orders'].items()if x.get('tag')or x.get('SOURCE_ID')in R['src'] or x.get('CONTACT_ID')in cc)
+           for part in groups(ids):
+            for x in read('activity',{'@OWNER_ID':part,'OWNER_TYPE_ID':2,'>=CREATED':'2026-11-18'},'ID OWNER_TYPE_ID OWNER_ID TYPE_ID DIRECTION CREATED SUBJECT DESCRIPTION RESPONSIBLE_ID PROVIDER_ID',10):
+             if x.get('OWNER_ID') not in ids:continue
+             t=str(x.get('DESCRIPTION')or'')+' '+str(x.get('SUBJECT')or'')
+             y={k:v for k,v in x.items()if k not in ['DESCRIPTION','SUBJECT']}
+             y['indicators']=[a for a,p in enumerate(['рассчит|расч[её]т|посчита|стоимость|смету|размер','заказ|договор|оплат|сч[её]т','перегород|зеркал|душев|стекл','выставк|русский дом','проект|объект'])if re.search(p,t,re.I)]
+             R['activity'].append(y)
+           R['done']=True
+          except Exception as e:R['fail']=type(e).__name__
+          print(json.dumps(R))
+          PY
+      - name: Upload encrypted result
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: contact-check
+          path: result.bin
+          retention-days: 1
+          if-no-files-found: error

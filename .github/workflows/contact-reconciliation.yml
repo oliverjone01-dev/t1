@@ -40,7 +40,7 @@ jobs:
            last=0
            for page in range(limit):
             body={'select':cols.split(),'filter':dict(flt,**{'>ID':last}),'order':{'ID':'ASC'},'start':-1}
-            for wait in (4,45):
+            for wait in (3,35):
              time.sleep(wait)
              R['calls']+=1
              try:
@@ -69,32 +69,36 @@ jobs:
            if match(x):y['tag']=True
            return y
           try:
-           R['src']=[a['STATUS_ID'] for a in read('status',{'ENTITY_ID':'SOURCE'},'ID STATUS_ID NAME')if match({'TITLE':a['NAME']})]
-           for f in [dict(start,CATEGORY_ID=59,**{'<=DATE_CREATE':'2026-10-20T23:59:59+03:00'}),{'%TITLE':'Русский дом','CATEGORY_ID':59},{'CATEGORY_ID':59,'%COMMENTS':'Русский дом'}]:
-            for x in read('deal',f,base+' TITLE COMMENTS SOURCE_DESCRIPTION',16):
-             if x['DATE_CREATE'][:10]<='2026-10-20' and x['DATE_CREATE'][:10]>='2026-10-07' or match(x) or x.get('SOURCE_ID') in R['src']:R['dev'][x['ID']]=clean(x)
-           cc={x['CONTACT_ID']for x in R['dev'].values()if 'CONTACT_ID'in x}
-           for x in read('contact',{'%COMMENTS':'Русский дом'},'ID ASSIGNED_BY_ID COMPANY_ID DATE_CREATE COMMENTS'):
-            if match(x):cc.add(x['ID'])
-           for part in groups(cc):
-            for x in read('contact',{'@ID':part},'ID ASSIGNED_BY_ID COMPANY_ID DATE_CREATE COMMENTS SOURCE_ID'):
-             R['c'][x['ID']]=clean(x)
-            for x in read('deal',{'@CONTACT_ID':part},base+' TITLE COMMENTS SOURCE_DESCRIPTION',15):
-             R['deals'][x['ID']]=clean(x)
-           for part in groups({x['COMPANY_ID']for x in R['c'].values() if 'COMPANY_ID'in x}):
-            for x in read('deal',dict(start,**{'@COMPANY_ID':part}),base+' TITLE COMMENTS SOURCE_DESCRIPTION'):
-             R['deals'][x['ID']]=clean(x)
-           for x in read('deal',dict(start,CATEGORY_ID=49),base+' TITLE COMMENTS SOURCE_DESCRIPTION',35):
-            R['orders'][x['ID']]=clean(x)
-           ids={k for k,x in R['dev'].items()if x.get('tag') or x.get('SOURCE_ID')in R['src'] or '2026-10-07'<=x['DATE_CREATE'][:10]<='2026-10-20'}
-           ids.update(k for k,x in R['orders'].items()if x.get('tag')or x.get('SOURCE_ID')in R['src'] or x.get('CONTACT_ID')in cc)
-           for part in groups(ids):
-            for x in read('activity',{'@OWNER_ID':part,'OWNER_TYPE_ID':2,'>=CREATED':'2026-11-18'},'ID OWNER_TYPE_ID OWNER_ID TYPE_ID DIRECTION CREATED SUBJECT DESCRIPTION RESPONSIBLE_ID PROVIDER_ID',10):
-             if x.get('OWNER_ID') not in ids:continue
-             t=str(x.get('DESCRIPTION')or'')+' '+str(x.get('SUBJECT')or'')
-             y={k:v for k,v in x.items()if k not in ['DESCRIPTION','SUBJECT']}
-             y['indicators']=[a for a,p in enumerate(['рассчит|расч[её]т|посчита|стоимость|смету|размер','заказ|договор|оплат|сч[её]т','перегород|зеркал|душев|стекл','выставк|русский дом','проект|объект'])if re.search(p,t,re.I)]
-             R['activity'].append(y)
+           from collections import defaultdict
+           from itertools import combinations
+           dev=set()
+           for f in [dict(start,CATEGORY_ID=59,**{'<=DATE_CREATE':'2026-10-20T23:59:59+03:00'}),{'CATEGORY_ID':59,'%TITLE':'Русский дом'},{'CATEGORY_ID':59,'%COMMENTS':'Русский дом'}]:
+            for x in read('deal',f,'ID CONTACT_ID TITLE COMMENTS SOURCE_DESCRIPTION DATE_CREATE',14):
+             if x.get('CONTACT_ID') and x['CONTACT_ID']!='0' and (match(x) or x['DATE_CREATE'][:10]>='2026-10-07'):dev.add(x['CONTACT_ID'])
+           rf=set()
+           for x in read('deal',dict(start,CATEGORY_ID=49),'ID CONTACT_ID',34):
+            if x.get('CONTACT_ID') and x['CONTACT_ID']!='0':rf.add(x['CONTACT_ID'])
+           idx=defaultdict(set)
+           R['count']=[len(dev),len(rf)]
+           for part in groups(dev|rf):
+            for x in read('contact',{'@ID':part},'ID PHONE EMAIL'):
+             i=x['ID']
+             R['c'][i]=[]
+             for key in ['PHONE','EMAIL']:
+              for a in x.get(key)or[]:
+               v=str(a.get('VALUE')or'').strip().lower()
+               if key=='PHONE':
+                v=re.sub(r'\D','',v)
+                if len(v)==11 and v[0]in'78':v=v[-10:]
+                if len(v)<10 or len(set(v))<4:continue
+               elif '@'not in v or re.search('genglass|glassmemory|gen-group|metal-gm|valonti',v):continue
+               idx[key,v].add(i)
+               if key not in R['c'][i]:R['c'][i].append(key)
+           R['pairs']=[]
+           for (key,_),members in idx.items():
+            for i in dev&members:
+             for j in rf&members:
+              if i!=j:R['pairs'].append([key,i,j,len(members)])
            R['done']=True
           except Exception as e:R['fail']=type(e).__name__
           print(json.dumps(R))

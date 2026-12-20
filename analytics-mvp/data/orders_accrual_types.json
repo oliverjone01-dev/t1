@@ -164,8 +164,8 @@
   "type_id": 143,
   "name": "CourierDeliveryReinvoiceReturn",
   "bucket": "other",
-  "sum": -214,
-  "n": 14
+  "sum": -222,
+  "n": 15
  },
  {
   "type_id": 6,
@@ -185,7 +185,7 @@
   "type_id": 62,
   "name": "RfbsClientDeliveryCharge",
   "bucket": "buyerDelivery",
-  "sum": 3313551,
-  "n": 819
+  "sum": 3349398,
+  "n": 827
  }
 ]

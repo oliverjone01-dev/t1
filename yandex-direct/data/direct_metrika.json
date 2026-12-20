@@ -1,37 +1,37 @@
 {
- "dateFrom": "2026-11-19",
- "dateTo": "2026-12-18",
- "generated_at": "2026-12-19T12:14:52.930Z",
+ "dateFrom": "2026-11-20",
+ "dateTo": "2026-12-19",
+ "generated_at": "2026-12-20T12:22:57.207Z",
  "counter": 104369223,
  "goals": {
   "leads": 487033158,
   "contacts": 477925360
  },
  "totals": {
-  "direct_clicks_30d": 2719,
-  "ad_visits_30d": 6651,
-  "yd_visits_30d": 4875,
-  "ad_leads_30d": 106
+  "direct_clicks_30d": 2668,
+  "ad_visits_30d": 6507,
+  "yd_visits_30d": 4740,
+  "ad_leads_30d": 103
  },
  "by_engine": [
   {
    "engine": "Yandex: Direct",
-   "visits": 4758,
-   "users": 4099,
-   "leads": 100,
-   "contacts": 100
+   "visits": 4628,
+   "users": 3981,
+   "leads": 97,
+   "contacts": 101
   },
   {
    "engine": "Other ad: identified by tags",
-   "visits": 1771,
+   "visits": 1762,
    "users": 674,
    "leads": 4,
    "contacts": 3
   },
   {
    "engine": "Yandex Direct: Not defined",
-   "visits": 117,
-   "users": 117,
+   "visits": 112,
+   "users": 112,
    "leads": 2,
    "contacts": 2
   },
@@ -46,49 +46,49 @@
  "by_utm": [
   {
    "utm": "peregorodki",
-   "visits": 2895,
-   "leads": 48,
-   "contacts": 46
+   "visits": 2827,
+   "leads": 45,
+   "contacts": 43
   },
   {
    "utm": "genglass",
-   "visits": 1579,
+   "visits": 1542,
    "leads": 4,
    "contacts": 3
   },
   {
    "utm": "peregorodki_714445486",
-   "visits": 880,
+   "visits": 878,
    "leads": 4,
    "contacts": 5
   },
   {
    "utm": "peregorodki_713589837",
-   "visits": 405,
-   "leads": 27,
+   "visits": 395,
+   "leads": 26,
    "contacts": 27
   },
   {
    "utm": "peregorodki_712877525",
-   "visits": 298,
-   "leads": 13,
-   "contacts": 14
+   "visits": 288,
+   "leads": 15,
+   "contacts": 18
   },
   {
    "utm": "peregorodki_712877517",
-   "visits": 194,
+   "visits": 189,
    "leads": 4,
    "contacts": 4
   },
   {
    "utm": "peregorodki_713496953",
-   "visits": 165,
+   "visits": 164,
    "leads": 3,
    "contacts": 3
   },
   {
    "utm": "peregorodki_712877513",
-   "visits": 139,
+   "visits": 129,
    "leads": 3,
    "contacts": 2
   },
@@ -216,41 +216,41 @@
  "by_source": [
   {
    "source": "Ad traffic",
-   "visits": 6651,
-   "users": 4845,
-   "bounce": 18.2980003,
-   "leads": 106,
-   "contacts": 105
+   "visits": 6507,
+   "users": 4726,
+   "bounce": 18.38020593,
+   "leads": 103,
+   "contacts": 106
   },
   {
    "source": "Link traffic",
-   "visits": 5260,
-   "users": 4990,
-   "bounce": 0.58935361,
-   "leads": 32,
-   "contacts": 25
+   "visits": 5290,
+   "users": 5026,
+   "bounce": 0.58601134,
+   "leads": 31,
+   "contacts": 24
   },
   {
    "source": "Search engine traffic",
-   "visits": 3666,
-   "users": 2658,
-   "bounce": 19.74904528,
-   "leads": 152,
-   "contacts": 120
+   "visits": 3637,
+   "users": 2640,
+   "bounce": 19.74154523,
+   "leads": 143,
+   "contacts": 111
   },
   {
    "source": "Direct traffic",
-   "visits": 1745,
-   "users": 1380,
-   "bounce": 23.43839542,
-   "leads": 49,
-   "contacts": 42
+   "visits": 1683,
+   "users": 1342,
+   "bounce": 23.52941176,
+   "leads": 46,
+   "contacts": 39
   },
   {
    "source": "Internal traffic",
-   "visits": 536,
-   "users": 256,
-   "bounce": 17.35074627,
+   "visits": 513,
+   "users": 253,
+   "bounce": 17.73879142,
    "leads": 13,
    "contacts": 10
   },
@@ -264,18 +264,26 @@
   },
   {
    "source": "Messenger traffic",
-   "visits": 43,
-   "users": 4,
-   "bounce": 4.65116279,
+   "visits": 40,
+   "users": 3,
+   "bounce": 5,
    "leads": 0,
    "contacts": 0
   },
   {
    "source": "Social network traffic",
-   "visits": 38,
-   "users": 26,
-   "bounce": 18.42105263,
+   "visits": 35,
+   "users": 24,
+   "bounce": 22.85714286,
    "leads": 1,
+   "contacts": 0
+  },
+  {
+   "source": "Recommendation system traffic",
+   "visits": 7,
+   "users": 7,
+   "bounce": 14.28571429,
+   "leads": 0,
    "contacts": 0
   },
   {
@@ -283,14 +291,6 @@
    "visits": 7,
    "users": 2,
    "bounce": 0,
-   "leads": 0,
-   "contacts": 0
-  },
-  {
-   "source": "Recommendation system traffic",
-   "visits": 6,
-   "users": 6,
-   "bounce": 16.66666667,
    "leads": 0,
    "contacts": 0
   }

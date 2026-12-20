@@ -1,7 +1,7 @@
 {
   "dateFrom": "2026-11-20",
   "dateTo": "2026-12-19",
-  "generated_at": "2026-12-20T04:16:56.253Z",
+  "generated_at": "2026-12-20T06:14:37.576Z",
   "totals": {
     "rev": 38204714,
     "units": 549,
@@ -558,8 +558,8 @@
       "aov": 91518,
       "offer": "GGT-03-3-3-E-14080",
       "stock": 163,
-      "pidx": 0,
-      "pcol": "WITHOUT_INDEX",
+      "pidx": 1,
+      "pcol": "GREEN",
       "price": 87372,
       "oos": 0
     },

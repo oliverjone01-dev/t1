@@ -1,12 +1,7 @@
 {
  "counter": "104369223",
- "measured": "2026-12-20",
+ "measured": "2026-12-21",
  "visits_30d": [
-  {
-   "date": "2026-11-20",
-   "visits": 571,
-   "search_visits": 89
-  },
   {
    "date": "2026-11-21",
    "visits": 542,
@@ -151,24 +146,29 @@
    "date": "2026-12-19",
    "visits": 408,
    "search_visits": 72
+  },
+  {
+   "date": "2026-12-20",
+   "visits": 427,
+   "search_visits": 86
   }
  ],
  "top_phrases": [
   {
    "phrase": "genglass официальный сайт",
-   "visits": 42
-  },
-  {
-   "phrase": "генгласс",
-   "visits": 21
+   "visits": 45
   },
   {
    "phrase": "genglass",
-   "visits": 20
+   "visits": 19
+  },
+  {
+   "phrase": "генгласс",
+   "visits": 19
   },
   {
    "phrase": "зеркало на заказ",
-   "visits": 11
+   "visits": 12
   },
   {
    "phrase": "GENGLASS",
@@ -179,11 +179,11 @@
    "visits": 7
   },
   {
-   "phrase": "реечные перегородки для зонирования купить в москве",
-   "visits": 7
+   "phrase": "gen glass",
+   "visits": 6
   },
   {
-   "phrase": "обеденный стол на заказ по индивидуальным размерам",
+   "phrase": "реечные перегородки для зонирования купить в москве",
    "visits": 6
   },
   {
@@ -191,12 +191,16 @@
    "visits": 6
   },
   {
-   "phrase": "gen glass",
+   "phrase": "дженгласс",
    "visits": 5
   },
   {
-   "phrase": "дженгласс",
+   "phrase": "обеденный стол на заказ по индивидуальным размерам",
    "visits": 5
+  },
+  {
+   "phrase": "gen group",
+   "visits": 4
   },
   {
    "phrase": "где купить реечные перегородки для зонирования",
@@ -215,11 +219,11 @@
    "visits": 4
   },
   {
-   "phrase": "реечная перегородка купить в москве",
+   "phrase": "зеркала на заказ в москве",
    "visits": 4
   },
   {
-   "phrase": "стеклянные перегородки",
+   "phrase": "реечная перегородка купить в москве",
    "visits": 4
   },
   {
@@ -231,23 +235,7 @@
    "visits": 3
   },
   {
-   "phrase": "gen group",
-   "visits": 3
-  },
-  {
-   "phrase": "genglass столы",
-   "visits": 3
-  },
-  {
-   "phrase": "genglass.ru",
-   "visits": 3
-  },
-  {
    "phrase": "зеркала на заказ",
-   "visits": 3
-  },
-  {
-   "phrase": "зеркала на заказ в москве",
    "visits": 3
   },
   {
@@ -260,6 +248,26 @@
   },
   {
    "phrase": "перегородки рейками",
+   "visits": 3
+  },
+  {
+   "phrase": "реечная перегородка купить в москве для зонирования",
+   "visits": 3
+  },
+  {
+   "phrase": "реечные перегородки купить в москве",
+   "visits": 3
+  },
+  {
+   "phrase": "стеклянные перегородки",
+   "visits": 3
+  },
+  {
+   "phrase": "стеклянный стол на заказ",
+   "visits": 3
+  },
+  {
+   "phrase": "столы обеденные на заказ",
    "visits": 3
   },
   {
@@ -287,6 +295,18 @@
    "visits": 2
   },
   {
+   "phrase": "genglass столы",
+   "visits": 2
+  },
+  {
+   "phrase": "genglass.ru",
+   "visits": 2
+  },
+  {
+   "phrase": "Декоративные перегородки в интерьере",
+   "visits": 2
+  },
+  {
    "phrase": "Межкомнатные перегородки",
    "visits": 2
   },
@@ -311,7 +331,15 @@
    "visits": 2
   },
   {
+   "phrase": "зонирование рейками купить",
+   "visits": 2
+  },
+  {
    "phrase": "изготовление зеркал на заказ",
+   "visits": 2
+  },
+  {
+   "phrase": "мягкие раздвижные перегородки",
    "visits": 2
   },
   {
@@ -325,44 +353,16 @@
   {
    "phrase": "перегородка из рифленого стекла",
    "visits": 2
-  },
-  {
-   "phrase": "перегородки",
-   "visits": 2
-  },
-  {
-   "phrase": "перегородки межкомнатные",
-   "visits": 2
-  },
-  {
-   "phrase": "производство столов",
-   "visits": 2
-  },
-  {
-   "phrase": "раздвижные перегородки",
-   "visits": 2
-  },
-  {
-   "phrase": "реечная перегородка купить в москве для зонирования",
-   "visits": 2
-  },
-  {
-   "phrase": "реечная перегородка стоимость",
-   "visits": 2
-  },
-  {
-   "phrase": "реечные перегородки",
-   "visits": 2
   }
  ],
  "top_pages": [
   {
    "url": "/",
-   "visits": 436
+   "visits": 441
   },
   {
    "url": "/zerkala-na-zakaz/",
-   "visits": 181
+   "visits": 177
   },
   {
    "url": "/product-category/mezhkomnatnye-peregorodki/reechnye-peregorodki/",
@@ -370,19 +370,19 @@
   },
   {
    "url": "/stoly-na-zakaz/",
-   "visits": 61
-  },
-  {
-   "url": "/product-category/tables/",
-   "visits": 54
-  },
-  {
-   "url": "/stellazhi-i-polki-na-zakaz/",
-   "visits": 54
+   "visits": 62
   },
   {
    "url": "/product-category/mirrors/",
-   "visits": 51
+   "visits": 55
+  },
+  {
+   "url": "/product-category/tables/",
+   "visits": 53
+  },
+  {
+   "url": "/stellazhi-i-polki-na-zakaz/",
+   "visits": 52
   },
   {
    "url": "/dushevye-ograzhdeniya-na-zakaz/dushevye-peregorodki-na-zakaz/",
@@ -390,31 +390,31 @@
   },
   {
    "url": "/mezhkomnatnye-peregorodki-na-zakaz/",
-   "visits": 48
+   "visits": 47
   },
   {
    "url": "/blog/zerkalo-nad-rakovinoj-kak-podobrat-shirinu-i-vysotu-pod-tumbu/",
-   "visits": 43
+   "visits": 44
   },
   {
    "url": "/product-category/tables/kitchen-tables/",
-   "visits": 42
+   "visits": 44
   },
   {
    "url": "/blog/peregorodka-i-natyazhnoj-potolok-chto-predusmotret-do-montazha/",
-   "visits": 36
-  },
-  {
-   "url": "/blog/idei-zonirovaniya-komnaty-peregorodkami/",
-   "visits": 28
+   "visits": 35
   },
   {
    "url": "/blog/populyarnye-modeli-zerkal-2026-goda-i-aktualnye-interernye-resheniya/",
    "visits": 27
   },
   {
+   "url": "/blog/idei-zonirovaniya-komnaty-peregorodkami/",
+   "visits": 26
+  },
+  {
    "url": "/dushevye-ograzhdeniya-na-zakaz/dushevye-dveri-na-zakaz/",
-   "visits": 27
+   "visits": 26
   },
   {
    "url": "/blog/led-podsvetka-u-zerkala-sovremennoe-reshenie-dlya-komfortnogo-osveshheniya-i-stilnogo-interera/",
@@ -433,7 +433,7 @@
    "visits": 22
   },
   {
-   "url": "/mezhkomnatnye-peregorodki-na-zakaz/loft-peregorodki/",
+   "url": "/product-category/mezhkomnatnye-peregorodki/",
    "visits": 21
   },
   {
@@ -441,40 +441,40 @@
    "visits": 20
   },
   {
-   "url": "/product-category/mirrors/zerkalo-na-shtange/",
+   "url": "/product-category/mezhkomnatnye-peregorodki/peregorodki-s-riflenym-steklom/",
    "visits": 20
   },
   {
-   "url": "/product-category/mezhkomnatnye-peregorodki/",
+   "url": "/mezhkomnatnye-peregorodki-na-zakaz/loft-peregorodki/",
    "visits": 19
   },
   {
-   "url": "/product-category/mezhkomnatnye-peregorodki/peregorodki-s-riflenym-steklom/",
+   "url": "/product/obedennyj-razdvizhnoj-stol-konux-d100-180-h-100-sm-belyj-mramor-chernyj/",
    "visits": 19
   },
   {
-   "url": "/mezhkomnatnye-peregorodki-na-zakaz/peregorodki-garmoshka/",
-   "visits": 18
+   "url": "/stoly-na-zakaz/steklyannye-stoly-na-zakaz/",
+   "visits": 19
   },
   {
    "url": "/product-category/mirrors/dizajnerskie/",
    "visits": 18
   },
   {
-   "url": "/product/obedennyj-razdvizhnoj-stol-konux-d100-180-h-100-sm-belyj-mramor-chernyj/",
+   "url": "/product-category/mirrors/zerkalo-na-shtange/",
    "visits": 18
   },
   {
-   "url": "/stoly-na-zakaz/steklyannye-stoly-na-zakaz/",
-   "visits": 18
-  },
-  {
-   "url": "/magnitno-markernie-doski-na-zakaz/",
+   "url": "/mezhkomnatnye-peregorodki-na-zakaz/peregorodki-garmoshka/",
    "visits": 17
   },
   {
    "url": "/product-category/mezhkomnatnye-peregorodki/metallicheskie-peregorodki/",
    "visits": 17
+  },
+  {
+   "url": "/magnitno-markernie-doski-na-zakaz/",
+   "visits": 16
   }
  ],
  "goals": [],

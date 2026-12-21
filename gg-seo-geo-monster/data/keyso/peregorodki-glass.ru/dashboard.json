@@ -2,7 +2,7 @@
   "domain": "peregorodki-glass.ru",
   "report": "dashboard",
   "db": "msk",
-  "measured": "2026-12-14T17:55:10.409Z",
+  "measured": "2026-12-21T09:29:15.881Z",
   "url": "https://api.keys.so/report/simple/domain_dashboard?base=msk&domain=peregorodki-glass.ru",
   "data": {
     "id": 309180640,
@@ -12,89 +12,89 @@
       {
         "did": 30654137,
         "name": "m.avito.ru",
-        "cnt": 156,
-        "it50": 21556038,
-        "vis": 2539254,
-        "perc": 0.0007236951428643798
+        "cnt": 161,
+        "it50": 22097751,
+        "vis": 2539489,
+        "perc": 0.0007285809311544871
       },
       {
         "did": 278166136,
         "name": "zavod-peregorodok.ru",
-        "cnt": 131,
-        "it50": 991,
-        "vis": 7,
-        "perc": 13.218970736629666
-      },
-      {
-        "did": 30700481,
-        "name": "gstrong.ru",
-        "cnt": 127,
-        "it50": 2914,
-        "vis": 80,
-        "perc": 4.358270418668496
+        "cnt": 135,
+        "it50": 1001,
+        "vis": 5,
+        "perc": 13.486513486513486
       },
       {
         "did": 30202337,
         "name": "glasstroy.ru",
-        "cnt": 125,
-        "it50": 9115,
-        "vis": 117,
-        "perc": 1.3713658804168951
+        "cnt": 131,
+        "it50": 8911,
+        "vis": 118,
+        "perc": 1.4700931433060263
       },
       {
         "did": 322813373,
         "name": "lain-loft.ru",
-        "cnt": 124,
-        "it50": 6723,
-        "vis": 283,
-        "perc": 1.8444146958203183
+        "cnt": 131,
+        "it50": 6928,
+        "vis": 304,
+        "perc": 1.8908775981524248
       },
       {
-        "did": 30670319,
-        "name": "oki-doki.ru",
-        "cnt": 116,
-        "it50": 1677,
-        "vis": 73,
-        "perc": 6.9171138938580805
-      },
-      {
-        "did": 239735018,
-        "name": "glgrup.ru",
-        "cnt": 109,
-        "it50": 1682,
-        "vis": 13,
-        "perc": 6.480380499405469
+        "did": 30700481,
+        "name": "gstrong.ru",
+        "cnt": 131,
+        "it50": 2865,
+        "vis": 88,
+        "perc": 4.5724258289703315
       },
       {
         "did": 30153427,
         "name": "perilaglavsnab.ru",
-        "cnt": 106,
-        "it50": 17285,
-        "vis": 1128,
-        "perc": 0.6132484813422042
+        "cnt": 112,
+        "it50": 17891,
+        "vis": 978,
+        "perc": 0.6260130792018334
+      },
+      {
+        "did": 239735018,
+        "name": "glgrup.ru",
+        "cnt": 112,
+        "it50": 1679,
+        "vis": 11,
+        "perc": 6.670637284097677
       },
       {
         "did": 29917497,
         "name": "market.yandex.ru",
-        "cnt": 105,
-        "it50": 17874625,
-        "vis": 1383966,
-        "perc": 0.0005874249110121192
+        "cnt": 111,
+        "it50": 18047252,
+        "vis": 1483054,
+        "perc": 0.0006150520866002204
       },
       {
-        "did": 329921063,
-        "name": "doors4u.ru",
+        "did": 30670319,
+        "name": "oki-doki.ru",
+        "cnt": 110,
+        "it50": 1559,
+        "vis": 67,
+        "perc": 7.055805003207184
+      },
+      {
+        "did": 380174818,
+        "name": "ekalum.ru",
         "cnt": 99,
-        "it50": 8709,
-        "vis": 563,
-        "perc": 1.1367550809507405
+        "it50": 2899,
+        "vis": 199,
+        "perc": 3.4149706795446706
       }
     ],
     "it1": 0,
     "it3": 0,
     "it5": 2,
-    "it10": 7,
-    "it50": 208,
+    "it10": 8,
+    "it50": 212,
     "childsCount": 0,
     "keys": [
       {
@@ -128,6 +128,12 @@
         "wsk": 1
       },
       {
+        "pos": 9,
+        "word": "межкомнатные перегородки москва отзывы",
+        "ws": 9,
+        "wsk": 0
+      },
+      {
         "pos": 10,
         "word": "заказать стеклянную перегородку",
         "ws": 458,
@@ -138,12 +144,6 @@
         "word": "конструкции стеклянных перегородок",
         "ws": 76,
         "wsk": 0
-      },
-      {
-        "pos": 11,
-        "word": "установить стеклянную перегородку в комнате",
-        "ws": 28,
-        "wsk": 1
       },
       {
         "pos": 13,
@@ -158,47 +158,47 @@
         "wsk": 1
       }
     ],
-    "topkeys": 672175,
+    "topkeys": 660359,
     "pages": [
       {
-        "it50": 128,
+        "it50": 134,
         "url": "/"
       },
       {
-        "it50": 15,
+        "it50": 14,
         "url": "/our-works/mobilnyie-peregorodki"
       },
       {
-        "it50": 11,
+        "it50": 10,
         "url": "/our-works/loft-peregorodki"
-      },
-      {
-        "it50": 8,
-        "url": "/our-works/skladnyie-peregorodki"
       },
       {
         "it50": 8,
         "url": "/our-works/peregorodki-dlya-zonirovaniya-komnat"
       },
       {
-        "it50": 6,
-        "url": "/our-works/mezhkomnatnyie-peregorodki"
+        "it50": 7,
+        "url": "/our-works/razdvizhnyie-peregorodki"
       },
       {
         "it50": 6,
-        "url": "/our-works/razdvizhnyie-peregorodki"
+        "url": "/our-works/skladnyie-peregorodki"
+      },
+      {
+        "it50": 6,
+        "url": "/our-works/mezhkomnatnyie-peregorodki"
       },
       {
         "it50": 4,
         "url": "/articles/kak-professionalno-ustanovit-steklyannuyu-peregorodku"
       },
       {
-        "it50": 3,
-        "url": "/articles/mobilnyie-peregorodki-dlya-zonirovaniya-prostranstva"
+        "it50": 4,
+        "url": "/calculator"
       },
       {
         "it50": 3,
-        "url": "/our-works/peregorodki-v-kvartire"
+        "url": "/otzyvy"
       }
     ],
     "pagesinindex": 20,
@@ -434,13 +434,13 @@
         "it1": 0,
         "it3": 0,
         "it5": 2,
-        "it10": 7,
-        "it50": 208,
+        "it10": 8,
+        "it50": 212,
         "pagesInIndex": 20,
         "adsCount": 0,
         "adKeysCount": 0,
         "visAvg": 0,
-        "aiCnt": 37
+        "aiCnt": 42
       }
     },
     "linksHistory": {
@@ -565,13 +565,13 @@
       ],
       "2026.12": [
         1,
-        29,
+        30,
         1,
         2,
         1
       ]
     },
-    "aiAnswersCnt": 37,
+    "aiAnswersCnt": 42,
     "aiState": 0,
     "dr": 5,
     "iconUrl": "https://keys-so-domain-icons.keys.so/domain-icons/10df735f4ea2b936f65758356dd87113282d06ab4b80560bea1bf14626d01a24.png",

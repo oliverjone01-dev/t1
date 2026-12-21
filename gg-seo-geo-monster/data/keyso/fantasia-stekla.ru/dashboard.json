@@ -2,7 +2,7 @@
   "domain": "fantasia-stekla.ru",
   "report": "dashboard",
   "db": "msk",
-  "measured": "2026-12-14T18:00:16.410Z",
+  "measured": "2026-12-21T09:33:32.496Z",
   "url": "https://api.keys.so/report/simple/domain_dashboard?base=msk&domain=fantasia-stekla.ru",
   "data": {
     "id": 80428092,
@@ -12,89 +12,89 @@
       {
         "did": 30654137,
         "name": "m.avito.ru",
-        "cnt": 2694,
-        "it50": 21556038,
-        "vis": 2539254,
-        "perc": 0.012497658428696405
+        "cnt": 2832,
+        "it50": 22097751,
+        "vis": 2539489,
+        "perc": 0.012815783832481413
       },
       {
         "did": 29917497,
         "name": "market.yandex.ru",
-        "cnt": 2232,
-        "it50": 17874625,
-        "vis": 1383966,
-        "perc": 0.012486975251229047
+        "cnt": 2410,
+        "it50": 18047252,
+        "vis": 1483054,
+        "perc": 0.01335383359195073
       },
       {
         "did": 29918353,
         "name": "ozon.ru",
-        "cnt": 1831,
-        "it50": 19960774,
-        "vis": 3682081,
-        "perc": 0.009172990987223241
-      },
-      {
-        "did": 374680290,
-        "name": "lemanapro.ru",
-        "cnt": 1760,
-        "it50": 2980196,
-        "vis": 369076,
-        "perc": 0.05905651843033143
+        "cnt": 1998,
+        "it50": 20502259,
+        "vis": 3959590,
+        "perc": 0.009745267582464938
       },
       {
         "did": 29918348,
         "name": "wildberries.ru",
-        "cnt": 1725,
-        "it50": 15897182,
-        "vis": 2169714,
-        "perc": 0.010850979752260494
+        "cnt": 1901,
+        "it50": 16303080,
+        "vis": 2312167,
+        "perc": 0.011660373377300486
+      },
+      {
+        "did": 374680290,
+        "name": "lemanapro.ru",
+        "cnt": 1873,
+        "it50": 2968769,
+        "vis": 357099,
+        "perc": 0.06309012253900523
       },
       {
         "did": 30172018,
         "name": "steklo-kom.ru",
-        "cnt": 1000,
-        "it50": 6374,
-        "vis": 248,
-        "perc": 15.688735487919674
+        "cnt": 986,
+        "it50": 6205,
+        "vis": 222,
+        "perc": 15.890410958904111
       },
       {
         "did": 30202337,
         "name": "glasstroy.ru",
-        "cnt": 974,
-        "it50": 9115,
-        "vis": 117,
-        "perc": 10.685682940208446
+        "cnt": 966,
+        "it50": 8911,
+        "vis": 118,
+        "perc": 10.840534171249018
+      },
+      {
+        "did": 262623812,
+        "name": "dzen.ru",
+        "cnt": 949,
+        "it50": 50874379,
+        "vis": 4926289,
+        "perc": 0.0018653790348969175
       },
       {
         "did": 121577103,
         "name": "uslugi.yandex.ru",
         "cnt": 876,
-        "it50": 2955991,
-        "vis": 503513,
-        "perc": 0.029634731634839213
+        "it50": 2917630,
+        "vis": 500438,
+        "perc": 0.030024369094093496
       },
       {
-        "did": 262623812,
-        "name": "dzen.ru",
-        "cnt": 868,
-        "it50": 50168978,
-        "vis": 4912629,
-        "perc": 0.0017301528446523266
-      },
-      {
-        "did": 255793192,
-        "name": "msk-zerkala.ru",
-        "cnt": 840,
-        "it50": 4616,
-        "vis": 70,
-        "perc": 18.197573656845755
+        "did": 80591026,
+        "name": "real-steklo.ru",
+        "cnt": 872,
+        "it50": 2160,
+        "vis": 13,
+        "perc": 40.37037037037037
       }
     ],
-    "it1": 134,
-    "it3": 392,
-    "it5": 680,
-    "it10": 1325,
-    "it50": 3660,
+    "it1": 139,
+    "it3": 421,
+    "it5": 746,
+    "it10": 1412,
+    "it50": 3764,
     "childsCount": 0,
     "keys": [
       {
@@ -108,6 +108,12 @@
         "word": "состаренное зеркало",
         "ws": 3037,
         "wsk": 506
+      },
+      {
+        "pos": 1,
+        "word": "перегородка стеклянная межкомнатная",
+        "ws": 3261,
+        "wsk": 402
       },
       {
         "pos": 1,
@@ -150,38 +156,32 @@
         "word": "фантазия стекла",
         "ws": 204,
         "wsk": 67
-      },
-      {
-        "pos": 1,
-        "word": "заказать стекло для душевой кабины",
-        "ws": 307,
-        "wsk": 61
       }
     ],
-    "topkeys": 95709,
+    "topkeys": 93016,
     "pages": [
       {
-        "it50": 269,
+        "it50": 280,
         "url": "/glass_showers"
       },
       {
-        "it50": 149,
+        "it50": 162,
         "url": "/glass_showers/steklyannye-shtorki-dlya-vannoy"
       },
       {
-        "it50": 140,
+        "it50": 136,
         "url": "/glass_partitions/mezhkomnatnye-steklyannye-peregorodki"
       },
       {
-        "it50": 113,
+        "it50": 119,
         "url": "/mirrors"
       },
       {
-        "it50": 113,
+        "it50": 118,
         "url": "/services/stekla-dlya-dushevykh-kabin-zakaz"
       },
       {
-        "it50": 109,
+        "it50": 116,
         "url": "/steklyannyye-dveri/steklyannye-dveri-dlya-shkafa-kupe"
       },
       {
@@ -189,21 +189,21 @@
         "url": "/mirrors/zerkalnoe-panno"
       },
       {
-        "it50": 84,
+        "it50": 86,
         "url": "/mirrors/bolshie-zerkala"
       },
       {
         "it50": 79,
-        "url": "/steklyannyye-dveri/razdvizhnye-dveri-steklyannye-na-terrasu"
+        "url": "/ograzhdeniya-iz-stekla/steklyannye-ograzhdeniya-dlya-lestnitsy"
       },
       {
-        "it50": 79,
-        "url": "/ograzhdeniya-iz-stekla/steklyannye-ograzhdeniya-dlya-lestnitsy"
+        "it50": 75,
+        "url": "/steklyannyye-dveri/razdvizhnye-dveri-steklyannye-na-terrasu"
       }
     ],
     "pagesinindex": 148,
-    "vis": 138,
-    "topvis": 51052,
+    "vis": 170,
+    "topvis": 43741,
     "adconcs": [],
     "adkeys": [],
     "adkeyscnt": 0,
@@ -224,7 +224,7 @@
         "adkeys": 0
       }
     },
-    "restop5": 19,
+    "restop5": 20,
     "history": {
       "2025.07": {
         "it1": 33,
@@ -431,16 +431,16 @@
         "aiCnt": 161
       },
       "2026.12": {
-        "it1": 134,
-        "it3": 392,
-        "it5": 680,
-        "it10": 1325,
-        "it50": 3660,
+        "it1": 139,
+        "it3": 421,
+        "it5": 746,
+        "it10": 1412,
+        "it50": 3764,
         "pagesInIndex": 148,
         "adsCount": 0,
         "adKeysCount": 0,
-        "visAvg": 138,
-        "aiCnt": 253
+        "visAvg": 170,
+        "aiCnt": 287
       }
     },
     "linksHistory": {
@@ -571,14 +571,14 @@
         204
       ],
       "2026.12": [
-        868,
+        863,
         1474,
-        100,
+        99,
         11,
-        205
+        202
       ]
     },
-    "aiAnswersCnt": 253,
+    "aiAnswersCnt": 287,
     "aiState": 0,
     "dr": 28,
     "iconUrl": "https://keys-so-domain-icons.keys.so/domain-icons/8d90010d740484b756d24cc5dff2e1f6a431ce9e144c276e30b62ce964ad3aae.png",

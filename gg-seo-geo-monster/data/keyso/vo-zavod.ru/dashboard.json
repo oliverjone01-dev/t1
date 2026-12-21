@@ -2,7 +2,7 @@
   "domain": "vo-zavod.ru",
   "report": "dashboard",
   "db": "msk",
-  "measured": "2026-12-14T17:56:00.727Z",
+  "measured": "2026-12-21T09:30:05.244Z",
   "url": "https://api.keys.so/report/simple/domain_dashboard?base=msk&domain=vo-zavod.ru",
   "data": {
     "id": 30965359,
@@ -12,89 +12,89 @@
       {
         "did": 29918164,
         "name": "yandex.ru",
-        "cnt": 569,
-        "it50": 46191024,
-        "vis": 9758613,
-        "perc": 0.0012318410607221005
+        "cnt": 589,
+        "it50": 45592858,
+        "vis": 9185554,
+        "perc": 0.0012918690028161867
       },
       {
         "did": 30654137,
         "name": "m.avito.ru",
-        "cnt": 496,
-        "it50": 21556038,
-        "vis": 2539254,
-        "perc": 0.0023009794285944385
+        "cnt": 524,
+        "it50": 22097751,
+        "vis": 2539489,
+        "perc": 0.0023712820368009396
       },
       {
         "did": 31079457,
         "name": "vk.ru",
-        "cnt": 373,
-        "it50": 51960411,
-        "vis": 5791477,
-        "perc": 0.000717854214047691
+        "cnt": 400,
+        "it50": 52120380,
+        "vis": 5798230,
+        "perc": 0.0007674541129592686
       },
       {
         "did": 262623812,
         "name": "dzen.ru",
-        "cnt": 356,
-        "it50": 50168978,
-        "vis": 4912629,
-        "perc": 0.0007096018579449635
+        "cnt": 384,
+        "it50": 50874379,
+        "vis": 4926289,
+        "perc": 0.0007548003681774672
       },
       {
         "did": 29917679,
         "name": "2gis.ru",
-        "cnt": 353,
-        "it50": 16221930,
-        "vis": 2926630,
-        "perc": 0.0021760665962681385
+        "cnt": 370,
+        "it50": 16120592,
+        "vis": 2545893,
+        "perc": 0.0022952010695388853
       },
       {
         "did": 29918392,
         "name": "zoon.ru",
-        "cnt": 348,
-        "it50": 13230722,
-        "vis": 422026,
-        "perc": 0.002630241947491603
-      },
-      {
-        "did": 258022726,
-        "name": "oknafactoria.ru",
-        "cnt": 293,
-        "it50": 46469,
-        "vis": 1340,
-        "perc": 0.6305278788009211
+        "cnt": 367,
+        "it50": 13151413,
+        "vis": 410709,
+        "perc": 0.0027905746705696186
       },
       {
         "did": 121577103,
         "name": "uslugi.yandex.ru",
-        "cnt": 286,
-        "it50": 2955991,
-        "vis": 503513,
-        "perc": 0.009675266264342482
+        "cnt": 306,
+        "it50": 2917630,
+        "vis": 500438,
+        "perc": 0.010487964546566905
+      },
+      {
+        "did": 258022726,
+        "name": "oknafactoria.ru",
+        "cnt": 299,
+        "it50": 46235,
+        "vis": 1302,
+        "perc": 0.646696225802963
       },
       {
         "did": 30695597,
         "name": "m.youtube.com",
-        "cnt": 274,
-        "it50": 50131225,
-        "vis": 3693390,
-        "perc": 0.0005465655387435675
+        "cnt": 284,
+        "it50": 49880247,
+        "vis": 3743451,
+        "perc": 0.0005693636601278258
       },
       {
-        "did": 51933482,
-        "name": "okna-germany.ru",
-        "cnt": 237,
-        "it50": 20697,
-        "vis": 707,
-        "perc": 1.1450934918104072
+        "did": 29918353,
+        "name": "ozon.ru",
+        "cnt": 259,
+        "it50": 20502259,
+        "vis": 3959590,
+        "perc": 0.001263275427356566
       }
     ],
     "it1": 33,
-    "it3": 98,
-    "it5": 157,
-    "it10": 318,
-    "it50": 992,
+    "it3": 95,
+    "it5": 158,
+    "it10": 326,
+    "it50": 1030,
     "childsCount": 0,
     "keys": [
       {
@@ -114,12 +114,6 @@
         "word": "оконный завод воронеж",
         "ws": 426,
         "wsk": 82
-      },
-      {
-        "pos": 1,
-        "word": "стеклянные перегородки воронеж",
-        "ws": 163,
-        "wsk": 31
       },
       {
         "pos": 1,
@@ -156,54 +150,60 @@
         "word": "производство окон воронеж",
         "ws": 176,
         "wsk": 13
+      },
+      {
+        "pos": 1,
+        "word": "из под окна дует",
+        "ws": 510,
+        "wsk": 12
       }
     ],
-    "topkeys": 248935,
+    "topkeys": 240907,
     "pages": [
       {
-        "it50": 147,
+        "it50": 157,
         "url": "/"
       },
       {
-        "it50": 111,
+        "it50": 109,
         "url": "/article/plesen-na-okne"
       },
       {
-        "it50": 57,
+        "it50": 67,
         "url": "/article/kak-vybrat-okno"
       },
       {
-        "it50": 48,
+        "it50": 47,
         "url": "/plastikokna-rostov-na-donu"
       },
       {
-        "it50": 44,
+        "it50": 46,
         "url": "/kontakty"
       },
       {
-        "it50": 36,
+        "it50": 43,
         "url": "/article/duet-iz-okna"
-      },
-      {
-        "it50": 32,
-        "url": "/article/tihie-okna"
       },
       {
         "it50": 32,
         "url": "/article/zamenaokna-gid-po-cenam"
       },
       {
-        "it50": 30,
+        "it50": 29,
+        "url": "/article/tihie-okna"
+      },
+      {
+        "it50": 29,
         "url": "/osteklenie-balkonov-i-lodzhij"
       },
       {
-        "it50": 26,
+        "it50": 25,
         "url": "/plastikovye-okna-tambov"
       }
     ],
-    "pagesinindex": 91,
+    "pagesinindex": 86,
     "vis": 26,
-    "topvis": 159724,
+    "topvis": 159043,
     "adconcs": [],
     "adkeys": [],
     "adkeyscnt": 0,
@@ -224,7 +224,7 @@
         "adkeys": 0
       }
     },
-    "restop5": 16,
+    "restop5": 15,
     "history": {
       "2025.07": {
         "it1": 14,
@@ -432,15 +432,15 @@
       },
       "2026.12": {
         "it1": 33,
-        "it3": 98,
-        "it5": 157,
-        "it10": 318,
-        "it50": 992,
-        "pagesInIndex": 91,
+        "it3": 95,
+        "it5": 158,
+        "it10": 326,
+        "it50": 1030,
+        "pagesInIndex": 86,
         "adsCount": 0,
         "adKeysCount": 0,
         "visAvg": 26,
-        "aiCnt": 213
+        "aiCnt": 231
       }
     },
     "linksHistory": {
@@ -571,14 +571,14 @@
         197
       ],
       "2026.12": [
-        262,
-        2714,
-        107,
-        19,
-        195
+        261,
+        2346,
+        108,
+        18,
+        193
       ]
     },
-    "aiAnswersCnt": 213,
+    "aiAnswersCnt": 231,
     "aiState": 0,
     "dr": 22,
     "iconUrl": "https://keys-so-domain-icons.keys.so/domain-icons/40d128efa4c1feca98bc0c1170146507c444f66c3df6e53dc09fede90c30a249.png",

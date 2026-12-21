@@ -2,7 +2,7 @@
   "domain": "ivegroup.ru",
   "report": "dashboard",
   "db": "msk",
-  "measured": "2026-12-14T17:53:24.009Z",
+  "measured": "2026-12-21T09:26:48.727Z",
   "url": "https://api.keys.so/report/simple/domain_dashboard?base=msk&domain=ivegroup.ru",
   "data": {
     "id": 30485583,
@@ -12,89 +12,89 @@
       {
         "did": 30654137,
         "name": "m.avito.ru",
-        "cnt": 525,
-        "it50": 21556038,
-        "vis": 2539254,
-        "perc": 0.002435512500024355
+        "cnt": 513,
+        "it50": 22097751,
+        "vis": 2539489,
+        "perc": 0.0023215032154177135
       },
       {
         "did": 29917497,
         "name": "market.yandex.ru",
-        "cnt": 342,
-        "it50": 17874625,
-        "vis": 1383966,
-        "perc": 0.0019133268530109023
+        "cnt": 352,
+        "it50": 18047252,
+        "vis": 1483054,
+        "perc": 0.0019504354457952934
       },
       {
         "did": 262623812,
         "name": "dzen.ru",
-        "cnt": 330,
-        "it50": 50168978,
-        "vis": 4912629,
-        "perc": 0.0006577770031512302
+        "cnt": 308,
+        "it50": 50874379,
+        "vis": 4926289,
+        "perc": 0.0006054127953090101
       },
       {
         "did": 29918353,
         "name": "ozon.ru",
-        "cnt": 284,
-        "it50": 19960774,
-        "vis": 3682081,
-        "perc": 0.001422790519045003
-      },
-      {
-        "did": 374680290,
-        "name": "lemanapro.ru",
-        "cnt": 275,
-        "it50": 2980196,
-        "vis": 369076,
-        "perc": 0.009227581004739286
+        "cnt": 302,
+        "it50": 20502259,
+        "vis": 3959590,
+        "perc": 0.0014730084133655712
       },
       {
         "did": 29918348,
         "name": "wildberries.ru",
+        "cnt": 281,
+        "it50": 16303080,
+        "vis": 2312167,
+        "perc": 0.001723600693856621
+      },
+      {
+        "did": 374680290,
+        "name": "lemanapro.ru",
         "cnt": 267,
-        "it50": 15897182,
-        "vis": 2169714,
-        "perc": 0.001679542952958581
+        "it50": 2968769,
+        "vis": 357099,
+        "perc": 0.008993626651315747
       },
       {
         "did": 140677055,
         "name": "ru.pinterest.com",
-        "cnt": 235,
-        "it50": 7108048,
-        "vis": 885182,
-        "perc": 0.003306111607574963
-      },
-      {
-        "did": 30202337,
-        "name": "glasstroy.ru",
-        "cnt": 226,
-        "it50": 9115,
-        "vis": 117,
-        "perc": 2.4794295117937466
+        "cnt": 214,
+        "it50": 7309788,
+        "vis": 911095,
+        "perc": 0.002927581483895292
       },
       {
         "did": 29918498,
         "name": "livemaster.ru",
-        "cnt": 205,
-        "it50": 2722599,
-        "vis": 74235,
-        "perc": 0.007529570090931495
+        "cnt": 203,
+        "it50": 2686227,
+        "vis": 67395,
+        "perc": 0.007557067961866216
+      },
+      {
+        "did": 30202337,
+        "name": "glasstroy.ru",
+        "cnt": 198,
+        "it50": 8911,
+        "vis": 118,
+        "perc": 2.2219728425541465
       },
       {
         "did": 30695597,
         "name": "m.youtube.com",
-        "cnt": 197,
-        "it50": 50131225,
-        "vis": 3693390,
-        "perc": 0.0003929686537681854
+        "cnt": 177,
+        "it50": 49880247,
+        "vis": 3743451,
+        "perc": 0.0003548498867698069
       }
     ],
-    "it1": 17,
-    "it3": 44,
-    "it5": 66,
-    "it10": 139,
-    "it50": 715,
+    "it1": 16,
+    "it3": 39,
+    "it5": 58,
+    "it10": 118,
+    "it50": 675,
     "childsCount": 0,
     "keys": [
       {
@@ -111,14 +111,14 @@
       },
       {
         "pos": 1,
-        "word": "окно в перегородке между комнатами",
-        "ws": 24,
+        "word": "окно межкомнатное декоративное",
+        "ws": 33,
         "wsk": 10
       },
       {
         "pos": 1,
-        "word": "окно межкомнатное декоративное",
-        "ws": 33,
+        "word": "окно в перегородке между комнатами",
+        "ws": 24,
         "wsk": 10
       },
       {
@@ -158,52 +158,52 @@
         "wsk": 2
       }
     ],
-    "topkeys": 309718,
+    "topkeys": 319553,
     "pages": [
       {
-        "it50": 60,
-        "url": "/peregorodki/statsionarnye-peregorodki/mezhkomnatnoe-okno"
-      },
-      {
-        "it50": 53,
+        "it50": 57,
         "url": "/stellazhi"
       },
       {
-        "it50": 49,
-        "url": "/2023/02/12/materialy-peregorodok"
+        "it50": 46,
+        "url": "/peregorodki/statsionarnye-peregorodki/mezhkomnatnoe-okno"
       },
       {
-        "it50": 46,
+        "it50": 43,
         "url": "/2023/02/05/moyka-dlya-sobak"
       },
       {
-        "it50": 44,
-        "url": "/2021/03/22/steklyannyi-tambur-v-dom"
-      },
-      {
-        "it50": 37,
-        "url": "/peregorodki/peregorodki-s-dveryami/peregorodka-garmoshka"
-      },
-      {
-        "it50": 36,
+        "it50": 43,
         "url": "/"
       },
       {
-        "it50": 20,
-        "url": "/2023/10/06/arochnye-steklyannye-dveri"
+        "it50": 43,
+        "url": "/2023/02/12/materialy-peregorodok"
       },
       {
-        "it50": 19,
+        "it50": 36,
+        "url": "/peregorodki/peregorodki-s-dveryami/peregorodka-garmoshka"
+      },
+      {
+        "it50": 29,
+        "url": "/2021/03/22/steklyannyi-tambur-v-dom"
+      },
+      {
+        "it50": 23,
         "url": "/peregorodki/statsionarnye-peregorodki/decorativnye-peregorodki"
       },
       {
         "it50": 18,
         "url": "/2023/02/17/peregorodki_s_matovymi_steklami"
+      },
+      {
+        "it50": 17,
+        "url": "/peregorodki/mejkomnatnie-dveri-loft/razdvizhnye-dveri-s-penalom"
       }
     ],
-    "pagesinindex": 65,
+    "pagesinindex": 66,
     "vis": 5,
-    "topvis": 408867,
+    "topvis": 432880,
     "adconcs": [],
     "adkeys": [],
     "adkeyscnt": 0,
@@ -431,16 +431,16 @@
         "aiCnt": 28
       },
       "2026.12": {
-        "it1": 17,
-        "it3": 44,
-        "it5": 66,
-        "it10": 139,
-        "it50": 715,
-        "pagesInIndex": 65,
+        "it1": 16,
+        "it3": 39,
+        "it5": 58,
+        "it10": 118,
+        "it50": 675,
+        "pagesInIndex": 66,
         "adsCount": 0,
         "adKeysCount": 0,
         "visAvg": 5,
-        "aiCnt": 61
+        "aiCnt": 67
       }
     },
     "linksHistory": {
@@ -571,14 +571,14 @@
         329
       ],
       "2026.12": [
-        710,
-        927,
-        122,
+        713,
+        994,
+        127,
         5,
-        327
+        329
       ]
     },
-    "aiAnswersCnt": 61,
+    "aiAnswersCnt": 67,
     "aiState": 0,
     "dr": 19,
     "iconUrl": "https://keys-so-domain-icons.keys.so/domain-icons/70e3a912fa6972e638ef77425c8d96f9b5763f6148c246533647387db1cf30c2.png",

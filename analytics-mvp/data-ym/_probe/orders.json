@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-21T08:23:27.007Z",
+  "at": "2026-12-21T16:07:56.240Z",
   "dateFormatAccepted": "iso",
   "shape": {
     "items": [
@@ -29,10 +29,19 @@
         "date": "string",
         "type": "string",
         "source": "string",
-        "total": "number"
+        "total": "number",
+        "paymentOrder": {
+          "id": "string",
+          "date": "string"
+        }
       }
     ],
-    "commissions": [],
+    "commissions": [
+      {
+        "type": "string",
+        "actual": "number"
+      }
+    ],
     "currency": "string",
     "id": "number",
     "creationDate": "string",
@@ -45,6 +54,13 @@
       "id": "number",
       "name": "string"
     },
+    "subsidies": [
+      {
+        "operationType": "string",
+        "type": "string",
+        "amount": "number"
+      }
+    ],
     "buyerType": "string"
   },
   "creationDateSample": "9999-99-99"

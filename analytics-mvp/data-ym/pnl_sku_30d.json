@@ -1,9 +1,9 @@
 {
   "platform": "ym",
-  "dateFrom": "2026-11-20",
-  "dateTo": "2026-12-19",
-  "skuCount": 76,
-  "singleItemOps": 162,
+  "dateFrom": "2026-11-21",
+  "dateTo": "2026-12-20",
+  "skuCount": 77,
+  "singleItemOps": 161,
   "multiItemOps": 0,
   "bySku": {
     "GGT-35-2-3-100-180": {
@@ -31,10 +31,10 @@
       "ops": 4
     },
     "GGT-35-5-1-100-180": {
-      "accruals": 1500900,
+      "accruals": 1616717,
       "commission": -14712,
-      "amount": 639569,
-      "ops": 26
+      "amount": 702630,
+      "ops": 28
     },
     "GGT-48-5-1-100-180": {
       "accruals": 151527,
@@ -49,10 +49,10 @@
       "ops": 4
     },
     "GGT-03-2-2-O-20090": {
-      "accruals": 328583,
-      "commission": -3394,
-      "amount": 139353,
-      "ops": 6
+      "accruals": 220122,
+      "commission": -2890,
+      "amount": 92686,
+      "ops": 4
     },
     "GGT-03-1-3-O-20090": {
       "accruals": 330299,
@@ -84,12 +84,6 @@
       "amount": 93885,
       "ops": 4
     },
-    "GGT-47-2-2-90": {
-      "accruals": 242808,
-      "commission": -1165,
-      "amount": 84976,
-      "ops": 4
-    },
     "GGT-47-2-3-80": {
       "accruals": 52632,
       "commission": -253,
@@ -99,14 +93,8 @@
     "GGT-47-2-2-80": {
       "accruals": 274029,
       "commission": -1052,
-      "amount": 100605,
+      "amount": 95707,
       "ops": 5
-    },
-    "GGT-03-2-2-L-120": {
-      "accruals": 79900,
-      "commission": -384,
-      "amount": 28981,
-      "ops": 1
     },
     "GGT-03-2-1-O-20090": {
       "accruals": 218042,
@@ -124,18 +112,6 @@
       "accruals": 117721,
       "commission": -3623,
       "amount": 47045,
-      "ops": 4
-    },
-    "GGM-18-2-2": {
-      "accruals": 111241,
-      "commission": -545,
-      "amount": 42250,
-      "ops": 2
-    },
-    "GGL-09-2": {
-      "accruals": 228444,
-      "commission": -1119,
-      "amount": 89157,
       "ops": 4
     },
     "GGT-35-3-3-100-180": {
@@ -175,10 +151,16 @@
       "ops": 1
     },
     "GGT-35-1-3-100-180": {
-      "accruals": 1231160,
+      "accruals": 1341643,
       "commission": -10372,
-      "amount": 531852,
-      "ops": 22
+      "amount": 590784,
+      "ops": 24
+    },
+    "GGL-09-2": {
+      "accruals": 113524,
+      "commission": -556,
+      "amount": 43242,
+      "ops": 2
     },
     "GGT-03-2-2-L-110": {
       "accruals": 80900,
@@ -249,8 +231,14 @@
     "GGK-02-2-2-100": {
       "accruals": 101845,
       "commission": -249,
-      "amount": 42643,
+      "amount": 39269,
       "ops": 2
+    },
+    "GGT-47-2-2-90": {
+      "accruals": 181908,
+      "commission": -873,
+      "amount": 64677,
+      "ops": 3
     },
     "GGM-18-1-2": {
       "accruals": 109006,
@@ -287,6 +275,12 @@
       "commission": -22298,
       "amount": 49708,
       "ops": 3
+    },
+    "GGM-18-2-2": {
+      "accruals": 55341,
+      "commission": -271,
+      "amount": 19620,
+      "ops": 1
     },
     "GGT-35-2-2-100-180": {
       "accruals": 114709,
@@ -333,8 +327,14 @@
     "GGR-11-1": {
       "accruals": 52993,
       "commission": -6967,
-      "amount": 19501,
+      "amount": 18742,
       "ops": 2
+    },
+    "GGM-17-2-3": {
+      "accruals": 38663,
+      "commission": 0,
+      "amount": 37415,
+      "ops": 1
     },
     "GGM-16-2-3": {
       "accruals": 57038,
@@ -415,10 +415,10 @@
       "ops": 1
     },
     "GGT-03-2-1-E-12080/MDF": {
-      "accruals": 85740,
+      "accruals": 171780,
       "commission": -402,
-      "amount": 36461,
-      "ops": 2
+      "amount": 82708,
+      "ops": 4
     },
     "GGM-17-2-2": {
       "accruals": 47408,
@@ -430,6 +430,12 @@
       "accruals": 42487,
       "commission": -208,
       "amount": 16755,
+      "ops": 1
+    },
+    "GGT-03-2-1-L-120/MDF": {
+      "accruals": 80910,
+      "commission": 0,
+      "amount": 37141,
       "ops": 1
     },
     "GGM-15-2-1": {

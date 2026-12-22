@@ -1,12 +1,7 @@
 {
  "counter": "104369223",
- "measured": "2026-12-21",
+ "measured": "2026-12-22",
  "visits_30d": [
-  {
-   "date": "2026-11-21",
-   "visits": 542,
-   "search_visits": 67
-  },
   {
    "date": "2026-11-22",
    "visits": 542,
@@ -151,28 +146,33 @@
    "date": "2026-12-20",
    "visits": 427,
    "search_visits": 86
+  },
+  {
+   "date": "2026-12-21",
+   "visits": 550,
+   "search_visits": 98
   }
  ],
  "top_phrases": [
   {
    "phrase": "genglass официальный сайт",
-   "visits": 45
+   "visits": 46
+  },
+  {
+   "phrase": "генгласс",
+   "visits": 20
   },
   {
    "phrase": "genglass",
    "visits": 19
   },
   {
-   "phrase": "генгласс",
-   "visits": 19
+   "phrase": "GENGLASS",
+   "visits": 13
   },
   {
    "phrase": "зеркало на заказ",
    "visits": 12
-  },
-  {
-   "phrase": "GENGLASS",
-   "visits": 10
   },
   {
    "phrase": "genglass официальный",
@@ -180,6 +180,10 @@
   },
   {
    "phrase": "gen glass",
+   "visits": 6
+  },
+  {
+   "phrase": "дженгласс",
    "visits": 6
   },
   {
@@ -191,7 +195,7 @@
    "visits": 6
   },
   {
-   "phrase": "дженгласс",
+   "phrase": "генгласс столы",
    "visits": 5
   },
   {
@@ -208,10 +212,6 @@
   },
   {
    "phrase": "генгласс зеркала",
-   "visits": 4
-  },
-  {
-   "phrase": "генгласс столы",
    "visits": 4
   },
   {
@@ -235,11 +235,15 @@
    "visits": 3
   },
   {
+   "phrase": "gen group стол кухонный",
+   "visits": 3
+  },
+  {
    "phrase": "зеркала на заказ",
    "visits": 3
   },
   {
-   "phrase": "перегородка из реек купить",
+   "phrase": "изготовление зеркал на заказ",
    "visits": 3
   },
   {
@@ -267,6 +271,10 @@
    "visits": 3
   },
   {
+   "phrase": "стол genglass",
+   "visits": 3
+  },
+  {
    "phrase": "столы обеденные на заказ",
    "visits": 3
   },
@@ -280,10 +288,6 @@
   },
   {
    "phrase": "baakis",
-   "visits": 2
-  },
-  {
-   "phrase": "gen group стол кухонный",
    "visits": 2
   },
   {
@@ -319,10 +323,6 @@
    "visits": 2
   },
   {
-   "phrase": "зеркало genglass",
-   "visits": 2
-  },
-  {
    "phrase": "зеркало на штанге",
    "visits": 2
   },
@@ -335,11 +335,15 @@
    "visits": 2
   },
   {
-   "phrase": "изготовление зеркал на заказ",
+   "phrase": "купить реечные перегородки",
    "visits": 2
   },
   {
    "phrase": "мягкие раздвижные перегородки",
+   "visits": 2
+  },
+  {
+   "phrase": "перегородка из реек купить",
    "visits": 2
   },
   {
@@ -349,32 +353,28 @@
   {
    "phrase": "перегородка из реек стоимость",
    "visits": 2
-  },
-  {
-   "phrase": "перегородка из рифленого стекла",
-   "visits": 2
   }
  ],
  "top_pages": [
   {
    "url": "/",
-   "visits": 441
+   "visits": 458
   },
   {
    "url": "/zerkala-na-zakaz/",
-   "visits": 177
+   "visits": 180
   },
   {
    "url": "/product-category/mezhkomnatnye-peregorodki/reechnye-peregorodki/",
-   "visits": 71
+   "visits": 72
   },
   {
    "url": "/stoly-na-zakaz/",
-   "visits": 62
+   "visits": 59
   },
   {
    "url": "/product-category/mirrors/",
-   "visits": 55
+   "visits": 53
   },
   {
    "url": "/product-category/tables/",
@@ -382,50 +382,50 @@
   },
   {
    "url": "/stellazhi-i-polki-na-zakaz/",
-   "visits": 52
+   "visits": 50
   },
   {
    "url": "/dushevye-ograzhdeniya-na-zakaz/dushevye-peregorodki-na-zakaz/",
-   "visits": 49
+   "visits": 48
   },
   {
    "url": "/mezhkomnatnye-peregorodki-na-zakaz/",
-   "visits": 47
+   "visits": 46
+  },
+  {
+   "url": "/product-category/tables/kitchen-tables/",
+   "visits": 46
   },
   {
    "url": "/blog/zerkalo-nad-rakovinoj-kak-podobrat-shirinu-i-vysotu-pod-tumbu/",
    "visits": 44
   },
   {
-   "url": "/product-category/tables/kitchen-tables/",
-   "visits": 44
+   "url": "/blog/peregorodka-i-natyazhnoj-potolok-chto-predusmotret-do-montazha/",
+   "visits": 31
   },
   {
-   "url": "/blog/peregorodka-i-natyazhnoj-potolok-chto-predusmotret-do-montazha/",
-   "visits": 35
+   "url": "/blog/idei-zonirovaniya-komnaty-peregorodkami/",
+   "visits": 27
   },
   {
    "url": "/blog/populyarnye-modeli-zerkal-2026-goda-i-aktualnye-interernye-resheniya/",
    "visits": 27
   },
   {
-   "url": "/blog/idei-zonirovaniya-komnaty-peregorodkami/",
-   "visits": 26
-  },
-  {
-   "url": "/dushevye-ograzhdeniya-na-zakaz/dushevye-dveri-na-zakaz/",
-   "visits": 26
-  },
-  {
    "url": "/blog/led-podsvetka-u-zerkala-sovremennoe-reshenie-dlya-komfortnogo-osveshheniya-i-stilnogo-interera/",
    "visits": 25
   },
   {
-   "url": "/mezhkomnatnye-peregorodki-na-zakaz/razdvizhnye-steklyannye-peregorodki/",
-   "visits": 23
+   "url": "/dushevye-ograzhdeniya-na-zakaz/dushevye-dveri-na-zakaz/",
+   "visits": 25
   },
   {
    "url": "/product-category/steklyannye-doski/",
+   "visits": 22
+  },
+  {
+   "url": "/product/obedennyj-razdvizhnoj-stol-konux-d100-180-h-100-sm-belyj-mramor-chernyj/",
    "visits": 22
   },
   {
@@ -437,31 +437,27 @@
    "visits": 21
   },
   {
-   "url": "/mezhkomnatnye-peregorodki-na-zakaz/arochnye-peregorodki/",
+   "url": "/product-category/mezhkomnatnye-peregorodki/peregorodki-s-riflenym-steklom/",
+   "visits": 21
+  },
+  {
+   "url": "/mezhkomnatnye-peregorodki-na-zakaz/razdvizhnye-steklyannye-peregorodki/",
    "visits": 20
   },
   {
-   "url": "/product-category/mezhkomnatnye-peregorodki/peregorodki-s-riflenym-steklom/",
+   "url": "/stoly-na-zakaz/steklyannye-stoly-na-zakaz/",
    "visits": 20
+  },
+  {
+   "url": "/mezhkomnatnye-peregorodki-na-zakaz/arochnye-peregorodki/",
+   "visits": 19
   },
   {
    "url": "/mezhkomnatnye-peregorodki-na-zakaz/loft-peregorodki/",
    "visits": 19
   },
   {
-   "url": "/product/obedennyj-razdvizhnoj-stol-konux-d100-180-h-100-sm-belyj-mramor-chernyj/",
-   "visits": 19
-  },
-  {
-   "url": "/stoly-na-zakaz/steklyannye-stoly-na-zakaz/",
-   "visits": 19
-  },
-  {
    "url": "/product-category/mirrors/dizajnerskie/",
-   "visits": 18
-  },
-  {
-   "url": "/product-category/mirrors/zerkalo-na-shtange/",
    "visits": 18
   },
   {
@@ -470,6 +466,10 @@
   },
   {
    "url": "/product-category/mezhkomnatnye-peregorodki/metallicheskie-peregorodki/",
+   "visits": 17
+  },
+  {
+   "url": "/product-category/mirrors/zerkalo-na-shtange/",
    "visits": 17
   },
   {

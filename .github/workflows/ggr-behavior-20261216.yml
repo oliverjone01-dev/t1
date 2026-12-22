@@ -1,0 +1,105 @@
+name: GGR cost review
+on:
+  push:
+    branches: [codex/ggr-attribution-20261216]
+    paths: ['.github/workflows/ggr-behavior-20261216.yml']
+permissions: {}
+jobs:
+  reconcile:
+    if: github.repository == 'oliverjone01-dev/t1' && github.actor == github.repository_owner && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Read attribution fields and seal for local review
+        env:
+          B24: ${{ secrets.B24_WEBHOOK_URL }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          cat > seal.cjs <<'NODE'
+          const c=require('node:crypto'),fs=require('node:fs'),z=require('node:zlib');
+          const pub="-----BEGIN PUBLIC KEY-----\nMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAsvMdlv6cDHKQncdowKY6\nTFxx74oJFvFXCQGrf3iCXOMhoIbblRajEwVKdj9+1H0BzNgqUnLqFJF0WqlcTQp8\nyRBmmrqPHG9oh6xi4iMCIyUHcCsMnOdQGouG1A6uTWTKp+D43oK7VvjgO2vq/UU9\nnSX0kjXPZDTl1bOt3AQ6uuM0XWJ3tliMgZdsi4+W3pMXiYXEWuDaoXnOL6fOqS2T\nkD5fP5lTe3LZCD1BF5z8F2F46mzrvWhS+LQvqXUX70k+zqmIRGF8uFw446qcFuQp\nQ6apW3xKzAR/gUc+ftOdc/0M032loFaMdHpR9/xb56jqP2o2Bt+ByGhWEq2Plxe7\nE0ubpuPQjWLPdU3B1/NqiL5u8kbp9Aqub0ppKUsEXvn3LWDp1bZol4Il23Eo0aws\n8Z88jUfW59Eo8gDONQZzCpNDL8gMufPbRbUfvsZloCHv25hmBsP/jvKy8YWavg70\njX4uDw8yDSAR7boWba+hfsqx7o0j8Imv3fVjOXkAOi5TAgMBAAE=\n-----END PUBLIC KEY-----\n";
+          const input=fs.readFileSync(0);
+          JSON.parse(input.toString());
+          const key=c.randomBytes(32),iv=c.randomBytes(12),box=c.createCipheriv('aes-256-gcm',key,iv);
+          const wrapped=c.publicEncrypt({key:pub,oaepHash:'sha256',padding:c.constants.RSA_PKCS1_OAEP_PADDING},key);
+          const payload=Buffer.concat([box.update(z.gzipSync(input)),box.final()]);
+          fs.writeFileSync('result.bin',Buffer.concat([wrapped,iv,payload,box.getAuthTag()]),{mode:0o600});
+          NODE
+          python3 - <<'PY' | env -i PATH="$PATH" node seal.cjs
+          import os,datetime as dt,json,urllib.parse as up,urllib.request as req,urllib.error as ue,re,hashlib,time,csv,gzip,io
+          from pathlib import Path
+          class FixedHost(req.HTTPRedirectHandler):
+              def redirect_request(self,*a): return None
+          class Failure(Exception):pass
+          def api(url,headers=None,payload=None,raw=False):
+              if up.urlsplit(url).hostname not in ['glassmemory.bitrix24.ru','cloud.roistat.com','api-metrika.yandex.net','api.direct.yandex.com','api.webmaster.yandex.net']:raise Failure('host')
+              headers=dict(headers or {})
+              if isinstance(payload,dict):
+                  headers['Content-Type']='application/json; charset=utf-8'
+                  payload=json.dumps(payload).encode()
+              for i in range(3):
+                  try:
+                      with req.build_opener(FixedHost()).open(req.Request(url,data=payload,headers=headers),timeout=18)as f:
+                          if raw:return f.read()
+                          data=json.load(f)
+                          if data.get('error'):
+                              code=data['error']
+                              if isinstance(code,dict):code=code.get('error_code','api')
+                              if code=='QUERY_LIMIT_EXCEEDED' and i<2:time.sleep(3);continue
+                              raise Failure('api '+str(code)[:48])
+                          return data
+                  except ue.HTTPError as e:
+                      if e.code in (429,500,502,503,504) and i<2:time.sleep(3*i+3);continue
+                      raise Failure('http '+str(e.code)) from None
+              raise Failure('retry')
+          def why(e):return str(e)[:64] if isinstance(e,Failure)else type(e).__name__
+          def secret(name):
+              v=os.environ.get(name,'').strip()
+              if not v:raise Failure('not configured')
+              return v
+          def oauth(key):return {'Authorization':'OAuth '+secret(key)}
+          def crm(method,params):
+              url=secret('B24').rstrip('/')
+              if not re.fullmatch(r'https://glassmemory\.bitrix24\.ru/rest/\d+/[\w-]+',url):raise Failure('check portal or webhook format')
+              if method not in ['crm.item.list','crm.item.fields','crm.deal.list','crm.type.list','crm.status.list','crm.deal.productrows.get']:raise Failure('method')
+              time.sleep(.52)
+              return api(url+'/'+method+'.json',{},params)
+          scope=set("257c5572b0f64198 d86a3821c9ab3e89 f935cc7ff942b733 d369351adbf38ee5 f21b7a3ead02f92a b21a2658db974b87 a25064fdd2f2921a ae115d300cd8a044 6167b7ea34b192f3 94fce0f8cc17f01f be85ce0ff5347674 704fce36c737558a a461498dfd8c9c8f 579da8bf63e4c863 d05005ed1a7046a7 2f002563e9cdffa6 cf2f5e3d8aa496f3 555bb34b712fc578 52c2ee977781173a 16b6649f546631c9 024c5f34b1557b5b 19f30384edf1adf7 5dc0ef0d8dd78463 bc83fe6d57212e1e e86e8e6aa71b087e 2ed641e0acc95906 096d74ce9cec2942 ffe6acc8aec8fe61 cbb498810771004d 7a82fa0b634ebf33 66d756692c554b35 b201f1f9d8c4ac5f 751be01e4bb64b83 299e8421a8bed35a 63aef54941661a22 e69dbf2894c75adc 104f1ff9bd010ef8 992c45bdce13d524 059280c222a379e5 5abe9458463c370b d52d3f0633c40e52 02e02ae057096c0a cb2d6b9bec3970e1 4bbc0963174aac5c 48f43b126ff9ae8c 94caecc93e76ca3d 18a9a5ff325a9c0b 81c562b4448a1e68 c7911bbf9b7a3828 3d880030179e5678 d987be5e6525d744".split())
+          ids=[i for i in range(90000,110000)if hashlib.sha256(str(i).encode()).hexdigest()[:16]in scope]
+          assert len(ids)==51
+          res={'errors':[]}
+          def pages(method,params,key=''):
+           rows=[]
+           for _ in range(20):
+            try:z=crm(method,params)
+            except Exception as e:res['errors'].append([method,params.get('entityTypeId'),why(e)]);break
+            a=z['result']
+            if key:a=a[key]
+            rows+=a
+            if 'next' not in z:break
+            params['start']=z['next']
+           return rows
+          res['deals']=pages('crm.deal.list',{'filter':{'@ID':ids},'select':['ID','OPPORTUNITY','STAGE_ID','STAGE_SEMANTIC_ID','CURRENCY_ID','DATE_MODIFY','CLOSEDATE']})
+          res['types']={str(x['entityTypeId']):x['title'] for x in pages('crm.type.list',{},'types')}
+          res['stages']={x['STATUS_ID']:x['NAME']for x in pages('crm.status.list',{},'')}
+          for i in list(dict.fromkeys([1086,1074,1060,1056,1094,1098,1104,1116]+[int(k)for k,v in res['types'].items()if re.search('реклам|передел|списан|расход|материал|себесто|монтаж|замер|производств|брак|выплат|отгруз|оплат',v,re.I)])):
+           try:
+            f=crm('crm.item.fields',{'entityTypeId':i})['result']['fields']
+            names={k:[v.get('title'),v.get('type')]for k,v in f.items()}
+            res[str(i)]={'f':names}
+            if 'parentId2'not in f:continue
+            rows=pages('crm.item.list',{'entityTypeId':i,'filter':{'@parentId2':ids},'select':['*','ufCrm*']},'items')
+            res[str(i)]['r']=[{k:v for k,v in r.items()if v not in (None,[],{},'')and (k in ('id','title','parentId2','stageId','opportunity','createdTime','updatedTime','movedTime','isManualOpportunity')or k.startswith('parentId')or (k.startswith('uf')and len(str(v))<350 and not re.search('телефон|адрес|почта|паспорт|контакт|файл',str(names.get(k)),re.I)))}for r in rows if r.get('parentId2')in ids or str(r.get('parentId2'))in list(map(str,ids))]
+           except Exception as e:res['errors'].append([i,why(e)])
+          print(json.dumps(res,ensure_ascii=False))
+          PY
+      - name: Upload result
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ggr-attribution
+          path: result.bin
+          retention-days: 1
+          if-no-files-found: error
+

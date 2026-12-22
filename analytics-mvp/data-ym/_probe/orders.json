@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-22T08:20:04.664Z",
+  "at": "2026-12-22T14:34:08.915Z",
   "dateFormatAccepted": "iso",
   "shape": {
     "items": [
@@ -29,7 +29,11 @@
         "date": "string",
         "type": "string",
         "source": "string",
-        "total": "number"
+        "total": "number",
+        "paymentOrder": {
+          "id": "string",
+          "date": "string"
+        }
       }
     ],
     "commissions": [

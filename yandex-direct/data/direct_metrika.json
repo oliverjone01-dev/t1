@@ -1,30 +1,30 @@
 {
- "dateFrom": "2026-11-22",
- "dateTo": "2026-12-21",
- "generated_at": "2026-12-22T14:06:46.252Z",
+ "dateFrom": "2026-11-23",
+ "dateTo": "2026-12-22",
+ "generated_at": "2026-12-23T13:53:08.972Z",
  "counter": 104369223,
  "goals": {
   "leads": 487033158,
   "contacts": 477925360
  },
  "totals": {
-  "direct_clicks_30d": 2687,
-  "ad_visits_30d": 6270,
-  "yd_visits_30d": 4527,
-  "ad_leads_30d": 100
+  "direct_clicks_30d": 2670,
+  "ad_visits_30d": 6214,
+  "yd_visits_30d": 4432,
+  "ad_leads_30d": 104
  },
  "by_engine": [
   {
    "engine": "Yandex: Direct",
-   "visits": 4415,
-   "users": 3793,
-   "leads": 94,
-   "contacts": 100
+   "visits": 4320,
+   "users": 3697,
+   "leads": 98,
+   "contacts": 102
   },
   {
    "engine": "Other ad: identified by tags",
-   "visits": 1737,
-   "users": 665,
+   "visits": 1776,
+   "users": 675,
    "leads": 4,
    "contacts": 3
   },
@@ -46,55 +46,55 @@
  "by_utm": [
   {
    "utm": "peregorodki",
-   "visits": 2671,
-   "leads": 42,
-   "contacts": 41
+   "visits": 2649,
+   "leads": 44,
+   "contacts": 42
   },
   {
    "utm": "genglass",
-   "visits": 1452,
+   "visits": 1411,
    "leads": 4,
    "contacts": 3
   },
   {
    "utm": "peregorodki_714445486",
-   "visits": 883,
+   "visits": 864,
    "leads": 5,
    "contacts": 6
   },
   {
    "utm": "peregorodki_713589837",
-   "visits": 392,
-   "leads": 25,
-   "contacts": 27
+   "visits": 398,
+   "leads": 26,
+   "contacts": 28
   },
   {
    "utm": "peregorodki_712877525",
-   "visits": 299,
-   "leads": 15,
+   "visits": 307,
+   "leads": 16,
    "contacts": 18
   },
   {
    "utm": "peregorodki_712877517",
-   "visits": 196,
+   "visits": 200,
    "leads": 4,
    "contacts": 4
   },
   {
    "utm": "peregorodki_713496953",
-   "visits": 161,
+   "visits": 164,
    "leads": 3,
    "contacts": 3
   },
   {
    "utm": "peregorodki_712877513",
-   "visits": 129,
+   "visits": 133,
    "leads": 3,
    "contacts": 2
   },
   {
    "utm": "Присмотрели?_Теперь — до 50% выгоднее.",
-   "visits": 53,
+   "visits": 54,
    "leads": 0,
    "contacts": 0
   },
@@ -213,6 +213,12 @@
    "contacts": 0
   },
   {
+   "utm": "steklyannaya_shtorka_na_vannu",
+   "visits": 1,
+   "leads": 0,
+   "contacts": 0
+  },
+  {
    "utm": "stol",
    "visits": 1,
    "leads": 0,
@@ -228,57 +234,57 @@
  "by_source": [
   {
    "source": "Ad traffic",
-   "visits": 6270,
-   "users": 4531,
-   "bounce": 18.21371611,
-   "leads": 100,
-   "contacts": 105
+   "visits": 6214,
+   "users": 4445,
+   "bounce": 17.95944641,
+   "leads": 104,
+   "contacts": 107
   },
   {
    "source": "Link traffic",
-   "visits": 5375,
-   "users": 5098,
-   "bounce": 0.59534884,
+   "visits": 5416,
+   "users": 5136,
+   "bounce": 0.53545052,
    "leads": 31,
    "contacts": 23
   },
   {
    "source": "Search engine traffic",
-   "visits": 3649,
-   "users": 2656,
-   "bounce": 19.73143327,
-   "leads": 148,
+   "visits": 3646,
+   "users": 2639,
+   "bounce": 19.61053209,
+   "leads": 149,
    "contacts": 112
   },
   {
    "source": "Direct traffic",
-   "visits": 1697,
-   "users": 1360,
-   "bounce": 24.86741308,
-   "leads": 42,
-   "contacts": 34
+   "visits": 1703,
+   "users": 1362,
+   "bounce": 24.07516148,
+   "leads": 44,
+   "contacts": 36
   },
   {
    "source": "Internal traffic",
-   "visits": 501,
-   "users": 241,
-   "bounce": 18.96207585,
+   "visits": 504,
+   "users": 239,
+   "bounce": 18.25396825,
    "leads": 13,
    "contacts": 10
   },
   {
    "source": "Mailing traffic",
-   "visits": 53,
+   "visits": 54,
    "users": 38,
-   "bounce": 9.43396226,
+   "bounce": 9.25925926,
    "leads": 0,
    "contacts": 0
   },
   {
    "source": "Messenger traffic",
-   "visits": 40,
+   "visits": 41,
    "users": 3,
-   "bounce": 5,
+   "bounce": 4.87804878,
    "leads": 0,
    "contacts": 0
   },
@@ -291,18 +297,18 @@
    "contacts": 0
   },
   {
-   "source": "Recommendation system traffic",
-   "visits": 7,
-   "users": 7,
-   "bounce": 14.28571429,
-   "leads": 0,
-   "contacts": 0
-  },
-  {
    "source": "Clicks by QR code",
    "visits": 7,
    "users": 2,
    "bounce": 0,
+   "leads": 0,
+   "contacts": 0
+  },
+  {
+   "source": "Recommendation system traffic",
+   "visits": 6,
+   "users": 6,
+   "bounce": 16.66666667,
    "leads": 0,
    "contacts": 0
   }

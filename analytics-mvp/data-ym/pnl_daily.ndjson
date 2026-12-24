@@ -326,7 +326,7 @@
 {"d":"2026-12-08","accruals":547820,"commission":-2528,"delivery":-1048,"fees":319476,"payout":228344,"ops":11,"platform":"ym"}
 {"d":"2026-12-09","accruals":119370,"commission":-1033,"delivery":-5045,"fees":79394,"payout":39976,"ops":3,"platform":"ym"}
 {"d":"2026-12-10","accruals":290070,"commission":-3065,"delivery":-4133,"fees":172335,"payout":117735,"ops":6,"platform":"ym"}
-{"d":"2026-12-11","accruals":1059822,"commission":-31326,"delivery":-6202,"fees":637888,"payout":421934,"ops":23,"platform":"ym"}
+{"d":"2026-12-11","accruals":1059822,"commission":-31326,"delivery":-6236,"fees":629831,"payout":429991,"ops":23,"platform":"ym"}
 {"d":"2026-12-12","accruals":601093,"commission":-2797,"delivery":-4093,"fees":352104,"payout":248989,"ops":12,"platform":"ym"}
 {"d":"2026-12-13","accruals":251233,"commission":-1211,"delivery":-4103,"fees":164416,"payout":86817,"ops":4,"platform":"ym"}
 {"d":"2026-12-14","accruals":378379,"commission":-2714,"delivery":-1006,"fees":218886,"payout":159493,"ops":7,"platform":"ym"}
@@ -337,5 +337,6 @@
 {"d":"2026-12-19","accruals":132351,"commission":-641,"delivery":-3062,"fees":86039,"payout":46312,"ops":3,"platform":"ym"}
 {"d":"2026-12-20","accruals":431913,"commission":-2033,"delivery":-2086,"fees":262684,"payout":169229,"ops":8,"platform":"ym"}
 {"d":"2026-12-21","accruals":482163,"commission":-2255,"delivery":-1021,"fees":283477,"payout":198686,"ops":9,"platform":"ym"}
-{"d":"2026-12-22","accruals":946241,"commission":-437,"delivery":0,"fees":348643,"payout":597598,"ops":18,"platform":"ym"}
-{"d":"2026-12-23","accruals":316962,"commission":0,"delivery":0,"fees":41489,"payout":275473,"ops":6,"platform":"ym"}
+{"d":"2026-12-22","accruals":946241,"commission":-10500,"delivery":0,"fees":530454,"payout":415787,"ops":18,"platform":"ym"}
+{"d":"2026-12-23","accruals":316962,"commission":-952,"delivery":0,"fees":180724,"payout":136238,"ops":6,"platform":"ym"}
+{"d":"2026-12-24","accruals":305254,"commission":0,"delivery":0,"fees":1,"payout":305253,"ops":6,"platform":"ym"}

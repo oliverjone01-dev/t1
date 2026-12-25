@@ -1,44 +1,44 @@
 {
- "dateFrom": "2026-11-24",
- "dateTo": "2026-12-23",
- "generated_at": "2026-12-24T13:57:07.825Z",
+ "dateFrom": "2026-11-25",
+ "dateTo": "2026-12-24",
+ "generated_at": "2026-12-25T13:52:44.502Z",
  "counter": 104369223,
  "goals": {
   "leads": 487033158,
   "contacts": 477925360
  },
  "totals": {
-  "direct_clicks_30d": 2601,
-  "ad_visits_30d": 6052,
-  "yd_visits_30d": 4269,
-  "ad_leads_30d": 106
+  "direct_clicks_30d": 2545,
+  "ad_visits_30d": 5865,
+  "yd_visits_30d": 4081,
+  "ad_leads_30d": 104
  },
  "by_engine": [
   {
    "engine": "Yandex: Direct",
-   "visits": 4158,
-   "users": 3560,
-   "leads": 99,
-   "contacts": 102
+   "visits": 3974,
+   "users": 3402,
+   "leads": 97,
+   "contacts": 98
   },
   {
    "engine": "Other ad: identified by tags",
-   "visits": 1777,
-   "users": 669,
+   "visits": 1779,
+   "users": 666,
    "leads": 4,
    "contacts": 3
   },
   {
    "engine": "Yandex Direct: Not defined",
-   "visits": 111,
-   "users": 111,
+   "visits": 107,
+   "users": 107,
    "leads": 3,
    "contacts": 3
   },
   {
    "engine": "Instagram",
-   "visits": 6,
-   "users": 6,
+   "visits": 5,
+   "users": 5,
    "leads": 0,
    "contacts": 0
   }
@@ -46,37 +46,37 @@
  "by_utm": [
   {
    "utm": "peregorodki",
-   "visits": 2608,
+   "visits": 2540,
    "leads": 44,
-   "contacts": 41
+   "contacts": 40
   },
   {
    "utm": "genglass",
-   "visits": 1356,
+   "visits": 1299,
    "leads": 4,
    "contacts": 3
   },
   {
    "utm": "peregorodki_714445486",
-   "visits": 815,
-   "leads": 5,
-   "contacts": 6
+   "visits": 773,
+   "leads": 3,
+   "contacts": 3
   },
   {
    "utm": "peregorodki_713589837",
-   "visits": 403,
+   "visits": 408,
    "leads": 26,
    "contacts": 28
   },
   {
    "utm": "peregorodki_712877525",
-   "visits": 301,
+   "visits": 294,
    "leads": 15,
    "contacts": 17
   },
   {
    "utm": "peregorodki_712877517",
-   "visits": 190,
+   "visits": 186,
    "leads": 4,
    "contacts": 4
   },
@@ -88,7 +88,7 @@
   },
   {
    "utm": "peregorodki_712877513",
-   "visits": 129,
+   "visits": 126,
    "leads": 4,
    "contacts": 3
   },
@@ -100,13 +100,13 @@
   },
   {
    "utm": "organization",
-   "visits": 49,
+   "visits": 47,
    "leads": 1,
-   "contacts": 2
+   "contacts": 1
   },
   {
    "utm": "peregorodka_dlya_spalni_v_odnushke",
-   "visits": 5,
+   "visits": 6,
    "leads": 0,
    "contacts": 0
   },
@@ -119,6 +119,12 @@
   {
    "utm": "tm_campaign=reklama_na_transporte",
    "visits": 4,
+   "leads": 0,
+   "contacts": 0
+  },
+  {
+   "utm": "steklyannaya_v_vannoy",
+   "visits": 2,
    "leads": 0,
    "contacts": 0
   },
@@ -183,12 +189,6 @@
    "contacts": 0
   },
   {
-   "utm": "peregorodka_iz_cvetnogo_stekla",
-   "visits": 1,
-   "leads": 0,
-   "contacts": 0
-  },
-  {
    "utm": "perkalo_naprotiv_krovati",
    "visits": 1,
    "leads": 0,
@@ -234,41 +234,41 @@
  "by_source": [
   {
    "source": "Ad traffic",
-   "visits": 6052,
-   "users": 4301,
-   "bounce": 17.64705882,
-   "leads": 106,
-   "contacts": 108
+   "visits": 5865,
+   "users": 4134,
+   "bounce": 17.54475703,
+   "leads": 104,
+   "contacts": 104
   },
   {
    "source": "Link traffic",
-   "visits": 5462,
-   "users": 5181,
-   "bounce": 0.58586598,
+   "visits": 5502,
+   "users": 5211,
+   "bounce": 0.56343148,
    "leads": 31,
    "contacts": 24
   },
   {
    "source": "Search engine traffic",
-   "visits": 3597,
-   "users": 2600,
-   "bounce": 19.73867111,
-   "leads": 146,
-   "contacts": 110
+   "visits": 3543,
+   "users": 2555,
+   "bounce": 20.12418854,
+   "leads": 135,
+   "contacts": 99
   },
   {
    "source": "Direct traffic",
-   "visits": 1671,
-   "users": 1334,
-   "bounce": 24.47636146,
-   "leads": 40,
-   "contacts": 33
+   "visits": 1655,
+   "users": 1324,
+   "bounce": 24.59214502,
+   "leads": 39,
+   "contacts": 31
   },
   {
    "source": "Internal traffic",
-   "visits": 501,
-   "users": 231,
-   "bounce": 17.56487026,
+   "visits": 490,
+   "users": 228,
+   "bounce": 17.75510204,
    "leads": 13,
    "contacts": 10
   },
@@ -284,7 +284,7 @@
    "source": "Social network traffic",
    "visits": 38,
    "users": 27,
-   "bounce": 21.05263158,
+   "bounce": 18.42105263,
    "leads": 1,
    "contacts": 0
   },

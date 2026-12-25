@@ -23,47 +23,52 @@ jobs:
            return 'other'
           def material(s):
            s=p.unquote(s or '').lower()
-           for k,pat in [('inox','нерж|nerzh|stainless|inox'),('steel',r'\bстал[ьи]|стальн|staln|steel'),('al','алюм|alyum|alum'),('metal','металл|metall'),('led','подсвет|led|podsvet'),('glass','стекл|stekl|glass(?!\\.)'),('wood','дерев|wood'),('ceramic','керам|keram')]:
+           for k,pat in [('inox','нерж|н/ж|nerzh|stainless|inox'),('steel',r'\bстал[ьи]|стальн|staln|steel'),('al','алюм|alyum|alum|aljum'),('metal','металл|metall'),('led','подсвет|led|podsvet'),('glass','стекл|stekl|\bglass\b'),('wood','дерев|wood'),('ceramic','керам|keram')]:
             if re.search(pat,s):return k
            return '-'
-          def get(dims,begin,end,fil,offset):
-           z=dict(ids='104369223',date1=begin,date2=end,metrics='ym:s:visits,ym:s:pageviews,ym:s:bounceRate',dimensions=dims,filters=fil,accuracy='full',limit=50000,offset=offset,lang='ru',include_undefined='true')
-           for j in range(4):
-            try:
-             with u.urlopen(u.Request('https://api-metrika.yandex.net/stat/v1/data?'+p.urlencode(z),headers={'Authorization':'OAuth '+os.environ['M']}),timeout=95) as r:return json.load(r)
-            except e.HTTPError as x:
-             if x.code<429:print('status',x.code);return {}
-            except Exception:pass
-            time.sleep(4*(j+1))
-           return {}
+          M=os.environ['M']
+          def request(url,body=None):
+           try:
+            with u.urlopen(u.Request(url,data=body,headers={'Authorization':('OAuth ' if body is None else 'Bearer ')+M,'Content-Type':'application/json'}),timeout=95) as r:return json.load(r)
+           except e.HTTPError as x:print('http',x.code);return {}
+           except Exception:print('timeout');return {}
+          ws=request('https://api.wordstat.yandex.net/v1/dynamics',json.dumps(dict(phrase='стеклянные перегородки',period='monthly',fromDate='2024-12-01',toDate='2026-11-30',regions=[225])).encode())
+          print('ws-access',bool(ws.get('dynamics')))
+          cts=request('https://api-metrika.yandex.net/management/v1/counters?per_page=10000')
+          ids=[i['id'] for i in cts.get('counters',[]) if 'genglass.ru' in str(i.get('site','')).lower() or 'genglass.ru' in str(i.get('mirrors',[])).lower()]
+          if 104369223 not in ids:ids.append(104369223)
           D=collections.defaultdict(lambda:[0,0,0]);meta=[]
-          def collect(kind,dimensions,begin,end):
+          def get(id,kind,dimensions,b,f):
            off=1
-           while off<=500001:
-            a=get(dimensions,begin,end,"ym:s:lastTrafficSource=='organic'",off)
-            if not a:return False
-            data=a['data']
-            meta.append([kind,begin,end,off,len(data),a.get('total_rows'),a.get('sample_share'),a.get('totals')])
-            for x in data:
+           for l in range(10):
+            args=dict(ids=id,date1=b,date2=f,metrics='ym:s:visits,ym:s:pageviews,ym:s:bounceRate',dimensions=dimensions,filters="ym:s:lastTrafficSource=='organic'",accuracy='full',limit=50000,offset=off,lang='ru',include_undefined='true')
+            u0='https://api-metrika.yandex.net/stat/v1/data?'+p.urlencode(args)
+            d=request(u0)
+            if not d:time.sleep(2);d=request(u0)
+            if not d:return False
+            meta.append([id,kind,b,f,off,len(d['data']),d.get('total_rows'),d.get('sample_share'),d.get('totals')])
+            for x in d['data']:
              vs=[z.get('name') or '' for z in x['dimensions']]
-             month,area=vs[:2];s=vs[-1] if kind!='all' else ''
-             k=(kind,month,area,category(s),material(s),bool(s and s not in ('Не определено','Не определена','(not set)')))
-             v,w,b=x['metrics'];row=D[k];row[0]+=v;row[1]+=w;row[2]+=round(v*(b or 0)/100)
-            if not data or off+len(data)>a['total_rows']:return True
-            off+=len(data);time.sleep(1)
-           return False
-          dims='ym:s:datePeriodmonth,ym:s:regionArea'
-          beg='2024-12-01';end='2026-11-30'
-          if not collect('all',dims,beg,end):
-           dims='ym:s:yearMonth,ym:s:regionArea'
-           if not collect('all',dims,beg,end):dims='ym:s:date,ym:s:regionArea'
-          for kind,d in [('path','ym:s:startURLPath'),('query','ym:s:lastSearchPhrase'),('engine','ym:s:lastSearchEngineRoot')]:
-           if kind=='engine':continue
-           for b,f in [(beg,'2025-11-30'),('2025-12-01',end)]:
-            ok=collect(kind,dims+','+d,b,f)
-            if not ok and kind=='path':ok=collect(kind,dims+',ym:s:startURL',b,f)
-            print(kind,ok)
-            time.sleep(1)
+             day=vs[0][:7];country,region,city=vs[1:4];v,w,br=x['metrics']
+             if country!='Россия':region=country or 'Нет страны';city=''
+             if city not in ['Москва','Санкт-Петербург','Екатеринбург','Казань','Самара','Новосибирск','Краснодар','Нижний Новгород','Воронеж','Уфа','Ростов-на-Дону','Челябинск','Сочи','Пермь','Тюмень']:city=''
+             path,phrase=vs[4:6] if kind=='cross' else ('','')
+             def clean(t):return '' if t.lower().strip()in ['не определено','не определена','(not set)','не задано','не определен','—']else t
+             phrase=clean(phrase);path=p.unquote(path.split('?')[0].split('#')[0])
+             nm=category(phrase);mt=material(phrase)
+             if 'столик' in phrase or 'столешниц' in phrase:nm='adjacent'
+             if 'стол ' in phrase and re.search('рабоч|журнал|письмен|компьют',phrase):nm='adjacent'
+             flags=[int(bool(re.search(patt,phrase.lower()))) for patt in ['межкомнат','зонирован','купить|цена|стоимост|на заказ|заказать','дженглас|генглас|genglass|gen glass','раздвиж','кругл','состар','в ванн','лофт']]
+             key=(id,kind,day,region,city,category(path),material(path),nm,mt,int(bool(phrase)),''.join(map(str,flags)))
+             o=D[key];o[0]+=v;o[1]+=w;o[2]+=round(v*(br or 0)/100)
+            if not d['data'] or off+len(d['data'])>d['total_rows']:return True
+            off+=len(d['data']);time.sleep(0.7)
+          for id in ids[:5]:
+           base='ym:s:date,ym:s:regionCountry,ym:s:regionArea,ym:s:regionCity'
+           if not get(id,'all',base,'2024-12-01','2026-11-30'):continue
+           for b,f in [('2024-12-01','2025-11-30'),('2025-12-01','2026-11-30')]:
+            print('cross',get(id,'cross',base+',ym:s:startURLPath,ym:s:lastSearchPhrase',b,f))
+            time.sleep(0.8)
           with gzip.open('agg.gz','wt') as f:json.dump([meta,[list(k)+v for k,v in D.items()]],f,ensure_ascii=False)
           PY
           cat > public.pem <<'KEY'

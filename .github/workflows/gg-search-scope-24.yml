@@ -1,0 +1,30 @@
+name: Search access check
+on:
+  push:
+    branches: ['codex/ggr-attribution-20261216']
+    paths: ['.github/workflows/gg-search-scope-24.yml']
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Read access only
+        env:
+          Y: ${{ secrets.YANDEX_OAUTH_TOKEN }}
+          M: ${{ secrets.YANDEX_METRIKA_TOKEN }}
+          W: ${{ secrets.YANDEX_WEBMASTER_TOKEN || secrets.WEBMASTER_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import os,urllib.request as u,urllib.error
+          def probe(name,k,url,kind='OAuth',body=None):
+              if not os.getenv(k):print(name,'absent');return
+              try:
+                  r=u.urlopen(u.Request(url,data=body,headers={'Authorization':kind+' '+os.environ[k],'Content-Type':'application/json'}),timeout=15)
+                  print(name,r.status)
+              except urllib.error.HTTPError as e:print(name,e.code)
+              except Exception:print(name,'network')
+          probe('w','Y','https://api.wordstat.yandex.net/v1/userInfo','Bearer',b'{}')
+          probe('m','M','https://api-metrika.yandex.net/management/v1/counters')
+          for k in ['W','Y','M']:probe('site-'+k,k,'https://api.webmaster.yandex.net/v4/user')
+          PY

@@ -6,14 +6,16 @@ on:
 permissions: {}
 jobs:
   check:
+    if: github.actor == github.repository_owner && github.run_attempt == 1
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
       - name: Read access only
         env:
-          Y: ${{ secrets.YANDEX_OAUTH_TOKEN }}
-          M: ${{ secrets.YANDEX_METRIKA_TOKEN }}
-          W: ${{ secrets.YANDEX_WEBMASTER_TOKEN || secrets.WEBMASTER_TOKEN }}
+          Y: ${{ secrets.YANDEX_OAUTH_TOKEN || secrets.WORDSTAT_TOKEN || secrets.YANDEX_WORDSTAT_TOKEN }}
+          M: ${{ secrets.YANDEX_METRIKA_TOKEN || secrets.YM_TOKEN || secrets.YA_METRIKA_TOKEN }}
+          W: ${{ secrets.YANDEX_WEBMASTER_TOKEN || secrets.WEBMASTER_TOKEN || secrets.YA_WEBMASTER_TOKEN || secrets.YWM_TOKEN }}
+          C: ${{ secrets.YANDEX_SEARCH_API_KEY }}
         run: |
           python3 - <<'PY'
           import os,urllib.request as u,urllib.error
@@ -24,6 +26,7 @@ jobs:
                   print(name,r.status)
               except urllib.error.HTTPError as e:print(name,e.code)
               except Exception:print(name,'network')
+          print('cloud',bool(os.getenv('C')))
           probe('w','Y','https://api.wordstat.yandex.net/v1/userInfo','Bearer',b'{}')
           probe('m','M','https://api-metrika.yandex.net/management/v1/counters')
           for k in ['W','Y','M']:probe('site-'+k,k,'https://api.webmaster.yandex.net/v4/user')

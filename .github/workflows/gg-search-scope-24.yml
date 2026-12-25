@@ -18,12 +18,13 @@ jobs:
           import urllib.request as u,urllib.parse as p,urllib.error as e,os,json,time,collections,re,subprocess,gzip
           def category(s):
            s=p.unquote(s or '').lower().replace('-',' ')
-           for k,pat in [('shower','душев|dush|shower'),('mirror','зеркал|zerkal|mirror|halfеo|halfeo|nolvis'),('board','доск|доска|dosk|board|маркерн'),('table',r'\bстол(?:ы|а|ом|ов|ик|у|ев|ешниц|обед|$| )|stol|tables?|trubis|tubaris|konux'),('partition','перегород|peregor|loft|partition|лофт'),('door','двер|dver|door'),('brand','genglass|генглас|дженглас')]:
+           if re.search('столешниц|столик|stoleshnic|stolik|coffee table|zhurnaln',s):return 'adjacent'
+           for k,pat in [('shower','душев|dush|shower'),('mirror','зеркал|zerkal|mirror|halfeo|nolvis|kuvino|veruf|arkelo|kvaden|evelix'),('board','доск|доска|dosk|board|маркерн'),('table',r'\bстол(?:ы|а|ом|ов|ик|у|ев|ешниц|обед|$| )|stol|tables?|trubis|tubaris|konux'),('partition','перегород|peregor|partition'),('door','двер|dver|door'),('brand','genglass|генглас|дженглас')]:
             if re.search(pat,s):return k
            return 'other'
           def material(s):
            s=p.unquote(s or '').lower()
-           for k,pat in [('inox','нерж|н/ж|nerzh|stainless|inox'),('steel',r'\bстал[ьи]|стальн|staln|steel'),('al','алюм|alyum|alum|aljum'),('metal','металл|metall'),('led','подсвет|led|podsvet'),('glass','стекл|stekl|\bglass\b'),('wood','дерев|wood'),('ceramic','керам|keram')]:
+           for k,pat in [('inox','нерж|н/ж|nerzh|stainless|inox'),('steel',r'\bстал[ьи]|стальн|staln|steel|стальной'),('al','алюм|alyum|alum|aljum|алюмин'),('metal','металл|metall'),('led','подсвет|led|podsvet'),('glass','стекл|stekl|\bglass\b'),('wood','дерев|wood'),('ceramic','керам|keram')]:
             if re.search(pat,s):return k
            return '-'
           M=os.environ['M']
@@ -44,8 +45,8 @@ jobs:
             meta.append([id,kind,b,f,off,len(d['data']),d.get('total_rows'),d.get('sample_share'),d.get('totals')])
             for x in d['data']:
              vs=[z.get('name') or '' for z in x['dimensions']]
-             day=vs[0][:7];region=vs[1];country='Россия';city='';v,w,br=x['metrics']
-             if country!='Россия':region=country or 'Нет страны';city=''
+             day=vs[0][:7];region=vs[1];country=vs[3] if kind in ('path','query') else 'Россия';city='';v,w,br=x['metrics']
+             if country!='Россия':region='Вне РФ / неизвестно'
              if city not in ['Москва','Санкт-Петербург','Екатеринбург','Казань','Самара','Новосибирск','Краснодар','Нижний Новгород','Воронеж','Уфа','Ростов-на-Дону','Челябинск','Сочи','Пермь','Тюмень']:city=''
              path=vs[2] if kind=='path' else '';phrase=vs[2] if kind=='query' else ''
              def clean(t):return '' if t.lower().strip()in ['не определено','не определена','(not set)','не задано','не определен','—']else t
@@ -54,14 +55,15 @@ jobs:
              if 'столик' in phrase or 'столешниц' in phrase:nm='adjacent'
              if 'стол ' in phrase and re.search('рабоч|журнал|письмен|компьют',phrase):nm='adjacent'
              flags=[int(bool(re.search(patt,phrase.lower()))) for patt in ['межкомнат','зонирован','купить|цена|стоимост|на заказ|заказать','дженглас|генглас|genglass|gen glass','раздвиж','кругл','состар','в ванн','лофт']]
-             key=(id,kind,vs[0] if kind=="all" else day,region,(vs[2] if kind=="engine" else ""),category(path),material(path),nm,mt,int(bool(phrase)),''.join(map(str,flags)))
+             key=(id,kind,day,region,(vs[2] if kind=="engine" else ""),category(path),material(path),nm,mt,int(bool(phrase)),''.join(map(str,flags)))
              o=D[key];o[0]+=v;o[1]+=w;o[2]+=round(v*(br or 0)/100)
-            if not d['data'] or off+len(d['data'])>d['total_rows']:return len(data)>0 if False else (off>1 or bool(d["data"]) or d["totals"][0]==0)
+            if not d['data'] or off+len(d['data'])>d['total_rows']:return (off>1 or bool(d["data"]) or d["totals"][0]==0)
             off+=len(d['data']);time.sleep(0.7)
           for id in [83763532,104369223]:
            base='ym:s:date,ym:s:regionArea'
-           b,f=('2024-12-01','2025-11-30') if id==83763532 else ('2025-11-01','2026-11-30')
-           for kind,ext in [('all',''),('path',',ym:s:startURLPath'),('query',',ym:s:lastSearchPhrase'),('engine',',ym:s:lastSearchEngineRoot')]:
+           b,f=('2024-12-01','2025-11-12') if id==83763532 else ('2025-11-13','2026-11-30')
+           for kind,ext in [('path',',ym:s:startURLPath'),('query',',ym:s:lastSearchPhrase'),('engine',',ym:s:lastSearchEngineRoot')]:
+            if kind in ('path','query'):ext+=',ym:s:regionCountry'
             ok=get(id,kind,base+ext,b,f)
             if not ok and kind!='all':ok=get(id,kind,'ym:s:datePeriodmonth,ym:s:regionArea'+ext,b,f)
             print(kind,ok,flush=True)

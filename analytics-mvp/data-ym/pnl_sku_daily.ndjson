@@ -1555,3 +1555,6 @@
 {"d":"2026-12-25","sku":"GGT-35-3-3-100-180","units":1,"pay":54137,"accruals":115353,"commission":0,"delivery":0,"acquiring":0,"storage":0,"cofin":-52677,"promo":0,"otherSvc":0,"amount":62675,"platform":"ym"}
 {"d":"2026-12-25","sku":"GGT-47-3-3-80","units":1,"pay":21290,"accruals":55375,"commission":0,"delivery":0,"acquiring":0,"storage":0,"cofin":-28422,"promo":0,"otherSvc":0,"amount":26953,"platform":"ym"}
 {"d":"2026-12-25","sku":"GGT-47-5-1-80","units":1,"pay":23435,"accruals":54938,"commission":0,"delivery":0,"acquiring":0,"storage":0,"cofin":-28214,"promo":0,"otherSvc":0,"amount":26724,"platform":"ym"}
+{"d":"2026-12-26","sku":"GGT-03-3-5-M-100","units":1,"pay":32503,"accruals":68825,"commission":0,"delivery":0,"acquiring":0,"storage":0,"cofin":0,"promo":0,"otherSvc":0,"amount":68825,"platform":"ym"}
+{"d":"2026-12-26","sku":"GGT-03-5-1-L-120","units":1,"pay":35821,"accruals":79182,"commission":0,"delivery":0,"acquiring":0,"storage":0,"cofin":0,"promo":0,"otherSvc":0,"amount":79182,"platform":"ym"}
+{"d":"2026-12-26","sku":"GGT-47-5-1-80","units":1,"pay":27456,"accruals":54938,"commission":-264,"delivery":-1021,"acquiring":-1538,"storage":0,"cofin":0,"promo":0,"otherSvc":0,"amount":52115,"platform":"ym"}

@@ -1,12 +1,7 @@
 {
  "counter": "104369223",
- "measured": "2026-12-25",
+ "measured": "2026-12-26",
  "visits_30d": [
-  {
-   "date": "2026-11-25",
-   "visits": 638,
-   "search_visits": 103
-  },
   {
    "date": "2026-11-26",
    "visits": 698,
@@ -151,6 +146,11 @@
    "date": "2026-12-24",
    "visits": 474,
    "search_visits": 82
+  },
+  {
+   "date": "2026-12-25",
+   "visits": 477,
+   "search_visits": 71
   }
  ],
  "top_phrases": [
@@ -164,11 +164,11 @@
   },
   {
    "phrase": "генгласс",
-   "visits": 19
+   "visits": 17
   },
   {
    "phrase": "GENGLASS",
-   "visits": 14
+   "visits": 15
   },
   {
    "phrase": "зеркало на заказ",
@@ -176,18 +176,18 @@
   },
   {
    "phrase": "genglass официальный",
-   "visits": 8
-  },
-  {
-   "phrase": "генгласс столы",
-   "visits": 7
-  },
-  {
-   "phrase": "дженгласс",
    "visits": 7
   },
   {
    "phrase": "gen glass",
+   "visits": 6
+  },
+  {
+   "phrase": "генгласс столы",
+   "visits": 6
+  },
+  {
+   "phrase": "дженгласс",
    "visits": 6
   },
   {
@@ -208,10 +208,6 @@
   },
   {
    "phrase": "зеркала на заказ в москве",
-   "visits": 4
-  },
-  {
-   "phrase": "обеденный стол на заказ по индивидуальным размерам",
    "visits": 4
   },
   {
@@ -239,11 +235,27 @@
    "visits": 3
   },
   {
+   "phrase": "декоративная перегородка из реек",
+   "visits": 3
+  },
+  {
    "phrase": "дженгласс ру",
    "visits": 3
   },
   {
+   "phrase": "зеркала на заказ",
+   "visits": 3
+  },
+  {
    "phrase": "изготовление зеркал на заказ",
+   "visits": 3
+  },
+  {
+   "phrase": "обеденный стол на заказ по индивидуальным размерам",
+   "visits": 3
+  },
+  {
+   "phrase": "перегородка из реек купить москва",
    "visits": 3
   },
   {
@@ -252,6 +264,10 @@
   },
   {
    "phrase": "реечная перегородка купить в москве для зонирования",
+   "visits": 3
+  },
+  {
+   "phrase": "реечные перегородки заказать",
    "visits": 3
   },
   {
@@ -307,19 +323,11 @@
    "visits": 2
   },
   {
-   "phrase": "декоративная перегородка из реек",
-   "visits": 2
-  },
-  {
    "phrase": "декоративные перегородки в интерьере",
    "visits": 2
   },
   {
    "phrase": "заказать зеркало по индивидуальным размерам в москве",
-   "visits": 2
-  },
-  {
-   "phrase": "зеркала на заказ",
    "visits": 2
   },
   {
@@ -335,38 +343,30 @@
    "visits": 2
   },
   {
+   "phrase": "купить перегородку из реек",
+   "visits": 2
+  },
+  {
    "phrase": "купить реечные перегородки",
    "visits": 2
   },
   {
    "phrase": "мягкие раздвижные перегородки",
    "visits": 2
-  },
-  {
-   "phrase": "перегородка из реек",
-   "visits": 2
-  },
-  {
-   "phrase": "перегородка из реек купить",
-   "visits": 2
-  },
-  {
-   "phrase": "перегородка из реек купить москва",
-   "visits": 2
   }
  ],
  "top_pages": [
   {
    "url": "/",
-   "visits": 472
+   "visits": 465
   },
   {
    "url": "/zerkala-na-zakaz/",
-   "visits": 172
+   "visits": 171
   },
   {
    "url": "/product-category/mezhkomnatnye-peregorodki/reechnye-peregorodki/",
-   "visits": 71
+   "visits": 76
   },
   {
    "url": "/stoly-na-zakaz/",
@@ -374,11 +374,11 @@
   },
   {
    "url": "/product-category/tables/",
-   "visits": 51
+   "visits": 52
   },
   {
    "url": "/product-category/mirrors/",
-   "visits": 50
+   "visits": 51
   },
   {
    "url": "/stellazhi-i-polki-na-zakaz/",
@@ -394,50 +394,42 @@
   },
   {
    "url": "/product-category/tables/kitchen-tables/",
-   "visits": 43
+   "visits": 42
   },
   {
    "url": "/mezhkomnatnye-peregorodki-na-zakaz/",
-   "visits": 39
+   "visits": 37
   },
   {
    "url": "/blog/peregorodka-i-natyazhnoj-potolok-chto-predusmotret-do-montazha/",
-   "visits": 29
+   "visits": 28
   },
   {
    "url": "/dushevye-ograzhdeniya-na-zakaz/dushevye-dveri-na-zakaz/",
-   "visits": 29
+   "visits": 28
   },
   {
    "url": "/blog/idei-zonirovaniya-komnaty-peregorodkami/",
    "visits": 26
   },
   {
-   "url": "/blog/populyarnye-modeli-zerkal-2026-goda-i-aktualnye-interernye-resheniya/",
+   "url": "/blog/led-podsvetka-u-zerkala-sovremennoe-reshenie-dlya-komfortnogo-osveshheniya-i-stilnogo-interera/",
    "visits": 25
   },
   {
-   "url": "/blog/led-podsvetka-u-zerkala-sovremennoe-reshenie-dlya-komfortnogo-osveshheniya-i-stilnogo-interera/",
+   "url": "/blog/populyarnye-modeli-zerkal-2026-goda-i-aktualnye-interernye-resheniya/",
    "visits": 24
   },
   {
-   "url": "/product-category/mezhkomnatnye-peregorodki/",
-   "visits": 22
-  },
-  {
    "url": "/product/obedennyj-razdvizhnoj-stol-konux-d100-180-h-100-sm-belyj-mramor-chernyj/",
-   "visits": 22
-  },
-  {
-   "url": "/product-category/steklyannye-doski/",
-   "visits": 21
-  },
-  {
-   "url": "/stoly-na-zakaz/steklyannye-stoly-na-zakaz/",
-   "visits": 21
+   "visits": 23
   },
   {
    "url": "/product-category/mezhkomnatnye-peregorodki/peregorodki-s-riflenym-steklom/",
+   "visits": 21
+  },
+  {
+   "url": "/product-category/mezhkomnatnye-peregorodki/",
    "visits": 20
   },
   {
@@ -445,11 +437,19 @@
    "visits": 20
   },
   {
+   "url": "/product-category/steklyannye-doski/",
+   "visits": 20
+  },
+  {
    "url": "/product/razdvizhnaya-peregorodka-s-riflenym-steklom-chairovia-300-h-260-sm/",
    "visits": 20
   },
   {
-   "url": "/product-category/mirrors/zerkalo-na-shtange/",
+   "url": "/stoly-na-zakaz/steklyannye-stoly-na-zakaz/",
+   "visits": 20
+  },
+  {
+   "url": "/product-category/mezhkomnatnye-peregorodki/dizajnerskie-peregorodki/",
    "visits": 17
   },
   {
@@ -461,12 +461,8 @@
    "visits": 16
   },
   {
-   "url": "/product-category/mezhkomnatnye-peregorodki/dizajnerskie-peregorodki/",
-   "visits": 15
-  },
-  {
-   "url": "/product-category/mezhkomnatnye-peregorodki/metallicheskie-peregorodki/",
-   "visits": 15
+   "url": "/product-category/mirrors/zerkalo-na-shtange/",
+   "visits": 16
   },
   {
    "url": "/product-category/tables/razdvijnie-stoli/",
@@ -475,9 +471,13 @@
   {
    "url": "/mezhkomnatnye-peregorodki-na-zakaz/arochnye-peregorodki/",
    "visits": 14
+  },
+  {
+   "url": "/product-category/mezhkomnatnye-peregorodki/metallicheskie-peregorodki/",
+   "visits": 14
   }
  ],
  "goals": [],
- "bounce_rate": 13.3,
+ "bounce_rate": 13.2,
  "depth": 2.6
 }

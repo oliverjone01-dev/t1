@@ -1,15 +1,15 @@
 {
- "dateFrom": "2026-11-25",
- "dateTo": "2026-12-24",
- "generated_at": "2026-12-25T13:52:44.502Z",
+ "dateFrom": "2026-11-26",
+ "dateTo": "2026-12-25",
+ "generated_at": "2026-12-26T13:10:43.575Z",
  "totals": {
-  "campaigns": 35,
-  "active": 6,
+  "campaigns": 38,
+  "active": 8,
   "moderation": 29,
-  "spend": 191587.74,
-  "clicks": 2545,
-  "impressions": 263434,
-  "conversions": 1726
+  "spend": 189861.33,
+  "clicks": 2515,
+  "impressions": 271928,
+  "conversions": 1702
  },
  "campaigns": [
   {
@@ -464,12 +464,12 @@
    "start": "2026-07-19",
    "dailyBudget": null,
    "strategy": "AVERAGE_CPC",
-   "imp": 2330,
+   "imp": 2310,
    "clicks": 140,
-   "ctr": 6.01,
-   "cpc": 177.86,
-   "spend": 24900.21,
-   "conv": 118
+   "ctr": 6.06,
+   "cpc": 179.37,
+   "spend": 25112.03,
+   "conv": 120
   },
   {
    "id": 712877517,
@@ -481,12 +481,12 @@
    "start": "2026-07-19",
    "dailyBudget": null,
    "strategy": "AVERAGE_CPC",
-   "imp": 3430,
-   "clicks": 195,
-   "ctr": 5.69,
-   "cpc": 165.26,
-   "spend": 32224.77,
-   "conv": 167
+   "imp": 3359,
+   "clicks": 188,
+   "ctr": 5.6,
+   "cpc": 166.19,
+   "spend": 31243.87,
+   "conv": 162
   },
   {
    "id": 712877525,
@@ -498,12 +498,12 @@
    "start": "2026-07-19",
    "dailyBudget": null,
    "strategy": "AVERAGE_CPC",
-   "imp": 3575,
-   "clicks": 329,
-   "ctr": 9.2,
-   "cpc": 127.77,
-   "spend": 42037.54,
-   "conv": 260
+   "imp": 3580,
+   "clicks": 322,
+   "ctr": 8.99,
+   "cpc": 128.51,
+   "spend": 41380.91,
+   "conv": 254
   },
   {
    "id": 712877530,
@@ -558,7 +558,7 @@
   },
   {
    "id": 713496953,
-   "name": "[На заказ] Перегородки | РТ | НБ=5т.р. | CPC = 100 |",
+   "name": "[На заказ] Перегородки | РТ | НБ=8т.р. | CPC = 100 |",
    "type": "TEXT_CAMPAIGN",
    "status": "ACCEPTED",
    "state": "ON",
@@ -566,12 +566,12 @@
    "start": "2026-08-12",
    "dailyBudget": null,
    "strategy": "SERVING_OFF",
-   "imp": 52874,
-   "clicks": 370,
+   "imp": 53553,
+   "clicks": 377,
    "ctr": 0.7,
-   "cpc": 69.67,
-   "spend": 25778.62,
-   "conv": 121
+   "cpc": 70.87,
+   "spend": 26718.98,
+   "conv": 122
   },
   {
    "id": 713589837,
@@ -583,29 +583,80 @@
    "start": "2026-08-16",
    "dailyBudget": null,
    "strategy": "SERVING_OFF",
-   "imp": 127881,
-   "clicks": 497,
-   "ctr": 0.39,
-   "cpc": 82.9,
-   "spend": 41202.28,
-   "conv": 327
+   "imp": 138866,
+   "clicks": 506,
+   "ctr": 0.36,
+   "cpc": 83.03,
+   "spend": 42010.82,
+   "conv": 336
   },
   {
    "id": 714445486,
-   "name": "[На заказ] Перегородки | РСЯ - МОБ | НБ=8т.р. | CPA=120 |",
+   "name": "[На заказ] Перегородки | РСЯ - МОБ | CRM Целевые | НБ=6т.р. | CPA=500 |",
    "type": "TEXT_CAMPAIGN",
    "status": "ACCEPTED",
-   "state": "ON",
+   "state": "SUSPENDED",
    "payment": "ALLOWED",
    "start": "2026-09-15",
    "dailyBudget": null,
    "strategy": "SERVING_OFF",
-   "imp": 73344,
-   "clicks": 1014,
-   "ctr": 1.38,
-   "cpc": 25.09,
-   "spend": 25444.32,
-   "conv": 733
+   "imp": 70260,
+   "clicks": 982,
+   "ctr": 1.4,
+   "cpc": 23.82,
+   "spend": 23394.72,
+   "conv": 708
+  },
+  {
+   "id": 718048976,
+   "name": "[На заказ] Перегородки | РСЯ - МОБ | ТЕСТ Оптимизация РСЯ 1 | НБ=6т.р. | CPA=150 |",
+   "type": "TEXT_CAMPAIGN",
+   "status": "ACCEPTED",
+   "state": "ON",
+   "payment": "ALLOWED",
+   "start": "2026-12-26",
+   "dailyBudget": null,
+   "strategy": "SERVING_OFF",
+   "imp": 0,
+   "clicks": 0,
+   "ctr": 0,
+   "cpc": 0,
+   "spend": 0,
+   "conv": 0
+  },
+  {
+   "id": 718048977,
+   "name": "[На заказ] Перегородки | РСЯ - МОБ | ТЕСТ Оптимизация РСЯ 2 | НБ=6т.р. | CPA=150 |",
+   "type": "TEXT_CAMPAIGN",
+   "status": "ACCEPTED",
+   "state": "ON",
+   "payment": "ALLOWED",
+   "start": "2026-12-26",
+   "dailyBudget": null,
+   "strategy": "SERVING_OFF",
+   "imp": 0,
+   "clicks": 0,
+   "ctr": 0,
+   "cpc": 0,
+   "spend": 0,
+   "conv": 0
+  },
+  {
+   "id": 718048978,
+   "name": "[На заказ] Перегородки | РСЯ - МОБ | ТЕСТ Оптимизация РСЯ 3 | НБ=6т.р. | CPA=150 |",
+   "type": "TEXT_CAMPAIGN",
+   "status": "ACCEPTED",
+   "state": "ON",
+   "payment": "ALLOWED",
+   "start": "2026-12-26",
+   "dailyBudget": null,
+   "strategy": "SERVING_OFF",
+   "imp": 0,
+   "clicks": 0,
+   "ctr": 0,
+   "cpc": 0,
+   "spend": 0,
+   "conv": 0
   }
  ]
 }

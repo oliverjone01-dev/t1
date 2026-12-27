@@ -1,37 +1,37 @@
 {
- "dateFrom": "2026-11-26",
- "dateTo": "2026-12-25",
- "generated_at": "2026-12-26T13:10:43.575Z",
+ "dateFrom": "2026-11-27",
+ "dateTo": "2026-12-26",
+ "generated_at": "2026-12-27T13:23:54.550Z",
  "counter": 104369223,
  "goals": {
   "leads": 487033158,
   "contacts": 477925360
  },
  "totals": {
-  "direct_clicks_30d": 2515,
-  "ad_visits_30d": 5727,
-  "yd_visits_30d": 3940,
+  "direct_clicks_30d": 2484,
+  "ad_visits_30d": 5540,
+  "yd_visits_30d": 3761,
   "ad_leads_30d": 103
  },
  "by_engine": [
   {
    "engine": "Yandex: Direct",
-   "visits": 3835,
-   "users": 3277,
+   "visits": 3661,
+   "users": 3132,
    "leads": 96,
    "contacts": 97
   },
   {
    "engine": "Other ad: identified by tags",
-   "visits": 1782,
-   "users": 657,
+   "visits": 1774,
+   "users": 655,
    "leads": 4,
    "contacts": 3
   },
   {
    "engine": "Yandex Direct: Not defined",
-   "visits": 105,
-   "users": 105,
+   "visits": 100,
+   "users": 100,
    "leads": 3,
    "contacts": 3
   },
@@ -46,49 +46,49 @@
  "by_utm": [
   {
    "utm": "peregorodki",
-   "visits": 2480,
-   "leads": 44,
-   "contacts": 40
+   "visits": 2401,
+   "leads": 42,
+   "contacts": 39
   },
   {
    "utm": "genglass",
-   "visits": 1244,
+   "visits": 1182,
    "leads": 4,
    "contacts": 3
   },
   {
    "utm": "peregorodki_714445486",
-   "visits": 747,
+   "visits": 730,
    "leads": 3,
    "contacts": 3
   },
   {
    "utm": "peregorodki_713589837",
    "visits": 420,
-   "leads": 25,
-   "contacts": 27
+   "leads": 26,
+   "contacts": 28
   },
   {
    "utm": "peregorodki_712877525",
-   "visits": 292,
+   "visits": 278,
    "leads": 14,
    "contacts": 16
   },
   {
    "utm": "peregorodki_712877517",
-   "visits": 181,
-   "leads": 4,
+   "visits": 183,
+   "leads": 5,
    "contacts": 4
   },
   {
    "utm": "peregorodki_713496953",
-   "visits": 163,
+   "visits": 154,
    "leads": 4,
    "contacts": 4
   },
   {
    "utm": "peregorodki_712877513",
-   "visits": 128,
+   "visits": 124,
    "leads": 4,
    "contacts": 3
   },
@@ -100,13 +100,13 @@
   },
   {
    "utm": "organization",
-   "visits": 47,
+   "visits": 46,
    "leads": 1,
    "contacts": 1
   },
   {
    "utm": "peregorodka_dlya_spalni_v_odnushke",
-   "visits": 6,
+   "visits": 5,
    "leads": 0,
    "contacts": 0
   },
@@ -189,6 +189,18 @@
    "contacts": 0
   },
   {
+   "utm": "peregorodki_718048977",
+   "visits": 1,
+   "leads": 0,
+   "contacts": 0
+  },
+  {
+   "utm": "peregorodki_718048978",
+   "visits": 1,
+   "leads": 0,
+   "contacts": 0
+  },
+  {
    "utm": "perkalo_naprotiv_krovati",
    "visits": 1,
    "leads": 0,
@@ -233,42 +245,42 @@
  ],
  "by_source": [
   {
+   "source": "Link traffic",
+   "visits": 5581,
+   "users": 5290,
+   "bounce": 0.55545601,
+   "leads": 31,
+   "contacts": 24
+  },
+  {
    "source": "Ad traffic",
-   "visits": 5727,
-   "users": 4000,
-   "bounce": 17.42622665,
+   "visits": 5540,
+   "users": 3852,
+   "bounce": 17.29241877,
    "leads": 103,
    "contacts": 103
   },
   {
-   "source": "Link traffic",
-   "visits": 5558,
-   "users": 5263,
-   "bounce": 0.57574667,
-   "leads": 32,
-   "contacts": 24
-  },
-  {
    "source": "Search engine traffic",
-   "visits": 3489,
-   "users": 2528,
-   "bounce": 20.55030095,
-   "leads": 136,
-   "contacts": 102
+   "visits": 3418,
+   "users": 2485,
+   "bounce": 20.77238151,
+   "leads": 143,
+   "contacts": 109
   },
   {
    "source": "Direct traffic",
-   "visits": 1634,
-   "users": 1307,
-   "bounce": 24.84700122,
-   "leads": 35,
-   "contacts": 30
+   "visits": 1598,
+   "users": 1288,
+   "bounce": 25.21902378,
+   "leads": 33,
+   "contacts": 28
   },
   {
    "source": "Internal traffic",
-   "visits": 487,
-   "users": 226,
-   "bounce": 17.65913758,
+   "visits": 468,
+   "users": 221,
+   "bounce": 17.30769231,
    "leads": 13,
    "contacts": 10
   },
@@ -290,9 +302,9 @@
   },
   {
    "source": "Messenger traffic",
-   "visits": 37,
+   "visits": 35,
    "users": 3,
-   "bounce": 2.7027027,
+   "bounce": 2.85714286,
    "leads": 0,
    "contacts": 0
   },
@@ -306,7 +318,7 @@
   },
   {
    "source": "Clicks by QR code",
-   "visits": 5,
+   "visits": 4,
    "users": 1,
    "bounce": 0,
    "leads": 0,

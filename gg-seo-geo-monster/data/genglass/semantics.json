@@ -1,5 +1,5 @@
 {
- "measured": "2026-12-26",
+ "measured": "2026-12-27",
  "phrases": [
   {
    "phrase": "перегородка в комнату для зонирования купить",
@@ -10,11 +10,27 @@
    "intent": "transactional"
   },
   {
+   "phrase": "декоративная перегородка",
+   "pos": 1,
+   "freq": 8851,
+   "url": "",
+   "cluster": "декоративная",
+   "intent": "commercial"
+  },
+  {
    "phrase": "стол genglass",
    "pos": 1,
    "freq": 474,
    "url": "",
    "cluster": "стол",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "состаренное стекло",
+   "pos": 1,
+   "freq": 242,
+   "url": "",
+   "cluster": "состаренное",
    "intent": "commercial"
   },
   {
@@ -63,22 +79,6 @@
    "freq": 233,
    "url": "",
    "cluster": "genglass",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "изготовление перегородок для зонирования комнаты",
-   "pos": 1,
-   "freq": 43,
-   "url": "",
-   "cluster": "изготовление",
-   "intent": "commercial"
-  },
-  {
-   "phrase": "декоративные перегородки в интерьере",
-   "pos": 1,
-   "freq": 74,
-   "url": "",
-   "cluster": "декоративные",
    "intent": "commercial"
   }
  ]

@@ -83,14 +83,14 @@ jobs:
            return rows
           res['deals']=pages('crm.deal.list',{'filter':{'@ID':ids},'select':['ID','OPPORTUNITY','STAGE_ID','STAGE_SEMANTIC_ID','CURRENCY_ID','DATE_MODIFY','CLOSEDATE']})
           res['types']={str(x['entityTypeId']):x['title'] for x in pages('crm.type.list',{},'types')}
-          res['stages']={x['STATUS_ID']:x['NAME']for x in pages('crm.status.list',{},'')}
+          res['stages']={}
           for i in list(dict.fromkeys([1086,1074,1060,1056,1094,1098,1104,1116]+[int(k)for k,v in res['types'].items()if re.search('реклам|передел|списан|расход|материал|себесто|монтаж|замер|производств|брак|выплат|отгруз|оплат',v,re.I)])):
            try:
             f=crm('crm.item.fields',{'entityTypeId':i})['result']['fields']
-            names={k:[v.get('title'),v.get('type')]for k,v in f.items()}
+            names={k:[v.get('formLabel')or v.get('title'),v.get('type')]for k,v in f.items()}
             res[str(i)]={'f':names}
             if 'parentId2'not in f:continue
-            rows=pages('crm.item.list',{'entityTypeId':i,'filter':{'@parentId2':ids},'select':['*','ufCrm*']},'items')
+            rows=pages('crm.item.list',{'entityTypeId':i,'filter':{'@parentId2':ids},'select':['*']},'items')
             res[str(i)]['r']=[{k:v for k,v in r.items()if v not in (None,[],{},'')and (k in ('id','title','parentId2','stageId','opportunity','createdTime','updatedTime','movedTime','isManualOpportunity')or k.startswith('parentId')or (k.startswith('uf')and len(str(v))<350 and not re.search('телефон|адрес|почта|паспорт|контакт|файл',str(names.get(k)),re.I)))}for r in rows if r.get('parentId2')in ids or str(r.get('parentId2'))in list(map(str,ids))]
            except Exception as e:res['errors'].append([i,why(e)])
           print(json.dumps(res,ensure_ascii=False))

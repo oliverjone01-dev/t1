@@ -1,7 +1,7 @@
 {
   "platform": "ym",
-  "generated_at": "2026-12-26T13:50:03.398Z",
-  "today": "2026-12-26",
+  "generated_at": "2026-12-27T08:34:50.174Z",
+  "today": "2026-12-27",
   "periods": [
     {
       "kind": "closed_month",
@@ -35,11 +35,11 @@
         "orders_matched": 144,
         "diff": 0,
         "key_check": {
-          "checked": 20384,
-          "agree": 20384,
+          "checked": 20529,
+          "agree": 20529,
           "pct": 100,
           "trusted": true,
-          "status": "ключ заказа подтверждён: SHOP_ORDER_ID совпал с partnerOrderId у 20384/20384 строк (100%)"
+          "status": "ключ заказа подтверждён: SHOP_ORDER_ID совпал с partnerOrderId у 20529/20529 строк (100%)"
         },
         "legs": {
           "accruals_orders": 11420110,
@@ -145,11 +145,11 @@
         "orders_matched": 59,
         "diff": 0,
         "key_check": {
-          "checked": 20384,
-          "agree": 20384,
+          "checked": 20529,
+          "agree": 20529,
           "pct": 100,
           "trusted": true,
-          "status": "ключ заказа подтверждён: SHOP_ORDER_ID совпал с partnerOrderId у 20384/20384 строк (100%)"
+          "status": "ключ заказа подтверждён: SHOP_ORDER_ID совпал с partnerOrderId у 20529/20529 строк (100%)"
         },
         "legs": {
           "accruals_orders": 4334903,
@@ -220,11 +220,11 @@
     },
     {
       "kind": "current_month",
-      "label": "текущий месяц 2026-12 (по 2026-12-25)",
+      "label": "текущий месяц 2026-12 (по 2026-12-26)",
       "dateFrom": "2026-12-01",
-      "dateTo": "2026-12-25",
+      "dateTo": "2026-12-26",
       "units": {
-        "orders_delivered_net": 159,
+        "orders_delivered_net": 163,
         "orders_returned": 1,
         "realization_sold": null,
         "realization_ret": null,
@@ -240,30 +240,30 @@
         "status": "частичный месяц: отчёт о реализации помесячный - сверка только по заказам"
       },
       "money": {
-        "payout_derived": 5890123,
-        "payout_matched": 5890123,
-        "netting_by_order": 5890123,
-        "orders_total": 157,
-        "orders_matched": 157,
+        "payout_derived": 5655503,
+        "payout_matched": 5655503,
+        "netting_by_order": 5655503,
+        "orders_total": 161,
+        "orders_matched": 161,
         "diff": 0,
         "key_check": {
-          "checked": 20384,
-          "agree": 20384,
+          "checked": 20529,
+          "agree": 20529,
           "pct": 100,
           "trusted": true,
-          "status": "ключ заказа подтверждён: SHOP_ORDER_ID совпал с partnerOrderId у 20384/20384 строк (100%)"
+          "status": "ключ заказа подтверждён: SHOP_ORDER_ID совпал с partnerOrderId у 20529/20529 строк (100%)"
         },
         "legs": {
-          "accruals_orders": 13365461,
-          "accruals_ledger": 13365717,
+          "accruals_orders": 13589761,
+          "accruals_ledger": 13590017,
           "accruals_diff": -256,
-          "fees_derived": 7475338,
-          "fees_ledger": 7475594,
+          "fees_derived": 7934258,
+          "fees_ledger": 7934514,
           "fees_diff": -256,
-          "orders_fees_from_ledger": 157,
+          "orders_fees_from_ledger": 161,
           "covers": "сверяет ТОЛЬКО начисления: сборы у всех сопоставленных заказов взяты из этого же реестра, в разности они сокращаются тождественно",
           "allocation": {
-            "orders_from_ledger": 157,
+            "orders_from_ledger": 161,
             "orders_off": 1,
             "off_amount": 256,
             "off_orders": [
@@ -274,32 +274,32 @@
                 "diff": -256
               }
             ],
-            "status": "РАЗНЕСЕНИЕ ТЕРЯЕТ ДЕНЬГИ: у 1/157 заказов сумма сборов по позициям не равна удержаниям реестра"
+            "status": "РАЗНЕСЕНИЕ ТЕРЯЕТ ДЕНЬГИ: у 1/161 заказов сумма сборов по позициям не равна удержаниям реестра"
           }
         },
-        "status": "сошлось по 157/157 заказам (допуск 29451 ₽)",
-        "accruals": 13365461,
-        "fees": 7475338,
+        "status": "сошлось по 161/161 заказам (допуск 28278 ₽)",
+        "accruals": 13589761,
+        "fees": 7934258,
         "predicted_share": 0,
         "payments": {
-          "buyer_leg_derived": 6118199,
-          "payments_actual": 6118199,
+          "buyer_leg_derived": 6222957,
+          "payments_actual": 6222957,
           "diff": 0,
-          "accruals": 13365461,
-          "subsidy_leg": 7247262,
-          "payout_full": 5900904,
-          "orders_with_payments": 156,
-          "orders_total": 157,
+          "accruals": 13589761,
+          "subsidy_leg": 7366804,
+          "payout_full": 5666283,
+          "orders_with_payments": 160,
+          "orders_total": 161,
           "coverage_pct": 99.4,
-          "orders_matched": 156,
+          "orders_matched": 160,
           "orders_off": 0,
           "orders_off_pct": 0,
           "off_amount": 0,
           "off_orders": [],
           "by_type": {
-            "PAYMENT": 6118199
+            "PAYMENT": 6222957
           },
-          "status": "сошлось позаказно: все 156 заказов с платежами (покупательская нога)",
+          "status": "сошлось позаказно: все 160 заказов с платежами (покупательская нога)",
           "covers": "сверяет цены, возвраты и состав заказов; сборы Маркета и нога софинансирования этой сверкой не покрыты (нужен united-netting)"
         }
       },
@@ -307,39 +307,39 @@
       "cogs": {
         "sku_total": 100,
         "sku_with_cogs": 78,
-        "rev_total": 22884213,
-        "rev_with_cogs": 17983354,
+        "rev_total": 23293127,
+        "rev_with_cogs": 18392268,
         "pct_sku": 78,
-        "pct_rev": 78.6,
-        "status": "без СС 22 SKU (21.4% оборота) - маржа по ним завышена"
+        "pct_rev": 79,
+        "status": "без СС 22 SKU (21% оборота) - маржа по ним завышена"
       }
     }
   ],
   "cumulative": {
-    "payout_derived": 41336829,
-    "payout_matched": 41336829,
-    "netting_by_order": 41165620,
-    "orders_total": 1621,
-    "orders_matched": 1621,
+    "payout_derived": 41102208,
+    "payout_matched": 41102208,
+    "netting_by_order": 40931000,
+    "orders_total": 1625,
+    "orders_matched": 1625,
     "diff": 171208,
     "key_check": {
-      "checked": 20384,
-      "agree": 20384,
+      "checked": 20529,
+      "agree": 20529,
       "pct": 100,
       "trusted": true,
-      "status": "ключ заказа подтверждён: SHOP_ORDER_ID совпал с partnerOrderId у 20384/20384 строк (100%)"
+      "status": "ключ заказа подтверждён: SHOP_ORDER_ID совпал с partnerOrderId у 20529/20529 строк (100%)"
     },
     "legs": {
-      "accruals_orders": 91707241,
-      "accruals_ledger": 91640278,
+      "accruals_orders": 91931541,
+      "accruals_ledger": 91864578,
       "accruals_diff": 66963,
-      "fees_derived": 50370412,
-      "fees_ledger": 50474658,
+      "fees_derived": 50829333,
+      "fees_ledger": 50933578,
       "fees_diff": -104245,
-      "orders_fees_from_ledger": 1621,
+      "orders_fees_from_ledger": 1625,
       "covers": "сверяет ТОЛЬКО начисления: сборы у всех сопоставленных заказов взяты из этого же реестра, в разности они сокращаются тождественно",
       "allocation": {
-        "orders_from_ledger": 1621,
+        "orders_from_ledger": 1625,
         "orders_off": 43,
         "off_amount": 104246,
         "off_orders": [
@@ -374,24 +374,24 @@
             "diff": -75
           }
         ],
-        "status": "РАЗНЕСЕНИЕ ТЕРЯЕТ ДЕНЬГИ: у 43/1621 заказов сумма сборов по позициям не равна удержаниям реестра"
+        "status": "РАЗНЕСЕНИЕ ТЕРЯЕТ ДЕНЬГИ: у 43/1625 заказов сумма сборов по позициям не равна удержаниям реестра"
       }
     },
-    "status": "сошлось по 1621/1621 заказам (допуск 206684 ₽)",
+    "status": "сошлось по 1625/1625 заказам (допуск 205511 ₽)",
     "netting_account": 451362,
     "netting_account_in_window": 396570,
     "netting_account_note": "451362 ₽ всего по реестру, из них 396570 ₽ попадает в окно дашборда (с 2026-01-01); разница 54792 ₽ - проводки до нижней границы, в pnl_account_daily их нет",
     "payments": {
-      "buyer_leg_derived": 47122412,
-      "payments_actual": 47000302,
+      "buyer_leg_derived": 47227170,
+      "payments_actual": 47105060,
       "diff": 122110,
-      "accruals": 91707241,
-      "subsidy_leg": 44584829,
-      "payout_full": 41874845,
-      "orders_with_payments": 1579,
-      "orders_total": 1621,
+      "accruals": 91931541,
+      "subsidy_leg": 44704371,
+      "payout_full": 41640224,
+      "orders_with_payments": 1583,
+      "orders_total": 1625,
       "coverage_pct": 97.4,
-      "orders_matched": 1571,
+      "orders_matched": 1575,
       "orders_off": 8,
       "orders_off_pct": 0.5,
       "off_amount": -122110,
@@ -446,34 +446,34 @@
         }
       ],
       "by_type": {
-        "PAYMENT": 47253161,
+        "PAYMENT": 47357919,
         "REFUND": -252849
       },
-      "status": "сошлось по 1571/1579 заказам (99.5%); не сошлись 8 на -122110 ₽ - краевые случаи (частичная доставка, полный возврат с софинансированием), см. off_orders",
+      "status": "сошлось по 1575/1583 заказам (99.5%); не сошлись 8 на -122110 ₽ - краевые случаи (частичная доставка, полный возврат с софинансированием), см. off_orders",
       "covers": "сверяет цены, возвраты и состав заказов; сборы Маркета и нога софинансирования этой сверкой не покрыты (нужен united-netting)"
     }
   },
   "coverage": {
     "window": {
-      "dateFrom": "2026-11-26",
-      "dateTo": "2026-12-25"
+      "dateFrom": "2026-11-27",
+      "dateTo": "2026-12-26"
     },
-    "sku_total": 106,
+    "sku_total": 105,
     "cogs": {
-      "sku": 82,
-      "pct_sku": 77.4,
-      "pct_rev": 78.6
+      "sku": 81,
+      "pct_sku": 77.1,
+      "pct_rev": 79.3
     },
     "taxonomy": {
-      "sku": 82,
-      "pct_sku": 77.4,
-      "pct_rev": 78.6
+      "sku": 81,
+      "pct_sku": 77.1,
+      "pct_rev": 79.3
     },
     "all_period": {
       "dateFrom": "2026-01-01",
-      "dateTo": "2026-12-25",
+      "dateTo": "2026-12-26",
       "sku_total": 460,
-      "rev_total": 152220969,
+      "rev_total": 152629883,
       "cogs": {
         "sku": 429,
         "pct_sku": 93.3,
@@ -481,10 +481,10 @@
         "rev_without": 9448277
       },
       "taxonomy": {
-        "sku": 82,
-        "pct_sku": 17.8,
-        "pct_rev": 55.2,
-        "rev_without": 68202633
+        "sku": 81,
+        "pct_sku": 17.6,
+        "pct_rev": 54.1,
+        "rev_without": 70049643
       }
     },
     "realization": {
@@ -515,14 +515,14 @@
       }
     },
     "netting_key": {
-      "checked": 20384,
-      "agree": 20384,
+      "checked": 20529,
+      "agree": 20529,
       "pct": 100,
       "trusted": true,
-      "status": "ключ заказа подтверждён: SHOP_ORDER_ID совпал с partnerOrderId у 20384/20384 строк (100%)"
+      "status": "ключ заказа подтверждён: SHOP_ORDER_ID совпал с partnerOrderId у 20529/20529 строк (100%)"
     },
     "netting": {
-      "rows": 24413,
+      "rows": 24558,
       "months": [
         "2025-12",
         "2026-01",
@@ -538,23 +538,23 @@
         "2026-11",
         "2026-12"
       ],
-      "orders_with_number": 2495
+      "orders_with_number": 2500
     },
     "items": {
-      "rows": 3843,
-      "service_rows": 1372,
+      "rows": 3851,
+      "service_rows": 1375,
       "dup_sku_unrecognized": 0,
       "note": "позиции-услуги распознаны, дублей SKU без объяснения нет"
     },
     "fee_source": {
-      "orders_from_netting": 2036,
-      "orders_from_commissions": 415,
-      "accruals_from_netting": 91855248,
-      "accruals_from_commissions": 54938,
-      "fees_from_netting": 50684094.95,
-      "fees_from_commissions": 2823.38,
-      "rate_netting": 55.2,
-      "rate_order": 5.1,
+      "orders_from_netting": 2045,
+      "orders_from_commissions": 411,
+      "accruals_from_netting": 92039787,
+      "accruals_from_commissions": 0,
+      "fees_from_netting": 51214311.5,
+      "fees_from_commissions": 0,
+      "rate_netting": 55.6,
+      "rate_order": null,
       "by_month": {
         "2026-01": {
           "orders_netting": 59,
@@ -667,58 +667,49 @@
           "rate_order": null
         },
         "2026-12": {
-          "orders_netting": 207,
-          "orders_order": 56,
-          "accruals_netting": 10297966,
-          "accruals_order": 54938,
-          "fees_netting": 5594888.93,
-          "fees_order": 2823.38,
-          "rate_netting": 54.3,
-          "rate_order": 5.1
+          "orders_netting": 216,
+          "orders_order": 52,
+          "accruals_netting": 10482505,
+          "accruals_order": 0,
+          "fees_netting": 6125105.48,
+          "fees_order": 0,
+          "rate_netting": 58.4,
+          "rate_order": null
         }
       },
-      "gaps": [
-        {
-          "business": "74986385",
-          "ym": "2026-12",
-          "accruals": 54938,
-          "orders": 1
-        }
-      ],
-      "accruals_total": 91910186,
-      "pct_accruals_from_commissions": 0.1,
+      "gaps": [],
+      "accruals_total": 92039787,
+      "pct_accruals_from_commissions": 0,
       "months_mostly_commissions": [],
-      "gaps_named": [
-        "кабинет мебели (74986385) за 2026-12 (54938 ₽, 1 зак.)"
-      ],
-      "note": "сборы из взаиморасчётов у 2036 заказов (91855248 ₽, ставка 55.2%), из комиссий заказа у 415 (54938 ₽, ставка 5.1%) - на второй части маржа завышена"
+      "gaps_named": [],
+      "note": "все сборы из взаиморасчётов кабинета"
     },
     "account_fees": {
       "rows": 77,
       "note": "строки взаиморасчётов без номера заказа -> pnl_account_daily"
     },
     "views": {
-      "days": 111,
-      "last": "2026-12-25",
+      "days": 112,
+      "last": "2026-12-26",
       "note": "показы per-SKU из отчёта shows-sales"
     },
-    "ads": "буст из реестра 132372 ₽ за 30 дн (кабинета кампаний у Маркета в API нет: ДРР и CPO не считаются)",
+    "ads": "буст из реестра 110966 ₽ за 30 дн (кабинета кампаний у Маркета в API нет: ДРР и CPO не считаются)",
     "bad_cells": 0,
     "by_business": {
       "1023124": {
-        "orders": 520,
-        "rows": 716,
-        "revenue": 27190298,
+        "orders": 522,
+        "rows": 718,
+        "revenue": 27298929,
         "delivered": 312,
-        "payout": 4986953,
+        "payout": 4976262,
         "skus": 95
       },
       "74986385": {
-        "orders": 1931,
-        "rows": 3127,
-        "revenue": 125030671,
-        "delivered": 1319,
-        "payout": 36236314,
+        "orders": 1934,
+        "rows": 3133,
+        "revenue": 125330954,
+        "delivered": 1321,
+        "payout": 35849213,
         "skus": 365
       }
     },
@@ -739,7 +730,7 @@
         "reason": "API кампании отключён Маркетом из-за неактивности"
       }
     ],
-    "orders_rows": 3843,
+    "orders_rows": 3851,
     "orders_fake": 0,
     "gaps": {
       "GGT-35-2-1-100-180": [
@@ -757,15 +748,15 @@
         "нет в таксономии",
         "нет в отчёте о реализации 2026-11"
       ],
-      "GGT-47-5-1-90": [
-        "нет СС",
-        "нет в таксономии"
-      ],
       "GGT-03-5-1-E-14080": [
         "нет СС",
         "нет в таксономии"
       ],
       "GGT-03-2-1-O-18090/MDF": [
+        "нет СС",
+        "нет в таксономии"
+      ],
+      "GGT-47-5-1-90": [
         "нет СС",
         "нет в таксономии"
       ],
@@ -1036,9 +1027,8 @@
   },
   "verdict": "return",
   "blockers": [
-    "сборы у 0.1% оборота взяты из комиссий заказа, а не из взаиморасчётов (ставка 5.1% против 55.2% там, где ledger есть) - маржа и «к выплате» по этой части завышены. Не собран реестр: кабинет мебели (74986385) за 2026-12 (54938 ₽, 1 зак.)",
     "отчёт о реализации за 2026-11 добран частично: 2/4 магазинов с продажами, не хватает 148992469, 149000600 - штуки и выручка закрытого месяца не сверены",
-    "СС покрывает 78.6% оборота (<90%)",
+    "СС покрывает 79.3% оборота (<90%)",
     "кампания 21985942 (кабинет 1023124) не отдаёт данные: API кампании отключён Маркетом из-за неактивности",
     "кампания 23960471 (кабинет 1023124) не отдаёт данные: API кампании отключён Маркетом из-за неактивности",
     "кампания 40175277 (кабинет 1023124) не отдаёт данные: API кампании отключён Маркетом из-за неактивности"

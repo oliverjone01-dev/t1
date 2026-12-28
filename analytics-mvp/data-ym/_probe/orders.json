@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-27T13:56:42.968Z",
+  "at": "2026-12-28T08:19:13.320Z",
   "dateFormatAccepted": "iso",
   "shape": {
     "items": [
@@ -23,8 +23,25 @@
         "bidFee": "number"
       }
     ],
-    "payments": [],
-    "commissions": [],
+    "payments": [
+      {
+        "id": "string",
+        "date": "string",
+        "type": "string",
+        "source": "string",
+        "total": "number",
+        "paymentOrder": {
+          "id": "string",
+          "date": "string"
+        }
+      }
+    ],
+    "commissions": [
+      {
+        "type": "string",
+        "actual": "number"
+      }
+    ],
     "currency": "string",
     "id": "number",
     "creationDate": "string",
@@ -37,6 +54,13 @@
       "id": "number",
       "name": "string"
     },
+    "subsidies": [
+      {
+        "operationType": "string",
+        "type": "string",
+        "amount": "number"
+      }
+    ],
     "buyerType": "string"
   },
   "creationDateSample": "9999-99-99"

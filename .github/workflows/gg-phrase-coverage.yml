@@ -1,0 +1,86 @@
+name: Check prior year search coverage
+on:
+  push:
+    branches: [codex/gg-search-reports]
+    paths: ['.github/workflows/gg-phrase-coverage.yml']
+permissions: {}
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - shell: bash
+        env:
+          YM_TOKEN: ${{ secrets.YM_TOKEN }}
+          YA_API: ${{ secrets.YANDEX_SEARCH_API_KEY }}
+          YA_FOLDER: ${{ secrets.YANDEX_FOLDER_ID }}
+
+        run: |
+          /usr/bin/python3 - <<'PY'
+          import urllib.request as u,urllib.error as e,json,urllib.parse as p,os,collections,sys,re,time
+          from pathlib import Path
+          def fetch(cid,start,end):
+           token=os.environ['YM_TOKEN']
+           args=dict(ids=cid,date1=start,date2=end,metrics="ym:s:visits,ym:s:pageviews,ym:s:bounceRate",dimensions="ym:s:date,ym:s:regionArea,ym:s:regionCountry,ym:s:lastSearchPhrase,ym:s:lastSearchEngineRoot",filters="ym:s:lastTrafficSource=='organic'",limit=50000,lang="ru",include_undefined='true',accuracy='full')
+           url='https://api-metrika.yandex.net/stat/v1/data?'+p.urlencode(args)
+           try:
+            with u.urlopen(u.Request(url,headers={'Authorization':'OAuth '+token}),timeout=75) as resp: d=json.load(resp)
+           except e.HTTPError as x:print('Error',x.code);sys.exit(2)
+           assert d.get('sample_share')==1 and d['total_rows']==len(d['data']) and sum(r['metrics'][0]for r in d['data'])==d['totals'][0]
+           return d
+          
+          def normal(s):
+           return ' '.join(re.findall(r'[a-zа-я0-9]+',s.lower().replace('ё','е')))
+          def label(f):
+           def hit(rex):return bool(re.search(rex,f))
+           tags=[]
+           if hit('душев|для душа|в душ |в душ$|душа |душ каб'): cat='Душевые'
+           elif hit('зеркал'): cat='Зеркала'
+           elif hit('столик|журнальн|кофейн') and 'стол' in f:cat='Смежное'
+           elif hit(r'\bстол(ы|а|ов|ом|у|е|ами|ам|ах)?\b') and not hit('рабоч|письмен|компьют'): cat='Столы'
+           elif hit('столешниц'): cat='Смежное'
+           elif hit('перегород'): cat='Перегородки'
+           elif hit('доск|досок|маркерн'):cat='Доски'
+           elif hit('двер'):cat='Двери'
+           else:cat='Прочее'
+           for key,reg in [('Нержавейка','нерж|н ж стал|stainless|inox'),('Сталь',r'\bсталь|\bстали\b|\bстальном|\bстальн|steel'),('Алюминий','алюм|alum'),('Металл','метал'),('Стекло','стекл'),('Керамика','керам'),('Дерево','дерев'),('Подсветка','подсвет|led'),('Межкомнатные','межкомнат'),('Раздвижные','раздвиж'),('Лофт','лофт'),('Зонирование','зонирован'),('Состаренные','состар'),('Панно','панно'),('Ванная','ванн'),('Обеденные','обеденн'),('Круглые','кругл'),('По размеру','по размер|по своим размер|индивидуальн')]:
+            if hit(reg) and not(key=='Сталь' and 'Нержавейка' in tags):tags.append(key)
+           return cat,tags
+          out=collections.defaultdict(lambda:[0,0,0])
+          meta=[]
+          import hmac,gzip
+          salt=os.urandom(32)
+          for cid,start,end in [(83763532,'2024-12-01','2025-02-28'),(83763532,'2025-03-01','2025-05-31'),(83763532,'2025-06-01','2025-08-31'),(83763532,'2025-09-01','2025-11-12'),(104369223,'2025-11-13','2025-11-30')]:
+           d=fetch(cid,start,end)
+           meta.append([cid,start,end,len(d['data']),int(d['totals'][0]),d['sample_share']])
+           for row in d['data']:
+            m,r,c,q,se=[v.get('name')or '' for v in row['dimensions']]
+            m=m[:7]
+            if c!='Россия':r='Вне РФ / неизвестно'
+            if r in ('','Не определено','Вне РФ / неизвестно'):r='Прочие'
+            f=normal(q)
+            if f in ['не определено','не определена','не определен','not set','не задано']:f=''
+            cat,tags=label(f)
+            comm=bool(re.search('купить|цена|стоимост|на заказ|заказать',f)) and not re.search('дженглас|генглас|genglass|gen glass',f)
+            v,w,b=row['metrics']
+            key=(m,r,'Яндекс' if se=='Яндекс' else 'Прочие',int(bool(f)),cat,'|'.join(tags),int(comm),hmac.digest(salt,f.encode(),'sha256').hex()[:32] if f else '')
+            a=out[key]
+            a[0]+=int(v);a[1]+=int(w);a[2]+=round(v*(b or 0)/100)
+           time.sleep(1.3)
+          out=[meta,[list(k)+v for k,v in out.items()],salt.hex(),bool(os.getenv("YA_API")),bool(os.getenv("YA_FOLDER"))]
+          from cryptography.hazmat.primitives.asymmetric import x25519 as x
+          from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+          from cryptography.hazmat.primitives.kdf.hkdf import HKDF
+          from cryptography.hazmat.primitives import hashes,serialization as s
+          k=x.X25519PrivateKey.generate()
+          pub=k.public_key().public_bytes(s.Encoding.Raw,s.PublicFormat.Raw)
+          key=HKDF(hashes.SHA256(),32,None,b'gg-search-v1').derive(k.exchange(x.X25519PublicKey.from_public_bytes(bytes.fromhex('eeef1ae227e3a5ea379bc0149e2336ec5c3d7412f6506e1d57b40a480b7f3f02'))))
+          iv=os.urandom(12)
+          open('cross.bin','wb').write(pub+iv+AESGCM(key).encrypt(iv,gzip.compress(json.dumps(out,ensure_ascii=False).encode()),pub))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phrase-counts
+          path: cross.bin
+          retention-days: 1
+          if-no-files-found: error

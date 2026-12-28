@@ -1,0 +1,92 @@
+name: Regional cross check
+on:
+  push:
+    branches: [codex/gg-search-reports]
+    paths: ['.github/workflows/gg-regional-cross.yml']
+permissions: {}
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - shell: bash
+        env:
+          YM_TOKEN: ${{ secrets.YM_TOKEN }}
+          YANDEX_METRIKA_TOKEN: ${{ secrets.YANDEX_METRIKA_TOKEN }}
+          YANDEX_WEBMASTER_TOKEN: ${{ secrets.YANDEX_WEBMASTER_TOKEN }}
+          WEBMASTER_TOKEN: ${{ secrets.WEBMASTER_TOKEN }}
+          YWM_TOKEN: ${{ secrets.YWM_TOKEN }}
+          YANDEX_OAUTH_TOKEN: ${{ secrets.YANDEX_OAUTH_TOKEN }}
+          YANDEX_SEARCH_API_KEY: ${{ secrets.YANDEX_SEARCH_API_KEY }}
+          YANDEX_FOLDER_ID: ${{ secrets.YANDEX_FOLDER_ID }}
+        run: |
+          /usr/bin/python3 - <<'PY'
+          import urllib.request as u,urllib.parse as p,urllib.error as e,os,json,time,collections,re,subprocess,gzip
+          def category(s):
+           s=p.unquote(s or '').lower().replace('-',' ')
+           if re.search('столешниц|столик|stoleshnic|stolik|coffee table|zhurnaln',s):return 'adjacent'
+           for k,pat in [('shower','душев|dush|shower'),('mirror','зеркал|zerkal|mirror|halfeo|nolvis|kuvino|veruf|arkelo|kvaden|evelix'),('board','доск|доска|dosk|board|маркерн'),('table',r'\bстол(?:ы|а|ом|ов|ик|у|ев|ешниц|обед|$| )|stol|tables?|trubis|tubaris|konux'),('partition','перегород|peregor|partition'),('door','двер|dver|door'),('brand','genglass|генглас|дженглас')]:
+            if re.search(pat,s):return k
+           return 'other'
+          def material(s):
+           s=p.unquote(s or '').lower()
+           for k,pat in [('inox','нерж|н/ж|nerzh|stainless|inox'),('steel',r'\bстал[ьи]|стальн|staln|steel|стальной'),('al','алюм|alyum|alum|aljum|алюмин'),('metal','металл|metall'),('led','подсвет|led|podsvet'),('glass','стекл|stekl|\bglass\b'),('wood','дерев|wood'),('ceramic','керам|keram')]:
+            if re.search(pat,s):return k
+          
+           return '-'
+          from cryptography.hazmat.primitives.asymmetric import x25519 as x
+          from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+          from cryptography.hazmat.primitives.kdf.hkdf import HKDF
+          from cryptography.hazmat.primitives import hashes,serialization as s
+          out={'sources':{},'rows':[]}
+          def get(url,t):
+           for a in range(2):
+            try:
+             with u.urlopen(u.Request(url,headers={'Authorization':'OAuth '+t}),timeout=90) as r:return json.load(r)
+            except e.HTTPError as ex:
+             if ex.code not in (429,500,502,503,504):return {'err':ex.code}
+            except Exception:pass
+            time.sleep(4)
+           return {'err':0}
+          def check():
+           for k in ('YM_TOKEN','YANDEX_METRIKA_TOKEN','YANDEX_WEBMASTER_TOKEN','WEBMASTER_TOKEN','YWM_TOKEN','YANDEX_OAUTH_TOKEN'):
+            if not os.getenv(k):continue
+            z=get('https://api.webmaster.yandex.net/v4/user',os.environ[k])
+            if 'user_id' not in z:out['sources'][k]=z.get('err','no');continue
+            h=get('https://api.webmaster.yandex.net/v4/user/%s/hosts'%z['user_id'],os.environ[k])
+            out['sources'][k]=[i['host_id']for i in h.get('hosts',[])if 'genglass.ru' in i['host_id']and i.get('verified')]
+           out['cloud']=all(os.getenv(k)for k in ('YANDEX_SEARCH_API_KEY','YANDEX_FOLDER_ID'))
+          def query(id,b,f,which):
+           dims='ym:s:date,ym:s:regionArea,ym:s:regionCountry,ym:s:lastSearchEngineRoot,ym:s:deviceCategory,ym:s:'+which
+           params=dict(ids=id,date1=b,date2=f,dimensions=dims,metrics='ym:s:visits,ym:s:pageviews,ym:s:bounceRate',filters="ym:s:lastTrafficSource=='organic'",accuracy='full',limit=50000,lang='ru',include_undefined='true')
+           d=get('https://api-metrika.yandex.net/stat/v1/data?'+p.urlencode(params),os.environ['YM_TOKEN'])
+           if 'data' not in d:print(which,d.get('err'));return
+           assert d['sample_share']==1 and d['total_rows']==len(d['data']) and d['totals'][0]==sum(i['metrics'][0]for i in d['data'])
+           a=collections.defaultdict(lambda:[0,0,0])
+           for i in d['data']:
+            m,r,n,se,dev,raw=[y.get('name') or '' for y in i['dimensions']]
+            if which=='startURLPath':raw=p.unquote(raw.split('?')[0].split('#')[0])
+            k=category(raw)
+            if k=='brand':k='other'
+            if which!='startURLPath' and 'стол ' in raw and re.search('рабоч|журнал|письмен|компьют',raw):k='adjacent'
+            flags=''.join(str(int(bool(re.search(t,raw.lower()))))for t in ['межкомнат','зонирован','купить|цена|стоимост|на заказ|заказать','дженглас|генглас|genglass|gen glass','раздвиж','лофт']) if which!='startURLPath' else ''
+            v,w,br=i['metrics'];row=a[(m[:7],r if n=='Россия' else 'Вне РФ / неизвестно',se,dev,k,material(raw),flags)]
+            row[0]+=int(v);row[1]+=int(w);row[2]+=round(v*(br or 0)/100)
+           out['rows'].extend([[which,*k,*v]for k,v in a.items()])
+           print(which,'ok',flush=True)
+          check()
+          for z,b,f in [(83763532,'2024-12-01','2025-11-12'),(104369223,'2025-11-13','2026-11-30')]:
+           for col in ('startURLPath','lastSearchPhrase'):
+            query(z,b,f,col);time.sleep(1)
+          k=x.X25519PrivateKey.generate()
+          pub=k.public_key().public_bytes(s.Encoding.Raw,s.PublicFormat.Raw)
+          key=HKDF(hashes.SHA256(),32,None,b'gg-search-v1').derive(k.exchange(x.X25519PublicKey.from_public_bytes(bytes.fromhex('eeef1ae227e3a5ea379bc0149e2336ec5c3d7412f6506e1d57b40a480b7f3f02'))))
+          iv=os.urandom(12)
+          open('cross.bin','wb').write(pub+iv+AESGCM(key).encrypt(iv,gzip.compress(json.dumps(out,ensure_ascii=False).encode()),pub))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: regional
+          path: cross.bin
+          retention-days: 1
+          if-no-files-found: error

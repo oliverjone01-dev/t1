@@ -20,7 +20,8 @@ jobs:
           from cryptography.hazmat.primitives import hashes,serialization as s
           rows=[]
           for i,lo,hi in [(83763532,'2024-12-01','2025-11-12'),(104369223,'2025-11-13','2025-11-30')]:
-           q=dict(ids=i,date1=lo,date2=hi,dimensions='ym:s:datePeriodmonth,ym:s:regionArea,ym:s:deviceCategory,ym:s:lastSearchEngineRoot',metrics='ym:s:visits,ym:s:pageviews,ym:s:bounceRate',filters="ym:s:lastTrafficSource=='organic'",accuracy='full',limit=50000,lang='ru',include_undefined='true')
+           q=dict(ids=i,date1=lo,date2=hi,dimensions='ym:s:date,ym:s:regionArea,ym:s:deviceCategory,ym:s:lastSearchEngineRoot',metrics='ym:s:visits,ym:s:pageviews,ym:s:bounceRate',filters="ym:s:lastTrafficSource=='organic'",accuracy='full',limit=50000,lang='ru',include_undefined='true')
+           print(i,flush=True)
            d=json.load(u.urlopen(u.Request('https://api-metrika.yandex.net/stat/v1/data?'+p.urlencode(q),headers={'Authorization':'OAuth '+os.environ['YM']}),timeout=90))
            assert d['sample_share']==1 and d['total_rows']==len(d['data'])
            rows.extend([[z.get('name') for z in r['dimensions']]+r['metrics']for r in d['data']])

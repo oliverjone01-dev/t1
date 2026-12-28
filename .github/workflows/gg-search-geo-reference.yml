@@ -1,0 +1,46 @@
+name: Check regional reference
+on:
+  push:
+    branches: [codex/gg-search-reports]
+    paths: ['.github/workflows/gg-search-geo-reference.yml']
+permissions: {}
+jobs:
+  reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Read region reference and confirm site availability
+        env:
+          YD_TOKEN: ${{ secrets.YD_TOKEN }}
+          YD_LOGIN: ${{ secrets.YD_LOGIN }}
+          YANDEX_DIRECT_TOKEN: ${{ secrets.YANDEX_DIRECT_TOKEN }}
+          YANDEX_DIRECT_LOGIN: ${{ secrets.YANDEX_DIRECT_LOGIN }}
+        shell: python
+        run: |
+          import urllib.request as u,urllib.error as e,json,os
+          regions=[];site=False
+          for prefix in ['YD','YANDEX_DIRECT']:
+            k=os.getenv(prefix+'_TOKEN')
+            if not k:continue
+            def call(url,post=False):
+              h={'Authorization':('Bearer ' if post else 'OAuth ')+k,'Accept-Language':'ru','Content-Type':'application/json'}
+              if post and os.getenv(prefix+'_LOGIN'):h['Client-Login']=os.getenv(prefix+'_LOGIN')
+              body=json.dumps({'method':'get','params':{'DictionaryNames':['GeoRegions']}}).encode() if post else None
+              try:
+                with u.urlopen(u.Request(url,headers=h,data=body),timeout=35) as resp:return json.load(resp)
+              except Exception:return {}
+            wm='https://api.webmaster.yandex.net/v4/user'
+            a=call(wm)
+            if 'user_id' in a:
+              b=call(wm+'/'+str(a['user_id'])+'/hosts')
+              site |= any(x.get('verified') and x['host_id'].split(':')[1] in ['genglass.ru','www.genglass.ru'] for x in b.get('hosts',[]))
+            if not regions:
+              rr=call('https://api.direct.yandex.com/json/v5/dictionaries',True)
+              regions=[[i['GeoRegionId'],i['GeoRegionName'],i['GeoRegionType'],i.get('ParentId')]for i in rr.get('result',{}).get('GeoRegions',[])]
+          json.dump({'regions':regions,'site':site},open('reference.json','w'),ensure_ascii=False)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: regional
+          path: reference.json
+          retention-days: 1
+          if-no-files-found: error

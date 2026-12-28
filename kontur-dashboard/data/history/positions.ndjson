@@ -138,3 +138,6 @@
 {"ai_answers": 244, "date": "2026-12-16", "project": "gg", "source": "keys.so", "top1": 46, "top10": 634, "top3": 138, "top50": 3137, "visibility": 47}
 {"ai_answers": 30, "date": "2026-12-16", "project": "gm", "source": "keys.so", "top1": 5, "top10": 61, "top3": 13, "top50": 617, "visibility": 2}
 {"ai_answers": 283, "date": "2026-12-22", "project": "gg", "source": "keys.so", "top1": 42, "top10": 673, "top3": 138, "top50": 3181, "visibility": 47}
+{"ai_answers": 283, "date": "2026-12-26", "project": "gg", "source": "keys.so git", "top1": 41, "top10": 662, "top3": 136, "top50": 3162, "visibility": 47}
+{"ai_answers": 279, "date": "2026-12-27", "project": "gg", "source": "keys.so git", "top1": 43, "top10": 661, "top3": 137, "top50": 3161, "visibility": 53}
+{"ai_answers": 278, "date": "2026-12-28", "project": "gg", "source": "keys.so", "top1": 43, "top10": 654, "top3": 134, "top50": 3180, "visibility": 53}

@@ -1,0 +1,38 @@
+name: Device baseline
+on:
+  push:
+    branches: [codex/gg-search-reports]
+    paths: ['.github/workflows/gg-search-prior.yml']
+permissions: {}
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        env:
+          YM: ${{ secrets.YM_TOKEN }}
+        run: |
+          /usr/bin/python3 - <<'PY'
+          import os,json,gzip,urllib.parse as p,urllib.request as u,time
+          from cryptography.hazmat.primitives.asymmetric import x25519 as x
+          from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+          from cryptography.hazmat.primitives.kdf.hkdf import HKDF
+          from cryptography.hazmat.primitives import hashes,serialization as s
+          rows=[]
+          for i,lo,hi in [(83763532,'2024-12-01','2025-11-12'),(104369223,'2025-11-13','2025-11-30')]:
+           q=dict(ids=i,date1=lo,date2=hi,dimensions='ym:s:datePeriodmonth,ym:s:regionArea,ym:s:deviceCategory,ym:s:lastSearchEngineRoot',metrics='ym:s:visits,ym:s:pageviews,ym:s:bounceRate',filters="ym:s:lastTrafficSource=='organic'",accuracy='full',limit=50000,lang='ru',include_undefined='true')
+           d=json.load(u.urlopen(u.Request('https://api-metrika.yandex.net/stat/v1/data?'+p.urlencode(q),headers={'Authorization':'OAuth '+os.environ['YM']}),timeout=90))
+           assert d['sample_share']==1 and d['total_rows']==len(d['data'])
+           rows.extend([[z.get('name') for z in r['dimensions']]+r['metrics']for r in d['data']])
+           time.sleep(2)
+          k=x.X25519PrivateKey.generate()
+          pub=k.public_key().public_bytes(s.Encoding.Raw,s.PublicFormat.Raw)
+          key=HKDF(hashes.SHA256(),32,None,b'gg-search-v1').derive(k.exchange(x.X25519PublicKey.from_public_bytes(bytes.fromhex('eeef1ae227e3a5ea379bc0149e2336ec5c3d7412f6506e1d57b40a480b7f3f02'))))
+          iv=os.urandom(12)
+          open('prior.bin','wb').write(pub+iv+AESGCM(key).encrypt(iv,gzip.compress(json.dumps(rows).encode()),pub))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prior
+          path: prior.bin
+          retention-days: 1

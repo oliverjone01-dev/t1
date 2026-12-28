@@ -12,13 +12,13 @@ jobs:
       - shell: bash
         env:
           YM_TOKEN: ${{ secrets.YM_TOKEN }}
-          YANDEX_METRIKA_TOKEN: ${{ secrets.YANDEX_METRIKA_TOKEN }}
-          YANDEX_WEBMASTER_TOKEN: ${{ secrets.YANDEX_WEBMASTER_TOKEN }}
-          WEBMASTER_TOKEN: ${{ secrets.WEBMASTER_TOKEN }}
-          YWM_TOKEN: ${{ secrets.YWM_TOKEN }}
-          YANDEX_OAUTH_TOKEN: ${{ secrets.YANDEX_OAUTH_TOKEN }}
-          YANDEX_SEARCH_API_KEY: ${{ secrets.YANDEX_SEARCH_API_KEY }}
-          YANDEX_FOLDER_ID: ${{ secrets.YANDEX_FOLDER_ID }}
+
+
+
+
+
+
+
         run: |
           /usr/bin/python3 - <<'PY'
           import urllib.request as u,urllib.parse as p,urllib.error as e,os,json,time,collections,re,subprocess,gzip
@@ -74,9 +74,8 @@ jobs:
             row[0]+=int(v);row[1]+=int(w);row[2]+=round(v*(br or 0)/100)
            out['rows'].extend([[which,*k,*v]for k,v in a.items()])
            print(which,'ok',flush=True)
-          check()
-          for z,b,f in [(83763532,'2024-12-01','2025-11-12'),(104369223,'2025-11-13','2026-11-30')]:
-           for col in ('startURLPath','lastSearchPhrase'):
+          for z,b,f in [(83763532,'2024-12-01','2025-02-28'),(83763532,'2025-03-01','2025-05-31'),(83763532,'2025-06-01','2025-08-31'),(83763532,'2025-09-01','2025-11-12')]:
+           for col in ('startURLPath',):
             query(z,b,f,col);time.sleep(1)
           k=x.X25519PrivateKey.generate()
           pub=k.public_key().public_bytes(s.Encoding.Raw,s.PublicFormat.Raw)

@@ -2,7 +2,7 @@
   "domain": "peregorodki-glass.ru",
   "report": "dashboard",
   "db": "msk",
-  "measured": "2026-12-21T09:29:15.881Z",
+  "measured": "2026-12-28T10:12:42.618Z",
   "url": "https://api.keys.so/report/simple/domain_dashboard?base=msk&domain=peregorodki-glass.ru",
   "data": {
     "id": 309180640,
@@ -12,89 +12,89 @@
       {
         "did": 30654137,
         "name": "m.avito.ru",
-        "cnt": 161,
-        "it50": 22097751,
-        "vis": 2539489,
-        "perc": 0.0007285809311544871
+        "cnt": 162,
+        "it50": 21682486,
+        "vis": 2684734,
+        "perc": 0.0007471467985728206
       },
       {
         "did": 278166136,
         "name": "zavod-peregorodok.ru",
-        "cnt": 135,
-        "it50": 1001,
-        "vis": 5,
-        "perc": 13.486513486513486
-      },
-      {
-        "did": 30202337,
-        "name": "glasstroy.ru",
-        "cnt": 131,
-        "it50": 8911,
-        "vis": 118,
-        "perc": 1.4700931433060263
-      },
-      {
-        "did": 322813373,
-        "name": "lain-loft.ru",
-        "cnt": 131,
-        "it50": 6928,
-        "vis": 304,
-        "perc": 1.8908775981524248
+        "cnt": 140,
+        "it50": 1011,
+        "vis": 3,
+        "perc": 13.847675568743819
       },
       {
         "did": 30700481,
         "name": "gstrong.ru",
-        "cnt": 131,
-        "it50": 2865,
-        "vis": 88,
-        "perc": 4.5724258289703315
+        "cnt": 135,
+        "it50": 2971,
+        "vis": 99,
+        "perc": 4.5439246045102655
+      },
+      {
+        "did": 30202337,
+        "name": "glasstroy.ru",
+        "cnt": 135,
+        "it50": 8880,
+        "vis": 139,
+        "perc": 1.5202702702702704
+      },
+      {
+        "did": 322813373,
+        "name": "lain-loft.ru",
+        "cnt": 130,
+        "it50": 6947,
+        "vis": 223,
+        "perc": 1.8713113574204694
       },
       {
         "did": 30153427,
         "name": "perilaglavsnab.ru",
-        "cnt": 112,
-        "it50": 17891,
-        "vis": 978,
-        "perc": 0.6260130792018334
-      },
-      {
-        "did": 239735018,
-        "name": "glgrup.ru",
-        "cnt": 112,
-        "it50": 1679,
-        "vis": 11,
-        "perc": 6.670637284097677
+        "cnt": 117,
+        "it50": 18000,
+        "vis": 1017,
+        "perc": 0.65
       },
       {
         "did": 29917497,
         "name": "market.yandex.ru",
-        "cnt": 111,
-        "it50": 18047252,
-        "vis": 1483054,
-        "perc": 0.0006150520866002204
+        "cnt": 115,
+        "it50": 18158670,
+        "vis": 1542025,
+        "perc": 0.0006333062939080891
+      },
+      {
+        "did": 239735018,
+        "name": "glgrup.ru",
+        "cnt": 113,
+        "it50": 1659,
+        "vis": 13,
+        "perc": 6.811332127787824
       },
       {
         "did": 30670319,
         "name": "oki-doki.ru",
-        "cnt": 110,
-        "it50": 1559,
-        "vis": 67,
-        "perc": 7.055805003207184
+        "cnt": 108,
+        "it50": 1519,
+        "vis": 50,
+        "perc": 7.109940750493746
       },
       {
         "did": 380174818,
         "name": "ekalum.ru",
-        "cnt": 99,
-        "it50": 2899,
-        "vis": 199,
-        "perc": 3.4149706795446706
+        "cnt": 103,
+        "it50": 2930,
+        "vis": 289,
+        "perc": 3.515358361774744
       }
     ],
     "it1": 0,
     "it3": 0,
     "it5": 2,
     "it10": 8,
-    "it50": 212,
+    "it50": 216,
     "childsCount": 0,
     "keys": [
       {
@@ -147,9 +147,9 @@
       },
       {
         "pos": 13,
-        "word": "изготовление стеклянных перегородок",
-        "ws": 289,
-        "wsk": 19
+        "word": "каркасные стены в квартире",
+        "ws": 133,
+        "wsk": 0
       },
       {
         "pos": 15,
@@ -158,35 +158,35 @@
         "wsk": 1
       }
     ],
-    "topkeys": 660359,
+    "topkeys": 648906,
     "pages": [
       {
-        "it50": 134,
+        "it50": 140,
         "url": "/"
       },
       {
-        "it50": 14,
+        "it50": 13,
         "url": "/our-works/mobilnyie-peregorodki"
       },
       {
-        "it50": 10,
+        "it50": 9,
+        "url": "/our-works/peregorodki-dlya-zonirovaniya-komnat"
+      },
+      {
+        "it50": 8,
         "url": "/our-works/loft-peregorodki"
       },
       {
         "it50": 8,
-        "url": "/our-works/peregorodki-dlya-zonirovaniya-komnat"
+        "url": "/our-works/mezhkomnatnyie-peregorodki"
       },
       {
-        "it50": 7,
+        "it50": 6,
         "url": "/our-works/razdvizhnyie-peregorodki"
       },
       {
-        "it50": 6,
+        "it50": 5,
         "url": "/our-works/skladnyie-peregorodki"
-      },
-      {
-        "it50": 6,
-        "url": "/our-works/mezhkomnatnyie-peregorodki"
       },
       {
         "it50": 4,
@@ -435,22 +435,15 @@
         "it3": 0,
         "it5": 2,
         "it10": 8,
-        "it50": 212,
+        "it50": 216,
         "pagesInIndex": 20,
         "adsCount": 0,
         "adKeysCount": 0,
         "visAvg": 0,
-        "aiCnt": 42
+        "aiCnt": 40
       }
     },
     "linksHistory": {
-      "2025.06": [
-        1,
-        23,
-        1,
-        2,
-        0
-      ],
       "2025.07": [
         0,
         24,
@@ -571,7 +564,7 @@
         1
       ]
     },
-    "aiAnswersCnt": 42,
+    "aiAnswersCnt": 40,
     "aiState": 0,
     "dr": 5,
     "iconUrl": "https://keys-so-domain-icons.keys.so/domain-icons/10df735f4ea2b936f65758356dd87113282d06ab4b80560bea1bf14626d01a24.png",

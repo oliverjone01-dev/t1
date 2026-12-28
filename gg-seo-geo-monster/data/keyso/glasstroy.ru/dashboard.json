@@ -2,7 +2,7 @@
   "domain": "glasstroy.ru",
   "report": "dashboard",
   "db": "msk",
-  "measured": "2026-12-21T09:31:54.070Z",
+  "measured": "2026-12-28T10:16:54.122Z",
   "url": "https://api.keys.so/report/simple/domain_dashboard?base=msk&domain=glasstroy.ru",
   "data": {
     "id": 30202337,
@@ -12,91 +12,97 @@
       {
         "did": 262623812,
         "name": "dzen.ru",
-        "cnt": 4778,
-        "it50": 50874379,
-        "vis": 4926289,
-        "perc": 0.009391760831124838
+        "cnt": 4825,
+        "it50": 51637999,
+        "vis": 5456812,
+        "perc": 0.009343894212477133
       },
       {
         "did": 30654137,
         "name": "m.avito.ru",
-        "cnt": 4655,
-        "it50": 22097751,
-        "vis": 2539489,
-        "perc": 0.021065492139901477
-      },
-      {
-        "did": 30695597,
-        "name": "m.youtube.com",
-        "cnt": 3319,
-        "it50": 49880247,
-        "vis": 3743451,
-        "perc": 0.0066539365773389215
+        "cnt": 4588,
+        "it50": 21682486,
+        "vis": 2684734,
+        "perc": 0.0211599352583463
       },
       {
         "did": 29917497,
         "name": "market.yandex.ru",
-        "cnt": 3215,
-        "it50": 18047252,
-        "vis": 1483054,
-        "perc": 0.017814346472249627
+        "cnt": 3326,
+        "it50": 18158670,
+        "vis": 1542025,
+        "perc": 0.01831631942207221
+      },
+      {
+        "did": 30695597,
+        "name": "m.youtube.com",
+        "cnt": 3247,
+        "it50": 48936212,
+        "vis": 4050950,
+        "perc": 0.006635168247186766
       },
       {
         "did": 374680290,
         "name": "lemanapro.ru",
-        "cnt": 2846,
-        "it50": 2968769,
-        "vis": 357099,
-        "perc": 0.09586464962413714
+        "cnt": 2841,
+        "it50": 2949735,
+        "vis": 374639,
+        "perc": 0.09631373665769977
       },
       {
         "did": 37692261,
         "name": "m-strana.ru",
-        "cnt": 2750,
-        "it50": 1528509,
-        "vis": 16708,
-        "perc": 0.17991388994111254
-      },
-      {
-        "did": 29918164,
-        "name": "yandex.ru",
-        "cnt": 2557,
-        "it50": 45592858,
-        "vis": 9185554,
-        "perc": 0.005608334533448199
+        "cnt": 2749,
+        "it50": 1544800,
+        "vis": 16147,
+        "perc": 0.17795183842568618
       },
       {
         "did": 29918353,
         "name": "ozon.ru",
-        "cnt": 2546,
-        "it50": 20502259,
-        "vis": 3959590,
-        "perc": 0.01241814377625412
+        "cnt": 2671,
+        "it50": 20744719,
+        "vis": 4032117,
+        "perc": 0.012875566065753892
+      },
+      {
+        "did": 29918164,
+        "name": "yandex.ru",
+        "cnt": 2530,
+        "it50": 45403149,
+        "vis": 9554677,
+        "perc": 0.005572300723018133
       },
       {
         "did": 31079457,
         "name": "vk.ru",
-        "cnt": 2424,
-        "it50": 52120380,
-        "vis": 5798230,
-        "perc": 0.004650771924533168
+        "cnt": 2386,
+        "it50": 52080938,
+        "vis": 6213144,
+        "perc": 0.004581330697231298
       },
       {
         "did": 29918348,
         "name": "wildberries.ru",
-        "cnt": 2170,
-        "it50": 16303080,
-        "vis": 2312167,
-        "perc": 0.013310368347576042
+        "cnt": 2227,
+        "it50": 16506827,
+        "vis": 2123074,
+        "perc": 0.013491387533170368
       }
     ],
-    "it1": 192,
-    "it3": 554,
-    "it5": 926,
-    "it10": 1884,
-    "it50": 8911,
+    "it1": 188,
+    "it3": 553,
+    "it5": 922,
+    "it10": 1863,
+    "it50": 8880,
     "childsCount": 1,
     "keys": [
+      {
+        "pos": 1,
+        "word": "стеклянные перегородки",
+        "ws": 54940,
+        "wsk": 1338
+      },
       {
         "pos": 1,
         "word": "высота перил на террасе",
@@ -105,15 +111,9 @@
       },
       {
         "pos": 1,
-        "word": "высота перил",
-        "ws": 12775,
-        "wsk": 479
-      },
-      {
-        "pos": 1,
-        "word": "высота перил на лестнице",
-        "ws": 2787,
-        "wsk": 431
+        "word": "стеклянное ограждение",
+        "ws": 10030,
+        "wsk": 244
       },
       {
         "pos": 1,
@@ -126,6 +126,12 @@
         "word": "входная группа в дом с крыльцом",
         "ws": 391,
         "wsk": 159
+      },
+      {
+        "pos": 1,
+        "word": "ванная с душевой кабиной дизайн",
+        "ws": 2963,
+        "wsk": 141
       },
       {
         "pos": 1,
@@ -150,39 +156,33 @@
         "word": "высота перил на террасе стандарт",
         "ws": 142,
         "wsk": 85
-      },
-      {
-        "pos": 1,
-        "word": "высота перил на веранде",
-        "ws": 286,
-        "wsk": 72
       }
     ],
-    "topkeys": 45833,
+    "topkeys": 45635,
     "pages": [
       {
-        "it50": 302,
+        "it50": 303,
         "url": "/perila-i-poruchni/vysota-poruchney-i-peril-lestnicy-normy-gost-i-snip"
       },
       {
-        "it50": 295,
+        "it50": 294,
         "url": "/dushevye-ograzhdeniya-i-kabiny/dizayn-vannoy-komnaty-s-dushevoy-kabinoy"
       },
       {
-        "it50": 179,
+        "it50": 181,
         "url": "/dushevye-ograzhdeniya-i-kabiny/razmery-dushevykh-kabin-kak-vybrat-gabarity-dlya-komfortnogo-dusha"
       },
       {
-        "it50": 174,
+        "it50": 171,
         "url": "/fasadnoe-osteklenie/zasteklennye-verandy-i-terrasy-v-chastnom-dome"
       },
       {
-        "it50": 173,
+        "it50": 160,
         "url": "/"
       },
       {
-        "it50": 111,
-        "url": "/dushevye-ograzhdeniya-i-kabiny/ustanovit-dushevoy-ugolok-s-poddonom-poshagovyy-montazh-svoimi"
+        "it50": 117,
+        "url": "/ofisnye-peregorodki/montazh-karkasa-peregorodok-iz-profiley-dlya-gipsokartona"
       },
       {
         "it50": 110,
@@ -190,44 +190,22 @@
       },
       {
         "it50": 109,
-        "url": "/ofisnye-peregorodki/montazh-karkasa-peregorodok-iz-profiley-dlya-gipsokartona"
+        "url": "/dushevye-ograzhdeniya-i-kabiny/ustanovit-dushevoy-ugolok-s-poddonom-poshagovyy-montazh-svoimi"
       },
       {
-        "it50": 107,
+        "it50": 101,
         "url": "/steklyannye-dveri-dlya-doma/vkhodnaya-gruppa-dlya-chastnogo-doma"
       },
       {
-        "it50": 100,
+        "it50": 101,
         "url": "/steklyannye-dveri-dlya-doma/dver-v-parnuyu-razmery"
       }
     ],
-    "pagesinindex": 1202,
-    "vis": 118,
-    "topvis": 57219,
+    "pagesinindex": 1224,
+    "vis": 139,
+    "topvis": 51500,
     "adconcs": [],
     "adkeys": [
-      {
-        "p": [
-          0,
-          9
-        ],
-        "pos": 9,
-        "sr": 0,
-        "word": "производство конструкций из стекла",
-        "ws": 18,
-        "wsk": 0
-      },
-      {
-        "p": [
-          0,
-          5
-        ],
-        "pos": 5,
-        "sr": 0,
-        "word": "стена из стекла купить",
-        "ws": 209,
-        "wsk": 0
-      },
       {
         "p": [
           0,
@@ -240,16 +218,8 @@
         "wsk": 1
       }
     ],
-    "adkeyscnt": 3,
+    "adkeyscnt": 1,
     "ads": [
-      {
-        "facts": "",
-        "header": "Стеклянные перегородки в Москве от производителя!",
-        "id": 268521267,
-        "keyscnt": 1,
-        "links": "Гарантия качества, Сроков, Скидки до 30%, Замеры бесплатно",
-        "txt": "Перегородки стеклянные в Москве под ключ. От 2200 р/м2. Скидка 30% от 100м2.Заходите!"
-      },
       {
         "facts": "",
         "header": "Стеклянные ограждения от 9200 руб/м²! От производителя!",
@@ -257,17 +227,9 @@
         "keyscnt": 1,
         "links": "Гарантия качества, Без задержки сроков, Скидки до 30%, Замеры бесплатно",
         "txt": "Стеклянные ограждения напрямую с завода. Монтаж за 10 дней. ГОСТ, СНиП!"
-      },
-      {
-        "facts": "",
-        "header": "Стеклянные перегородки и стеклянные двери от производителя в Москве",
-        "id": 1061134679,
-        "keyscnt": 1,
-        "links": "Гарантия качества, Сроков, Скидки до 30%, Замеры бесплатно",
-        "txt": "стеклянная перегородка со стеклом смарт (прозрачная). ... Перегородки из смарт-стекла. Офис из стеклянных перегородок и дверей в стиле Open Space."
       }
     ],
-    "adscnt": 3,
+    "adscnt": 1,
     "adtraf": 0,
     "adcost": {
       "average": 20,
@@ -485,16 +447,16 @@
         "aiCnt": 1256
       },
       "2026.12": {
-        "it1": 192,
-        "it3": 554,
-        "it5": 926,
-        "it10": 1884,
-        "it50": 8911,
-        "pagesInIndex": 1202,
-        "adsCount": 3,
-        "adKeysCount": 3,
-        "visAvg": 118,
-        "aiCnt": 2059
+        "it1": 188,
+        "it3": 553,
+        "it5": 922,
+        "it10": 1863,
+        "it50": 8880,
+        "pagesInIndex": 1224,
+        "adsCount": 1,
+        "adKeysCount": 1,
+        "visAvg": 139,
+        "aiCnt": 2086
       }
     },
     "linksHistory": {
@@ -632,7 +594,7 @@
         1288
       ]
     },
-    "aiAnswersCnt": 2059,
+    "aiAnswersCnt": 2086,
     "aiState": 0,
     "dr": 27,
     "iconUrl": "https://keys-so-domain-icons.keys.so/domain-icons/4ff777aadedf2ca6a84ac6266ef9ca9fec6258c3137399ffb2e6028eca34ebaf.png",

@@ -2,7 +2,7 @@
   "domain": "intereruyut.ru",
   "report": "dashboard",
   "db": "msk",
-  "measured": "2026-12-21T09:34:21.350Z",
+  "measured": "2026-12-28T10:19:20.736Z",
   "url": "https://api.keys.so/report/simple/domain_dashboard?base=msk&domain=intereruyut.ru",
   "data": {
     "id": 30530749,
@@ -12,96 +12,96 @@
       {
         "did": 29917497,
         "name": "market.yandex.ru",
-        "cnt": 9999,
-        "it50": 18047252,
-        "vis": 1483054,
-        "perc": 0.055404556882122556
+        "cnt": 10122,
+        "it50": 18158670,
+        "vis": 1542025,
+        "perc": 0.055741967886414584
       },
       {
         "did": 29918353,
         "name": "ozon.ru",
-        "cnt": 8863,
-        "it50": 20502259,
-        "vis": 3959590,
-        "perc": 0.04322938267436774
+        "cnt": 9003,
+        "it50": 20744719,
+        "vis": 4032117,
+        "perc": 0.04339899711343403
       },
       {
         "did": 374680290,
         "name": "lemanapro.ru",
-        "cnt": 8580,
-        "it50": 2968769,
-        "vis": 357099,
-        "perc": 0.28900867666025887
+        "cnt": 8616,
+        "it50": 2949735,
+        "vis": 374639,
+        "perc": 0.2920940355659068
       },
       {
         "did": 30654137,
         "name": "m.avito.ru",
-        "cnt": 8000,
-        "it50": 22097751,
-        "vis": 2539489,
-        "perc": 0.036202779187800606
+        "cnt": 7803,
+        "it50": 21682486,
+        "vis": 2684734,
+        "perc": 0.03598757079792419
       },
       {
         "did": 29918348,
         "name": "wildberries.ru",
-        "cnt": 7513,
-        "it50": 16303080,
-        "vis": 2312167,
-        "perc": 0.04608331677204553
+        "cnt": 7559,
+        "it50": 16506827,
+        "vis": 2123074,
+        "perc": 0.045793173939485766
       },
       {
         "did": 30134448,
         "name": "dvertsov.ru",
-        "cnt": 7174,
-        "it50": 24390,
-        "vis": 655,
-        "perc": 29.41369413694137
+        "cnt": 7225,
+        "it50": 24510,
+        "vis": 780,
+        "perc": 29.477764177886577
       },
       {
         "did": 30135923,
         "name": "rf-dveri.ru",
-        "cnt": 6457,
-        "it50": 18787,
-        "vis": 505,
-        "perc": 34.369510831958266
-      },
-      {
-        "did": 30030622,
-        "name": "169.ru",
-        "cnt": 6350,
-        "it50": 81512,
-        "vis": 3495,
-        "perc": 7.790264010207086
+        "cnt": 6361,
+        "it50": 18360,
+        "vis": 376,
+        "perc": 34.645969498910674
       },
       {
         "did": 80337046,
         "name": "dveriunas.ru",
-        "cnt": 6323,
-        "it50": 19728,
-        "vis": 1537,
-        "perc": 32.05089213300892
+        "cnt": 6069,
+        "it50": 18730,
+        "vis": 1214,
+        "perc": 32.402562733582485
       },
       {
-        "did": 30182400,
-        "name": "dveri-tut.com",
-        "cnt": 5569,
-        "it50": 16036,
-        "vis": 205,
-        "perc": 34.72811174856572
+        "did": 30030622,
+        "name": "169.ru",
+        "cnt": 6018,
+        "it50": 80227,
+        "vis": 4131,
+        "perc": 7.5012153015817615
+      },
+      {
+        "did": 30134451,
+        "name": "dvery-pro.ru",
+        "cnt": 5715,
+        "it50": 14517,
+        "vis": 173,
+        "perc": 39.3676379417235
       }
     ],
-    "it1": 225,
-    "it3": 924,
-    "it5": 1820,
-    "it10": 4532,
-    "it50": 15774,
+    "it1": 214,
+    "it3": 901,
+    "it5": 1838,
+    "it10": 4500,
+    "it50": 15616,
     "childsCount": 0,
     "keys": [
       {
         "pos": 1,
-        "word": "дверь деревянная межкомнатная",
-        "ws": 17150,
-        "wsk": 746
+        "word": "межкомнатные двери на заказ",
+        "ws": 6123,
+        "wsk": 1031
       },
       {
         "pos": 1,
@@ -111,21 +111,9 @@
       },
       {
         "pos": 1,
-        "word": "владимирские двери межкомнатные",
-        "ws": 3230,
-        "wsk": 574
-      },
-      {
-        "pos": 1,
         "word": "двери из массива",
         "ws": 19232,
         "wsk": 478
-      },
-      {
-        "pos": 1,
-        "word": "лудка",
-        "ws": 4928,
-        "wsk": 379
       },
       {
         "pos": 1,
@@ -141,69 +129,81 @@
       },
       {
         "pos": 1,
-        "word": "стильные двери",
-        "ws": 2280,
-        "wsk": 160
-      },
-      {
-        "pos": 1,
-        "word": "что такое лудка",
-        "ws": 284,
-        "wsk": 149
-      },
-      {
-        "pos": 1,
         "word": "двери из массива сосны",
         "ws": 3094,
         "wsk": 121
+      },
+      {
+        "pos": 1,
+        "word": "двери межкомнатные из массива сосны",
+        "ws": 622,
+        "wsk": 108
+      },
+      {
+        "pos": 1,
+        "word": "дверь деревянная с коробкой",
+        "ws": 7833,
+        "wsk": 102
+      },
+      {
+        "pos": 1,
+        "word": "пластиковые двери в ванную",
+        "ws": 1592,
+        "wsk": 81
+      },
+      {
+        "pos": 1,
+        "word": "межкомнатные двери оникс",
+        "ws": 330,
+        "wsk": 80
       }
     ],
-    "topkeys": 27578,
+    "topkeys": 27622,
     "pages": [
       {
-        "it50": 1014,
+        "it50": 1020,
         "url": "/catalog/skrytye-dveri"
       },
       {
-        "it50": 838,
+        "it50": 846,
         "url": "/catalog/mezhkomnatnye-dveri"
       },
       {
-        "it50": 596,
+        "it50": 561,
         "url": "/catalog/dveri-iz-massiva"
       },
       {
-        "it50": 392,
+        "it50": 400,
         "url": "/catalog/mezhkomnatnye-dvernye-ruchki"
       },
       {
-        "it50": 374,
+        "it50": 376,
         "url": "/catalog/razdvizhnye-dveri"
       },
       {
-        "it50": 335,
+        "it50": 336,
         "url": "/catalog/dr-vnutrennie-paneli"
       },
       {
-        "it50": 280,
+        "it50": 278,
         "url": "/catalog/razdvizhnye-peregorodki"
       },
       {
-        "it50": 262,
+        "it50": 255,
         "url": "/catalog/dveri-knizhka"
       },
       {
-        "it50": 254,
+        "it50": 244,
         "url": "/services/ustanovka-dverej"
       },
       {
-        "it50": 249,
+        "it50": 241,
         "url": "/catalog/bravo"
       }
     ],
-    "pagesinindex": 1587,
-    "vis": 655,
-    "topvis": 15143,
+    "pagesinindex": 1577,
+    "vis": 1019,
+    "topvis": 10655,
     "adconcs": [],
     "adkeys": [],
     "adkeyscnt": 0,
@@ -431,16 +431,16 @@
         "aiCnt": 219
       },
       "2026.12": {
-        "it1": 225,
-        "it3": 924,
-        "it5": 1820,
-        "it10": 4532,
-        "it50": 15774,
-        "pagesInIndex": 1587,
+        "it1": 214,
+        "it3": 901,
+        "it5": 1838,
+        "it10": 4500,
+        "it50": 15616,
+        "pagesInIndex": 1577,
         "adsCount": 0,
         "adKeysCount": 0,
-        "visAvg": 655,
-        "aiCnt": 433
+        "visAvg": 1019,
+        "aiCnt": 416
       }
     },
     "linksHistory": {
@@ -578,7 +578,7 @@
         691
       ]
     },
-    "aiAnswersCnt": 433,
+    "aiAnswersCnt": 416,
     "aiState": 0,
     "dr": 35,
     "iconUrl": "https://keys-so-domain-icons.keys.so/domain-icons/8ca977d93caea090093885456e6c251f9495fd9e43785078fb83d96e392f8161.png",

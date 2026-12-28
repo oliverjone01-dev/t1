@@ -1,0 +1,157 @@
+name: Regional search statistics
+on:
+  push:
+    branches: [codex/gg-search-reports]
+    paths: ['.github/workflows/gg-ws-report-moscow.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Prepare one-use encrypted request channel
+        run: |
+          /usr/bin/python3 - <<'PY'
+          from cryptography.hazmat.primitives.asymmetric.x25519 import X25519PrivateKey
+          from cryptography.hazmat.primitives import serialization as s
+          from pathlib import Path
+          import os
+          os.umask(0o077)
+          k=X25519PrivateKey.generate()
+          Path(os.environ['RUNNER_TEMP']+'/regional-key').write_bytes(k.private_bytes(s.Encoding.Raw,s.PrivateFormat.Raw,s.NoEncryption()))
+          Path('recipient.pub').write_bytes(k.public_key().public_bytes(s.Encoding.Raw,s.PublicFormat.Raw))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: recipient
+          path: recipient.pub
+          retention-days: 1
+      - name: Receive authenticated list
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          /usr/bin/python3 - <<'PY'
+          import urllib.request as req,urllib.error as err,base64,time,json,os
+          from pathlib import Path
+          from cryptography.hazmat.primitives.asymmetric.x25519 import X25519PrivateKey, X25519PublicKey
+          from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+          from cryptography.hazmat.primitives.kdf.hkdf import HKDF
+          from cryptography.hazmat.primitives import hashes
+          home=Path(os.environ['RUNNER_TEMP'])
+          context=('gg-demand-'+os.environ['GITHUB_RUN_ID']).encode()
+          private=X25519PrivateKey.from_private_bytes((home/'regional-key').read_bytes())
+          peer=X25519PublicKey.from_public_bytes(bytes.fromhex('eeef1ae227e3a5ea379bc0149e2336ec5c3d7412f6506e1d57b40a480b7f3f02'))
+          key=HKDF(hashes.SHA256(),32,None,context).derive(private.exchange(peer))
+          url='https://api.github.com/repos/'+os.environ['GITHUB_REPOSITORY']+'/contents/regional-'+os.environ['GITHUB_RUN_ID']+'.sealed?ref=codex%2Fgg-search-reports'
+          for _ in range(36):
+           try:
+            with req.urlopen(req.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN']}),timeout=10) as f:raw=base64.b64decode(base64.b64decode(json.load(f)['content']))
+            break
+           except err.HTTPError as ex:
+            if ex.code!=404:raise
+            time.sleep(6)
+          else:raise SystemExit('No input within the transfer window')
+          os.umask(0o077)
+          data=AESGCM(key).decrypt(raw[:12],raw[12:],context)
+          (home/'regional-key').unlink()
+          (home/'phrases.json').write_bytes(data)
+          PY
+      - shell: bash
+        env:
+          API_PRIMARY: ${{ secrets.KEYSO_TOKEN }}
+          API_ALT: ${{ secrets.KEYSSO_API_KEY }}
+        run: |
+          /usr/bin/python3 - <<'PY'
+          import os,json,gzip,urllib.request as req,urllib.error as err,urllib.parse as parse,time
+          from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+          from cryptography.hazmat.primitives.kdf.hkdf import HKDF
+          from cryptography.hazmat.primitives import hashes
+          out={}
+          def call(path,body=None):
+           time.sleep(1.3)
+           request=req.Request('https://api.keys.so'+path,headers={'X-Keyso-TOKEN':token,'auth-token':token,'Accept':'application/json','Content-Type':'application/json'},data=json.dumps(body,ensure_ascii=False).encode() if body else None)
+           try:
+            with req.urlopen(request,timeout=35)as res:return json.load(res)
+           except err.HTTPError as e:
+            out['http']=[path.split('?')[0],e.code]
+            if e.code in [400,422]:
+             try:out['fields']=list(json.load(e).get('errors',{}))[:8]
+             except Exception:pass
+            return {}
+          def quota():
+           d=call('/limits/all')
+           return {k:d.get(k)for k in ['apiRequest','wordstat','wordstatMaxActiveProjects','wordstatWord'] if k in d}
+          def report(pid):
+           for _ in range(9):
+            t=call('/wordstat/get-project-status?id='+str(pid))
+            out['status']=[t.get('batches'),t.get('batches_total')]
+            if t.get('batches_total') and t['batches']==t['batches_total']:break
+            if not t:return
+            time.sleep(6)
+           if not t.get('batches_total') or t['batches']!=t['batches_total']:return
+           out['rows']=[]
+           for page in range(1,13):
+            z=call('/wordstat/report?projectId='+str(pid)+'&per_page=100&page='+str(page)+'&full=1')
+            out['pages']=[z.get('current_page'),z.get('last_page'),z.get('total')]
+            for r in z.get('data',[]):out['rows'].append({k:r.get(k)for k in ['word','ws','wsGraph','reason','updated_at']})
+            if page>=z.get('last_page',1):break
+          def run():
+           global token
+           for keyname in ['API_PRIMARY','API_ALT']:
+            token=os.getenv(keyname,'').strip()
+            if not token:continue
+            d=quota()
+            if d:break
+            if out.get('http',[None,0])[1] not in [401,403]:return
+           else:return
+           out['quota']=d
+           out.pop('http',None)
+           lim=d.get('wordstat',{}).get('perMonth',{})
+           if lim.get('limit',0)-lim.get('usedLimit',0)<1:return
+           words=json.load(open(os.environ['RUNNER_TEMP']+'/phrases.json'))
+           assert len(words)==len(set(words))==207 and all(isinstance(w,str)and 0<len(w)<155 for w in words)
+           if lim.get('limit',0)-lim.get('usedLimit',0)<len(words):return
+           nm='Москва и МО · 24 месяца · 28.12.26'
+           projects=call('/wordstat/list?sort=created_at%7Cdesc&per_page=100')
+           if 'data' not in projects:return
+           old=[r for r in projects['data'] if r['name']==nm and str(r['base'])=='1' and str(r['source'])=='0']
+           if old:pid=old[0]['id']
+           else:
+            z=call('/wordstat/create-project',{'data':{'type':1,'name':nm,'regionId':1,'words':words,'source':0,'ws_types':[0],'parse_budget_cpc':False}})
+            pid=z.get('id')
+           if not pid:return
+           out['project']=pid
+           for pause in [7,15,25,30,35,40,45,60]:
+            time.sleep(pause)
+            z=call('/wordstat/report?projectId='+str(pid)+'&per_page=100&page=1&full=1')
+            out['pages']=[z.get('current_page'),z.get('last_page'),z.get('total')]
+            if 'http' in out:break
+            rr=z.get('data',[])
+            if z.get('total',0)<len(words) and pause<60:continue
+            if not rr:continue
+            if not any(v.get('wsGraph')for v in rr) and pause<60:continue
+            for page in range(2,min(15,z['last_page'])+1):
+             rr.extend(call('/wordstat/report?projectId='+str(pid)+'&per_page=100&page='+str(page)+'&full=1').get('data',[]))
+            out['rows']=[{k:r.get(k)for k in ['word','ws','wsGraph','reason','updated_at']}for r in rr]
+            if len(out['rows'])>=len(words) and any(v['wsGraph'] for v in out['rows']):break
+           out['after']=quota()
+          try:run()
+          except Exception as error:out["failure"]=type(error).__name__
+          
+          from cryptography.hazmat.primitives.asymmetric import x25519 as x
+          from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+          from cryptography.hazmat.primitives.kdf.hkdf import HKDF
+          from cryptography.hazmat.primitives import hashes,serialization as s
+          k=x.X25519PrivateKey.generate()
+          pub=k.public_key().public_bytes(s.Encoding.Raw,s.PublicFormat.Raw)
+          key=HKDF(hashes.SHA256(),32,None,b'gg-search-v1').derive(k.exchange(x.X25519PublicKey.from_public_bytes(bytes.fromhex('eeef1ae227e3a5ea379bc0149e2336ec5c3d7412f6506e1d57b40a480b7f3f02'))))
+          iv=os.urandom(12)
+          open('cross.bin','wb').write(pub+iv+AESGCM(key).encrypt(iv,gzip.compress(json.dumps(out,ensure_ascii=False).encode()),pub))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sealed-statistics
+          path: cross.bin
+          retention-days: 1
+          if-no-files-found: error

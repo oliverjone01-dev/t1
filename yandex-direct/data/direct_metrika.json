@@ -1,37 +1,37 @@
 {
- "dateFrom": "2026-11-28",
- "dateTo": "2026-12-27",
- "generated_at": "2026-12-28T16:44:48.445Z",
+ "dateFrom": "2026-11-29",
+ "dateTo": "2026-12-28",
+ "generated_at": "2026-12-29T15:04:23.582Z",
  "counter": 104369223,
  "goals": {
   "leads": 487033158,
   "contacts": 477925360
  },
  "totals": {
-  "direct_clicks_30d": 2457,
-  "ad_visits_30d": 5444,
-  "yd_visits_30d": 3676,
-  "ad_leads_30d": 99
+  "direct_clicks_30d": 2554,
+  "ad_visits_30d": 5391,
+  "yd_visits_30d": 3625,
+  "ad_leads_30d": 101
  },
  "by_engine": [
   {
    "engine": "Yandex: Direct",
-   "visits": 3574,
-   "users": 3055,
-   "leads": 93,
-   "contacts": 92
+   "visits": 3522,
+   "users": 3008,
+   "leads": 95,
+   "contacts": 94
   },
   {
    "engine": "Other ad: identified by tags",
-   "visits": 1763,
-   "users": 651,
+   "visits": 1761,
+   "users": 643,
    "leads": 3,
    "contacts": 2
   },
   {
    "engine": "Yandex Direct: Not defined",
-   "visits": 102,
-   "users": 102,
+   "visits": 103,
+   "users": 103,
    "leads": 3,
    "contacts": 3
   },
@@ -46,63 +46,81 @@
  "by_utm": [
   {
    "utm": "peregorodki",
-   "visits": 2407,
+   "visits": 2369,
    "leads": 41,
    "contacts": 38
   },
   {
    "utm": "genglass",
-   "visits": 1113,
+   "visits": 1047,
    "leads": 3,
    "contacts": 2
   },
   {
    "utm": "peregorodki_714445486",
-   "visits": 704,
+   "visits": 688,
    "leads": 3,
    "contacts": 3
   },
   {
    "utm": "peregorodki_713589837",
-   "visits": 415,
-   "leads": 26,
-   "contacts": 28
+   "visits": 409,
+   "leads": 28,
+   "contacts": 30
   },
   {
    "utm": "peregorodki_712877525",
-   "visits": 273,
+   "visits": 279,
    "leads": 13,
    "contacts": 15
   },
   {
    "utm": "peregorodki_712877517",
-   "visits": 176,
+   "visits": 181,
    "leads": 4,
    "contacts": 3
   },
   {
    "utm": "peregorodki_713496953",
-   "visits": 158,
+   "visits": 167,
    "leads": 3,
    "contacts": 3
   },
   {
    "utm": "peregorodki_712877513",
-   "visits": 128,
+   "visits": 135,
    "leads": 5,
    "contacts": 3
   },
   {
    "utm": "Присмотрели?_Теперь — до 50% выгоднее.",
-   "visits": 56,
+   "visits": 57,
    "leads": 0,
    "contacts": 0
   },
   {
    "utm": "organization",
-   "visits": 45,
+   "visits": 44,
    "leads": 1,
    "contacts": 1
+  },
+  {
+   "utm": "peregorodki_718048976",
+   "visits": 41,
+   "leads": 0,
+   "contacts": 0
+  },
+  {
+   "utm": "peregorodki_718048978",
+   "visits": 8,
+   "leads": 0,
+   "contacts": 0
+  },
+  {
+   "utm": "peregorodki_718048977",
+   "visits": 5,
+   "leads": 0,
+   "contacts": 0
   },
   {
    "utm": "peregorodka_dlya_spalni_v_odnushke",
@@ -123,19 +141,7 @@
    "contacts": 0
   },
   {
-   "utm": "peregorodki_718048977",
-   "visits": 3,
-   "leads": 0,
-   "contacts": 0
-  },
-  {
    "utm": "osen_svet_i_uyut",
-   "visits": 2,
-   "leads": 0,
-   "contacts": 0
-  },
-  {
-   "utm": "peregorodki_718048976",
    "visits": 2,
    "leads": 0,
    "contacts": 0
@@ -207,12 +213,6 @@
    "contacts": 0
   },
   {
-   "utm": "peregorodki_718048978",
-   "visits": 1,
-   "leads": 0,
-   "contacts": 0
-  },
-  {
    "utm": "perkalo_naprotiv_krovati",
    "visits": 1,
    "leads": 0,
@@ -258,49 +258,49 @@
  "by_source": [
   {
    "source": "Link traffic",
-   "visits": 5558,
-   "users": 5278,
-   "bounce": 0.59373875,
-   "leads": 31,
+   "visits": 5557,
+   "users": 5259,
+   "bounce": 0.62983624,
+   "leads": 30,
    "contacts": 24
   },
   {
    "source": "Ad traffic",
-   "visits": 5444,
-   "users": 3772,
-   "bounce": 17.2483468,
-   "leads": 99,
-   "contacts": 97
+   "visits": 5391,
+   "users": 3716,
+   "bounce": 17.30662215,
+   "leads": 101,
+   "contacts": 99
   },
   {
    "source": "Search engine traffic",
-   "visits": 3359,
-   "users": 2447,
-   "bounce": 20.60136946,
-   "leads": 143,
-   "contacts": 108
+   "visits": 3362,
+   "users": 2437,
+   "bounce": 20.70196312,
+   "leads": 146,
+   "contacts": 113
   },
   {
    "source": "Direct traffic",
-   "visits": 1557,
-   "users": 1272,
-   "bounce": 25.43352601,
+   "visits": 1574,
+   "users": 1280,
+   "bounce": 25.54002541,
    "leads": 32,
    "contacts": 26
   },
   {
    "source": "Internal traffic",
-   "visits": 462,
-   "users": 219,
-   "bounce": 17.96536797,
-   "leads": 11,
+   "visits": 474,
+   "users": 218,
+   "bounce": 17.29957806,
+   "leads": 14,
    "contacts": 8
   },
   {
    "source": "Mailing traffic",
-   "visits": 56,
+   "visits": 57,
    "users": 38,
-   "bounce": 8.92857143,
+   "bounce": 8.77192982,
    "leads": 0,
    "contacts": 0
   },
@@ -314,9 +314,9 @@
   },
   {
    "source": "Messenger traffic",
-   "visits": 31,
+   "visits": 32,
    "users": 3,
-   "bounce": 3.22580645,
+   "bounce": 3.125,
    "leads": 0,
    "contacts": 0
   },

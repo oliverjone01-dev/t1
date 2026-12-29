@@ -322,3 +322,11 @@
 {"date":"2026-12-19","revenue":860179,"units":13,"views":191615,"views_search":74429,"pdp_views":3319,"to_cart":406,"delivered":10,"returns":0,"cancellations":0}
 {"date":"2026-12-20","revenue":1122743,"units":16,"views":224327,"views_search":91220,"pdp_views":3771,"to_cart":469,"delivered":24,"returns":0,"cancellations":1}
 {"date":"2026-12-21","revenue":1252219,"units":15,"views":209835,"views_search":86816,"pdp_views":3360,"to_cart":443,"delivered":14,"returns":1,"cancellations":1}
+{"date":"2026-12-22","revenue":892246,"units":14,"views":198693,"views_search":0,"pdp_views":0,"to_cart":377,"delivered":9,"returns":1,"cancellations":1}
+{"date":"2026-12-23","revenue":2012474,"units":26,"views":205255,"views_search":90131,"pdp_views":3122,"to_cart":401,"delivered":3,"returns":0,"cancellations":0}
+{"date":"2026-12-24","revenue":1167659,"units":18,"views":184478,"views_search":82024,"pdp_views":3026,"to_cart":379,"delivered":35,"returns":0,"cancellations":3}
+{"date":"2026-12-25","revenue":1428118,"units":19,"views":151425,"views_search":55833,"pdp_views":2517,"to_cart":298,"delivered":25,"returns":0,"cancellations":3}
+{"date":"2026-12-26","revenue":548768,"units":8,"views":126383,"views_search":24517,"pdp_views":2382,"to_cart":302,"delivered":7,"returns":0,"cancellations":2}
+{"date":"2026-12-27","revenue":1130802,"units":17,"views":136897,"views_search":27085,"pdp_views":2589,"to_cart":321,"delivered":32,"returns":1,"cancellations":2}
+{"date":"2026-12-28","revenue":1543888,"units":20,"views":122905,"views_search":25774,"pdp_views":2227,"to_cart":300,"delivered":22,"returns":0,"cancellations":3}
+{"date":"2026-12-29","revenue":920811,"units":12,"views":107029,"views_search":21740,"pdp_views":1974,"to_cart":230,"delivered":6,"returns":0,"cancellations":1}

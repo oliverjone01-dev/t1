@@ -47,10 +47,10 @@ function adapt(source,mask){
   if(sourceName['${SOURCE_ID}']!=='${SOURCE_NAME}')throw Error('DG source dictionary changed');
   const dgLeadSelect=['ID','TITLE','STATUS_ID','ASSIGNED_BY_ID','OPPORTUNITY','CURRENCY_ID','DATE_CREATE','DATE_MODIFY','DATE_CLOSED','SOURCE_ID',UF_LEAD_DIR,...DG_REASON_FIELDS,DG_DUPLICATE_FIELD];
   const sourceLeads=await strictList('crm.lead.list',{select:dgLeadSelect,filter:{SOURCE_ID:'${SOURCE_ID}'}});
-  const direct=await strictList('crm.deal.list',{select:dealSelect,filter:{SOURCE_ID:'${SOURCE_ID}'}});
+  const direct=await strictList('crm.deal.list',{select:dealSelect,filter:{SOURCE_ID:'${SOURCE_ID}',CATEGORY_ID:DEAL_CATEGORY}});
   const candidates=await dgLeadCandidates(sourceLeads,direct,ids=>scopedChunks('crm.lead.list',{select:dgLeadSelect},'@ID',ids));
   SC.mail=await dgMailCohort(candidates.leads,call);SC.leads=SC.mail.leads;const excludedMailLeads=new Set(SC.mail.excluded);
-  const linked=await scopedChunks('crm.deal.list',{select:dealSelect},'@LEAD_ID',SC.leads.map(x=>x.ID));
+  const linked=await scopedChunks('crm.deal.list',{select:dealSelect,filter:{CATEGORY_ID:DEAL_CATEGORY}},'@LEAD_ID',SC.leads.map(x=>x.ID));
   const leadIDs=new Set(SC.leads.map(x=>String(x.ID)));
   const dealRows=[...new Map([...direct,...linked].filter(d=>!excludedMailLeads.has(String(d.LEAD_ID))).map(d=>[String(d.ID),d])).values()];
   SC.linkedLeadProof=SC.leads.filter(l=>l.SOURCE_ID!=='${SOURCE_ID}').map(l=>({leadId:String(l.ID),dealIds:candidates.parentDeals[String(l.ID)]||[]}));

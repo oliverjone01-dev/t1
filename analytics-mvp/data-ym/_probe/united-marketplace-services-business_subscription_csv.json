@@ -1,6 +1,6 @@
 {
   "type": "united-marketplace-services-business_subscription_csv",
-  "at": "2026-12-05T16:03:30.986Z",
+  "at": "2026-12-30T08:29:14.272Z",
   "headers": [
     "BUSINESS_ID",
     "PLACEMENT_MODEL",
@@ -28,12 +28,12 @@
       "xxxxxxxx",
       "99999",
       "9999-99-99 99:99:99",
-      "9999-99-99",
+      "x/x",
       "99999",
       "xxxxxx xxxxxxxx xxxxxx: "
     ]
   ],
   "business": "74986385",
-  "ym": "2026-11",
+  "ym": "2026-12",
   "file": "business_subscription.csv"
 }

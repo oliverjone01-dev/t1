@@ -1,12 +1,12 @@
 {
-  "at": "2026-12-30T08:32:37.377Z",
+  "at": "2026-12-30T14:52:12.974Z",
   "orders_from_netting": 2060,
   "orders_from_commissions": 414,
-  "accruals_from_netting": 93728430,
+  "accruals_from_netting": 94323393,
   "accruals_from_commissions": 0,
   "fees_from_netting": 52154212.34,
   "fees_from_commissions": 0,
-  "rate_netting": 55.6,
+  "rate_netting": 55.3,
   "rate_order": null,
   "by_month": {
     "2026-01": {
@@ -122,11 +122,11 @@
     "2026-12": {
       "orders_netting": 231,
       "orders_order": 55,
-      "accruals_netting": 12171148,
+      "accruals_netting": 12766111,
       "accruals_order": 0,
       "fees_netting": 7065006.32,
       "fees_order": 0,
-      "rate_netting": 58,
+      "rate_netting": 55.3,
       "rate_order": null
     }
   },

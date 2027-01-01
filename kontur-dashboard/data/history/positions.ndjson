@@ -144,3 +144,4 @@
 {"ai_answers": 286, "date": "2026-12-29", "project": "gg", "source": "keys.so", "top1": 43, "top10": 649, "top3": 132, "top50": 3156, "visibility": 52}
 {"ai_answers": 287, "date": "2026-12-30", "project": "gg", "source": "keys.so", "top1": 43, "top10": 643, "top3": 127, "top50": 3156, "visibility": 52}
 {"ai_answers": 283, "date": "2026-12-31", "project": "gg", "source": "keys.so", "top1": 45, "top10": 649, "top3": 130, "top50": 3163, "visibility": 52}
+{"ai_answers": 296, "date": "2027-01-01", "project": "gg", "source": "keys.so", "top1": 42, "top10": 640, "top3": 123, "top50": 3154, "visibility": 44}

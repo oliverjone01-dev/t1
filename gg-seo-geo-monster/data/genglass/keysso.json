@@ -1,53 +1,53 @@
 {
  "domain": "genglass.ru",
- "measured": "2026-12-31",
- "visibility": 52,
- "ai_answers": 283,
- "keywords_total": 3163,
- "top1": 45,
- "top3": 130,
- "top10": 649,
- "top50": 3163,
+ "measured": "2027-01-01",
+ "visibility": 44,
+ "ai_answers": 296,
+ "keywords_total": 3154,
+ "top1": 42,
+ "top3": 123,
+ "top10": 640,
+ "top50": 3154,
  "top_pages": [
   {
    "url": "/product-category/mirrors",
-   "keywords_top50": 186
+   "keywords_top50": 185
   },
   {
    "url": "/product-category/mirrors/floor",
-   "keywords_top50": 136
+   "keywords_top50": 140
   },
   {
    "url": "/zerkala-na-zakaz",
    "keywords_top50": 117
   },
   {
-   "url": "/mezhkomnatnye-peregorodki-na-zakaz",
-   "keywords_top50": 108
+   "url": "/",
+   "keywords_top50": 105
   },
   {
-   "url": "/",
-   "keywords_top50": 103
+   "url": "/mezhkomnatnye-peregorodki-na-zakaz",
+   "keywords_top50": 101
   },
   {
    "url": "/stellazhi-i-polki-na-zakaz",
-   "keywords_top50": 94
+   "keywords_top50": 95
   },
   {
    "url": "/mezhkomnatnye-peregorodki-na-zakaz/peregorodki-stellazhi",
-   "keywords_top50": 90
+   "keywords_top50": 87
   },
   {
    "url": "/product-category/mezhkomnatnye-peregorodki/reechnye-peregorodki",
-   "keywords_top50": 84
+   "keywords_top50": 85
   },
   {
    "url": "/mezhkomnatnye-peregorodki-na-zakaz/razdvizhnye-steklyannye-peregorodki",
-   "keywords_top50": 83
+   "keywords_top50": 82
   },
   {
-   "url": "/mezhkomnatnye-peregorodki-na-zakaz/peregorodki-dlya-zonirovaniya-komnaty",
-   "keywords_top50": 83
+   "url": "/stoly-na-zakaz",
+   "keywords_top50": 79
   }
  ],
  "ad_keywords": [
@@ -101,7 +101,7 @@
   },
   {
    "phrase": "стеклянная перегородка в комнату для зонирования раздвижная",
-   "pos": 0,
+   "pos": 1,
    "freq": 368,
    "url": ""
   },
@@ -115,81 +115,76 @@
  "ad_competitors": [
   {
    "domain": "shkaffkupe.ru",
-   "common_ad_keywords": 1000,
-   "ads_count": 1639,
-   "ad_keywords_count": 24387,
+   "common_ad_keywords": 1035,
+   "ads_count": 1657,
+   "ad_keywords_count": 25117,
    "visibility": 15
   },
   {
    "domain": "union.ru",
-   "common_ad_keywords": 843,
-   "ads_count": 6126,
-   "ad_keywords_count": 50467,
+   "common_ad_keywords": 858,
+   "ads_count": 6121,
+   "ad_keywords_count": 49851,
    "visibility": 168
   },
   {
-   "domain": "ofimall.ru",
-   "common_ad_keywords": 772,
-   "ads_count": 588,
-   "ad_keywords_count": 6972,
-   "visibility": 18
-  },
-  {
    "domain": "ddveri.pro",
-   "common_ad_keywords": 748,
-   "ads_count": 874,
-   "ad_keywords_count": 2263,
+   "common_ad_keywords": 770,
+   "ads_count": 899,
+   "ad_keywords_count": 2331,
    "visibility": 0
   },
   {
+   "domain": "ofimall.ru",
+   "common_ad_keywords": 753,
+   "ads_count": 578,
+   "ad_keywords_count": 6716,
+   "visibility": 19
+  },
+  {
    "domain": "garderobsystem.ru",
-   "common_ad_keywords": 572,
-   "ads_count": 849,
-   "ad_keywords_count": 3993,
+   "common_ad_keywords": 599,
+   "ads_count": 877,
+   "ad_keywords_count": 4077,
    "visibility": 4
   },
   {
    "domain": "miksal.ru",
-   "common_ad_keywords": 559,
-   "ads_count": 819,
-   "ad_keywords_count": 6870,
+   "common_ad_keywords": 566,
+   "ads_count": 823,
+   "ad_keywords_count": 6893,
    "visibility": 9
   },
   {
    "domain": "raloft.ru",
-   "common_ad_keywords": 510,
-   "ads_count": 309,
-   "ad_keywords_count": 1485,
+   "common_ad_keywords": 506,
+   "ads_count": 304,
+   "ad_keywords_count": 1470,
    "visibility": 0
   },
   {
    "domain": "profiledoors.ru",
-   "common_ad_keywords": 468,
-   "ads_count": 897,
-   "ad_keywords_count": 3690,
-   "visibility": 517
+   "common_ad_keywords": 489,
+   "ads_count": 936,
+   "ad_keywords_count": 3817,
+   "visibility": 512
   },
   {
    "domain": "peregorodka360.ru",
-   "common_ad_keywords": 440,
-   "ads_count": 340,
-   "ad_keywords_count": 2906,
+   "common_ad_keywords": 451,
+   "ads_count": 341,
+   "ad_keywords_count": 2903,
    "visibility": 0
   },
   {
-   "domain": "glassmontage.ru",
-   "common_ad_keywords": 394,
-   "ads_count": 106,
-   "ad_keywords_count": 3175,
+   "domain": "stekloart.com",
+   "common_ad_keywords": 395,
+   "ads_count": 252,
+   "ad_keywords_count": 1550,
    "visibility": 0
   }
  ],
  "history": [
-  {
-   "date": "2026-08-26",
-   "visibility": 38,
-   "top10": 423
-  },
   {
    "date": "2026-08-28",
    "visibility": 37,
@@ -484,6 +479,11 @@
    "date": "2026-12-31",
    "visibility": 52,
    "top10": 649
+  },
+  {
+   "date": "2027-01-01",
+   "visibility": 44,
+   "top10": 640
   }
  ],
  "keywords": [
@@ -530,12 +530,6 @@
    "url": ""
   },
   {
-   "phrase": "выдвижная перегородка для зонирования комнаты",
-   "pos": 1,
-   "freq": 58,
-   "url": ""
-  },
-  {
    "phrase": "арочная перегородка",
    "pos": 1,
    "freq": 256,
@@ -546,98 +540,104 @@
    "pos": 1,
    "freq": 233,
    "url": ""
+  },
+  {
+   "phrase": "изготовление перегородок для зонирования комнаты",
+   "pos": 1,
+   "freq": 43,
+   "url": ""
   }
  ],
  "competitors": [
   {
-   "domain": "zerkala-m.ru",
-   "visibility": 544,
-   "common_keywords": 1005,
-   "delta_visibility": -0.2
-  },
-  {
    "domain": "rosestar.ru",
    "visibility": 190,
-   "common_keywords": 87,
-   "delta_visibility": -1.6
-  },
-  {
-   "domain": "msk-zerkala.ru",
-   "visibility": 76,
-   "common_keywords": 47,
+   "common_keywords": 1006,
    "delta_visibility": 0
   },
   {
-   "domain": "market.yandex.ru",
-   "visibility": 1583470,
-   "common_keywords": 2350,
-   "delta_visibility": 1.1
+   "domain": "zerkala-m.ru",
+   "visibility": 542,
+   "common_keywords": 90,
+   "delta_visibility": -0.4
   },
   {
-   "domain": "ozon.ru",
-   "visibility": 4123960,
-   "common_keywords": 2285,
-   "delta_visibility": 0.4
+   "domain": "avazerkala.ru",
+   "visibility": 346,
+   "common_keywords": 62,
+   "delta_visibility": 0
   },
   {
-   "domain": "m.avito.ru",
-   "visibility": 2656971,
-   "common_keywords": 2046,
-   "delta_visibility": -0.3
+   "domain": "alfaporta.ru",
+   "visibility": 607,
+   "common_keywords": 50,
+   "delta_visibility": 0
+  },
+  {
+   "domain": "zerkala.ru",
+   "visibility": 66,
+   "common_keywords": 37,
+   "delta_visibility": 0
   },
   {
    "domain": "wildberries.ru",
-   "visibility": 2148274,
-   "common_keywords": 243,
-   "delta_visibility": 0.2
+   "visibility": 2153810,
+   "common_keywords": 2154,
+   "delta_visibility": 0.3
   },
   {
    "domain": "lemanapro.ru",
-   "visibility": 369994,
-   "common_keywords": 168,
-   "delta_visibility": 0
-  },
-  {
-   "domain": "fantasia-stekla.ru",
-   "visibility": 154,
-   "common_keywords": 59,
+   "visibility": 369975,
+   "common_keywords": 1798,
    "delta_visibility": 0
   },
   {
    "domain": "livemaster.ru",
-   "visibility": 68707,
-   "common_keywords": 57,
-   "delta_visibility": 0.3
-  },
-  {
-   "domain": "dvertsov.ru",
-   "visibility": 780,
-   "common_keywords": 55,
-   "delta_visibility": 0
-  },
-  {
-   "domain": "profiledoors.ru",
-   "visibility": 517,
-   "common_keywords": 53,
-   "delta_visibility": 0
-  },
-  {
-   "domain": "bestmebelshop.ru",
-   "visibility": 10502,
-   "common_keywords": 49,
-   "delta_visibility": -0.9
-  },
-  {
-   "domain": "avito.ru",
-   "visibility": 182179,
-   "common_keywords": 43,
-   "delta_visibility": 0
+   "visibility": 69149,
+   "common_keywords": 1356,
+   "delta_visibility": 0.6
   },
   {
    "domain": "hoff.ru",
-   "visibility": 99442,
-   "common_keywords": 43,
+   "visibility": 99653,
+   "common_keywords": 1030,
    "delta_visibility": 0.2
+  },
+  {
+   "domain": "inmyroom.ru",
+   "visibility": 5545,
+   "common_keywords": 935,
+   "delta_visibility": 0
+  },
+  {
+   "domain": "market.yandex.ru",
+   "visibility": 1602233,
+   "common_keywords": 315,
+   "delta_visibility": 1.2
+  },
+  {
+   "domain": "m.avito.ru",
+   "visibility": 2651046,
+   "common_keywords": 297,
+   "delta_visibility": -0.2
+  },
+  {
+   "domain": "ozon.ru",
+   "visibility": 4140803,
+   "common_keywords": 282,
+   "delta_visibility": 0.4
+  },
+  {
+   "domain": "fdmebel.ru",
+   "visibility": 96,
+   "common_keywords": 76,
+   "delta_visibility": 0
+  },
+  {
+   "domain": "lain-loft.ru",
+   "visibility": 215,
+   "common_keywords": 60,
+   "delta_visibility": 0
   }
  ],
  "deltas": {

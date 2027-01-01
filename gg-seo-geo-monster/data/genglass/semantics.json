@@ -1,5 +1,5 @@
 {
- "measured": "2026-12-31",
+ "measured": "2027-01-01",
  "phrases": [
   {
    "phrase": "перегородка в комнату для зонирования купить",
@@ -58,14 +58,6 @@
    "intent": "commercial"
   },
   {
-   "phrase": "выдвижная перегородка для зонирования комнаты",
-   "pos": 1,
-   "freq": 58,
-   "url": "",
-   "cluster": "выдвижная",
-   "intent": "commercial"
-  },
-  {
    "phrase": "арочная перегородка",
    "pos": 1,
    "freq": 256,
@@ -79,6 +71,14 @@
    "freq": 233,
    "url": "",
    "cluster": "genglass",
+   "intent": "commercial"
+  },
+  {
+   "phrase": "изготовление перегородок для зонирования комнаты",
+   "pos": 1,
+   "freq": 43,
+   "url": "",
+   "cluster": "изготовление",
    "intent": "commercial"
   }
  ]

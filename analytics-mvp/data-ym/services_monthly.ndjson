@@ -14090,8 +14090,8 @@
 {"ym":"2026-12","business":"1023124","d":"2026-12-11","service":"Размещение товара","money":219.69,"points":0,"order":"65596662659","sku":"GGM-16-2-2","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"1023124","d":"2026-12-25","service":"Размещение товара","money":275.91,"points":0,"order":"66212864129","sku":"GGL-09-2","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"1023124","d":"2026-12-13","service":"Размещение товара","money":271.18,"points":0,"order":"65233213826","sku":"GGM-18-2-2","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"1023124","d":"2026-12-09","service":"Размещение товара","money":215.11,"points":0,"order":"65595857859","sku":"GGL-01-L-2","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"1023124","d":"2026-12-12","service":"Размещение товара","money":238.02,"points":0,"order":"65312772609","sku":"GGL-01-L-2","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"1023124","d":"2026-12-09","service":"Размещение товара","money":215.11,"points":0,"order":"65595857859","sku":"GGL-01-L-2","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"1023124","d":"2026-12-14","service":"Размещение товара","money":208.19,"points":0,"order":"65871360386","sku":"GGM-02-1-2","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"1023124","d":"2026-12-15","service":"Размещение товара","money":210.21,"points":0,"order":"65928494851","sku":"GGM-15-2-1","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"1023124","d":"2026-12-13","service":"Размещение товара","money":20,"points":0,"order":"65738304320","sku":"GGL-05-XL-2","campaign":"","platform":"ym"}
@@ -14117,45 +14117,45 @@
 {"ym":"2026-12","business":"1023124","d":"2026-12-18","service":"Буст продаж","money":60.83,"points":0,"order":"65814129410","sku":"GGM-17-2-2","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"1023124","d":"2026-12-20","service":"Буст продаж","money":49.61,"points":0,"order":"65531914112","sku":"GGM-17-2-3","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"1023124","d":"2026-12-25","service":"Буст продаж","money":28.16,"points":0,"order":"66212864129","sku":"GGL-09-2","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"1023124","d":"2026-12-18","service":"Доставка покупателю","money":1000,"points":0,"order":"66267285057","sku":"GGM-16-1-3","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"1023124","d":"2026-12-20","service":"Доставка покупателю","money":1000,"points":0,"order":"65531914112","sku":"GGM-17-2-3","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"1023124","d":"2026-12-14","service":"Доставка покупателю","money":1000,"points":0,"order":"65871360386","sku":"GGM-02-1-2","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"1023124","d":"2026-12-05","service":"Доставка покупателю","money":1000,"points":0,"order":"65256361089","sku":"GGM-16-2-2","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"1023124","d":"2026-12-13","service":"Доставка покупателю","money":1000,"points":0,"order":"65233213826","sku":"GGM-18-2-2","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"1023124","d":"2026-12-09","service":"Доставка покупателю","money":1000,"points":0,"order":"65595857859","sku":"GGL-01-L-2","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"1023124","d":"2026-12-10","service":"Доставка покупателю","money":1000,"points":0,"order":"65463868800","sku":"GGM-18-1-2","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"1023124","d":"2026-12-15","service":"Доставка покупателю","money":1000,"points":0,"order":"65928494851","sku":"GGM-15-2-1","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"1023124","d":"2026-12-25","service":"Доставка покупателю","money":1000,"points":0,"order":"66212864129","sku":"GGL-09-2","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"1023124","d":"2026-12-11","service":"Доставка покупателю","money":1000,"points":0,"order":"65596662659","sku":"GGM-16-2-2","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"1023124","d":"2026-12-11","service":"Доставка покупателю","money":1000,"points":0,"order":"65537251266","sku":"GGM-16-2-3","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"1023124","d":"2026-12-12","service":"Доставка покупателю","money":1000,"points":0,"order":"65312772609","sku":"GGL-01-L-2","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"1023124","d":"2026-12-10","service":"Доставка покупателю","money":1000,"points":0,"order":"65073096450","sku":"GGL-09-2","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"1023124","d":"2026-12-05","service":"Доставка покупателю","money":1000,"points":0,"order":"65256361089","sku":"GGM-16-2-2","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"1023124","d":"2026-12-14","service":"Доставка покупателю","money":1000,"points":0,"order":"65871360386","sku":"GGM-02-1-2","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"1023124","d":"2026-12-13","service":"Доставка покупателю","money":1000,"points":0,"order":"65233213826","sku":"GGM-18-2-2","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"1023124","d":"2026-12-10","service":"Доставка покупателю","money":1000,"points":0,"order":"65463868800","sku":"GGM-18-1-2","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"1023124","d":"2026-12-11","service":"Доставка покупателю","money":1000,"points":0,"order":"65596662659","sku":"GGM-16-2-2","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"1023124","d":"2026-12-07","service":"Доставка покупателю","money":1000,"points":0,"order":"65228591427","sku":"GGM-16-2-2","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"1023124","d":"2026-12-25","service":"Доставка покупателю","money":1000,"points":0,"order":"66212864129","sku":"GGL-09-2","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"1023124","d":"2026-12-08","service":"Доставка покупателю","money":1000,"points":0,"order":"65223718209","sku":"GGL-08-2","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"1023124","d":"2026-12-09","service":"Доставка покупателю","money":1000,"points":0,"order":"65595857859","sku":"GGL-01-L-2","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"1023124","d":"2026-12-03","service":"Доставка покупателю","money":1000,"points":0,"order":"65172302851","sku":"GGM-18-1-2","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"1023124","d":"2026-12-18","service":"Доставка покупателю","money":1000,"points":0,"order":"65814129410","sku":"GGM-17-2-2","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"1023124","d":"2026-12-18","service":"Доставка покупателю","money":1000,"points":0,"order":"66267285057","sku":"GGM-16-1-3","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"1023124","d":"2026-12-11","service":"Доставка покупателю","money":1000,"points":0,"order":"65537251266","sku":"GGM-16-2-3","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"1023124","d":"2026-12-15","service":"Доставка покупателю","money":1000,"points":0,"order":"65928494851","sku":"GGM-15-2-1","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"1023124","d":"2026-12-09","service":"Доставка покупателю (средняя миля)","money":7.4,"points":0,"order":"65595857859","sku":"GGL-01-L-2","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"1023124","d":"2026-12-15","service":"Доставка покупателю (средняя миля)","money":12.44,"points":0,"order":"65928494851","sku":"GGM-15-2-1","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"1023124","d":"2026-12-08","service":"Доставка покупателю","money":1000,"points":0,"order":"65223718209","sku":"GGL-08-2","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"1023124","d":"2026-12-10","service":"Доставка покупателю (средняя миля)","money":23.19,"points":0,"order":"65073096450","sku":"GGL-09-2","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"1023124","d":"2026-12-08","service":"Доставка покупателю (средняя миля)","money":27.89,"points":0,"order":"65223718209","sku":"GGL-08-2","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"1023124","d":"2026-12-18","service":"Доставка покупателю (средняя миля)","money":7.16,"points":0,"order":"66267285057","sku":"GGM-16-1-3","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"1023124","d":"2026-12-25","service":"Доставка покупателю (средняя миля)","money":23.19,"points":0,"order":"66212864129","sku":"GGL-09-2","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"1023124","d":"2026-12-07","service":"Доставка покупателю (средняя миля)","money":5.64,"points":0,"order":"65228591427","sku":"GGM-16-2-2","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"1023124","d":"2026-12-12","service":"Доставка покупателю (средняя миля)","money":7.4,"points":0,"order":"65312772609","sku":"GGL-01-L-2","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"1023124","d":"2026-12-19","service":"Доставка невыкупов и возвратов","money":12.6,"points":0,"order":"66073952320","sku":"GGL-05-XL-2","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"1023124","d":"2026-12-11","service":"Доставка покупателю (средняя миля)","money":7.16,"points":0,"order":"65537251266","sku":"GGM-16-2-3","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"1023124","d":"2026-12-03","service":"Доставка покупателю (средняя миля)","money":692,"points":0,"order":"65172302851","sku":"GGM-18-1-2","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"1023124","d":"2026-12-18","service":"Доставка покупателю (средняя миля)","money":6.04,"points":0,"order":"65814129410","sku":"GGM-17-2-2","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"1023124","d":"2026-12-19","service":"Доставка покупателю (средняя миля)","money":12.6,"points":0,"order":"66073952320","sku":"GGL-05-XL-2","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"1023124","d":"2026-12-05","service":"Доставка невыкупов и возвратов","money":6.92,"points":0,"order":"64110909888","sku":"GGM-20-3","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"1023124","d":"2026-12-20","service":"Доставка покупателю (средняя миля)","money":12.6,"points":0,"order":"65738304320","sku":"GGL-05-XL-2","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"1023124","d":"2026-12-11","service":"Доставка покупателю (средняя миля)","money":5.64,"points":0,"order":"65596662659","sku":"GGM-16-2-2","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"1023124","d":"2026-12-18","service":"Доставка покупателю (средняя миля)","money":7.16,"points":0,"order":"66267285057","sku":"GGM-16-1-3","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"1023124","d":"2026-12-20","service":"Доставка покупателю (средняя миля)","money":12.6,"points":0,"order":"65531914112","sku":"GGM-17-2-3","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"1023124","d":"2026-12-13","service":"Доставка покупателю (средняя миля)","money":6.92,"points":0,"order":"65233213826","sku":"GGM-18-2-2","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"1023124","d":"2026-12-14","service":"Доставка покупателю (средняя миля)","money":6.04,"points":0,"order":"65871360386","sku":"GGM-02-1-2","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"1023124","d":"2026-12-20","service":"Доставка невыкупов и возвратов","money":12.6,"points":0,"order":"65738304320","sku":"GGL-05-XL-2","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"1023124","d":"2026-12-15","service":"Доставка покупателю (средняя миля)","money":12.44,"points":0,"order":"65928494851","sku":"GGM-15-2-1","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"1023124","d":"2026-12-07","service":"Доставка покупателю (средняя миля)","money":5.64,"points":0,"order":"65228591427","sku":"GGM-16-2-2","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"1023124","d":"2026-12-03","service":"Доставка покупателю (средняя миля)","money":692,"points":0,"order":"65172302851","sku":"GGM-18-1-2","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"1023124","d":"2026-12-08","service":"Доставка покупателю (средняя миля)","money":27.89,"points":0,"order":"65223718209","sku":"GGL-08-2","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"1023124","d":"2026-12-12","service":"Доставка покупателю (средняя миля)","money":7.4,"points":0,"order":"65312772609","sku":"GGL-01-L-2","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"1023124","d":"2026-12-18","service":"Доставка покупателю (средняя миля)","money":6.04,"points":0,"order":"65814129410","sku":"GGM-17-2-2","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"1023124","d":"2026-12-11","service":"Доставка покупателю (средняя миля)","money":7.16,"points":0,"order":"65537251266","sku":"GGM-16-2-3","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"1023124","d":"2026-12-19","service":"Доставка невыкупов и возвратов","money":12.6,"points":0,"order":"66073952320","sku":"GGL-05-XL-2","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"1023124","d":"2026-12-13","service":"Доставка покупателю (средняя миля)","money":6.92,"points":0,"order":"65233213826","sku":"GGM-18-2-2","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"1023124","d":"2026-12-25","service":"Доставка покупателю (средняя миля)","money":23.19,"points":0,"order":"66212864129","sku":"GGL-09-2","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"1023124","d":"2026-12-19","service":"Доставка покупателю (средняя миля)","money":12.6,"points":0,"order":"66073952320","sku":"GGL-05-XL-2","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"1023124","d":"2026-12-11","service":"Доставка покупателю (средняя миля)","money":5.64,"points":0,"order":"65596662659","sku":"GGM-16-2-2","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"1023124","d":"2026-12-09","service":"Доставка покупателю (средняя миля)","money":7.4,"points":0,"order":"65595857859","sku":"GGL-01-L-2","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"1023124","d":"2026-12-10","service":"Доставка покупателю (средняя миля)","money":6.92,"points":0,"order":"65463868800","sku":"GGM-18-1-2","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"1023124","d":"2026-12-05","service":"Доставка покупателю (средняя миля)","money":5.64,"points":0,"order":"65256361089","sku":"GGM-16-2-2","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"1023124","d":"2026-12-20","service":"Доставка невыкупов и возвратов","money":12.6,"points":0,"order":"65738304320","sku":"GGL-05-XL-2","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"1023124","d":"2026-12-05","service":"Доставка невыкупов и возвратов","money":6.92,"points":0,"order":"64110909888","sku":"GGM-20-3","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"1023124","d":"2026-12-01","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65223718209","sku":"GGL-08-2","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"1023124","d":"2026-12-01","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65228591427","sku":"GGM-16-2-2","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"1023124","d":"2026-12-01","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65233213826","sku":"GGM-18-2-2","campaign":"","platform":"ym"}
@@ -14189,6 +14189,8 @@
 {"ym":"2026-12","business":"1023124","d":"2026-12-26","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66989958147","sku":"GGM-02-2-2","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"1023124","d":"2026-12-27","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"67016798274","sku":"GGL-09-2","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"1023124","d":"2026-12-29","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"67169063362","sku":"GGM-02-1-2","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"1023124","d":"2026-12-31","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"67222079362","sku":"GGL-11","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"1023124","d":"2026-12-31","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"67222183938","sku":"GGL-09-2","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"1023124","d":"2026-12-10","service":"Перевод платежа покупателя","money":1589.34,"points":0,"order":"65073096450","sku":"GGL-09-2","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"1023124","d":"2026-12-03","service":"Перевод платежа покупателя","money":1526.08,"points":0,"order":"65172302851","sku":"GGM-18-1-2","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"1023124","d":"2026-12-08","service":"Перевод платежа покупателя","money":1677.51,"points":0,"order":"65223718209","sku":"GGL-08-2","campaign":"","platform":"ym"}
@@ -14218,11 +14220,11 @@
 {"ym":"2026-12","business":"1023124","d":"2026-12-18","service":"Хранение возвратов","money":25,"points":0,"order":"64110909888","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"1023124","d":"2026-12-19","service":"Хранение возвратов","money":25,"points":0,"order":"64110909888","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"1023124","d":"2026-12-20","service":"Хранение возвратов","money":25,"points":0,"order":"64110909888","sku":"","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-02","service":"Размещение товара","money":528.3,"points":0,"order":"64892985025","sku":"GGT-35-2-1-100-180","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-15","service":"Размещение товара","money":532.1,"points":0,"order":"65632601728","sku":"GGT-35-3-3-100-180","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-02","service":"Размещение товара","money":528.3,"points":0,"order":"64892985025","sku":"GGT-35-2-1-100-180","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-29","service":"Размещение товара","money":516.9,"points":0,"order":"66594599938","sku":"GGT-35-5-1-100-180","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-16","service":"Размещение товара","money":532.1,"points":0,"order":"65547327681","sku":"GGT-35-3-3-100-180","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-22","service":"Размещение товара","money":532.89,"points":0,"order":"66251740547","sku":"GGT-35-5-1-100-180","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-16","service":"Размещение товара","money":532.1,"points":0,"order":"65547327681","sku":"GGT-35-3-3-100-180","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-22","service":"Размещение товара","money":532.89,"points":0,"order":"65937435200","sku":"GGT-35-5-1-100-180","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-18","service":"Размещение товара","money":432.1,"points":0,"order":"65967346370","sku":"GGT-03-3-5-E-16080","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-17","service":"Размещение товара","money":519.63,"points":0,"order":"65755425155","sku":"GGT-35-2-3-100-180","campaign":"","platform":"ym"}
@@ -14235,8 +14237,8 @@
 {"ym":"2026-12","business":"74986385","d":"2026-12-01","service":"Размещение товара","money":534.08,"points":0,"order":"65170646082","sku":"GGT-35-1-3-100-180","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-01","service":"Размещение товара","money":2386.43,"points":0,"order":"64755206080","sku":"GGT-03-2-2-O-20090","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-24","service":"Размещение товара","money":2237.87,"points":0,"order":"66285150337","sku":"GGT-03-1-5-O-20090","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-03","service":"Размещение товара","money":533.7,"points":0,"order":"65039837954","sku":"GGT-35-3-3-100-180","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-18","service":"Размещение товара","money":520.72,"points":0,"order":"65909159170","sku":"GGT-35-1-3-100-180","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-03","service":"Размещение товара","money":533.7,"points":0,"order":"65039837954","sku":"GGT-35-3-3-100-180","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-01","service":"Размещение товара","money":534.08,"points":0,"order":"65073498115","sku":"GGT-35-1-3-100-180","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-07","service":"Размещение товара","money":505.06,"points":0,"order":"65063541185","sku":"GGT-03-1-3-O-20090","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-28","service":"Размещение товара","money":531.5,"points":0,"order":"66500355328","sku":"GGT-35-2-1-100-180","campaign":"","platform":"ym"}
@@ -14246,25 +14248,25 @@
 {"ym":"2026-12","business":"74986385","d":"2026-12-25","service":"Размещение товара","money":420.25,"points":0,"order":"66468402241","sku":"GGT-03-3-1-E-16080/MDF","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-11","service":"Размещение товара","money":551.5,"points":0,"order":"65574256960","sku":"GGT-35-2-1-100-180","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-05","service":"Размещение товара","money":539.57,"points":0,"order":"65235853249","sku":"GGT-35-2-2-100-180","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-22","service":"Размещение товара","money":419.08,"points":0,"order":"66255984835","sku":"GGT-03-2-2-E-14080","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-16","service":"Размещение товара","money":489.84,"points":0,"order":"65555869696","sku":"GGT-03-3-1-O-20090","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-22","service":"Размещение товара","money":419.08,"points":0,"order":"66255984835","sku":"GGT-03-2-2-E-14080","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-17","service":"Размещение товара","money":472.79,"points":0,"order":"65602829696","sku":"GGT-03-2-2-O-18090","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-21","service":"Размещение товара","money":519.63,"points":0,"order":"66201976450","sku":"GGT-35-2-3-100-180","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-30","service":"Размещение товара","money":452.55,"points":0,"order":"66290144707","sku":"GGT-03-1-3-E-16080","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-01","service":"Размещение товара","money":419.08,"points":0,"order":"64828856963","sku":"GGT-03-3-3-E-14080","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-10","service":"Размещение товара","money":318.34,"points":0,"order":"65574696835","sku":"GGT-20-5-1-14080","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-11","service":"Размещение товара","money":336.87,"points":0,"order":"65542966273","sku":"GGT-20-1-5-16080","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-18","service":"Размещение товара","money":437.01,"points":0,"order":"66080406912","sku":"GGT-03-3-3-E-16080","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-14","service":"Размещение товара","money":474.73,"points":0,"order":"65432996864","sku":"GGT-03-2-1-O-18090/MDF","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-12","service":"Размещение товара","money":437.01,"points":0,"order":"65691533122","sku":"GGT-03-3-3-E-16080","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-18","service":"Размещение товара","money":437.01,"points":0,"order":"66080406912","sku":"GGT-03-3-3-E-16080","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-28","service":"Размещение товара","money":499.36,"points":0,"order":"66804074368","sku":"GGT-35-2-3-100-180","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-12","service":"Размещение товара","money":437.01,"points":0,"order":"65691533122","sku":"GGT-03-3-3-E-16080","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-22","service":"Размещение товара","money":2000,"points":0,"order":"65617975555","sku":"GGT-35-5-1-100-180","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-07","service":"Размещение товара","money":428.09,"points":0,"order":"65436997057","sku":"GGT-03-2-2-E-16080","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-14","service":"Размещение товара","money":535.03,"points":0,"order":"65411594626","sku":"GGT-35-5-1-100-180","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-30","service":"Размещение товара","money":537.6,"points":0,"order":"66756548419","sku":"GGT-35-1-3-100-180","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-12","service":"Размещение товара","money":419.08,"points":0,"order":"65537752257","sku":"GGT-03-5-1-E-14080","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-11","service":"Размещение товара","money":335.09,"points":0,"order":"65671705152","sku":"GGT-20-1-3-16080","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-25","service":"Размещение товара","money":425.57,"points":0,"order":"66376129985","sku":"GGT-03-2-5-E-16080","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-11","service":"Размещение товара","money":335.09,"points":0,"order":"65671705152","sku":"GGT-20-1-3-16080","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-25","service":"Размещение товара","money":517.6,"points":0,"order":"66474907395","sku":"GGT-35-1-3-100-180","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-25","service":"Размещение товара","money":517.6,"points":0,"order":"66574574017","sku":"GGT-35-1-3-100-180","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-12","service":"Размещение товара","money":498.72,"points":0,"order":"65643029312","sku":"GGT-35-1-3-100-180","campaign":"","platform":"ym"}
@@ -14277,8 +14279,8 @@
 {"ym":"2026-12","business":"74986385","d":"2026-12-08","service":"Размещение товара","money":359.22,"points":0,"order":"65446064001","sku":"GGT-20-5-1-18090","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-30","service":"Размещение товара","money":416.9,"points":0,"order":"66376042115","sku":"GGT-03-1-5-E-16080","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-08","service":"Размещение товара","money":394.67,"points":0,"order":"65478083139","sku":"GGT-03-5-1-E-12080","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-25","service":"Размещение товара","money":499.36,"points":0,"order":"66473846722","sku":"GGT-35-2-3-100-180","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-01","service":"Размещение товара","money":546.5,"points":0,"order":"64681665665","sku":"GGT-35-5-1-100-180","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-25","service":"Размещение товара","money":499.36,"points":0,"order":"66473846722","sku":"GGT-35-2-3-100-180","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-11","service":"Размещение товара","money":519.63,"points":0,"order":"65576274435","sku":"GGT-35-2-3-100-180","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-08","service":"Размещение товара","money":410.52,"points":0,"order":"65440189120","sku":"GGT-03-2-2-E-14080","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-30","service":"Размещение товара","money":399.49,"points":0,"order":"66747337666","sku":"GGT-03-3-3-E-12080","campaign":"","platform":"ym"}
@@ -14288,11 +14290,11 @@
 {"ym":"2026-12","business":"74986385","d":"2026-12-01","service":"Размещение товара","money":319.41,"points":0,"order":"64951858176","sku":"GGT-03-2-2-L-80","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-25","service":"Размещение товара","money":551.52,"points":0,"order":"66502451328","sku":"GGT-03-3-3-O-20090","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-25","service":"Размещение товара","money":532.32,"points":0,"order":"66551541443","sku":"GGT-03-5-1-O-18090","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-22","service":"Размещение товара","money":532.89,"points":0,"order":"66204743106","sku":"GGT-35-5-1-100-180","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-18","service":"Размещение товара","money":489.84,"points":0,"order":"66065610882","sku":"GGT-03-3-1-O-20090","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-22","service":"Размещение товара","money":532.89,"points":0,"order":"66204743106","sku":"GGT-35-5-1-100-180","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-29","service":"Размещение товара","money":436.9,"points":0,"order":"66530747905","sku":"GGT-03-1-5-E-16080","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-30","service":"Размещение товара","money":416.9,"points":0,"order":"66662024705","sku":"GGT-03-1-5-E-16080","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-25","service":"Размещение товара","money":517.6,"points":0,"order":"66533985603","sku":"GGT-35-1-3-100-180","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-30","service":"Размещение товара","money":416.9,"points":0,"order":"66662024705","sku":"GGT-03-1-5-E-16080","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-15","service":"Размещение товара","money":5156.12,"points":0,"order":"65633735232","sku":"GGT-35-1-3-100-180","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-20","service":"Размещение товара","money":520.72,"points":0,"order":"66044557377","sku":"GGT-35-1-3-100-180","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-24","service":"Размещение товара","money":516.9,"points":0,"order":"66501298049","sku":"GGT-35-5-1-100-180","campaign":"","platform":"ym"}
@@ -14309,8 +14311,8 @@
 {"ym":"2026-12","business":"74986385","d":"2026-12-24","service":"Размещение товара","money":1583.63,"points":0,"order":"65909401152","sku":"GGT-28-1-3-180-90","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-28","service":"Размещение товара","money":517.6,"points":0,"order":"66616886018","sku":"GGT-35-1-3-100-180","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-30","service":"Размещение товара","money":477.63,"points":0,"order":"66281534529","sku":"GGT-03-2-1-O-18090/MDF","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-16","service":"Размещение товара","money":419.08,"points":0,"order":"65616504961","sku":"GGT-03-2-3-E-14080","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-11","service":"Размещение товара","money":342.37,"points":0,"order":"65613661633","sku":"GGT-48-5-1-100-180","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-16","service":"Размещение товара","money":419.08,"points":0,"order":"65616504961","sku":"GGT-03-2-3-E-14080","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-18","service":"Размещение товара","money":498.05,"points":0,"order":"65957568579","sku":"GGT-03-2-1-O-20090","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-11","service":"Размещение товара","money":528.73,"points":0,"order":"65533316736","sku":"GGT-35-1-3-100-180","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-21","service":"Размещение товара","money":519.63,"points":0,"order":"66145644161","sku":"GGT-35-2-3-100-180","campaign":"","platform":"ym"}
@@ -14326,15 +14328,15 @@
 {"ym":"2026-12","business":"74986385","d":"2026-12-24","service":"Размещение товара","money":498.05,"points":0,"order":"66108072064","sku":"GGT-03-2-1-O-20090","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-22","service":"Размещение товара","money":520.72,"points":0,"order":"66165205826","sku":"GGT-35-1-3-100-180","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-25","service":"Размещение товара","money":552.1,"points":0,"order":"66140883521","sku":"GGT-35-3-3-100-180","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-22","service":"Размещение товара","money":472.79,"points":0,"order":"65953448451","sku":"GGT-03-2-2-O-18090","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-08","service":"Размещение товара","money":535.03,"points":0,"order":"65369314112","sku":"GGT-35-5-1-100-180","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-22","service":"Размещение товара","money":472.79,"points":0,"order":"65953448451","sku":"GGT-03-2-2-O-18090","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-01","service":"Размещение товара","money":499.95,"points":0,"order":"65135673730","sku":"GGT-03-3-3-O-20090","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-02","service":"Размещение товара","money":20,"points":0,"order":"64573259650","sku":"GGT-03-2-2-O-20090","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-22","service":"Размещение товара","money":6550.68,"points":0,"order":"66277496385","sku":"GGT-03-5-1-E-14080","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-18","service":"Размещение товара","money":532.89,"points":0,"order":"66115869443","sku":"GGT-35-5-1-100-180","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-12","service":"Размещение товара","money":534.08,"points":0,"order":"65397827586","sku":"GGT-35-1-3-100-180","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-01","service":"Размещение товара","money":535.03,"points":0,"order":"64884018496","sku":"GGT-35-5-1-100-180","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-03","service":"Размещение товара","money":534.08,"points":0,"order":"65088896130","sku":"GGT-35-1-3-100-180","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-01","service":"Размещение товара","money":535.03,"points":0,"order":"64884018496","sku":"GGT-35-5-1-100-180","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-22","service":"Размещение товара","money":503.04,"points":0,"order":"66235596865","sku":"GGT-03-1-3-O-20090","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-24","service":"Размещение товара","money":394.67,"points":0,"order":"66193816768","sku":"GGT-03-2-2-E-12080","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-10","service":"Размещение товара","money":1821.27,"points":0,"order":"65756894594","sku":"GGT-12-2","campaign":"","platform":"ym"}
@@ -14349,24 +14351,24 @@
 {"ym":"2026-12","business":"74986385","d":"2026-12-18","service":"Размещение товара","money":259.28,"points":0,"order":"64717448514","sku":"GGT-47-5-1-80","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-25","service":"Размещение товара","money":265.8,"points":0,"order":"66513978625","sku":"GGT-47-3-3-80","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-16","service":"Размещение товара","money":6966.94,"points":0,"order":"66016591232","sku":"GGR-11-1","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-23","service":"Размещение товара","money":263.71,"points":0,"order":"66508939906","sku":"GGT-47-5-1-80","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-16","service":"Размещение товара","money":271.16,"points":0,"order":"65404111235","sku":"GGT-47-3-3-80","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-23","service":"Размещение товара","money":263.71,"points":0,"order":"66508939906","sku":"GGT-47-5-1-80","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-16","service":"Размещение товара","money":325.32,"points":0,"order":"65752565760","sku":"GGT-03-2-1-L-80/MDF","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-28","service":"Размещение товара","money":380.08,"points":0,"order":"66485803203","sku":"GGT-03-5-1-L-120","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-25","service":"Размещение товара","money":263.71,"points":0,"order":"66515322946","sku":"GGT-47-5-1-80","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-06","service":"Размещение товара","money":364.32,"points":0,"order":"65217563840","sku":"GGT-03-5-1-L-100","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-26","service":"Размещение товара","money":330.36,"points":0,"order":"66510287616","sku":"GGT-03-3-5-M-100","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-16","service":"Размещение товара","money":127.48,"points":0,"order":"66007576195","sku":"GGR-11-3","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-13","service":"Размещение товара","money":291.15,"points":0,"order":"65681044995","sku":"GGT-47-2-2-90","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-23","service":"Размещение товара","money":273.12,"points":0,"order":"65510942978","sku":"GGT-47-5-1-80","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-16","service":"Размещение товара","money":127.48,"points":0,"order":"66007576195","sku":"GGR-11-3","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-17","service":"Размещение товара","money":14723.45,"points":0,"order":"66132995520","sku":"GGT-47-5-1-90","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-23","service":"Размещение товара","money":273.12,"points":0,"order":"65510942978","sku":"GGT-47-5-1-80","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-06","service":"Размещение товара","money":2273.51,"points":0,"order":"65480028609","sku":"GGK-02-1-3-120","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-09","service":"Размещение товара","money":688.2,"points":0,"order":"65710419585","sku":"GGK-02-2-5-80","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-24","service":"Размещение товара","money":315.89,"points":0,"order":"66518238466","sku":"GGT-03-2-2-L-80","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-09","service":"Размещение товара","money":2130.18,"points":0,"order":"65547429760","sku":"GGR-11-2","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-30","service":"Размещение товара","money":301.83,"points":0,"order":"66373736577","sku":"GGT-47-3-5-90","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-27","service":"Размещение товара","money":481.23,"points":0,"order":"66177384003","sku":"GGT-03-3-3-L-90-12090","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-28","service":"Размещение товара","money":354.72,"points":0,"order":"66734381377","sku":"GGT-03-3-5-M-60","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-27","service":"Размещение товара","money":481.23,"points":0,"order":"66177384003","sku":"GGT-03-3-3-L-90-12090","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-03","service":"Размещение товара","money":268.8,"points":0,"order":"65112956160","sku":"GGT-47-5-1-80","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-13","service":"Размещение товара","money":359.74,"points":0,"order":"65741090434","sku":"GGT-03-5-1-L-110","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-12","service":"Размещение товара","money":271.16,"points":0,"order":"65845478914","sku":"GGT-47-3-3-80","campaign":"","platform":"ym"}
@@ -14384,8 +14386,8 @@
 {"ym":"2026-12","business":"74986385","d":"2026-12-26","service":"Размещение товара","money":335.31,"points":0,"order":"66740813824","sku":"GGT-03-2-5-M-100","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-20","service":"Размещение товара","money":388.37,"points":0,"order":"65901417792","sku":"GGT-03-2-1-L-120/MDF","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-26","service":"Размещение товара","money":263.71,"points":0,"order":"66661008258","sku":"GGT-47-5-1-80","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-28","service":"Размещение товара","money":20,"points":0,"order":"66229397697","sku":"GGT-03-5-1-L-110","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-02","service":"Размещение товара","money":142.75,"points":0,"order":"65333975427","sku":"GGT-12-3","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-28","service":"Размещение товара","money":20,"points":0,"order":"66229397697","sku":"GGT-03-5-1-L-110","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-30","service":"Размещение товара","money":380.08,"points":0,"order":"66829474947","sku":"GGT-03-5-1-L-120","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-24","service":"Размещение товара","money":263.71,"points":0,"order":"66517242754","sku":"GGT-47-5-1-80","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-16","service":"Размещение товара","money":2511.45,"points":0,"order":"65960497922","sku":"GGT-12-3","campaign":"","platform":"ym"}
@@ -14394,8 +14396,8 @@
 {"ym":"2026-12","business":"74986385","d":"2026-12-06","service":"Размещение товара","money":948.35,"points":0,"order":"65038590016","sku":"GGT-03-5-1-L-120","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-30","service":"Размещение товара","money":333.36,"points":0,"order":"67081380992","sku":"GGT-03-2-1-M-100","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-27","service":"Размещение товара","money":212.41,"points":0,"order":"66542972096","sku":"GGK-02-2-4-80","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-11","service":"Размещение товара","money":13036.52,"points":0,"order":"65674993345","sku":"GGT-03-5-1-L-120","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-26","service":"Размещение товара","money":306.79,"points":0,"order":"66387864451","sku":"GGT-47-5-1-90","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-11","service":"Размещение товара","money":13036.52,"points":0,"order":"65674993345","sku":"GGT-03-5-1-L-120","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-07","service":"Размещение товара","money":841.95,"points":0,"order":"65404560833","sku":"GGT-12-3","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-19","service":"Размещение товара","money":263.84,"points":0,"order":"66028622720","sku":"GGT-47-2-2-80","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-26","service":"Размещение товара","money":380.08,"points":0,"order":"66580400450","sku":"GGT-03-5-1-L-120","campaign":"","platform":"ym"}
@@ -14599,6 +14601,7 @@
 {"ym":"2026-12","business":"74986385","d":"2026-12-28","service":"Полка","money":717.16,"points":0,"order":"","sku":"","campaign":"7984761","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-29","service":"Полка","money":617.65,"points":0,"order":"","sku":"","campaign":"7984761","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-30","service":"Полка","money":521.18,"points":0,"order":"","sku":"","campaign":"7984761","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-31","service":"Полка","money":353.94,"points":0,"order":"","sku":"","campaign":"7984761","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-01","service":"Буст продаж с оплатой за показы","money":5,"points":0,"order":"","sku":"","campaign":"11135582","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-02","service":"Буст продаж с оплатой за показы","money":5,"points":0,"order":"","sku":"","campaign":"11135582","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-03","service":"Буст продаж с оплатой за показы","money":4.28,"points":0,"order":"","sku":"","campaign":"11135582","platform":"ym"}
@@ -14629,6 +14632,7 @@
 {"ym":"2026-12","business":"74986385","d":"2026-12-28","service":"Буст продаж с оплатой за показы","money":5,"points":0,"order":"","sku":"","campaign":"11135582","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-29","service":"Буст продаж с оплатой за показы","money":5,"points":0,"order":"","sku":"","campaign":"11135582","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-30","service":"Буст продаж с оплатой за показы","money":5,"points":0,"order":"","sku":"","campaign":"11135582","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-31","service":"Буст продаж с оплатой за показы","money":2.14,"points":0,"order":"","sku":"","campaign":"11135582","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-01","service":"Буст продаж с оплатой за показы","money":24,"points":0,"order":"","sku":"","campaign":"11263772","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-02","service":"Буст продаж с оплатой за показы","money":24,"points":0,"order":"","sku":"","campaign":"11263772","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-03","service":"Буст продаж с оплатой за показы","money":24,"points":0,"order":"","sku":"","campaign":"11263772","platform":"ym"}
@@ -14659,6 +14663,7 @@
 {"ym":"2026-12","business":"74986385","d":"2026-12-28","service":"Буст продаж с оплатой за показы","money":24,"points":0,"order":"","sku":"","campaign":"11263772","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-29","service":"Буст продаж с оплатой за показы","money":24,"points":0,"order":"","sku":"","campaign":"11263772","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-30","service":"Буст продаж с оплатой за показы","money":22.2,"points":0,"order":"","sku":"","campaign":"11263772","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-31","service":"Буст продаж с оплатой за показы","money":24,"points":0,"order":"","sku":"","campaign":"11263772","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-04","service":"Товарные баннеры","money":8.92,"points":0,"order":"","sku":"","campaign":"11135582","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-10","service":"Товарные баннеры","money":6.4,"points":0,"order":"","sku":"","campaign":"11135582","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-11","service":"Товарные баннеры","money":8.67,"points":0,"order":"","sku":"","campaign":"11135582","platform":"ym"}
@@ -14693,149 +14698,149 @@
 {"ym":"2026-12","business":"74986385","d":"2026-12-23","service":"Товарные баннеры","money":487.55,"points":0,"order":"","sku":"","campaign":"11263772","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-24","service":"Товарные баннеры","money":597.23,"points":0,"order":"","sku":"","campaign":"11263772","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-25","service":"Товарные баннеры","money":141.41,"points":0,"order":"","sku":"","campaign":"11263772","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-12","service":"Доставка покупателю","money":1000,"points":0,"order":"65101505667","sku":"GGR-11-3","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-13","service":"Доставка покупателю","money":1000,"points":0,"order":"65681044995","sku":"GGT-47-2-2-90","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-24","service":"Доставка покупателю","money":1000,"points":0,"order":"66517242754","sku":"GGT-47-5-1-80","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-13","service":"Доставка покупателю","money":1000,"points":0,"order":"65741090434","sku":"GGT-03-5-1-L-110","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-24","service":"Доставка покупателю","money":1000,"points":0,"order":"66518238466","sku":"GGT-03-2-2-L-80","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-19","service":"Доставка покупателю","money":1000,"points":0,"order":"66289273411","sku":"GGK-02-2-2-100","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-10","service":"Доставка покупателю","money":1000,"points":0,"order":"65204235329","sku":"GGT-03-3-3-L-120","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-23","service":"Доставка покупателю","money":1000,"points":0,"order":"66508939906","sku":"GGT-47-5-1-80","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-15","service":"Доставка покупателю","money":1000,"points":0,"order":"65929378112","sku":"GGT-03-2-1-L-90/MDF","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-28","service":"Доставка покупателю","money":1000,"points":0,"order":"66734381377","sku":"GGT-03-3-5-M-60","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-01","service":"Доставка покупателю","money":1000,"points":0,"order":"65167698499","sku":"GGT-47-2-2-90","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-30","service":"Доставка покупателю","money":1000,"points":0,"order":"66373736577","sku":"GGT-47-3-5-90","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-09","service":"Доставка покупателю","money":1000,"points":0,"order":"65547429760","sku":"GGR-11-2","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-13","service":"Доставка покупателю","money":1000,"points":0,"order":"65234134849","sku":"GGT-47-5-1-90","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-16","service":"Доставка покупателю","money":1000,"points":0,"order":"65752565760","sku":"GGT-03-2-1-L-80/MDF","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-13","service":"Доставка покупателю","money":1000,"points":0,"order":"65681044995","sku":"GGT-47-2-2-90","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-16","service":"Доставка покупателю","money":1000,"points":0,"order":"66016591232","sku":"GGR-11-1","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-28","service":"Доставка покупателю","money":1000,"points":0,"order":"66485803203","sku":"GGT-03-5-1-L-120","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-01","service":"Доставка покупателю","money":1000,"points":0,"order":"65167698499","sku":"GGT-47-2-2-90","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-26","service":"Доставка покупателю","money":1000,"points":0,"order":"66740813824","sku":"GGT-03-2-5-M-100","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-19","service":"Доставка покупателю","money":1000,"points":0,"order":"66289273411","sku":"GGK-02-2-2-100","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-12","service":"Доставка покупателю","money":1000,"points":0,"order":"65101505667","sku":"GGR-11-3","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-28","service":"Доставка покупателю","money":1000,"points":0,"order":"66734381377","sku":"GGT-03-3-5-M-60","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-30","service":"Доставка покупателю","money":1000,"points":0,"order":"66373736577","sku":"GGT-47-3-5-90","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-15","service":"Доставка покупателю","money":1000,"points":0,"order":"65929378112","sku":"GGT-03-2-1-L-90/MDF","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-10","service":"Доставка покупателю","money":1000,"points":0,"order":"65204235329","sku":"GGT-03-3-3-L-120","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-13","service":"Доставка покупателю","money":1000,"points":0,"order":"65234134849","sku":"GGT-47-5-1-90","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-30","service":"Доставка покупателю","money":1000,"points":0,"order":"67081380992","sku":"GGT-03-2-1-M-100","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-24","service":"Доставка покупателю","money":1000,"points":0,"order":"66517242754","sku":"GGT-47-5-1-80","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-15","service":"Доставка покупателю","money":1000,"points":0,"order":"65929271234","sku":"GGT-12-2","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-19","service":"Доставка покупателю","money":1000,"points":0,"order":"65486685571","sku":"GGR-11-1","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-11","service":"Доставка покупателю","money":1000,"points":0,"order":"65760295296","sku":"GGT-12-2","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-12","service":"Доставка покупателю","money":1000,"points":0,"order":"65841918465","sku":"GGT-47-2-2-90","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-16","service":"Доставка покупателю","money":1000,"points":0,"order":"65752565760","sku":"GGT-03-2-1-L-80/MDF","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-09","service":"Доставка покупателю","money":1000,"points":0,"order":"65547429760","sku":"GGR-11-2","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-28","service":"Доставка покупателю","money":1000,"points":0,"order":"66485803203","sku":"GGT-03-5-1-L-120","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-27","service":"Доставка покупателю","money":1000,"points":0,"order":"66542972096","sku":"GGK-02-2-4-80","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-11","service":"Доставка покупателю","money":1000,"points":0,"order":"65571361024","sku":"GGR-10-2","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-06","service":"Доставка покупателю","money":1000,"points":0,"order":"65038590016","sku":"GGT-03-5-1-L-120","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-30","service":"Доставка покупателю","money":1000,"points":0,"order":"66910135937","sku":"GGT-03-3-5-L-80","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-25","service":"Доставка покупателю","money":1000,"points":0,"order":"66515322946","sku":"GGT-47-5-1-80","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-27","service":"Доставка покупателю","money":1000,"points":0,"order":"66705965762","sku":"GGK-02-5-1-80","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-19","service":"Доставка покупателю","money":1000,"points":0,"order":"65486685571","sku":"GGR-11-1","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-23","service":"Доставка покупателю","money":1000,"points":0,"order":"66508939906","sku":"GGT-47-5-1-80","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-25","service":"Доставка покупателю","money":1000,"points":0,"order":"66515322946","sku":"GGT-47-5-1-80","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-23","service":"Доставка покупателю","money":1000,"points":0,"order":"65510942978","sku":"GGT-47-5-1-80","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-09","service":"Доставка покупателю","money":1000,"points":0,"order":"65710419585","sku":"GGK-02-2-5-80","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-18","service":"Доставка покупателю","money":1000,"points":0,"order":"64717448514","sku":"GGT-47-5-1-80","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-26","service":"Доставка покупателю","money":1000,"points":0,"order":"66740813824","sku":"GGT-03-2-5-M-100","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-06","service":"Доставка покупателю","money":1000,"points":0,"order":"65480028609","sku":"GGK-02-1-3-120","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-11","service":"Доставка покупателю","money":1000,"points":0,"order":"65674993345","sku":"GGT-03-5-1-L-120","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-29","service":"Доставка покупателю","money":1000,"points":0,"order":"66763106496","sku":"GGT-12-2","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-12","service":"Доставка покупателю","money":1000,"points":0,"order":"65841918465","sku":"GGT-47-2-2-90","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-11","service":"Доставка покупателю","money":1000,"points":0,"order":"65760295296","sku":"GGT-12-2","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-19","service":"Доставка покупателю","money":1000,"points":0,"order":"66028622720","sku":"GGT-47-2-2-80","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-26","service":"Доставка покупателю","money":1000,"points":0,"order":"66510287616","sku":"GGT-03-3-5-M-100","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-27","service":"Доставка покупателю","money":1000,"points":0,"order":"66177384003","sku":"GGT-03-3-3-L-90-12090","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-30","service":"Доставка покупателю","money":1000,"points":0,"order":"66829474947","sku":"GGT-03-5-1-L-120","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-28","service":"Доставка покупателю","money":1000,"points":0,"order":"65431023618","sku":"GGT-03-2-1-L-100/MDF","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-02","service":"Доставка покупателю","money":1000,"points":0,"order":"65333975427","sku":"GGT-12-3","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-16","service":"Доставка покупателю","money":1000,"points":0,"order":"66007576195","sku":"GGR-11-3","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-29","service":"Доставка покупателю","money":1000,"points":0,"order":"66763106496","sku":"GGT-12-2","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-26","service":"Доставка покупателю","money":1000,"points":0,"order":"66661008258","sku":"GGT-47-5-1-80","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-07","service":"Доставка покупателю","money":1000,"points":0,"order":"65404560833","sku":"GGT-12-3","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-12","service":"Доставка покупателю","money":1000,"points":0,"order":"65845478914","sku":"GGT-47-3-3-80","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-20","service":"Доставка покупателю","money":1000,"points":0,"order":"65901417792","sku":"GGT-03-2-1-L-120/MDF","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-16","service":"Доставка покупателю","money":1000,"points":0,"order":"65960497922","sku":"GGT-12-3","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-10","service":"Доставка покупателю","money":1000,"points":0,"order":"65756894594","sku":"GGT-12-2","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-27","service":"Доставка покупателю","money":1000,"points":0,"order":"66667047873","sku":"GGT-47-3-5-90","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-30","service":"Доставка покупателю","money":1000,"points":0,"order":"66920994561","sku":"GGT-47-5-1-80","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-27","service":"Доставка покупателю","money":1000,"points":0,"order":"66542972096","sku":"GGK-02-2-4-80","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-03","service":"Доставка покупателю","money":1000,"points":0,"order":"65071440001","sku":"GGT-47-2-2-80","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-21","service":"Доставка покупателю","money":1000,"points":0,"order":"66221959682","sku":"GGT-47-3-5-80","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-06","service":"Доставка покупателю","money":1000,"points":0,"order":"65217563840","sku":"GGT-03-5-1-L-100","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-30","service":"Доставка покупателю","money":1000,"points":0,"order":"67081380992","sku":"GGT-03-2-1-M-100","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-26","service":"Доставка покупателю","money":1000,"points":0,"order":"66580400450","sku":"GGT-03-5-1-L-120","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-17","service":"Доставка покупателю","money":1000,"points":0,"order":"66132995520","sku":"GGT-47-5-1-90","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-26","service":"Доставка покупателю","money":1000,"points":0,"order":"66387864451","sku":"GGT-47-5-1-90","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-16","service":"Доставка покупателю","money":1000,"points":0,"order":"65404111235","sku":"GGT-47-3-3-80","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-04","service":"Доставка покупателю","money":1000,"points":0,"order":"65211116675","sku":"GGT-47-5-1-90","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-13","service":"Доставка покупателю","money":1000,"points":0,"order":"65741090434","sku":"GGT-03-5-1-L-110","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-30","service":"Доставка покупателю","money":1000,"points":0,"order":"66829474947","sku":"GGT-03-5-1-L-120","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-27","service":"Доставка покупателю","money":1000,"points":0,"order":"66177384003","sku":"GGT-03-3-3-L-90-12090","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-30","service":"Доставка покупателю","money":1000,"points":0,"order":"66920994561","sku":"GGT-47-5-1-80","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-27","service":"Доставка покупателю","money":1000,"points":0,"order":"66667047873","sku":"GGT-47-3-5-90","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-28","service":"Доставка покупателю","money":1000,"points":0,"order":"65431023618","sku":"GGT-03-2-1-L-100/MDF","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-16","service":"Доставка покупателю","money":1000,"points":0,"order":"66007576195","sku":"GGR-11-3","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-03","service":"Доставка покупателю","money":1000,"points":0,"order":"65071440001","sku":"GGT-47-2-2-80","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-16","service":"Доставка покупателю","money":1000,"points":0,"order":"65960497922","sku":"GGT-12-3","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-02","service":"Доставка покупателю","money":1000,"points":0,"order":"65333975427","sku":"GGT-12-3","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-07","service":"Доставка покупателю","money":1000,"points":0,"order":"65404560833","sku":"GGT-12-3","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-20","service":"Доставка покупателю","money":1000,"points":0,"order":"65901417792","sku":"GGT-03-2-1-L-120/MDF","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-30","service":"Доставка покупателю","money":1000,"points":0,"order":"66910135937","sku":"GGT-03-3-5-L-80","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-21","service":"Доставка покупателю","money":1000,"points":0,"order":"66221959682","sku":"GGT-47-3-5-80","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-11","service":"Доставка покупателю","money":1000,"points":0,"order":"65674993345","sku":"GGT-03-5-1-L-120","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-10","service":"Доставка покупателю","money":1000,"points":0,"order":"65756894594","sku":"GGT-12-2","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-17","service":"Доставка покупателю","money":1000,"points":0,"order":"66132995520","sku":"GGT-47-5-1-90","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-25","service":"Доставка покупателю","money":1000,"points":0,"order":"66513978625","sku":"GGT-47-3-3-80","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-26","service":"Доставка покупателю","money":1000,"points":0,"order":"66580400450","sku":"GGT-03-5-1-L-120","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-12","service":"Доставка покупателю","money":1000,"points":0,"order":"65845478914","sku":"GGT-47-3-3-80","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-26","service":"Доставка покупателю","money":1000,"points":0,"order":"66510287616","sku":"GGT-03-3-5-M-100","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-04","service":"Доставка покупателю","money":1000,"points":0,"order":"65211116675","sku":"GGT-47-5-1-90","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-26","service":"Доставка покупателю","money":1000,"points":0,"order":"66387864451","sku":"GGT-47-5-1-90","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-06","service":"Доставка покупателю","money":1000,"points":0,"order":"65217563840","sku":"GGT-03-5-1-L-100","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-03","service":"Доставка покупателю","money":1000,"points":0,"order":"65112956160","sku":"GGT-47-5-1-80","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-06","service":"Доставка покупателю (средняя миля)","money":1.96,"points":0,"order":"65217563840","sku":"GGT-03-5-1-L-100","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-06","service":"Доставка покупателю (средняя миля)","money":53.74,"points":0,"order":"65038590016","sku":"GGT-03-5-1-L-120","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-30","service":"Доставка покупателю (средняя миля)","money":6.68,"points":0,"order":"66910135937","sku":"GGT-03-3-5-L-80","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-09","service":"Доставка покупателю (средняя миля)","money":18.04,"points":0,"order":"65710419585","sku":"GGK-02-2-5-80","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-20","service":"Доставка покупателю (средняя миля)","money":53.74,"points":0,"order":"65901417792","sku":"GGT-03-2-1-L-120/MDF","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-21","service":"Доставка покупателю (средняя миля)","money":21.29,"points":0,"order":"66221959682","sku":"GGT-47-3-5-80","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-16","service":"Доставка покупателю (средняя миля)","money":19.49,"points":0,"order":"66007576195","sku":"GGR-11-3","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-28","service":"Доставка покупателю (средняя миля)","money":1.96,"points":0,"order":"65431023618","sku":"GGT-03-2-1-L-100/MDF","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-25","service":"Доставка покупателю (средняя миля)","money":21.29,"points":0,"order":"66513978625","sku":"GGT-47-3-3-80","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-11","service":"Доставка покупателю (средняя миля)","money":9.24,"points":0,"order":"65760295296","sku":"GGT-12-2","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-28","service":"Доставка покупателю (средняя миля)","money":53.74,"points":0,"order":"66485803203","sku":"GGT-03-5-1-L-120","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-16","service":"Доставка покупателю (средняя миля)","money":28.54,"points":0,"order":"65752565760","sku":"GGT-03-2-1-L-80/MDF","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-09","service":"Доставка покупателю (средняя миля)","money":19.49,"points":0,"order":"65547429760","sku":"GGR-11-2","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-29","service":"Доставка покупателю (средняя миля)","money":9.24,"points":0,"order":"66763106496","sku":"GGT-12-2","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-06","service":"Доставка покупателю (средняя миля)","money":1.96,"points":0,"order":"65217563840","sku":"GGT-03-5-1-L-100","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-30","service":"Доставка покупателю (средняя миля)","money":6.68,"points":0,"order":"66910135937","sku":"GGT-03-3-5-L-80","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-18","service":"Доставка покупателю (средняя миля)","money":9.24,"points":0,"order":"65645168768","sku":"GGT-12-2","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-30","service":"Доставка покупателю (средняя миля)","money":53.74,"points":0,"order":"66829474947","sku":"GGT-03-5-1-L-120","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-19","service":"Доставка покупателю (средняя миля)","money":21.29,"points":0,"order":"66028622720","sku":"GGT-47-2-2-80","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-25","service":"Доставка покупателю (средняя миля)","money":21.29,"points":0,"order":"66513978625","sku":"GGT-47-3-3-80","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-21","service":"Доставка покупателю (средняя миля)","money":21.29,"points":0,"order":"66221959682","sku":"GGT-47-3-5-80","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-16","service":"Доставка покупателю (средняя миля)","money":28.54,"points":0,"order":"65752565760","sku":"GGT-03-2-1-L-80/MDF","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-28","service":"Доставка покупателю (средняя миля)","money":53.74,"points":0,"order":"66485803203","sku":"GGT-03-5-1-L-120","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-06","service":"Доставка покупателю (средняя миля)","money":26.04,"points":0,"order":"65480028609","sku":"GGK-02-1-3-120","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-09","service":"Доставка покупателю (средняя миля)","money":19.49,"points":0,"order":"65547429760","sku":"GGR-11-2","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-27","service":"Доставка покупателю (средняя миля)","money":18.04,"points":0,"order":"66705965762","sku":"GGK-02-5-1-80","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-16","service":"Доставка покупателю (средняя миля)","money":21.29,"points":0,"order":"65404111235","sku":"GGT-47-3-3-80","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-04","service":"Доставка покупателю (средняя миля)","money":24.89,"points":0,"order":"65211116675","sku":"GGT-47-5-1-90","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-10","service":"Доставка покупателю (средняя миля)","money":9.24,"points":0,"order":"65756894594","sku":"GGT-12-2","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-27","service":"Доставка невыкупов и возвратов","money":24.89,"points":0,"order":"66613754048","sku":"GGT-47-3-3-90","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-23","service":"Доставка покупателю (средняя миля)","money":21.29,"points":0,"order":"66508939906","sku":"GGT-47-5-1-80","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-29","service":"Доставка покупателю (средняя миля)","money":9.24,"points":0,"order":"66763106496","sku":"GGT-12-2","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-09","service":"Доставка покупателю (средняя миля)","money":18.04,"points":0,"order":"65710419585","sku":"GGK-02-2-5-80","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-19","service":"Доставка покупателю (средняя миля)","money":21.29,"points":0,"order":"66028622720","sku":"GGT-47-2-2-80","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-15","service":"Доставка покупателю (средняя миля)","money":33.94,"points":0,"order":"65929378112","sku":"GGT-03-2-1-L-90/MDF","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-27","service":"Доставка покупателю (средняя миля)","money":8.12,"points":0,"order":"66177384003","sku":"GGT-03-3-3-L-90-12090","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-03","service":"Доставка покупателю (средняя миля)","money":21.29,"points":0,"order":"65071440001","sku":"GGT-47-2-2-80","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-19","service":"Доставка покупателю (средняя миля)","money":20.84,"points":0,"order":"66289273411","sku":"GGK-02-2-2-100","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-16","service":"Доставка покупателю (средняя миля)","money":9.24,"points":0,"order":"65960497922","sku":"GGT-12-3","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-27","service":"Доставка покупателю (средняя миля)","money":24.89,"points":0,"order":"66667047873","sku":"GGT-47-3-5-90","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-07","service":"Доставка покупателю (средняя миля)","money":9.24,"points":0,"order":"65404560833","sku":"GGT-12-3","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-02","service":"Доставка покупателю (средняя миля)","money":9.24,"points":0,"order":"65333975427","sku":"GGT-12-3","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-03","service":"Доставка покупателю (средняя миля)","money":21.29,"points":0,"order":"65112956160","sku":"GGT-47-5-1-80","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-18","service":"Доставка невыкупов и возвратов","money":9.24,"points":0,"order":"65645168768","sku":"GGT-12-2","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-26","service":"Доставка покупателю (средняя миля)","money":53.74,"points":0,"order":"66580400450","sku":"GGT-03-5-1-L-120","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-26","service":"Доставка покупателю (средняя миля)","money":21.29,"points":0,"order":"66661008258","sku":"GGT-47-5-1-80","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-30","service":"Доставка покупателю (средняя миля)","money":53.74,"points":0,"order":"66829474947","sku":"GGT-03-5-1-L-120","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-28","service":"Доставка покупателю (средняя миля)","money":16.12,"points":0,"order":"66734381377","sku":"GGT-03-3-5-M-60","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-27","service":"Доставка покупателю (средняя миля)","money":24.89,"points":0,"order":"66667047873","sku":"GGT-47-3-5-90","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-03","service":"Доставка покупателю (средняя миля)","money":21.29,"points":0,"order":"65071440001","sku":"GGT-47-2-2-80","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-04","service":"Доставка покупателю (средняя миля)","money":24.89,"points":0,"order":"65211116675","sku":"GGT-47-5-1-90","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-27","service":"Доставка невыкупов и возвратов","money":24.89,"points":0,"order":"66613754048","sku":"GGT-47-3-3-90","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-13","service":"Доставка покупателю (средняя миля)","money":24.89,"points":0,"order":"65681044995","sku":"GGT-47-2-2-90","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-07","service":"Доставка покупателю (средняя миля)","money":9.24,"points":0,"order":"65404560833","sku":"GGT-12-3","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-16","service":"Доставка покупателю (средняя миля)","money":9.24,"points":0,"order":"65960497922","sku":"GGT-12-3","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-10","service":"Доставка покупателю (средняя миля)","money":9.24,"points":0,"order":"65756894594","sku":"GGT-12-2","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-12","service":"Доставка покупателю (средняя миля)","money":21.29,"points":0,"order":"65845478914","sku":"GGT-47-3-3-80","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-26","service":"Доставка покупателю (средняя миля)","money":21.29,"points":0,"order":"66661008258","sku":"GGT-47-5-1-80","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-28","service":"Доставка покупателю (средняя миля)","money":1.96,"points":0,"order":"65431023618","sku":"GGT-03-2-1-L-100/MDF","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-16","service":"Доставка покупателю (средняя миля)","money":19.49,"points":0,"order":"66007576195","sku":"GGR-11-3","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-26","service":"Доставка покупателю (средняя миля)","money":24.89,"points":0,"order":"66387864451","sku":"GGT-47-5-1-90","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-10","service":"Доставка покупателю (средняя миля)","money":53.74,"points":0,"order":"65204235329","sku":"GGT-03-3-3-L-120","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-27","service":"Доставка покупателю (средняя миля)","money":24.89,"points":0,"order":"66613754048","sku":"GGT-47-3-3-90","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-26","service":"Доставка покупателю (средняя миля)","money":53.74,"points":0,"order":"66580400450","sku":"GGT-03-5-1-L-120","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-02","service":"Доставка покупателю (средняя миля)","money":9.24,"points":0,"order":"65333975427","sku":"GGT-12-3","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-20","service":"Доставка покупателю (средняя миля)","money":53.74,"points":0,"order":"65901417792","sku":"GGT-03-2-1-L-120/MDF","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-26","service":"Доставка покупателю (средняя миля)","money":30.64,"points":0,"order":"66510287616","sku":"GGT-03-3-5-M-100","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-25","service":"Доставка покупателю (средняя миля)","money":21.29,"points":0,"order":"66515322946","sku":"GGT-47-5-1-80","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-27","service":"Доставка покупателю (средняя миля)","money":24.89,"points":0,"order":"66613754048","sku":"GGT-47-3-3-90","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-10","service":"Доставка покупателю (средняя миля)","money":53.74,"points":0,"order":"65204235329","sku":"GGT-03-3-3-L-120","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-18","service":"Доставка невыкупов и возвратов","money":9.24,"points":0,"order":"65645168768","sku":"GGT-12-2","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-11","service":"Доставка покупателю (средняя миля)","money":33.99,"points":0,"order":"65571361024","sku":"GGR-10-2","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-30","service":"Доставка покупателю (средняя миля)","money":30.64,"points":0,"order":"67081380992","sku":"GGT-03-2-1-M-100","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-28","service":"Доставка покупателю (средняя миля)","money":21.29,"points":0,"order":"66611704832","sku":"GGT-47-2-2-80","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-15","service":"Доставка покупателю (средняя миля)","money":9.24,"points":0,"order":"65929271234","sku":"GGT-12-2","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-27","service":"Доставка покупателю (средняя миля)","money":18.04,"points":0,"order":"66542972096","sku":"GGK-02-2-4-80","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-25","service":"Доставка покупателю (средняя миля)","money":21.29,"points":0,"order":"66515322946","sku":"GGT-47-5-1-80","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-12","service":"Доставка покупателю (средняя миля)","money":24.89,"points":0,"order":"65841918465","sku":"GGT-47-2-2-90","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-28","service":"Доставка невыкупов и возвратов","money":24.89,"points":0,"order":"66652363136","sku":"GGT-47-2-2-90","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-13","service":"Доставка покупателю (средняя миля)","money":24.89,"points":0,"order":"65681044995","sku":"GGT-47-2-2-90","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-13","service":"Доставка покупателю (средняя миля)","money":46.54,"points":0,"order":"65741090434","sku":"GGT-03-5-1-L-110","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-26","service":"Доставка покупателю (средняя миля)","money":30.64,"points":0,"order":"66740813824","sku":"GGT-03-2-5-M-100","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-24","service":"Доставка покупателю (средняя миля)","money":6.68,"points":0,"order":"66518238466","sku":"GGT-03-2-2-L-80","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-27","service":"Доставка покупателю (средняя миля)","money":8.12,"points":0,"order":"66177384003","sku":"GGT-03-3-3-L-90-12090","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-17","service":"Доставка покупателю (средняя миля)","money":24.89,"points":0,"order":"66132995520","sku":"GGT-47-5-1-90","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-11","service":"Доставка покупателю (средняя миля)","money":33.99,"points":0,"order":"65571361024","sku":"GGR-10-2","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-28","service":"Доставка покупателю (средняя миля)","money":16.12,"points":0,"order":"66734381377","sku":"GGT-03-3-5-M-60","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-13","service":"Доставка покупателю (средняя миля)","money":46.54,"points":0,"order":"65741090434","sku":"GGT-03-5-1-L-110","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-23","service":"Доставка покупателю (средняя миля)","money":21.29,"points":0,"order":"65510942978","sku":"GGT-47-5-1-80","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-30","service":"Доставка покупателю (средняя миля)","money":24.89,"points":0,"order":"66373736577","sku":"GGT-47-3-5-90","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-23","service":"Доставка покупателю (средняя миля)","money":21.29,"points":0,"order":"66508939906","sku":"GGT-47-5-1-80","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-24","service":"Доставка покупателю (средняя миля)","money":6.68,"points":0,"order":"66518238466","sku":"GGT-03-2-2-L-80","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-24","service":"Доставка покупателю (средняя миля)","money":21.29,"points":0,"order":"66517242754","sku":"GGT-47-5-1-80","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-22","service":"Доставка невыкупов и возвратов","money":33.99,"points":0,"order":"65571361024","sku":"GGR-10-2","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-30","service":"Доставка невыкупов и возвратов","money":24.89,"points":0,"order":"66653211522","sku":"GGT-47-5-1-90","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-28","service":"Доставка невыкупов и возвратов","money":24.89,"points":0,"order":"66652363136","sku":"GGT-47-2-2-90","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-28","service":"Доставка невыкупов и возвратов","money":21.29,"points":0,"order":"66611704832","sku":"GGT-47-2-2-80","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-11","service":"Доставка покупателю (средняя миля)","money":53.74,"points":0,"order":"65674993345","sku":"GGT-03-5-1-L-120","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-30","service":"Доставка покупателю (средняя миля)","money":21.29,"points":0,"order":"66920994561","sku":"GGT-47-5-1-80","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-23","service":"Доставка покупателю (средняя миля)","money":21.29,"points":0,"order":"65510942978","sku":"GGT-47-5-1-80","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-24","service":"Доставка покупателю (средняя миля)","money":21.29,"points":0,"order":"66517242754","sku":"GGT-47-5-1-80","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-13","service":"Доставка покупателю (средняя миля)","money":24.89,"points":0,"order":"65234134849","sku":"GGT-47-5-1-90","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-28","service":"Доставка невыкупов и возвратов","money":21.29,"points":0,"order":"66611704832","sku":"GGT-47-2-2-80","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-16","service":"Доставка покупателю (средняя миля)","money":19.49,"points":0,"order":"66016591232","sku":"GGR-11-1","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-06","service":"Доставка покупателю (средняя миля)","money":26.04,"points":0,"order":"65480028609","sku":"GGK-02-1-3-120","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-30","service":"Доставка невыкупов и возвратов","money":24.89,"points":0,"order":"66653211522","sku":"GGT-47-5-1-90","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-30","service":"Доставка покупателю (средняя миля)","money":24.89,"points":0,"order":"66653211522","sku":"GGT-47-5-1-90","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-22","service":"Доставка невыкупов и возвратов","money":33.99,"points":0,"order":"65571361024","sku":"GGR-10-2","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-18","service":"Доставка покупателю (средняя миля)","money":30.34,"points":0,"order":"64717448514","sku":"GGT-47-5-1-80","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-01","service":"Доставка покупателю (средняя миля)","money":24.89,"points":0,"order":"65167698499","sku":"GGT-47-2-2-90","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-16","service":"Доставка покупателю (средняя миля)","money":19.49,"points":0,"order":"66016591232","sku":"GGR-11-1","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-28","service":"Доставка покупателю (средняя миля)","money":21.29,"points":0,"order":"66611704832","sku":"GGT-47-2-2-80","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-13","service":"Доставка покупателю (средняя миля)","money":24.89,"points":0,"order":"65234134849","sku":"GGT-47-5-1-90","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-30","service":"Доставка покупателю (средняя миля)","money":24.89,"points":0,"order":"66653211522","sku":"GGT-47-5-1-90","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-12","service":"Доставка покупателю (средняя миля)","money":19.49,"points":0,"order":"65101505667","sku":"GGR-11-3","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-19","service":"Доставка покупателю (средняя миля)","money":19.49,"points":0,"order":"65486685571","sku":"GGR-11-1","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-28","service":"Доставка покупателю (средняя миля)","money":24.89,"points":0,"order":"66652363136","sku":"GGT-47-2-2-90","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-12","service":"Доставка покупателю (средняя миля)","money":19.49,"points":0,"order":"65101505667","sku":"GGR-11-3","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-01","service":"Доставка покупателю (средняя миля)","money":24.89,"points":0,"order":"65167698499","sku":"GGT-47-2-2-90","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-01","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65397827586","sku":"GGT-35-1-3-100-180","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-01","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65397827586","sku":"","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-01","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65411594626","sku":"GGT-35-5-1-100-180","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-01","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65411594626","sku":"","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-01","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65411594626","sku":"GGT-35-5-1-100-180","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-01","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65417688129","sku":"GGT-35-5-1-100-180","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-01","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65417688129","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-01","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65432996864","sku":"GGT-03-2-1-O-18090/MDF","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-01","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65432996864","sku":"","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-01","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65436997057","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-01","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65436997057","sku":"GGT-03-2-2-E-16080","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-01","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65439069058","sku":"","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-01","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65436997057","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-01","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65439069058","sku":"GGT-35-2-1-100-180","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-01","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65439069058","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-01","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65440189120","sku":"GGT-03-2-2-E-14080","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-01","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65440189120","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-02","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65446064001","sku":"GGT-20-5-1-18090","campaign":"","platform":"ym"}
@@ -14844,66 +14849,66 @@
 {"ym":"2026-12","business":"74986385","d":"2026-12-02","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65478083139","sku":"GGT-03-5-1-E-12080","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-02","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65487513218","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-02","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65487513218","sku":"GGT-35-2-2-100-180","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-02","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65495169091","sku":"GGT-28-1-1-200-100","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-02","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65495169091","sku":"","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-03","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65533316736","sku":"","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-02","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65495169091","sku":"GGT-28-1-1-200-100","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-03","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65533316736","sku":"GGT-35-1-3-100-180","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-03","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65537752257","sku":"GGT-03-5-1-E-14080","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-03","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65533316736","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-03","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65537752257","sku":"","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-04","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65542966273","sku":"","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-03","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65537752257","sku":"GGT-03-5-1-E-14080","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-04","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65542966273","sku":"GGT-20-1-5-16080","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-04","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65542966273","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-03","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65547327681","sku":"GGT-35-3-3-100-180","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-03","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65547327681","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-04","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65555869696","sku":"GGT-03-3-1-O-20090","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-04","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65555869696","sku":"","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-04","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65563441664","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-04","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65563441664","sku":"GGT-35-2-1-100-180","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-04","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65574256960","sku":"","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-04","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65563441664","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-04","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65574256960","sku":"GGT-35-2-1-100-180","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-04","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65574256960","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-04","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65574696835","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-04","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65574696835","sku":"GGT-20-5-1-14080","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-04","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65576274435","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-04","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65576274435","sku":"GGT-35-2-3-100-180","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-05","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65602829696","sku":"GGT-03-2-2-O-18090","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-05","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65602829696","sku":"","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-05","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65613661633","sku":"GGT-48-5-1-100-180","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-05","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65602829696","sku":"GGT-03-2-2-O-18090","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-05","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65613661633","sku":"","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-05","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65616504961","sku":"","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-05","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65613661633","sku":"GGT-48-5-1-100-180","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-05","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65616504961","sku":"GGT-03-2-3-E-14080","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-05","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65616879104","sku":"","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-05","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65616504961","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-05","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65616879104","sku":"GGT-35-1-3-100-180","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-05","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65617975555","sku":"GGT-35-5-1-100-180","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-05","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65616879104","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-05","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65617975555","sku":"","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-05","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65617975555","sku":"GGT-35-5-1-100-180","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-05","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65622920512","sku":"GGT-03-1-3-O-20090","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-05","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65622920512","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-05","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65632601728","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-05","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65632601728","sku":"GGT-35-3-3-100-180","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-05","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65633735232","sku":"GGT-35-1-3-100-180","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-05","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65633735232","sku":"","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-05","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65642018305","sku":"","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-05","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65633735232","sku":"GGT-35-1-3-100-180","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-05","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65642018305","sku":"GGT-35-1-3-100-180","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-05","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65643029312","sku":"GGT-35-1-3-100-180","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-05","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65642018305","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-05","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65643029312","sku":"","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-06","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65671705152","sku":"GGT-20-1-3-16080","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-05","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65643029312","sku":"GGT-35-1-3-100-180","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-06","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65671705152","sku":"","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-06","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65671705152","sku":"GGT-20-1-3-16080","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-06","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65677965952","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-06","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65677965952","sku":"GGT-03-5-1-E-14080","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-06","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65691533122","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-06","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65691533122","sku":"GGT-03-3-3-E-16080","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-07","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65755425155","sku":"","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-06","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65691533122","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-07","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65755425155","sku":"GGT-35-2-3-100-180","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-07","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65755425155","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-08","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65786304899","sku":"GGT-03-2-1-E-12080/MDF","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-08","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65786304899","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-09","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65872114050","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-09","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65872114050","sku":"GGT-20-1-5-14080","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-10","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65887941760","sku":"GGT-35-5-1-100-180","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-10","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65887941760","sku":"","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-10","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65893109762","sku":"GGT-35-1-3-100-180","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-10","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65893109762","sku":"","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-10","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65908963648","sku":"GGT-28-1-3-180-90","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-10","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65893109762","sku":"GGT-35-1-3-100-180","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-10","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65908963648","sku":"","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-10","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65909159170","sku":"","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-10","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65908963648","sku":"GGT-28-1-3-180-90","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-10","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65909159170","sku":"GGT-35-1-3-100-180","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-10","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65909159170","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-10","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65909401152","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-10","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65909401152","sku":"GGT-28-1-3-180-90","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-11","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65937038656","sku":"","campaign":"","platform":"ym"}
@@ -14912,184 +14917,192 @@
 {"ym":"2026-12","business":"74986385","d":"2026-12-11","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65937435200","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-11","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65953448451","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-11","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65953448451","sku":"GGT-03-2-2-O-18090","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-11","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65957568579","sku":"GGT-03-2-1-O-20090","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-11","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65957568579","sku":"","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-11","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65967346370","sku":"GGT-03-3-5-E-16080","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-11","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65957568579","sku":"GGT-03-2-1-O-20090","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-11","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65967346370","sku":"","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-11","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65967346370","sku":"GGT-03-3-5-E-16080","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-12","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66032109952","sku":"GGT-35-2-3-100-180","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-12","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66032109952","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-12","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66034704962","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-12","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66034704962","sku":"GGT-35-5-1-100-180","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-12","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66044557377","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-12","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66044557377","sku":"GGT-35-1-3-100-180","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-12","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66053122883","sku":"GGT-03-2-1-E-12080/MDF","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-12","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66053122883","sku":"","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-13","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66065610882","sku":"","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-12","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66053122883","sku":"GGT-03-2-1-E-12080/MDF","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-13","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66065610882","sku":"GGT-03-3-1-O-20090","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-13","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66080406912","sku":"","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-13","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66065610882","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-13","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66080406912","sku":"GGT-03-3-3-E-16080","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-13","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66080406912","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-14","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66106316290","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-14","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66106316290","sku":"GGT-35-1-3-100-180","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-14","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66108072064","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-14","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66108072064","sku":"GGT-03-2-1-O-20090","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-13","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66113108931","sku":"","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-14","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66108072064","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-13","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66113108931","sku":"GGT-35-5-1-100-180","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-13","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66113108931","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-13","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66115869443","sku":"GGT-35-5-1-100-180","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-13","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66115869443","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-14","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66127867651","sku":"GGT-03-1-3-O-18090","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-14","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66127867651","sku":"","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-14","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66140883521","sku":"GGT-35-3-3-100-180","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-14","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66140883521","sku":"","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-14","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66145644161","sku":"","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-14","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66140883521","sku":"GGT-35-3-3-100-180","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-14","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66145644161","sku":"GGT-35-2-3-100-180","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-14","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66145644161","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-14","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66153771200","sku":"GGT-03-2-1-E-14080/MDF","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-14","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66153771200","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-14","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66165205826","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-14","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66165205826","sku":"GGT-35-1-3-100-180","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-15","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66193816768","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-15","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66193816768","sku":"GGT-03-2-2-E-12080","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-15","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66193816768","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-15","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66201377217","sku":"GGT-03-3-3-E-14080","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-15","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66201377217","sku":"","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-15","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66201976450","sku":"GGT-35-2-3-100-180","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-15","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66201976450","sku":"","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-15","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66204743106","sku":"","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-15","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66201976450","sku":"GGT-35-2-3-100-180","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-15","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66204743106","sku":"GGT-35-5-1-100-180","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-15","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66204743106","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-15","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66206162305","sku":"GGT-35-5-1-100-180","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-15","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66206162305","sku":"","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-15","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66213552448","sku":"GGT-03-3-3-E-14080","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-15","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66213552448","sku":"","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-15","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66213552448","sku":"GGT-03-3-3-E-14080","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-15","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66235596865","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-15","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66235596865","sku":"GGT-03-1-3-O-20090","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-15","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66239055936","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-15","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66239055936","sku":"GGT-03-3-5-O-18090","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-16","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66251740547","sku":"","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-15","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66239055936","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-16","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66251740547","sku":"GGT-35-5-1-100-180","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-16","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66251740547","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-16","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66255984835","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-16","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66255984835","sku":"GGT-03-2-2-E-14080","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-16","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66277496385","sku":"GGT-03-5-1-E-14080","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-16","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66277496385","sku":"","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-16","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66277496385","sku":"GGT-03-5-1-E-14080","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-16","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66281534529","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-16","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66281534529","sku":"GGT-03-2-1-O-18090/MDF","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-16","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66284772931","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-16","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66284772931","sku":"GGT-03-5-1-E-14080","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-16","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66285150337","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-16","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66285150337","sku":"GGT-03-1-5-O-20090","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-16","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66285150337","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-16","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66290144707","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-16","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66290144707","sku":"GGT-03-1-3-E-16080","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-17","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66348475393","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-17","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66348475393","sku":"GGT-03-1-5-E-16080","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-18","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66372434368","sku":"","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-17","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66348475393","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-18","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66372434368","sku":"GGT-03-5-1-L-120","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-17","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66376042115","sku":"","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-18","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66372434368","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-17","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66376042115","sku":"GGT-03-1-5-E-16080","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-17","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66376042115","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-17","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66376129985","sku":"GGT-03-2-5-E-16080","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-17","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66376129985","sku":"","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-17","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66377095618","sku":"GGT-20-1-5-20090","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-17","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66377095618","sku":"","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-18","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66410553089","sku":"GGT-35-2-3-100-180","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-17","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66377095618","sku":"GGT-20-1-5-20090","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-18","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66410553089","sku":"","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-18","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66410553089","sku":"GGT-35-2-3-100-180","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-18","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66411727552","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-18","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66411727552","sku":"GGT-35-5-1-100-180","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-18","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66434176193","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-18","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66434176193","sku":"GGT-03-2-1-O-18090/MDF","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-18","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66467582336","sku":"","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-18","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66434176193","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-18","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66467582336","sku":"GGT-35-1-3-100-180","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-18","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66467582336","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-19","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66468402241","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-19","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66468402241","sku":"GGT-03-3-1-E-16080/MDF","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-19","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66473846722","sku":"GGT-35-2-3-100-180","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-19","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66473846722","sku":"","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-19","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66473846722","sku":"GGT-35-2-3-100-180","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-19","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66474907395","sku":"GGT-35-1-3-100-180","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-19","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66474907395","sku":"","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-19","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66492719170","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-19","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66492719170","sku":"GGT-35-2-1-100-180","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-19","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66492719170","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-19","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66493077696","sku":"GGT-35-2-1-100-180","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-19","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66493077696","sku":"","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-19","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66500355328","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-19","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66500355328","sku":"GGT-35-2-1-100-180","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-19","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66501298049","sku":"GGT-35-5-1-100-180","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-19","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66500355328","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-19","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66501298049","sku":"","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-19","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66502451328","sku":"","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-19","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66501298049","sku":"GGT-35-5-1-100-180","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-19","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66502451328","sku":"GGT-03-3-3-O-20090","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-19","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66506494082","sku":"","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-19","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66502451328","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-19","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66506494082","sku":"GGT-03-2-1-O-20090","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-20","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66530747905","sku":"","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-19","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66506494082","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-20","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66530747905","sku":"GGT-03-1-5-E-16080","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-20","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66530747905","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-20","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66533985603","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-20","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66533985603","sku":"GGT-35-1-3-100-180","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-20","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66536436034","sku":"GGT-35-1-3-100-180","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-20","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66536436034","sku":"","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-20","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66536436034","sku":"GGT-35-1-3-100-180","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-20","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66551541443","sku":"GGT-03-5-1-O-18090","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-20","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66551541443","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-20","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66561675267","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-20","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66561675267","sku":"GGT-35-1-3-100-180","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-20","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66573791747","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-20","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66573791747","sku":"GGT-35-1-3-100-180","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-20","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66574574017","sku":"GGT-35-1-3-100-180","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-20","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66573791747","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-20","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66574574017","sku":"","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-20","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66574574017","sku":"GGT-35-1-3-100-180","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-20","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66588354816","sku":"GGT-35-5-1-100-180","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-20","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66588354816","sku":"","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-20","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66590897792","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-20","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66590897792","sku":"GGT-35-1-3-100-180","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-20","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66590897792","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-21","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66594599938","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-21","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66594599938","sku":"GGT-35-5-1-100-180","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-21","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66616886018","sku":"GGT-35-1-3-100-180","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-21","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66616886018","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-22","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66660729986","sku":"GGT-35-1-3-100-180","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-22","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66660729986","sku":"","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-21","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66662024705","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-21","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66662024705","sku":"GGT-03-1-5-E-16080","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-22","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66692115074","sku":"","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-21","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66662024705","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-22","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66692115074","sku":"GGT-35-1-3-100-180","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-22","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66707154369","sku":"GGT-03-2-5-E-14080","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-22","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66692115074","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-22","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66707154369","sku":"","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-22","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66710095105","sku":"GGT-03-2-4-E-12080","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-22","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66707154369","sku":"GGT-03-2-5-E-14080","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-22","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66710095105","sku":"","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-23","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66747337666","sku":"","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-22","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66710095105","sku":"GGT-03-2-4-E-12080","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-23","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66747337666","sku":"GGT-03-3-3-E-12080","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-23","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66756548419","sku":"GGT-35-1-3-100-180","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-23","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66747337666","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-23","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66756548419","sku":"","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-23","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66756548419","sku":"GGT-35-1-3-100-180","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-23","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66763778881","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-23","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66763778881","sku":"GGT-35-2-1-100-180","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-23","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66774226561","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-23","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66774226561","sku":"GGT-03-3-1-E-14080/MDF","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-23","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66774226561","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-24","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66804074368","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-24","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66804074368","sku":"GGT-35-2-3-100-180","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-24","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66823432193","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-24","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66823432193","sku":"GGT-03-3-3-E-16080","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-24","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66833307776","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-24","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66833307776","sku":"GGT-03-5-1-L-120","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-24","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66833307776","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-25","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66890077186","sku":"GGT-03-2-2-O-18090","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-25","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66890077186","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-25","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66930904578","sku":"GGT-03-1-3-E-16080","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-25","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66930904578","sku":"","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-25","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66940029634","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-25","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66940029634","sku":"GGT-03-5-1-E-14080","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-25","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"66940029634","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-26","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"67011659649","sku":"GGT-48-5-1-100-180","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-26","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"67011659649","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-26","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"67012030401","sku":"GGT-48-5-1-100-180","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-26","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"67012030401","sku":"","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-26","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"67014932609","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-26","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"67014932609","sku":"GGT-48-5-1-100-180","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-28","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"67080490112","sku":"","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-26","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"67014932609","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-28","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"67080490112","sku":"GGT-03-3-5-E-16080","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-28","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"67092552067","sku":"","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-28","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"67080490112","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-28","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"67092552067","sku":"GGT-03-1-3-E-12080","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-28","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"67092552067","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-28","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"67112798850","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-28","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"67112798850","sku":"GGT-03-1-3-O-20090","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-28","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"67118324995","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-28","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"67118324995","sku":"GGT-03-5-1-E-16080","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-28","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"67118324995","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-29","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"67127149889","sku":"GGT-03-3-5-O-20090","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-29","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"67127149889","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-30","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"67175999043","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-30","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"67175999043","sku":"GGT-03-3-3-E-14080","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-30","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"67197139139","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-30","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"67197139139","sku":"GGT-35-1-3-100-180","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-30","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"67197139139","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-30","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"67214163968","sku":"GGT-35-2-2-100-180","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-30","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"67214163968","sku":"","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-30","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"67214619968","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-30","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"67214619968","sku":"GGT-35-2-2-100-180","campaign":"","platform":"ym"}
-{"ym":"2026-12","business":"74986385","d":"2026-12-30","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"67215478466","sku":"","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-30","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"67214619968","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-30","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"67215478466","sku":"GGT-35-2-1-100-180","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-30","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"67215478466","sku":"","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-31","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"67227761411","sku":"","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-31","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"67227761411","sku":"GGT-03-5-1-E-14080","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-31","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"67236177091","sku":"GGT-03-2-3-E-14080","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-31","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"67236177091","sku":"","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-31","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"67237254272","sku":"GGT-35-2-3-100-180","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-31","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"67237254272","sku":"","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-31","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"67239711426","sku":"GGT-35-1-3-100-180","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-31","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"67239711426","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-01","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65333975427","sku":"GGT-12-3","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-05","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65404111235","sku":"GGT-47-3-3-80","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-02","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"65404560833","sku":"GGT-12-3","campaign":"","platform":"ym"}
@@ -15169,6 +15182,8 @@
 {"ym":"2026-12","business":"74986385","d":"2026-12-28","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"67100912770","sku":"GGT-03-3-5-L-120","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-29","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"67148145603","sku":"GGT-03-3-3-L-100","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-30","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"67212596545","sku":"GGT-03-2-2-L-120","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-31","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"67231547776","sku":"GGT-03-5-1-L-80","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-31","service":"Приём платежа покупателя","money":0.12,"points":0,"order":"67234877376","sku":"GGT-47-5-1-80","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-01","service":"Перевод платежа покупателя","money":126,"points":0,"order":"64681665665","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-01","service":"Перевод платежа покупателя","money":3187.91,"points":0,"order":"64681665665","sku":"GGT-35-5-1-100-180","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-04","service":"Перевод платежа покупателя","money":168,"points":0,"order":"64702305027","sku":"","campaign":"","platform":"ym"}
@@ -15486,4 +15501,8 @@
 {"ym":"2026-12","business":"74986385","d":"2026-12-29","service":"Хранение возвратов","money":25,"points":0,"order":"65571361024","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-30","service":"Хранение возвратов","money":25,"points":0,"order":"66613754048","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-30","service":"Хранение возвратов","money":25,"points":0,"order":"65571361024","sku":"","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-31","service":"Хранение возвратов","money":25,"points":0,"order":"65571361024","sku":"","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-31","service":"Хранение возвратов","money":25,"points":0,"order":"66613754048","sku":"","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-31","service":"Хранение возвратов","money":25,"points":0,"order":"66611704832","sku":"","campaign":"","platform":"ym"}
+{"ym":"2026-12","business":"74986385","d":"2026-12-31","service":"Хранение возвратов","money":25,"points":0,"order":"66652363136","sku":"","campaign":"","platform":"ym"}
 {"ym":"2026-12","business":"74986385","d":"2026-12-21","service":"Подписка","money":16990,"points":0,"order":"","sku":"","campaign":"","platform":"ym"}
